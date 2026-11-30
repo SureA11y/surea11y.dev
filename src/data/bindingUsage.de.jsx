@@ -56,7 +56,7 @@ const moreHooksCaveat = (repo) => (
 );
 
 /**
- * Several profiles and frames (binding 1.6.0), conditions, the severity gate and leaning
+ * Several profiles and frames (binding 1.6.0), a time budget and a cap (binding 1.7.0), conditions, the severity gate and leaning
  * questions (binding 1.5.0), then a pointer to the
  * builder methods this page leaves to the binding's README.
  */
@@ -98,6 +98,18 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			ihre Reason-Codes, sodass Baselines weiterhin passen. Ein Befund von{" "}
 			<code>text-spacing-content-loss</code> wird mit <code>.screenshots()</code> außerdem mit dem
 			angewendeten Abstand abgebildet.
+		</p>
+		<p>
+			<strong>Ein Zeitbudget und eine Obergrenze.</strong> Mit core 1.18 (Binding 1.7.0) beginnt
+			der Scan mit <code>{".options({ timeBudgetMs: 20000 })"}</code> keine weiteren Regeln mehr,
+			sobald er so viel Zeit verbraucht hat, die Stylesheets eingerechnet, {cypress ? "die vorher in der Seite geladen werden" : "die das Binding lädt"}{" "}
+			(höchstens die Hälfte des Budgets). Ein abgebrochener Scan ist nie ein Scan ohne Befunde:{" "}
+			<code>getScanGaps()</code> meldet ihn als <code>'scan-incomplete'</code> und nennt die
+			Regeln, die nicht gelaufen sind, und die nicht gelesenen Stylesheets,{" "}
+			<code>.analyze()</code> warnt davor und <code>formatFailures()</code> führt ihn auf.{" "}
+			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code> behält höchstens so
+			viele Vorkommen pro Regel, Fehlschläge zuerst, ohne Ergebnisse oder Schwellen zu ändern
+			(siehe <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine-Optionen</a>).
 		</p>
 		<p>
 			<strong>Dunkler Modus, Smartphone-Breiten und eine Schwelle nach Schweregrad.</strong>{" "}

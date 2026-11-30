@@ -173,13 +173,35 @@ export function FaqContent() {
 						mehr ab, sodass er dort, wo das der einzige Unterschied war, jetzt fehlschlägt oder ab
 						3:1 nachgefragt wird, wo er vorher bestand.
 					</li>
+					<li>
+						<strong>1.18.2 liest das Abschneiden durch Overflow wie Browser.</strong> Eine Box, die
+						ihren Overflow verbirgt, schneidet nur ab, was in ihr angeordnet ist: Eine absolut
+						positionierte Box, die an einer äußeren Box ausgerichtet ist, eine fixierte Box und ein
+						modaler Dialog entkommen ihr, Overflow auf einer Inline-Box schneidet nichts ab, ein{" "}
+						<code>&lt;svg&gt;</code> schneidet ab, was es zeichnet, und eine Box ohne Höhe zeichnet
+						weiterhin, was über sie hinausragt. Das betrifft Zielgröße, Kontrast, Reflow,
+						Textabstände, Textgröße, verdeckten Fokus und acht weitere Regeln. Inhalt eines Ziels,
+						den sein eigener Overflow verbirgt, zählt nicht mehr zu seiner Größe, sodass ein
+						Icon-Button als das Icon gemessen wird und manche bei{" "}
+						<a href="/rules/target-size-minimum/">
+							<code>target-size-minimum</code>
+						</a>{" "}
+						fehlschlagen, die vorher bestanden; Text, der über eine Box ohne Höhe hinausragt, wird
+						auf Kontrast geprüft; und ein Absatz in einer Box, die nur vertikal scrollt, schlägt bei{" "}
+						<a href="/rules/avoid-inline-spacing/">
+							<code>avoid-inline-spacing</code>
+						</a>{" "}
+						fehl, statt nachgefragt zu werden.
+					</li>
 				</ul>
 				<p>
 					Neu, und ohne Änderung, solange Sie es nicht nutzen: ein Zeitbudget für einen Scan (
 					<code>engineOptions.timeBudgetMs</code>, das in <code>notRun</code> auflistet, was nicht
 					gelaufen ist, und nie als bestanden gilt) und eine Obergrenze für die pro Regel behaltenen
 					Vorkommen (<code>engineOptions.output.maxOccurrencesPerRule</code>, die kein Ergebnis
-					ändert), beide unter <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine-Optionen</a>. Eine
+					ändert), beide unter <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine-Optionen</a>;
+					die Bindings, die CLI (<a href="/getting-started/cli/#time-budget"><code>--time-budget</code></a>
+					) und test-matchers unterstützen beides seit 1.7.0. Eine
 					Seite, die Werte auf <code>Object.prototype</code> setzt, verändert einen Scan nicht mehr
 					(siehe <a href="#page-builtins-broken">den Eintrag unten</a>). Ein vollständiger Scan in
 					Chromium ist etwa 9 % langsamer als mit 1.17.0, der Preis der neuen Prüfungen, und das

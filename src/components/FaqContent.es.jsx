@@ -170,13 +170,35 @@ export function FaqContent() {
 						etiqueta en negrita o a un span de otro color ya no se distingue por ello, así que donde
 						esa era la única diferencia ahora falla, o pregunta con 3:1 o más, donde antes pasaba.
 					</li>
+					<li>
+						<strong>La 1.18.2 lee el recorte por desbordamiento como los navegadores.</strong> Una
+						caja que oculta su desbordamiento recorta solo lo que se dispone dentro de ella: una
+						caja con posición absoluta respecto a una caja exterior, una caja fija y un diálogo
+						modal escapan de ella, el desbordamiento en una caja en línea no recorta nada, un{" "}
+						<code>&lt;svg&gt;</code> recorta lo que dibuja, y una caja sin altura sigue dibujando lo
+						que la desborda. Afecta al tamaño del objetivo, el contraste, el reflow, el espaciado
+						del texto, el cambio de tamaño del texto, el foco oculto y otras ocho reglas. El
+						contenido de un objetivo que oculta su propio desbordamiento ya no cuenta para su
+						tamaño, así que un botón de icono se mide como el icono, y algunos fallan{" "}
+						<a href="/rules/target-size-minimum/">
+							<code>target-size-minimum</code>
+						</a>{" "}
+						donde antes pasaban; el texto que desborda una caja sin altura se comprueba en
+						contraste; y un párrafo en una caja que solo se desplaza en vertical falla{" "}
+						<a href="/rules/avoid-inline-spacing/">
+							<code>avoid-inline-spacing</code>
+						</a>{" "}
+						en lugar de dar lugar a una pregunta.
+					</li>
 				</ul>
 				<p>
 					Nuevo, y sin cambiar nada salvo que lo uses: un límite de tiempo para un análisis (
 					<code>engineOptions.timeBudgetMs</code>, que enumera en <code>notRun</code> lo que no
 					ejecutó y nunca se lee como un aprobado) y un tope de ocurrencias guardadas por regla (
 					<code>engineOptions.output.maxOccurrencesPerRule</code>, que no cambia ningún
-					resultado), ambos en <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Opciones del motor</a>.
+					resultado), ambos en <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Opciones del motor</a>;
+					los bindings, la CLI (<a href="/getting-started/cli/#time-budget"><code>--time-budget</code></a>
+					) y test-matchers los admiten desde la 1.7.0.
 					Una página que pone valores en <code>Object.prototype</code> ya no cambia un análisis
 					(consulta <a href="#page-builtins-broken">la entrada de más abajo</a>). Un análisis
 					completo en Chromium es alrededor de un 9 % más lento que con la 1.17.0, el coste de las

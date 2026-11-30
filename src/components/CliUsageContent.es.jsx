@@ -30,7 +30,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  pass: 16   fail: 4   cantTell: 4   notApplicable: 130",
 					"",
 					"  occurrences by tier: fail: 4   cantTell: 4",
@@ -247,7 +247,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html --rules contrast-computable --wcag-level AA",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  WCAG level reported: AA",
 					"  pass: 1   fail: 0   cantTell: 0   notApplicable: 0",
 					"",
@@ -426,6 +426,29 @@ export function CliUsageContent() {
 				GitHub para ver todas las opciones.
 			</p>
 
+			<h2 id="time-budget">Un presupuesto de tiempo</h2>
+			<p>
+				Una página grande, o un paso de CI con límite de tiempo, puede acotar el análisis de cada
+				página con <code>--time-budget &lt;ms&gt;</code> (<code>@surea11y/cli</code> 1.7.0 y
+				posteriores). Cuando el análisis de una página ha gastado ese tiempo, no empieza más
+				reglas: una regla ya empezada termina, y el resto se queda fuera. El presupuesto cuenta el
+				análisis en sí, no la carga de la página; con <code>--browser</code> cuenta también la
+				obtención de las hojas de estilo que la página no puede leer, que puede llevarse la mitad.
+				Cada página, y cada análisis de <code>--width</code> o <code>--color-scheme</code>, tiene
+				el presupuesto entero.
+			</p>
+			<CodeBlock lines={[{ text: "surea11y scan https://example.com/ --browser --time-budget 20000", command: true }]} />
+			<p>
+				Un análisis cortado nunca es un análisis limpio, porque las reglas que no empezaron no
+				comprobaron nada: sale con <code>2</code>, no escribe ningún informe y nombra lo que no se
+				ejecutó. Con <code>--allow-incomplete</code> es un aviso, y la ejecución sigue con lo que sí
+				se ejecutó: el código de salida depende de los hallazgos de esas reglas, y los informes
+				dicen que el análisis quedó incompleto (consulta{" "}
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Un presupuesto de tiempo</a>{" "}
+				en Opciones del motor). Un análisis en el que no se ejecutó ninguna regla sigue saliendo
+				con <code>2</code>.
+			</p>
+
 			<h2 id="compact-results">Resultados compactos</h2>
 			<p>
 				<code>--compact</code> reduce cada resultado <code>pass</code> y <code>notApplicable</code>{" "}
@@ -447,7 +470,8 @@ export function CliUsageContent() {
 				ninguna regla ni etiqueta conocida, un selector <code>--context</code> que no coincide con
 				nada, una regla personalizada o un pack que no se ejecutó, un <code>--profile</code> que no
 				se aplicó (con varios, uno que no se ejecutó, salvo con{" "}
-				<code>--allow-profiles-not-run</code>). Un archivo de <code>--baseline</code> o de{" "}
+				<code>--allow-profiles-not-run</code>), o un análisis que su <code>--time-budget</code>{" "}
+				cortó (salvo con <code>--allow-incomplete</code>). Un archivo de <code>--baseline</code> o de{" "}
 				<code>--migrate-baseline</code> con una entrada que no lo es (<code>null</code>, sin{" "}
 				<code>ruleId</code>, un <code>selector</code> que no es una cadena) sale con <code>2</code>{" "}
 				antes del análisis, nombrando el archivo y la entrada (<code>@surea11y/cli</code> 1.6.0 y

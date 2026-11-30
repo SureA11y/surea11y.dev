@@ -176,6 +176,27 @@ export function FaqContent() {
 						où c’était la seule différence, il échoue désormais, ou donne lieu à une question à 3:1
 						ou plus, là où il réussissait avant.
 					</li>
+					<li>
+						<strong>La 1.18.2 lit le rognage par dépassement comme les navigateurs.</strong> Une
+						boîte qui masque son dépassement ne rogne que ce qui est disposé à l’intérieur : une
+						boîte en position absolue par rapport à une boîte extérieure, une boîte fixe et une
+						boîte de dialogue modale y échappent, le dépassement sur une boîte en ligne ne rogne
+						rien, un <code>&lt;svg&gt;</code> rogne ce qu’il dessine, et une boîte sans hauteur
+						dessine toujours ce qui la dépasse. Cela touche la taille des cibles, le contraste, le
+						reflow, l’espacement du texte, le redimensionnement du texte, le focus masqué et huit
+						autres règles. Le contenu d’une cible que son propre dépassement masque ne compte plus
+						dans sa taille, si bien qu’un bouton à icône est mesuré comme l’icône, et que certains
+						échouent à{" "}
+						<a href="/rules/target-size-minimum/">
+							<code>target-size-minimum</code>
+						</a>{" "}
+						là où ils réussissaient ; un texte qui dépasse d’une boîte sans hauteur est vérifié pour
+						le contraste ; et un paragraphe dans une boîte qui ne défile que verticalement échoue à{" "}
+						<a href="/rules/avoid-inline-spacing/">
+							<code>avoid-inline-spacing</code>
+						</a>{" "}
+						au lieu de donner lieu à une question.
+					</li>
 				</ul>
 				<p>
 					Nouveau, et sans rien changer tant que vous ne l’utilisez pas : un budget de temps pour
@@ -183,7 +204,9 @@ export function FaqContent() {
 					dans <code>notRun</code> et ne se lit jamais comme un succès) et un plafond sur les
 					occurrences gardées par règle (<code>engineOptions.output.maxOccurrencesPerRule</code>,
 					qui ne change aucun résultat), tous deux dans{" "}
-					<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Options du moteur</a>. Une page qui place des
+					<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Options du moteur</a> ; les
+					bindings, la CLI (<a href="/getting-started/cli/#time-budget"><code>--time-budget</code></a>
+					) et test-matchers les prennent en charge depuis la 1.7.0. Une page qui place des
 					valeurs sur <code>Object.prototype</code> ne change plus une analyse (voir{" "}
 					<a href="#page-builtins-broken">l’entrée ci-dessous</a>). Une analyse complète dans
 					Chromium est environ 9 % plus lente qu’avec la 1.17.0, le coût des nouvelles

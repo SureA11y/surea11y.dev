@@ -1367,3 +1367,31 @@ procedures unchanged; sample HTML reports byte-identical.
   `^<core version>`, `~<minor>.0` for a derived pack).
 - `@surea11y/pack-rgaa` 1.3.0 is on npm; the site still names RGAA only as
   core's example.
+
+## Core 1.18.2 update (2026-11-30)
+
+Pinned `@surea11y/core` 1.18.2 and `@surea11y/playwright` 1.7.0. Covers the
+bindings, `@surea11y/cli` and `@surea11y/test-matchers` at 1.7.0 (released
+2026-11-23, after the 1.18.1 site update, for core 1.18 and binding-base 1.8);
+packs unchanged. 1.18.2 fixes overflow clipping across rules; one rule's text
+changed (`reflow-horizontal-scroll`'s CLIPPED_BY_CONTAINER bullet: content
+placed out of the box is judged by its containing block's boxes, overflow on
+an inline box is passed over) and every overlay follows. Review steps, locale
+counts, sample procedures and sample HTML reports unchanged. Every language:
+
+- FAQ: a 1.18.2 bullet in `#results-changed-1-18` (icon buttons measured as the
+  icon for `target-size-minimum`, contrast on text overflowing a box of no
+  height, `avoid-inline-spacing` failing in a box that scrolls only
+  vertically); the "new, changing nothing" paragraph says the bindings, CLI and
+  test-matchers take the time budget and cap from 1.7.0.
+- Binding pages (shared `alsoAvailable`): "A time budget and a cap"
+  (`timeBudgetMs`, the `'scan-incomplete'` gap, `maxOccurrencesPerRule`;
+  Cypress counts the sheets fetched in the page before the scan).
+- CLI: `#time-budget` (`--time-budget`, `--allow-incomplete`) and the exit
+  codes. test-matchers: a scan its time budget cut short fails the assertion;
+  under jsdom contrast asks instead of guessing (core 1.18).
+- Samples re-run with CLI 1.7.0 on core 1.18.2 (quickstart, both CLI samples):
+  same output, version line only; test-matchers, Output schema and Packs
+  (`^1.18.2`) follow.
+- Since the Astro update in c73c585, `astro build` needs Node >= 22.23.4; this
+  machine has 22.14, so this update was built and link-checked only in CI.

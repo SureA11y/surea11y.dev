@@ -56,7 +56,7 @@ const moreHooksCaveat = (repo) => (
 );
 
 /**
- * Several profiles and frames (binding 1.6.0), conditions, the severity gate and leaning
+ * Several profiles and frames (binding 1.6.0), a time budget and a cap (binding 1.7.0), conditions, the severity gate and leaning
  * questions (binding 1.5.0), then a pointer to the
  * builder methods this page leaves to the binding's README.
  */
@@ -99,6 +99,18 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			codes de raison, si bien que les baselines correspondent toujours. Un constat{" "}
 			<code>text-spacing-content-loss</code> est aussi illustré avec l’espacement appliqué, avec{" "}
 			<code>.screenshots()</code>.
+		</p>
+		<p>
+			<strong>Un budget de temps et un plafond.</strong> Avec core 1.18 (binding 1.7.0),{" "}
+			<code>{".options({ timeBudgetMs: 20000 })"}</code> fait que l’analyse cesse de lancer des
+			règles une fois ce temps dépensé, feuilles de style {cypress ? "récupérées dans la page avant elle" : "que le binding récupère"}{" "}
+			comprises (la moitié du budget au plus). Une analyse interrompue n’est jamais une analyse
+			sans constat : <code>getScanGaps()</code> la signale comme <code>'scan-incomplete'</code>,
+			avec les règles qui ne se sont pas exécutées et les feuilles de style non lues,{" "}
+			<code>.analyze()</code> émet un avertissement et <code>formatFailures()</code> la liste.{" "}
+			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code> garde au plus ce nombre
+			d’occurrences par règle, les échecs d’abord, sans changer les résultats ni les seuils (voir{" "}
+			<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Options du moteur</a>).
 		</p>
 		<p>
 			<strong>Mode sombre, largeurs de téléphone et seuil de gravité.</strong>{" "}

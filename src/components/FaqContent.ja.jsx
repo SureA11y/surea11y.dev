@@ -67,9 +67,17 @@ export function FaqContent() {
 						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>
 						は、リンクを隣のインライン要素ではなく、そのテキストブロック（ブロックとしてレイアウトされる最も近い祖先）と比べます。下線付きの<code>&lt;abbr&gt;</code>の隣にある下線付きのリンクは不合格にならなくなりました。一方、太字のラベルや別の色のspanの隣にある装飾のないリンクは、それによって区別されなくなるため、それが唯一の違いだった場合は、以前は合格していたところで不合格になるか、3:1以上なら確認を求めます。
 					</li>
+					<li>
+						<strong>1.18.2では、オーバーフローによる切り取りをブラウザーと同じように読みます。</strong>
+						オーバーフローを隠すボックスが切り取るのは、その中にレイアウトされるものだけです。外側のボックスを基準にした絶対配置のボックス、固定配置のボックス、モーダルダイアログはそこから外れます。インラインボックスのオーバーフローは何も切り取らず、<code>&lt;svg&gt;</code>は自身が描くものを切り取り、高さのないボックスもはみ出したものを描きます。これはターゲットサイズ、コントラスト、リフロー、テキストの間隔、テキストのサイズ変更、隠れたフォーカスのほか8つのルールに関わります。ターゲット自身のオーバーフローで隠れる内容はそのサイズに数えなくなったため、アイコンボタンはアイコンとして測られ、以前は合格していた一部が
+						<a href="/rules/target-size-minimum/"><code>target-size-minimum</code></a>
+						で不合格になります。高さのないボックスからはみ出したテキストはコントラストをチェックされます。また、縦にだけスクロールするボックス内の段落は、確認を求められる代わりに
+						<a href="/rules/avoid-inline-spacing/"><code>avoid-inline-spacing</code></a>
+						で不合格になります。
+					</li>
 				</ul>
 				<p>
-					新しく追加され、使わない限り何も変えないもの：スキャンの時間予算（<code>engineOptions.timeBudgetMs</code>。実行しなかったものを<code>notRun</code>に挙げ、合格とは読まれません）と、ルールごとに保持するオカレンスの上限（<code>engineOptions.output.maxOccurrencesPerRule</code>。判定結果は変えません）。どちらも<a href="/configuration/engine-options/#a-time-budget-timebudgetms">エンジンオプション</a>にあります。<code>Object.prototype</code>に値を置くページが、スキャンを変えることはなくなりました（<a href="#page-builtins-broken">後の項目</a>を参照してください）。Chromiumでの全体のスキャンは、新しいチェックの分だけ1.17.0より約9%遅くなり、ブラウザーバンドルは1,829 KBから2,088 KBに増えます。変更の全一覧は、coreの<a href={`${core}/CHANGELOG.md`}><code>CHANGELOG.md</code></a>にあります。
+					新しく追加され、使わない限り何も変えないもの：スキャンの時間予算（<code>engineOptions.timeBudgetMs</code>。実行しなかったものを<code>notRun</code>に挙げ、合格とは読まれません）と、ルールごとに保持するオカレンスの上限（<code>engineOptions.output.maxOccurrencesPerRule</code>。判定結果は変えません）。どちらも<a href="/configuration/engine-options/#a-time-budget-timebudgetms">エンジンオプション</a>にあります。バインディング、CLI（<a href="/getting-started/cli/#time-budget"><code>--time-budget</code></a>）、test-matchersは1.7.0から両方に対応しています。<code>Object.prototype</code>に値を置くページが、スキャンを変えることはなくなりました（<a href="#page-builtins-broken">後の項目</a>を参照してください）。Chromiumでの全体のスキャンは、新しいチェックの分だけ1.17.0より約9%遅くなり、ブラウザーバンドルは1,829 KBから2,088 KBに増えます。変更の全一覧は、coreの<a href={`${core}/CHANGELOG.md`}><code>CHANGELOG.md</code></a>にあります。
 				</p>
 			</article>
 

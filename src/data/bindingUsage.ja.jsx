@@ -50,7 +50,7 @@ const moreHooksCaveat = (repo) => (
 );
 
 /**
- * Several profiles and frames (binding 1.6.0), conditions, the severity gate and leaning
+ * Several profiles and frames (binding 1.6.0), a time budget and a cap (binding 1.7.0), conditions, the severity gate and leaning
  * questions (binding 1.5.0), then a pointer to the
  * builder methods this page leaves to the binding's README.
  */
@@ -103,6 +103,16 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			の検出結果は、
 			<code>.screenshots()</code>
 			を使うと、間隔を適用した状態で撮影されます。
+		</p>
+		<p>
+			<strong>時間予算と上限。</strong>
+			core 1.18（バインディング1.7.0）から、
+			<code>{".options({ timeBudgetMs: 20000 })"}</code>
+			を指定すると、スキャンはその時間を使い切った時点で新しいルールを開始しなくなります。{cypress ? "その前にページ内で取得するスタイルシート" : "バインディングが取得するスタイルシート"}も時間に含まれます（多くても予算の半分まで）。途中で打ち切られたスキャンが、検出結果のないスキャンとして扱われることはありません。
+			<code>getScanGaps()</code>
+			はそれを<code>'scan-incomplete'</code>として報告し、実行されなかったルールと読めなかったスタイルシートを示します。<code>.analyze()</code>は警告し、<code>formatFailures()</code>はそれを一覧にします。
+			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code>
+			は、ルールごとに保持するオカレンスを不合格を優先してその数までにします。判定結果やゲートは変わりません（<a href="/configuration/engine-options/#a-time-budget-timebudgetms">エンジンオプション</a>を参照してください）。
 		</p>
 		<p>
 			<strong>ダークモード、スマートフォンの幅、重大度によるゲート。</strong>

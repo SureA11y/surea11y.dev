@@ -56,7 +56,7 @@ const moreHooksCaveat = (repo) => (
 );
 
 /**
- * Several profiles and frames (binding 1.6.0), conditions, the severity gate and leaning
+ * Several profiles and frames (binding 1.6.0), a time budget and a cap (binding 1.7.0), conditions, the severity gate and leaning
  * questions (binding 1.5.0), then a pointer to the
  * builder methods this page leaves to the binding's README.
  */
@@ -98,6 +98,18 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			códigos de motivo, así que los baselines siguen coincidiendo. Un hallazgo de{" "}
 			<code>text-spacing-content-loss</code> también se muestra en imagen con el espaciado
 			aplicado, con <code>.screenshots()</code>.
+		</p>
+		<p>
+			<strong>Un presupuesto de tiempo y un tope.</strong> Con core 1.18 (binding 1.7.0),{" "}
+			<code>{".options({ timeBudgetMs: 20000 })"}</code> hace que el análisis deje de empezar reglas
+			una vez que ha gastado ese tiempo, incluidas las hojas de estilo {cypress ? "obtenidas antes en la página" : "que obtiene el binding"}{" "}
+			(como mucho la mitad del presupuesto). Un análisis cortado nunca es un análisis limpio:{" "}
+			<code>getScanGaps()</code> lo indica como <code>'scan-incomplete'</code>, con las reglas que
+			no se ejecutaron y las hojas de estilo que no se leyeron, <code>.analyze()</code> avisa de
+			ello y <code>formatFailures()</code> lo enumera.{" "}
+			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code> guarda como mucho esas
+			ocurrencias por regla, primero los fallos, sin cambiar resultados ni umbrales (consulta{" "}
+			<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Opciones del motor</a>).
 		</p>
 		<p>
 			<strong>Modo oscuro, anchos de móvil y un umbral de gravedad.</strong>{" "}

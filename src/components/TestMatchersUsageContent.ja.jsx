@@ -449,7 +449,7 @@ export function TestMatchersUsageContent() {
 				<code>skippedPacks</code>
 				に列挙されます）、実行されなかったプロファイル（
 				<code>engine.profilesNotRun</code>
-				に列挙されるもの、またはスキャンが適用しなかった単一のプロファイル）が該当します。メッセージはそれぞれを理由とともに示します。テスト自身が除外したカスタムルールは抜け漏れではないので、テストは失敗しません。
+				に列挙されるもの、またはスキャンが適用しなかった単一のプロファイル）、時間予算によって打ち切られたスキャン（<code>{"{ timeBudgetMs }"}</code>。開始しなかったルールは<code>notRun</code>に列挙されます。test-matchers 1.7.0以降）が該当します。メッセージはそれぞれを理由とともに示します。テスト自身が除外したカスタムルールは抜け漏れではないので、テストは失敗しません。
 			</p>
 			<p>
 				<strong>選択を指定しない呼び出しでは、ベストプラクティスのルールも実行されます</strong>
@@ -464,6 +464,10 @@ export function TestMatchersUsageContent() {
 			<p>
 				<strong><code>@surea11y/core</code> 1.15から、WCAGの不合格になるのは、WCAG自体が不合格とする場合だけです。</strong>
 				WAI-ARIAやHTMLのコンテンツモデルだけが破られている場合（ロールがサポートしない属性、名前のないgridやdialog、リスト内の見出し）、ARIAとHTMLの構造のルールは不合格にせずに問いかける（<code>cantTell</code>、不確実性<code>spec-only</code>）ので、そうした検出結果でアサーションが失敗することはなくなりました。失敗のメッセージはそれを問いとともに一覧にし、理由コードもそのまま保たれます。WAI-ARIAに基づいて不合格にするには、<a href="/configuration/packs/#wai-aria-pack">WAI-ARIAのパック</a>のプロファイルを追加してください。
+			</p>
+			<p>
+				<strong><code>@surea11y/core</code> 1.18から、jsdomで測れない箇所ではコントラストについて確認を求めます。</strong>
+				jsdomにはレイアウトがないため、描画されたSVGの図形の上にあるテキストや、その下に重なりうる<code>::before</code>や<code>::after</code>の上にあるテキストは、推測ではなく問い（<code>cantTell</code>）になり、アサーションを失敗させるのは<code>leanFail</code>を指定した場合だけです。<code>{"{ output: { maxOccurrencesPerRule } }"}</code>は、結果に保持するオカレンスをルールごとにその数までにします。何が失敗するかは変わりません。
 			</p>
 			<p>
 				スキャン自体が例外を投げることもあり、その場合テストはエンジンのエラーで失敗します。エラーは
@@ -769,7 +773,7 @@ export function TestMatchersUsageContent() {
 					"   at body > main > img",
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
 					"",
-					"Scanned with @surea11y/core 1.18.1.",
+					"Scanned with @surea11y/core 1.18.2.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
@@ -799,9 +803,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.18.1.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.18.2.",
 					"",
-					"Scanned with @surea11y/core 1.18.1.",
+					"Scanned with @surea11y/core 1.18.2.",
 				]}
 			/>
 
