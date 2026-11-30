@@ -52,7 +52,7 @@ const moreHooksCaveat = (repo) => (
 );
 
 /**
- * Several profiles and frames (binding 1.6.0), conditions, the severity gate and leaning
+ * Several profiles and frames (binding 1.6.0), a time budget and a cap (binding 1.7.0), conditions, the severity gate and leaning
  * questions (binding 1.5.0), then a pointer to the
  * builder methods this page leaves to the binding's README.
  */
@@ -92,6 +92,18 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			); the findings keep their reason codes, so baselines still match. A{" "}
 			<code>text-spacing-content-loss</code> finding is also pictured with the spacing applied,
 			with <code>.screenshots()</code>.
+		</p>
+		<p>
+			<strong>A time budget and a cap.</strong> With core 1.18 (binding 1.7.0),{" "}
+			<code>{".options({ timeBudgetMs: 20000 })"}</code> stops the scan starting rules once it has
+			spent that long, the style sheets {cypress ? "fetched in the page before it" : "the binding fetches"}{" "}
+			included (half of the budget at most). A scan cut short is never a clean one:{" "}
+			<code>getScanGaps()</code> reports it as <code>'scan-incomplete'</code>, naming the rules that
+			didn't run and the style sheets not read, <code>.analyze()</code> warns about it and{" "}
+			<code>formatFailures()</code> lists it.{" "}
+			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code> keeps at most that many
+			occurrences per rule, failures first, without changing outcomes or gates (see{" "}
+			<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine options</a>).
 		</p>
 		<p>
 			<strong>Dark mode, phone widths and a severity gate.</strong>{" "}

@@ -29,7 +29,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  pass: 16   fail: 4   cantTell: 4   notApplicable: 130",
 					"",
 					"  occurrences by tier: fail: 4   cantTell: 4",
@@ -247,7 +247,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html --rules contrast-computable --wcag-level AA",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  WCAG level reported: AA",
 					"  pass: 1   fail: 0   cantTell: 0   notApplicable: 0",
 					"",
@@ -431,6 +431,29 @@ export function CliUsageContent() {
 				<a href={`${cliDocs}#procedures-how-to-assess-by-hand`}>der CLI-Referenz</a> auf GitHub.
 			</p>
 
+			<h2 id="time-budget">Ein Zeitbudget</h2>
+			<p>
+				Eine große Seite oder ein CI-Schritt mit Zeitlimit kann den Scan jeder Seite mit{" "}
+				<code>--time-budget &lt;ms&gt;</code> begrenzen (<code>@surea11y/cli</code> 1.7.0 und
+				neuer). Hat der Scan einer Seite so viel Zeit verbraucht, beginnt er keine weiteren Regeln:
+				Eine begonnene Regel läuft zu Ende, die übrigen bleiben außen vor. Das Budget zählt den Scan
+				selbst, nicht das Laden der Seite; mit <code>--browser</code> zählt es auch das Laden der
+				Stylesheets, die die Seite nicht selbst lesen kann, was die Hälfte davon beanspruchen kann.
+				Jede Seite und jeder Scan mit <code>--width</code> oder <code>--color-scheme</code> erhält
+				das ganze Budget.
+			</p>
+			<CodeBlock lines={[{ text: "surea11y scan https://example.com/ --browser --time-budget 20000", command: true }]} />
+			<p>
+				Ein abgebrochener Scan ist nie einer ohne Befunde, denn die Regeln, die nicht begonnen
+				haben, haben nichts geprüft: Er endet mit <code>2</code>, schreibt keinen Bericht und nennt,
+				was nicht gelaufen ist. Mit <code>--allow-incomplete</code> ist das eine Warnung, und der
+				Lauf geht mit dem weiter, was gelaufen ist: Der Exit-Code richtet sich nach den Befunden
+				dieser Regeln, und die Berichte sagen, dass der Scan unvollständig war (siehe{" "}
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Ein Zeitbudget</a> unter
+				Engine-Optionen). Ein Scan, in dem keine Regel gelaufen ist, endet weiterhin mit{" "}
+				<code>2</code>.
+			</p>
+
 			<h2 id="compact-results">Kompakte Ergebnisse</h2>
 			<p>
 				<code>--compact</code> reduziert jedes <code>pass</code>- und{" "}
@@ -454,7 +477,9 @@ export function CliUsageContent() {
 				bekanntes Tag nennt, ein <code>--context</code>-Selektor, der auf nichts passt, eine eigene
 				Regel oder ein Pack, die nicht gelaufen sind, ein <code>--profile</code>, das nicht
 				angewendet wurde (bei mehreren eines, das nicht gelaufen ist, außer mit{" "}
-				<code>--allow-profiles-not-run</code>). Eine <code>--baseline</code>- oder{" "}
+				<code>--allow-profiles-not-run</code>), ein Scan, den sein <code>--time-budget</code>{" "}
+				abgebrochen hat (außer mit <code>--allow-incomplete</code>). Eine{" "}
+				<code>--baseline</code>- oder{" "}
 				<code>--migrate-baseline</code>-Datei mit einem Eintrag, der keiner ist (<code>null</code>,
 				kein <code>ruleId</code>, ein <code>selector</code>, der kein String ist), endet vor dem
 				Scan mit <code>2</code> und nennt Datei und Eintrag (<code>@surea11y/cli</code> 1.6.0 und

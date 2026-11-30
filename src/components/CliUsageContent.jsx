@@ -29,7 +29,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  pass: 16   fail: 4   cantTell: 4   notApplicable: 130",
 					"",
 					"  occurrences by tier: fail: 4   cantTell: 4",
@@ -237,7 +237,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html --rules contrast-computable --wcag-level AA",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  WCAG level reported: AA",
 					"  pass: 1   fail: 0   cantTell: 0   notApplicable: 0",
 					"",
@@ -410,6 +410,27 @@ export function CliUsageContent() {
 				every flag.
 			</p>
 
+			<h2 id="time-budget">A time budget</h2>
+			<p>
+				A large page, or a CI step with a time limit, can bound each page's scan with{" "}
+				<code>--time-budget &lt;ms&gt;</code> (<code>@surea11y/cli</code> 1.7.0 and later). Once a
+				page's scan has spent that long, it starts no more rules: a rule that has started finishes,
+				and the rest are left out. The budget counts the scan itself, not loading the page; with{" "}
+				<code>--browser</code> it also counts fetching the style sheets the page can't read, which
+				may take half of it. Each page, and each <code>--width</code> or{" "}
+				<code>--color-scheme</code> scan, gets the whole budget.
+			</p>
+			<CodeBlock lines={[{ text: "surea11y scan https://example.com/ --browser --time-budget 20000", command: true }]} />
+			<p>
+				A scan cut short is never a clean one, since the rules that didn't start checked nothing:
+				it exits <code>2</code>, writes no report, and names what didn't run. With{" "}
+				<code>--allow-incomplete</code> that is a warning instead, and the run goes on with what
+				did run: the exit code follows the findings of the rules that ran, and the reports say the
+				scan was incomplete (see{" "}
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">A time budget</a> in
+				Engine options). A scan in which no rule ran still exits <code>2</code>.
+			</p>
+
 			<h2 id="compact-results">Compact results</h2>
 			<p>
 				<code>--compact</code> keeps each <code>pass</code> and <code>notApplicable</code> result
@@ -430,7 +451,9 @@ export function CliUsageContent() {
 				nothing or less than asked: a <code>--rules</code>/<code>--tags</code> list naming no known
 				rule or tag, a <code>--context</code> selector that matches nothing, a custom rule or a
 				pack that didn't run, a <code>--profile</code> that wasn't applied (with several, one that
-				didn't run, unless <code>--allow-profiles-not-run</code>). A <code>--baseline</code> or{" "}
+				didn't run, unless <code>--allow-profiles-not-run</code>), a scan its{" "}
+				<code>--time-budget</code> cut short (unless <code>--allow-incomplete</code>). A{" "}
+				<code>--baseline</code> or{" "}
 				<code>--migrate-baseline</code> file with an entry that isn't one (<code>null</code>, no{" "}
 				<code>ruleId</code>, a <code>selector</code> that isn't a string) exits <code>2</code>{" "}
 				before the scan, naming the file and the entry (<code>@surea11y/cli</code> 1.6.0 and

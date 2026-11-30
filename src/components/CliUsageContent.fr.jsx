@@ -29,7 +29,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  pass: 16   fail: 4   cantTell: 4   notApplicable: 130",
 					"",
 					"  occurrences by tier: fail: 4   cantTell: 4",
@@ -248,7 +248,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html --rules contrast-computable --wcag-level AA",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  WCAG level reported: AA",
 					"  pass: 1   fail: 0   cantTell: 0   notApplicable: 0",
 					"",
@@ -433,6 +433,29 @@ export function CliUsageContent() {
 				GitHub pour toutes les options.
 			</p>
 
+			<h2 id="time-budget">Un budget de temps</h2>
+			<p>
+				Une grande page, ou une étape de CI limitée dans le temps, peut borner l’analyse de chaque
+				page avec <code>--time-budget &lt;ms&gt;</code> (<code>@surea11y/cli</code> 1.7.0 et
+				ultérieures). Une fois que l’analyse d’une page a dépensé ce temps, elle ne lance plus de
+				règle : une règle déjà commencée se termine, et les autres sont laissées de côté. Le budget
+				compte l’analyse elle-même, pas le chargement de la page ; avec <code>--browser</code>, il
+				compte aussi la récupération des feuilles de style que la page ne peut pas lire, qui peut en
+				prendre la moitié. Chaque page, et chaque analyse <code>--width</code> ou{" "}
+				<code>--color-scheme</code>, dispose du budget entier.
+			</p>
+			<CodeBlock lines={[{ text: "surea11y scan https://example.com/ --browser --time-budget 20000", command: true }]} />
+			<p>
+				Une analyse interrompue n’est jamais une analyse sans constat, puisque les règles qui n’ont
+				pas commencé n’ont rien vérifié : elle sort avec <code>2</code>, n’écrit aucun rapport et
+				nomme ce qui ne s’est pas exécuté. Avec <code>--allow-incomplete</code>, c’est un
+				avertissement, et l’exécution continue avec ce qui s’est exécuté : le code de sortie suit
+				les constats de ces règles, et les rapports indiquent que l’analyse était incomplète (voir{" "}
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Un budget de temps</a>{" "}
+				dans Options du moteur). Une analyse où aucune règle ne s’est exécutée sort toujours avec{" "}
+				<code>2</code>.
+			</p>
+
 			<h2 id="compact-results">Résultats compacts</h2>
 			<p>
 				<code>--compact</code> réduit chaque résultat <code>pass</code> et{" "}
@@ -456,7 +479,9 @@ export function CliUsageContent() {
 				<code>--rules</code>/<code>--tags</code> qui ne nomme aucune règle ni aucun tag connu, un
 				sélecteur <code>--context</code> qui ne correspond à rien, une règle personnalisée ou un
 				pack qui ne s’est pas exécuté, un <code>--profile</code> qui n’a pas été appliqué (avec plusieurs, un qui
-				ne s’est pas exécuté, sauf avec <code>--allow-profiles-not-run</code>). Un fichier de{" "}
+				ne s’est pas exécuté, sauf avec <code>--allow-profiles-not-run</code>), une analyse que son{" "}
+				<code>--time-budget</code> a interrompue (sauf avec <code>--allow-incomplete</code>). Un
+				fichier de{" "}
 				<code>--baseline</code> ou de <code>--migrate-baseline</code> dont une entrée n’en est pas
 				une (<code>null</code>, pas de <code>ruleId</code>, un <code>selector</code> qui n’est pas
 				une chaîne) sort avec <code>2</code> avant l’analyse, en nommant le fichier et l’entrée (

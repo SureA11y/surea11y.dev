@@ -162,13 +162,34 @@ export function FaqContent() {
 						another color is no longer set apart by it, so where that was the only difference it now
 						fails, or asks at 3:1 or more, where it passed before.
 					</li>
+					<li>
+						<strong>1.18.2 reads overflow clipping as browsers do.</strong> A box that hides its
+						overflow clips only what is laid out inside it: an absolutely positioned box set
+						against an outer box, a fixed box and a modal dialog escape it, overflow on an inline
+						box clips nothing, an <code>&lt;svg&gt;</code> clips what it draws, and a box of no
+						height still draws what overflows it. This touches target size, contrast, reflow, text
+						spacing, resize text, hidden focus and eight other rules. A target's content that its
+						own overflow hides no longer counts toward its size, so an icon button is measured as
+						the icon, and some fail{" "}
+						<a href="/rules/target-size-minimum/">
+							<code>target-size-minimum</code>
+						</a>{" "}
+						that passed; text overflowing a box of no height is checked for contrast; and a
+						paragraph in a box that only scrolls vertically fails{" "}
+						<a href="/rules/avoid-inline-spacing/">
+							<code>avoid-inline-spacing</code>
+						</a>{" "}
+						instead of being asked about.
+					</li>
 				</ul>
 				<p>
 					New, and changing nothing unless you use it: a time budget for a scan (
 					<code>engineOptions.timeBudgetMs</code>, which lists what it didn't run in{" "}
 					<code>notRun</code> and never reads as a pass) and a cap on the occurrences kept per rule (
 					<code>engineOptions.output.maxOccurrencesPerRule</code>, which changes no outcome), both
-					in <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine options</a>. A page that puts values on{" "}
+					in <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine options</a>; the
+					bindings, the CLI (<a href="/getting-started/cli/#time-budget"><code>--time-budget</code></a>
+					) and test-matchers take both from 1.7.0. A page that puts values on{" "}
 					<code>Object.prototype</code> no longer changes a scan (see{" "}
 					<a href="#page-builtins-broken">the entry below</a>). A full scan in Chromium is about 9%
 					slower than with 1.17.0, the cost of the new checks, and the browser bundle grows from

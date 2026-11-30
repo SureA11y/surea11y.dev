@@ -372,8 +372,10 @@ export function TestMatchersUsageContent() {
 				l’analyse (détaché, ou issu d’un autre document), une règle personnalisée qui ne s’est pas
 				exécutée (listée dans <code>skippedCustomRules</code>), un pack qui ne s’est pas exécuté
 				(listé dans <code>skippedPacks</code>), ou un profil qui ne s’est pas exécuté (listé dans{" "}
-				<code>engine.profilesNotRun</code>, ou un profil unique que l’analyse n’a pas appliqué). Le
-				message nomme chacun d’eux avec la raison.
+				<code>engine.profilesNotRun</code>, ou un profil unique que l’analyse n’a pas appliqué), ou
+				une analyse que son budget de temps a interrompue (<code>{"{ timeBudgetMs }"}</code>, les
+				règles qu’elle n’a pas lancées étant listées dans <code>notRun</code> ; test-matchers 1.7.0
+				et ultérieures). Le message nomme chacun d’eux avec la raison.
 				Une règle personnalisée que le test exclut lui-même n’est pas une lacune, et ne
 				le fait pas échouer.
 			</p>
@@ -397,6 +399,15 @@ export function TestMatchersUsageContent() {
 				plus échouer l’assertion. Le message d’échec le liste avec les questions, et il garde son
 				code de raison. Pour le faire échouer selon WAI-ARIA, ajoutez le profil du{" "}
 				<a href="/configuration/packs/#wai-aria-pack">pack WAI-ARIA</a>.
+			</p>
+			<p>
+				<strong>Depuis <code>@surea11y/core</code> 1.18, le contraste pose la question là où
+				jsdom ne peut pas mesurer.</strong> jsdom n’a pas de mise en page, donc un texte sur une
+				forme SVG dessinée, ou sous un <code>::before</code> ou <code>::after</code> qui peut se
+				trouver dessous, donne lieu à une question (<code>cantTell</code>) au lieu d’une
+				supposition, et ne fait échouer l’assertion qu’avec <code>leanFail</code>.{" "}
+				<code>{"{ output: { maxOccurrencesPerRule } }"}</code> garde au plus ce nombre
+				d’occurrences par règle dans le résultat, sans changer ce qui échoue.
 			</p>
 			<p>
 				L’analyse elle-même peut lever une erreur, et le test échoue alors avec l’erreur du
@@ -660,7 +671,7 @@ export function TestMatchersUsageContent() {
 					"   at body > main > img",
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
 					"",
-					"Scanned with @surea11y/core 1.18.1.",
+					"Scanned with @surea11y/core 1.18.2.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
@@ -689,9 +700,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.18.1.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.18.2.",
 					"",
-					"Scanned with @surea11y/core 1.18.1.",
+					"Scanned with @surea11y/core 1.18.2.",
 				]}
 			/>
 

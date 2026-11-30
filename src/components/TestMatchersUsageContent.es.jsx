@@ -371,7 +371,9 @@ export function TestMatchersUsageContent() {
 				se ejecuta el análisis (desconectado, o de otro documento), una regla personalizada que no
 				se ejecutó (listada en <code>skippedCustomRules</code>), un pack que no se ejecutó
 				(listado en <code>skippedPacks</code>), o un perfil que no se ejecutó (listado en{" "}
-				<code>engine.profilesNotRun</code>, o un perfil único que el análisis no aplicó). El
+				<code>engine.profilesNotRun</code>, o un perfil único que el análisis no aplicó), o un
+				análisis que su presupuesto de tiempo cortó (<code>{"{ timeBudgetMs }"}</code>, con las
+				reglas que no empezó en <code>notRun</code>; test-matchers 1.7.0 y posteriores). El
 				mensaje nombra cada uno con el motivo.
 				Una regla personalizada que la propia prueba excluye no es un hueco, y no la
 				hace fallar.
@@ -396,6 +398,15 @@ export function TestMatchersUsageContent() {
 				aserción. El mensaje de fallo lo enumera con las preguntas, y conserva su código de motivo.
 				Para que falle según WAI-ARIA, añade el perfil del{" "}
 				<a href="/configuration/packs/#wai-aria-pack">pack de WAI-ARIA</a>.
+			</p>
+			<p>
+				<strong>Desde <code>@surea11y/core</code> 1.18, el contraste pregunta donde jsdom no
+				puede medir.</strong> jsdom no tiene maquetación, así que el texto sobre una forma SVG
+				dibujada, o bajo un <code>::before</code> o <code>::after</code> que puede quedar debajo,
+				es una pregunta (<code>cantTell</code>) en lugar de una suposición, y solo hace fallar la
+				aserción con <code>leanFail</code>.{" "}
+				<code>{"{ output: { maxOccurrencesPerRule } }"}</code> guarda como mucho esas ocurrencias
+				por regla en el resultado, sin cambiar lo que falla.
 			</p>
 			<p>
 				El propio análisis puede lanzar una excepción, y entonces la prueba falla con el error del
@@ -656,7 +667,7 @@ export function TestMatchersUsageContent() {
 					"   at body > main > img",
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
 					"",
-					"Scanned with @surea11y/core 1.18.1.",
+					"Scanned with @surea11y/core 1.18.2.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
@@ -684,9 +695,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.18.1.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.18.2.",
 					"",
-					"Scanned with @surea11y/core 1.18.1.",
+					"Scanned with @surea11y/core 1.18.2.",
 				]}
 			/>
 

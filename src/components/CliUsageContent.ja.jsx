@@ -31,7 +31,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  pass: 16   fail: 4   cantTell: 4   notApplicable: 130",
 					"",
 					"  occurrences by tier: fail: 4   cantTell: 4",
@@ -308,7 +308,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html --rules contrast-computable --wcag-level AA",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.18.1",
+					"  engine: @surea11y/core 1.18.2",
 					"  WCAG level reported: AA",
 					"  pass: 1   fail: 0   cantTell: 0   notApplicable: 0",
 					"",
@@ -490,6 +490,15 @@ export function CliUsageContent() {
 				<code>--standard</code>と<code>--standard-version</code>はパックの規格をキーとバージョンで指定し、<code>--rules</code>は一部のルールが検査するものだけを残し、<code>--no-record</code>は記録欄のないワークシートを、<code>--json</code>はページの代わりにデータを出力します。スキャンのオプションはここでは使い方の誤りになります。それらは<code>scan</code>のオプションだからです。すべてのフラグについては、GitHub上の<a href={`${cliDocs}#procedures-how-to-assess-by-hand`}>CLIリファレンス</a>を参照してください。
 			</p>
 
+			<h2 id="time-budget">時間予算</h2>
+			<p>
+				大きなページや、時間制限のあるCIのステップでは、<code>--time-budget &lt;ms&gt;</code>で各ページのスキャン時間を区切れます（<code>@surea11y/cli</code> 1.7.0以降）。ページのスキャンがその時間を使い切ると、新しいルールは開始しません。開始済みのルールは最後まで実行され、残りは除外されます。予算に数えるのはスキャンそのもので、ページの読み込みは含みません。<code>--browser</code>では、ページ自身が読めないスタイルシートの取得も含み、それが予算の半分まで使うことがあります。各ページ、そして<code>--width</code>や<code>--color-scheme</code>の各スキャンには、それぞれ予算全体が与えられます。
+			</p>
+			<CodeBlock lines={[{ text: "surea11y scan https://example.com/ --browser --time-budget 20000", command: true }]} />
+			<p>
+				開始しなかったルールは何もチェックしていないので、打ち切られたスキャンが検出結果のないスキャンになることはありません。終了コード<code>2</code>で終了し、レポートは書き出さず、実行されなかったものを示します。<code>--allow-incomplete</code>を付けると警告になり、実行されたものだけで処理を続けます。終了コードは実行されたルールの検出結果で決まり、レポートはスキャンが不完全だったことを示します（エンジンオプションの<a href="/configuration/engine-options/#a-time-budget-timebudgetms">時間予算</a>を参照してください）。ルールが1つも実行されなかったスキャンは、それでも<code>2</code>で終了します。
+			</p>
+
 			<h2 id="compact-results">コンパクトな結果</h2>
 			<p>
 				<code>--compact</code>
@@ -535,7 +544,7 @@ export function CliUsageContent() {
 				<code>--context</code>
 				のセレクター、実行されなかったカスタムルールやパック、適用されなかった
 				<code>--profile</code>
-				（複数指定した場合は、<code>--allow-profiles-not-run</code>を付けない限り、実行されなかったプロファイル）がこれに当たります。エントリーとして成り立たないエントリー（<code>null</code>、<code>ruleId</code>がないもの、<code>selector</code>が文字列でないもの）を含む<code>--baseline</code>や<code>--migrate-baseline</code>のファイルは、スキャンの前に、ファイルとエントリーを示して終了コード<code>2</code>で終了します（<code>@surea11y/cli</code> 1.6.0以降）。1つ前のマイナーリリースで書き出したベースラインは、その後に理由コードが移動した検出結果にも引き続き一致します。
+				（複数指定した場合は、<code>--allow-profiles-not-run</code>を付けない限り、実行されなかったプロファイル）、<code>--time-budget</code>によって打ち切られたスキャン（<code>--allow-incomplete</code>を付けない限り）がこれに当たります。エントリーとして成り立たないエントリー（<code>null</code>、<code>ruleId</code>がないもの、<code>selector</code>が文字列でないもの）を含む<code>--baseline</code>や<code>--migrate-baseline</code>のファイルは、スキャンの前に、ファイルとエントリーを示して終了コード<code>2</code>で終了します（<code>@surea11y/cli</code> 1.6.0以降）。1つ前のマイナーリリースで書き出したベースラインは、その後に理由コードが移動した検出結果にも引き続き一致します。
 				<code>--migrate-baseline baseline.json</code>
 				で新しいコードに書き直せます（<a href="/conformance/baseline/#upgrading">アップグレード</a>を参照）。
 			</p>
