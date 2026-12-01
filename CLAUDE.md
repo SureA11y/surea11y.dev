@@ -1395,3 +1395,56 @@ counts, sample procedures and sample HTML reports unchanged. Every language:
   (`^1.18.2`) follow.
 - Since the Astro update in c73c585, `astro build` needs Node >= 22.23.4; this
   machine has 22.14, so this update was built and link-checked only in CI.
+
+## In progress: writing and markup review (branch `homepage-rewrite`, 2026-12-01)
+
+The user found the site's paragraphs too long and asked for a review of the
+writing (tone, paragraph structure) and of the markup (semantic and
+structural elements), starting with the homepage. Measured then: the English
+content pages average ~70 words per paragraph, about a third over 80; the
+homepage had one of 335. Cause: each core update appended paragraphs.
+
+Done on the branch (pushed, no PR yet):
+- English homepage (`OverviewContent.jsx`) rewritten: ~2,240 → ~500 words
+  of paragraph text. Order: lead → Four outcomes → What a cantTell gives
+  you → One engine, several packages (package table) → What else sets it
+  apart → Checked against the ACT corpus (now `<h2>`, same id) → Key
+  principles → Philosophy → What surea11y won't catch (now `<h2>`).
+  Release news and reference detail (console helpers, hook internals,
+  `wcagLevel`, the newly covered criteria) dropped from the homepage; the
+  pages that already cover them keep them.
+- Markup: `<dl>` for term/description content (outcomes, cantTell
+  features, differentiators, principles; styles in `BaseLayout`), outcome
+  badges `aria-hidden` so AT reads the `code` value once, link text uses
+  the target page's heading ("See X."), hero stats a `<ul>` with CSS-only
+  middots (`homepage.stats` split into `homepage.stats.{rules,act,cases,
+  deterministic,uncertainty}` in all five locales, reused verbatim and
+  marked current), section cards with a visible `<h2 id="explore-sections">`
+  naming the nav and `<h3>` titles holding the only link (stretched over
+  the card with `::after`), motto as `<p class="motto">` not
+  `<blockquote>`, package-table rows spelled out instead of "…Puppeteer".
+- Spanish homepage (`OverviewContent.es.jsx`) translated from the new
+  English (uses «tendencia», tú, "(en GitHub, en inglés)").
+- Built with Node 24 (Homebrew `node@24`; Astro needs >= 22.23.4, use
+  `export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`): 926 pages,
+  `check:links`, `check:meta`, `check:typography` clean (English only at
+  that point).
+
+Next:
+1. Translate `OverviewContent.{fr,de,ja}.jsx` from the new English, same
+   structure as the `es` file (fr: U+00A0 before `: ; ? !` and inside « »;
+   ja: no spaces around Latin, one line per paragraph). Replace the "…X"
+   package rows with full text. Until then those homepages keep the old
+   text and lose the motto/outcome styling (the CSS now targets the new
+   markup).
+2. `npm run i18n:mark -- --locale=<l> content:components/OverviewContent`
+   for each locale, then build, `check:links`, `check:meta`,
+   `check:typography`, `i18n:check --strict`, and look at the page.
+3. Add a writing and markup guide to this file (one idea per paragraph,
+   ~60 words max; lists/tables/`<dl>` instead of enumerations in prose; no
+   "now/new/used to" on concept pages, release news goes to the FAQ; a core
+   update touches the homepage only if it changes what the product is;
+   link text names the target).
+4. Open the PR; then the section index pages (Configuration, Results &
+   Reports, Conformance, Help), Getting Started, and the long reference
+   pages, each language following its English page in the same PR.
