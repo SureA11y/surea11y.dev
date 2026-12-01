@@ -274,6 +274,19 @@ const html = markCodeNoTranslate(localizeLinks(headedHtml, locale));
 		margin-bottom: var(--space-3);
 	}
 
+	/* Term and description pairs (outcomes, features, principles): the term
+	   reads as a short lead-in, the description sits under it, no indent. */
+	.prose :global(dt) {
+		margin-top: var(--space-4);
+		font-weight: 600;
+		color: var(--text-strong);
+	}
+
+	.prose :global(dd) {
+		margin: var(--space-1) 0 0;
+		line-height: var(--leading-relaxed);
+	}
+
 	.prose :global(code) {
 		font-family: var(--font-mono);
 		font-size: 0.9em;

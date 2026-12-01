@@ -47,11 +47,15 @@ const core = "https://github.com/SureA11y/core/blob/main";
 			{t("homepage.viewOnGitHub", locale)}
 		</Button>
 	</div>
-	<p class="hero-stats">
-		<a href="#checked-against-the-act-corpus">
-			{t("homepage.stats", locale, { rules: rules.length })}
-		</a>
-	</p>
+	<!-- Separate facts, so a list; the middots between them are drawn by CSS
+	     and not read out. The two ACT facts link to the section behind them. -->
+	<ul class="hero-stats">
+		<li>{t("homepage.stats.rules", locale, { rules: rules.length })}</li>
+		<li><a href="#checked-against-the-act-corpus">{t("homepage.stats.act", locale)}</a></li>
+		<li><a href="#checked-against-the-act-corpus">{t("homepage.stats.cases", locale)}</a></li>
+		<li>{t("homepage.stats.deterministic", locale)}</li>
+		<li>{t("homepage.stats.uncertainty", locale)}</li>
+	</ul>
 	<div class="badges">
 		{/* Package metadata labels, English in every language. */}
 		<span lang="en" translate="no">
@@ -64,19 +68,23 @@ const core = "https://github.com/SureA11y/core/blob/main";
 	<p><a href={`${core}/CHANGELOG.md`}>{t("homepage.changelog", locale)}</a></p>
 
 	<OverviewContent />
-	<nav aria-label={t("homepage.exploreSections", locale)}>
+	<!-- Each card's title is a heading holding the only link, so the link's
+	     name is the section's name, not the whole card; the link's ::after
+	     stretches over the card so all of it stays clickable. -->
+	<nav aria-labelledby="explore-sections">
+		<h2 id="explore-sections">{t("homepage.exploreSections", locale)}</h2>
 		<ul class="section-grid">
 			{
 				otherSections.map((section) => {
 					const { label, description } = localize(section, locale);
 					return (
-						<li>
-							<a class="section-card" href={section.href}>
-								<Card>
-									<p class="section-card-title">{label}</p>
-									<p>{description}</p>
-								</Card>
-							</a>
+						<li class="section-card">
+							<Card>
+								<h3 class="section-card-title">
+									<a href={section.href}>{label}</a>
+								</h3>
+								<p>{description}</p>
+							</Card>
 						</li>
 					);
 				})
@@ -112,12 +120,28 @@ const core = "https://github.com/SureA11y/core/blob/main";
 	}
 
 	.hero-stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-2);
+		margin: var(--space-4) 0;
+		padding: 0;
+		list-style: none;
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		color: var(--text-muted);
 	}
 
-	:global(blockquote) {
+	.hero-stats li {
+		margin: 0;
+	}
+
+	/* Visual separator only: the empty alternative keeps it out of speech. */
+	.hero-stats li + li::before {
+		content: "·" / "";
+		margin-right: var(--space-2);
+	}
+
+	:global(.motto) {
 		margin: var(--space-4) 0;
 		padding-left: var(--space-5);
 		border-left: var(--stroke-accent-bar) solid var(--accent-2);
@@ -131,7 +155,7 @@ const core = "https://github.com/SureA11y/core/blob/main";
 		padding: 0;
 	}
 
-	:global(.outcome-list li) {
+	:global(.outcome-list dt) {
 		display: flex;
 		align-items: baseline;
 		gap: var(--space-2);
@@ -153,19 +177,37 @@ const core = "https://github.com/SureA11y/core/blob/main";
 	}
 
 	.section-card {
-		display: block;
+		position: relative;
+	}
+
+	.section-card > :global(div) {
+		height: 100%;
+	}
+
+	.section-card:hover > :global(div) {
+		border-color: var(--border-strong);
+	}
+
+	.section-card a {
 		color: inherit;
 		text-decoration: none;
 	}
 
-	.section-card:hover :global(> div) {
-		border-color: var(--border-strong);
+	/* The title link covers the whole card, so the card stays one target. */
+	.section-card a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius-sm);
 	}
 
-	.section-card:focus-visible {
+	.section-card a:focus-visible {
+		outline: none;
+	}
+
+	.section-card a:focus-visible::after {
 		outline: 2px solid var(--focus-ring);
 		outline-offset: 2px;
-		border-radius: var(--radius-sm);
 	}
 
 	.section-card :global(.section-card-title) {
