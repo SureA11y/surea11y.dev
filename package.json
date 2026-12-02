@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "docs:rules": "node scripts/generate-rules-data.cjs",
@@ -42,6 +42,7 @@
   "devDependencies": {
     "@surea11y/core": "1.18.2",
     "@surea11y/playwright": "1.7.0",
+    "pagefind": "^1.6.0",
     "playwright": "1.64.0",
     "wrangler": "^4.149.0"
   }

@@ -1,11 +1,46 @@
 import React from "react";
+import { useInteraction, pick } from "./interaction.js";
 
-const PAD = { sm: "8px 14px", md: "12px 18px", lg: "15px 24px" };
+/* One height scale for every control in the system, shared with IconButton:
+   sm 36 · md 44 · lg 52. Padding is horizontal only — the height is the height,
+   and the label is centred by flex. */
+const BOX = { sm: 36, md: 44, lg: 52 };
+const PAD = { sm: "0 14px", md: "0 18px", lg: "0 24px" };
 const FS = { sm: "var(--text-sm)", md: "var(--text-base)", lg: "var(--text-md)" };
+
+/* Every variant declares all three states. Hover and press are colour only:
+   no opacity fade, no shadow, no lift, no shrink. */
+const VARIANTS = {
+  primary: {
+    rest:  { background: "var(--accent)", color: "var(--accent-contrast)", borderColor: "transparent" },
+    hover: { background: "var(--accent-hover)" },
+    press: { background: "var(--accent-press)" },
+  },
+  secondary: {
+    rest:  { background: "var(--accent-2)", color: "var(--accent-2-contrast)", borderColor: "transparent" },
+    hover: { background: "var(--accent-2-hover)" },
+    press: { background: "var(--accent-2-press)" },
+  },
+  outline: {
+    rest:  { background: "transparent", color: "var(--text-strong)", borderColor: "var(--border-strong)" },
+    hover: { background: "var(--surface-hover)", borderColor: "var(--text-muted)" },
+    press: { background: "var(--surface-press)", borderColor: "var(--text-muted)" },
+  },
+  ghost: {
+    rest:  { background: "transparent", color: "var(--text-body)", borderColor: "transparent" },
+    hover: { background: "var(--surface-hover)", color: "var(--text-strong)" },
+    press: { background: "var(--surface-press)", color: "var(--text-strong)" },
+  },
+  danger: {
+    rest:  { background: "var(--danger-solid)", color: "#FFFFFF", borderColor: "transparent" },
+    hover: { background: "var(--danger-solid-hover)" },
+    press: { background: "var(--danger-solid-press)" },
+  },
+};
 
 export function Button({
   variant = "primary",
-  size = "md",
+  size = "sm",
   as = "button",
   disabled = false,
   fullWidth = false,
@@ -15,12 +50,15 @@ export function Button({
   ...rest
 }) {
   const Tag = as;
+  const { state, handlers } = useInteraction(disabled);
+
   const base = {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     gap: "var(--space-2)",
-    minHeight: "var(--target-min)",
+    boxSizing: "border-box",
+    height: BOX[size],
     width: fullWidth ? "100%" : undefined,
     padding: PAD[size],
     fontFamily: mono ? "var(--font-mono)" : "var(--font-display)",
@@ -37,19 +75,12 @@ export function Button({
     transition: "background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)",
   };
 
-  const variants = {
-    primary:   { background: "var(--accent)",   color: "var(--accent-contrast)" },
-    secondary: { background: "var(--accent-2)", color: "var(--accent-2-contrast)" },
-    outline:   { background: "transparent", color: "var(--text-strong)", borderColor: "var(--border-strong)" },
-    ghost:     { background: "transparent", color: "var(--text-body)" },
-    danger:    { background: "var(--fail-on-light)", color: "#FFFFFF" },
-  };
-
   return (
     <Tag
       disabled={as === "button" ? disabled : undefined}
       aria-disabled={disabled || undefined}
-      style={{ ...base, ...variants[variant], ...style }}
+      style={{ ...base, ...pick(VARIANTS, variant, state), ...style }}
+      {...handlers}
       {...rest}
     >
       {children}

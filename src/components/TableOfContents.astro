@@ -29,9 +29,8 @@ const onThisPage = t("toc.onThisPage", locale);
 
 <style>
 	/*
-	  Static link list only — no scroll-spy/active-heading highlighting,
-	  since that needs an IntersectionObserver and this site ships zero
-	  client-side JS by design.
+	  A static link list; enhance.ts marks the section being read with
+	  aria-current="location" (a bar and colour, no weight change).
 	*/
 	.toc {
 		display: flex;
@@ -53,13 +52,16 @@ const onThisPage = t("toc.onThisPage", locale);
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-1);
+		border-left: 1px solid var(--border);
 	}
 
 	a {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		min-height: var(--target-min);
+		min-height: 2.25rem;
+		margin-left: -1px;
+		padding: var(--space-1) 0 var(--space-1) var(--space-3);
+		border-left: 2px solid transparent;
 		color: var(--text-body);
 		font-family: var(--font-body);
 		font-size: var(--text-sm);
@@ -69,6 +71,11 @@ const onThisPage = t("toc.onThisPage", locale);
 
 	a:hover {
 		color: var(--text-strong);
+	}
+
+	a[aria-current] {
+		color: var(--text-strong);
+		border-left-color: var(--accent-2);
 	}
 
 	a:focus-visible {

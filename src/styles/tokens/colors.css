@@ -40,7 +40,7 @@
   --na-on-dark: #9BA69F;
   --na-on-light: #5F6660;
 
-  /* ---- Semantic aliases · light surface (the default) -------------------- */
+  /* ---- Semantic aliases · light surface (the default) ------------------- */
   --surface: var(--paper);
   --surface-sunken: var(--paper-sunken);
   --surface-raised: var(--paper-pure);
@@ -51,32 +51,39 @@
   --text-muted: var(--slate-ink);
   --accent: var(--green-on-light);
   --accent-contrast: #FFFFFF;
+  --accent-step: var(--green-on-dark);   /* the other green — gauges' "improving" step */
   --accent-2: var(--violet-on-light);
   --accent-2-contrast: #FFFFFF;
   --link: var(--violet-on-light);
   --focus-ring: var(--green-on-light);
+  --danger: var(--fail-on-light);
+
+  /* Result states on this surface. Tone = text/fill; ink = glyph knocked out of a filled tone. */
+  --pass: var(--pass-on-light);         --pass-ink: #FFFFFF;
+  --fail: var(--fail-on-light);         --fail-ink: #FFFFFF;
+  --unknown: var(--unknown-on-light);   --unknown-ink: #FFFFFF;
+  --advisory: var(--advisory-on-light); --advisory-ink: #FFFFFF;
+  --na: var(--na-on-light);             --na-ink: #FFFFFF;
+
+  /* Brand on this surface */
+  --wordmark-sure: var(--graphite);
+  --mono-ink: var(--ink);               /* single-colour logo */
+  --mono-knock: #FFFFFF;
+  --badge-label: var(--ink);
+
+  /* ---- Interaction · light surface -------------------------------------- */
+  --accent-hover: color-mix(in oklab, var(--accent) 86%, #000000);
+  --accent-press: color-mix(in oklab, var(--accent) 84%, #FFFFFF);
+  --accent-2-hover: color-mix(in oklab, var(--accent-2) 86%, #000000);
+  --accent-2-press: color-mix(in oklab, var(--accent-2) 84%, #FFFFFF);
+  --danger-solid: var(--fail-on-light);
+  --danger-solid-hover: color-mix(in oklab, var(--fail-on-light) 86%, #000000);
+  --danger-solid-press: color-mix(in oklab, var(--fail-on-light) 84%, #FFFFFF);
+  --surface-hover: color-mix(in oklab, var(--surface) 95%, #000000);
+  --surface-press: color-mix(in oklab, var(--surface) 89%, #000000);
 }
 
-/* Dark surface. Apply to any subtree: <div data-surface="dark"> */
-[data-surface="dark"] {
-  --surface: var(--ink);
-  --surface-sunken: var(--ink-sunken);
-  --surface-raised: var(--ink-raised);
-  --border: var(--hairline-dark);
-  --border-strong: var(--hairline-dark-strong);
-  --text-strong: #F7F8F6;
-  --text-body: #C7D2CB;
-  --text-muted: var(--slate);
-  --accent: var(--green-on-dark);
-  --accent-contrast: var(--green-deep);
-  --accent-2: var(--violet-on-dark);
-  --accent-2-contrast: var(--violet-deep);
-  --link: var(--violet-on-dark);
-  --focus-ring: var(--green-on-dark);
-}
-
-/* Redundant with :root — exists only for explicit nesting back to light
-   inside a dark subtree: <div data-surface="dark"><div data-surface="light"> */
+/* Light surface, explicitly. Same as the default; use to switch back inside a dark subtree. */
 [data-surface="light"] {
   --surface: var(--paper);
   --surface-sunken: var(--paper-sunken);
@@ -88,8 +95,79 @@
   --text-muted: var(--slate-ink);
   --accent: var(--green-on-light);
   --accent-contrast: #FFFFFF;
+  --accent-step: var(--green-on-dark);   /* the other green — gauges' "improving" step */
   --accent-2: var(--violet-on-light);
   --accent-2-contrast: #FFFFFF;
   --link: var(--violet-on-light);
   --focus-ring: var(--green-on-light);
+  --danger: var(--fail-on-light);
+
+  /* Result states on this surface. Tone = text/fill; ink = glyph knocked out of a filled tone. */
+  --pass: var(--pass-on-light);         --pass-ink: #FFFFFF;
+  --fail: var(--fail-on-light);         --fail-ink: #FFFFFF;
+  --unknown: var(--unknown-on-light);   --unknown-ink: #FFFFFF;
+  --advisory: var(--advisory-on-light); --advisory-ink: #FFFFFF;
+  --na: var(--na-on-light);             --na-ink: #FFFFFF;
+
+  /* Brand on this surface */
+  --wordmark-sure: var(--graphite);
+  --mono-ink: var(--ink);               /* single-colour logo */
+  --mono-knock: #FFFFFF;
+  --badge-label: var(--ink);
+
+  /* ---- Interaction · light surface -------------------------------------- */
+  --accent-hover: color-mix(in oklab, var(--accent) 86%, #000000);
+  --accent-press: color-mix(in oklab, var(--accent) 84%, #FFFFFF);
+  --accent-2-hover: color-mix(in oklab, var(--accent-2) 86%, #000000);
+  --accent-2-press: color-mix(in oklab, var(--accent-2) 84%, #FFFFFF);
+  --danger-solid: var(--fail-on-light);
+  --danger-solid-hover: color-mix(in oklab, var(--fail-on-light) 86%, #000000);
+  --danger-solid-press: color-mix(in oklab, var(--fail-on-light) 84%, #FFFFFF);
+  --surface-hover: color-mix(in oklab, var(--surface) 95%, #000000);
+  --surface-press: color-mix(in oklab, var(--surface) 89%, #000000);
+}
+
+/* Dark surface. Apply to any subtree (or <html>/<body>): <div data-surface="dark"> */
+[data-surface="dark"] {
+  --surface: var(--ink);
+  --surface-sunken: var(--ink-sunken);
+  --surface-raised: var(--ink-raised);
+  --border: var(--hairline-dark);
+  --border-strong: var(--hairline-dark-strong);
+  --text-strong: #F7F8F6;
+  --text-body: #C7D2CB;
+  --text-muted: var(--slate);
+  --accent: var(--green-on-dark);
+  --accent-contrast: var(--green-deep);
+  --accent-step: var(--green-on-light);
+  --accent-2: var(--violet-on-dark);
+  --accent-2-contrast: var(--violet-deep);
+  --link: var(--violet-on-dark);
+  --focus-ring: var(--green-on-dark);
+  --danger: var(--fail-on-dark);
+
+  --pass: var(--pass-on-dark);         --pass-ink: var(--green-deep);
+  --fail: var(--fail-on-dark);         --fail-ink: #2A0A05;
+  --unknown: var(--unknown-on-dark);   --unknown-ink: #241B02;
+  --advisory: var(--advisory-on-dark); --advisory-ink: var(--violet-deep);
+  --na: var(--na-on-dark);             --na-ink: var(--ink-sunken);
+
+  --wordmark-sure: #F7F8F6;
+  --mono-ink: #FFFFFF;
+  --mono-knock: var(--ink);
+  --badge-label: var(--hairline-dark-strong);
+
+  /* ---- Interaction · dark surface --------------------------------------- */
+  /* Filled variants brighten on hover and return toward the surface on press.
+     Transparent variants have no rest fill, so hover introduces one and press
+     deepens it. Colour only — never opacity, never a shadow. */
+  --accent-hover: color-mix(in oklab, var(--accent) 86%, #FFFFFF);
+  --accent-press: color-mix(in oklab, var(--accent) 84%, #000000);
+  --accent-2-hover: color-mix(in oklab, var(--accent-2) 86%, #FFFFFF);
+  --accent-2-press: color-mix(in oklab, var(--accent-2) 84%, #000000);
+  --danger-solid: var(--fail-on-light);
+  --danger-solid-hover: color-mix(in oklab, var(--fail-on-light) 86%, #FFFFFF);
+  --danger-solid-press: color-mix(in oklab, var(--fail-on-light) 86%, #000000);
+  --surface-hover: color-mix(in oklab, var(--surface) 92%, #FFFFFF);
+  --surface-press: color-mix(in oklab, var(--surface) 86%, #FFFFFF);
 }

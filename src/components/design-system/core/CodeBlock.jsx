@@ -134,6 +134,10 @@ export function CodeBlock({ lines = [], prompt = "$", copyable = false, lang, st
       tabIndex={0}
       role="region"
       aria-label={defaultLabel}
+      className="code-block"
+      /* Always drawn on ink: tokens inside (muted lines, the copy button that
+         enhance.ts adds) resolve to their dark-surface values in either theme. */
+      data-surface="dark"
       style={{
         position: "relative",
         background: "var(--ink-raised)",
@@ -179,7 +183,7 @@ export function CodeBlock({ lines = [], prompt = "$", copyable = false, lang, st
               const l = typeof line === "string" ? { text: line } : line;
               return (
                 <div key={i} style={{ color: l.state ? tone[l.state] : undefined }}>
-                  {l.command ? <span style={{ color: "#8FA298", userSelect: "none" }}>{prompt} </span> : null}
+                  {l.command ? <span className="code-prompt" style={{ color: "#8FA298", userSelect: "none" }}>{prompt} </span> : null}
                   {l.text}
                 </div>
               );

@@ -1,17 +1,17 @@
 :root {
   /* Motion is functional: state changes and disclosure. Nothing bounces,
      nothing decorates. All of it collapses under prefers-reduced-motion. */
-  --duration-instant: 80ms;
-  --duration-fast: 140ms;
-  --duration-base: 200ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0.13, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-instant: 80ms; /* @kind other */
+  --duration-fast: 140ms; /* @kind other */
+  --duration-base: 200ms; /* @kind other */
+  --ease-standard: cubic-bezier(0.2, 0, 0.13, 1); /* @kind other */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* @kind other */
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-instant: 1ms;
-    --duration-fast: 1ms;
-    --duration-base: 1ms;
+    --duration-instant: 1ms; /* @kind other */
+    --duration-fast: 1ms; /* @kind other */
+    --duration-base: 1ms; /* @kind other */
   }
 }

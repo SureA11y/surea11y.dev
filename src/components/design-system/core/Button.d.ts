@@ -10,12 +10,11 @@ import * as React from "react";
  * most buttons in this product are commands; set `mono={false}` for prose
  * buttons on marketing pages.
  *
- * @startingPoint section="Core" subtitle="Variants, sizes and states" viewport="700x180"
  */
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** @default "primary" */
   variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
-  /** @default "md" */
+  /** @default "sm" (36px) */
   size?: "sm" | "md" | "lg";
   /** Render as another element, e.g. `"a"`. @default "button" */
   as?: "button" | "a";

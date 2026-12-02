@@ -83,3 +83,95 @@ a:focus-visible {
 	font-style: normal;
 	font-weight: 600;
 }
+
+/* ---- Page frame ------------------------------------------------------------ */
+:root {
+	--header-height: 4rem;
+	/* Anchored headings land below the sticky header, not under it. */
+	scroll-padding-top: calc(var(--header-height) + 1rem);
+	color-scheme: light;
+}
+
+[data-surface="dark"] {
+	color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:root {
+		scroll-behavior: smooth;
+	}
+}
+
+/* ---- Code blocks: copy button (added by enhance.ts) ------------------------ */
+.code-wrap {
+	position: relative;
+}
+
+.copy-button {
+	position: absolute;
+	top: var(--space-2);
+	right: var(--space-2);
+	min-height: 32px;
+	padding: 0 var(--space-3);
+	border: 1px solid var(--hairline-dark-strong);
+	border-radius: var(--radius-sm);
+	background: var(--ink-raised);
+	color: #c7d2cb;
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.code-wrap:hover .copy-button,
+.code-wrap:focus-within .copy-button,
+.copy-button:focus-visible {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.copy-button {
+		opacity: 1;
+	}
+}
+
+.copy-button:hover {
+	color: #f7f8f6;
+	border-color: var(--slate);
+}
+
+.copy-button:focus-visible {
+	outline: 2px solid var(--green-on-dark);
+	outline-offset: 2px;
+}
+
+/* ---- Search results (Pagefind UI), in the site's tokens --------------------- */
+#site-search {
+	--pagefind-ui-scale: 0.9;
+	--pagefind-ui-primary: var(--link);
+	--pagefind-ui-text: var(--text-body);
+	--pagefind-ui-background: var(--surface-raised);
+	--pagefind-ui-border: var(--border-strong);
+	--pagefind-ui-tag: var(--surface-sunken);
+	--pagefind-ui-border-width: 1px;
+	--pagefind-ui-border-radius: 6px;
+	--pagefind-ui-font: var(--font-body);
+}
+
+#site-search .pagefind-ui__result-link {
+	color: var(--link);
+}
+
+#site-search .pagefind-ui__search-input:focus-visible,
+#site-search .pagefind-ui__search-clear:focus-visible,
+#site-search .pagefind-ui__button:focus-visible,
+#site-search a:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+#site-search mark {
+	background: color-mix(in oklab, var(--accent-2) 22%, transparent);
+	color: var(--text-strong);
+}
