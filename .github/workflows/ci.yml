@@ -65,7 +65,7 @@ jobs:
           retention-days: 7
 
   a11y:
-    name: Accessibility scan (WCAG 2.2 AA, ${{ matrix.width }} px, ${{ matrix.shard }}/4)
+    name: Accessibility scan (WCAG 2.2 AA, ${{ matrix.width }} px, ${{ matrix.theme }}, ${{ matrix.shard }}/4)
     needs: check
     runs-on: ubuntu-latest
     # Each width is split over four jobs, all in parallel: setup is about 40 s
@@ -73,9 +73,17 @@ jobs:
     # so a failure in one doesn't hide the others' results.
     strategy:
       fail-fast: false
+      # Light at both widths; the dark theme at 1280 px, where colour
+      # contrast (what a theme changes) is checked on every page.
       matrix:
         width: [375, 1280]
         shard: [1, 2, 3, 4]
+        theme: [light]
+        include:
+          - { width: 1280, shard: 1, theme: dark }
+          - { width: 1280, shard: 2, theme: dark }
+          - { width: 1280, shard: 3, theme: dark }
+          - { width: 1280, shard: 4, theme: dark }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -93,12 +101,12 @@ jobs:
       # them, layout rules would measure text in a font no reader sees.
       - name: Install CJK fonts
         run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk
-      - name: Scan a quarter of the pages at ${{ matrix.width }} px
-        run: npm run check:a11y -- --widths=${{ matrix.width }} --shard=${{ matrix.shard }}/4
+      - name: Scan a quarter of the pages at ${{ matrix.width }} px, ${{ matrix.theme }} theme
+        run: npm run check:a11y -- --widths=${{ matrix.width }} --theme=${{ matrix.theme }} --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: a11y-results-${{ matrix.width }}-${{ matrix.shard }}
+          name: a11y-results-${{ matrix.width }}-${{ matrix.theme }}-${{ matrix.shard }}
           path: a11y-results/
           retention-days: 14
 

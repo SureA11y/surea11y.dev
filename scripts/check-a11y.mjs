@@ -20,6 +20,8 @@
  *   --pages=/,/rules/   only these routes, for a quick local look
  *   --shard=2/4         every fourth route from the second, so CI can split
  *                       one width over several jobs
+ *   --theme=dark        scan the dark theme (the browser reports a dark system
+ *                       setting, which the page follows); default light
  */
 import fs from "node:fs";
 import http from "node:http";
@@ -42,6 +44,11 @@ const PARALLEL = 8;
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const widths = (arg("widths") ?? "375,1280").split(",").map(Number);
 const onlyPages = arg("pages")?.split(",");
+const theme = arg("theme") ?? "light";
+if (!["light", "dark"].includes(theme)) {
+	console.error(`--theme must be light or dark, got ${theme}`);
+	process.exit(2);
+}
 const [shardIndex, shardCount] = (arg("shard") ?? "1/1").split("/").map(Number);
 if (!(shardCount >= 1 && shardIndex >= 1 && shardIndex <= shardCount)) {
 	console.error(`--shard must be i/n with 1 <= i <= n, got ${arg("shard")}`);
@@ -108,7 +115,7 @@ function serve() {
 const listedCantTell = (c) => c.outcome === "cantTell" && c.ruleId !== "manual-review";
 
 async function scanWidth(browser, origin, routes, width) {
-	const context = await browser.newContext({ viewport: { width, height: HEIGHT } });
+	const context = await browser.newContext({ viewport: { width, height: HEIGHT }, colorScheme: theme });
 	const results = [];
 	let next = 0;
 	async function worker() {
@@ -153,16 +160,16 @@ function summarize(width, results) {
 			}
 		}
 		if (result.checksResults.some((c) => c.outcome === "fail" || listedCantTell(c))) {
-			const file = path.join(OUT, "reports", String(width), `${slug(route)}.html`);
+			const file = path.join(OUT, "reports", `${width}${theme === "dark" ? "-dark" : ""}`, `${slug(route)}.html`);
 			fs.mkdirSync(path.dirname(file), { recursive: true });
-			fs.writeFileSync(file, renderHtmlReport(result, { title: `${route} at ${width}px` }));
+			fs.writeFileSync(file, renderHtmlReport(result, { title: `${route} at ${width}px, ${theme} theme` }));
 		}
 	}
 	return { width, pages: results.length, counts, findings, manualReview, errors };
 }
 
 function markdown(summaries, environment) {
-	const part = sharded ? `, shard ${shardIndex} of ${shardCount}` : "";
+	const part = `${theme === "dark" ? ", dark theme" : ""}${sharded ? `, shard ${shardIndex} of ${shardCount}` : ""}`;
 	const lines = [`## Accessibility scan (WCAG 2.2 AA, \`${PROFILE}\`${part})`, ""];
 	if (environment) lines.push(`@surea11y/core ${environment.version} · Chromium · fonts loaded before each scan`, "");
 	lines.push("| Width | Pages | fail | cantTell | pass | Page errors |", "|---|---|---|---|---|---|");
@@ -196,7 +203,7 @@ function markdown(summaries, environment) {
 	if (summaries.some((s) => s.findings.size)) {
 		const artifact =
 			summaries.length === 1
-				? `a11y-results-${summaries[0].width}${sharded ? `-${shardIndex}` : ""}`
+				? `a11y-results-${summaries[0].width}${theme === "dark" ? "-dark" : ""}${sharded ? `-${shardIndex}` : ""}`
 				: "a11y-results";
 		lines.push(`HTML reports for each page with findings are in the \`${artifact}\` artifact.`, "");
 	}
@@ -224,7 +231,7 @@ try {
 		const s = summarize(width, results);
 		summaries.push(s);
 		console.log(
-			`${width}px: ${s.pages} pages in ${Math.round((Date.now() - started) / 1000)}s — ` +
+			`${width}px${theme === "dark" ? " dark" : ""}: ${s.pages} pages in ${Math.round((Date.now() - started) / 1000)}s — ` +
 				`${s.counts.fail} fail, ${s.counts.cantTell} cantTell (${s.manualReview} manual-review), ${s.errors.length} page errors`
 		);
 	}
