@@ -41,9 +41,9 @@ export function GettingStartedContent() {
 		<>
 			<h2>Installation</h2>
 			<p>
-				There's no single install command — surea11y is a core engine plus a family of
-				separately-published bindings, so which package(s) you install depends on how you already
-				run tests or scripts. Pick your stack:
+				There's no single install command. surea11y is a core engine plus a family of bindings,
+				each published on its own. Which packages you install depends on how you already run tests
+				or scripts.
 			</p>
 			<Callout tone="note" title="Not sure where to start?">
 				<p>
@@ -62,10 +62,34 @@ export function GettingStartedContent() {
 				]}
 				rows={choiceRows}
 			/>
+			<p>Or pick your stack:</p>
+			<dl>
+				<dt>End-to-end tests, driving a real or headless browser</dt>
+				<dd>
+					<a href="/getting-started/cypress/">Cypress</a>,{" "}
+					<a href="/getting-started/playwright/">Playwright</a>,{" "}
+					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
+					<a href="/getting-started/selenium/">Selenium</a>, or{" "}
+					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
+				</dd>
+				<dt>Unit and component tests, against jsdom</dt>
+				<dd>
+					<a href="/getting-started/test-matchers/">test-matchers</a>, for Jest or Vitest.
+				</dd>
+				<dt>Pages from a terminal or CI pipeline, as static HTML or in a browser</dt>
+				<dd>
+					The <a href="/getting-started/cli/">CLI</a>.
+				</dd>
+				<dt>No test framework or build step</dt>
+				<dd>
+					<a href="/getting-started/standalone/">Standalone</a>: install{" "}
+					<code>@surea11y/core</code> directly, or drop in the browser bundle.
+				</dd>
+			</dl>
 
 			<h2>A 5-minute example</h2>
 			<p>
-				The CLI is the fastest way to see a real result — no browser setup, no test framework.
+				The CLI is the fastest way to see a real result: no browser setup, no test framework.
 				Scan a minimal page:
 			</p>
 			<CodeBlock lang="html" lines={[
@@ -148,58 +172,57 @@ export function GettingStartedContent() {
 					"  it, not that the page conforms.",
 				]}
 			/>
+			<h3>Reading the result</h3>
+			<dl>
+				<dt><code>fail</code></dt>
+				<dd>
+					Two problems the engine is certain about: the low-contrast text, failed at both the AA and
+					AAA ratios, and the missing <code>&lt;title&gt;</code>.
+				</dd>
+				<dt><code>cantTell</code></dt>
+				<dd>
+					Two questions for a person: is "Click here" a good link name, and does anything here need
+					a manual look? The <code>needs review</code> line says neither question leans either way,
+					so both need a person.
+				</dd>
+				<dt><code>notApplicable</code></dt>
+				<dd>
+					135 rules with nothing to check. One is <code>target-size-minimum</code>: it needs real CSS
+					layout, which a static-HTML scan doesn't have. <code>--browser</code> gives it one.
+				</dd>
+			</dl>
 			<p>
-				Two problems the engine is certain about, so they <code>fail</code>: the low-contrast text,
-				failed at both the AA and AAA ratios, and the missing <code>&lt;title&gt;</code>. Then a{" "}
-				<code>cantTell</code> list for a human to review (is "Click here" a good link name, is there
-				something here needing a manual look); the <code>needs review</code> line says neither
-				question leans either way, so both need a person. Among the 135 <code>notApplicable</code>{" "}
-				results is <code>target-size-minimum</code>: it can't run without real CSS layout, which a
-				static-HTML scan doesn't have (<code>--browser</code> gives it one).
+				The last block reads the same result by WCAG 2.2 criterion. 1.4.3, 1.4.6 and 2.4.2{" "}
+				<code>fail</code>. Every other criterion the scan checks is <code>cantTell</code>, left for a
+				person. The 2 with nothing to judge are only counted.
 			</p>
 			<p>
-				The last block reads the same result by WCAG 2.2 criterion: 1.4.3, 1.4.6 and 2.4.2{" "}
-				<code>fail</code>; every other criterion the scan checks is <code>cantTell</code>, left for
-				a person; and the 2 with nothing to judge are only counted. None is listed as{" "}
-				<code>pass</code>: since <code>@surea11y/core</code> 1.14, a criterion passes only when its
-				rules check everything it asks, and none does yet, so where they all pass, the rest is
-				still a person's to check. See <a href="/results-reports/output-schema/">Results &amp; Reports</a>{" "}
+				No criterion is listed as <code>pass</code>. A criterion passes only when its rules check
+				everything it asks, and none does yet. So where its rules all pass, the rest is still a
+				person's to check. See <a href="/results-reports/output-schema/">Results &amp; Reports</a>{" "}
 				for what each field in a full result means.
 			</p>
-			<ul>
-				<li>
-					<strong>End-to-end tests, driving a real or headless browser:</strong>{" "}
-					<a href="/getting-started/cypress/">Cypress</a>,{" "}
-					<a href="/getting-started/playwright/">Playwright</a>,{" "}
-					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
-					<a href="/getting-started/selenium/">Selenium</a>, or{" "}
-					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
-				</li>
-				<li>
-					<strong>Unit and component tests, against jsdom:</strong>{" "}
-					<a href="/getting-started/test-matchers/">test-matchers</a>, for Jest or Vitest.
-				</li>
-				<li>
-					<strong>Pages from a terminal or CI pipeline, as static HTML or in a browser:</strong> the{" "}
-					<a href="/getting-started/cli/">CLI</a>.
-				</li>
-				<li>
-					<strong>No test framework or build step:</strong>{" "}
-					<a href="/getting-started/standalone/">standalone</a> — install{" "}
-					<code>@surea11y/core</code> directly, or drop in the browser bundle.
-				</li>
-			</ul>
 
 			<h2>Usage</h2>
 			<p>
-				However you run a scan — jsdom, a real browser, any binding, the CLI — it returns the
-				same native result shape: <code>checksResults</code> (one entry per rule, including
-				every <code>pass</code>/<code>notApplicable</code> — not a "violations only" list) and{" "}
-				<code>rulesResults</code> (WCAG-SC rollups). This is <strong>not</strong> the{" "}
+				However you run a scan, it returns the same native result shape: in jsdom or a real
+				browser, from any binding or the CLI. It has two parts:
+			</p>
+			<dl>
+				<dt><code>checksResults</code></dt>
+				<dd>
+					One entry per rule, including every <code>pass</code> and <code>notApplicable</code>. It
+					is not a "violations only" list.
+				</dd>
+				<dt><code>rulesResults</code></dt>
+				<dd>Rollups by WCAG success criterion.</dd>
+			</dl>
+			<p>
+				This is <strong>not</strong> the{" "}
 				<code>violations</code>/<code>passes</code>/<code>incomplete</code>/<code>inapplicable</code>{" "}
-				shape used by other popular accessibility testing tools — each binding's method names are
-				modeled on common conventions in this space for migration familiarity, but the richer
-				result schema is kept as-is. See <a href="/results-reports/output-schema/">Results &amp; Reports</a> for
+				shape of other popular accessibility testing tools. Each binding's method names follow
+				common conventions in this space, so migrating feels familiar, but the richer result schema
+				stays as it is. See <a href="/results-reports/output-schema/">Results &amp; Reports</a> for
 				the full schema.
 			</p>
 		</>

@@ -95,150 +95,6 @@ const outcomeRows = [
 	},
 ];
 
-const optionRows = [
-	{
-		id: "cantTellAs",
-		option: <code>cantTellAs</code>,
-		default: <code>'skipped'</code>,
-		effect: (
-			<>
-				<code>'failure'</code> informa las reglas <code>cantTell</code> como{" "}
-				<code>&lt;failure type="cantTell"&gt;</code>, para un pipeline que no debe pasar mientras
-				quede algo sin decidir. Se lee sin distinguir mayúsculas y minúsculas; cualquier otro valor
-				lanza un <code>TypeError</code>, ya que uno mal escrito dejaría de condicionar la
-				compilación sin avisar.
-			</>
-		),
-	},
-	{
-		id: "leanFailAs",
-		option: <code>leanFailAs</code>,
-		default: <code>'skipped'</code>,
-		effect: (
-			<>
-				<code>'failure'</code> informa como <code>&lt;failure type="leanFail"&gt;</code> una regla
-				entre cuyos hallazgos sin decidir hay uno que tiende a fallo (su{" "}
-				<a href="/results-reports/output-schema/#leans"><code>lean</code></a>), enumerando esos
-				hallazgos, cada uno con por qué probablemente falla (<code>likely fails:</code>), la
-				advertencia de la tendencia cuando la tiene, y cómo lo confirma una persona (
-				<code>how to check:</code>, los pasos de{" "}
-				<a href="/results-reports/output-schema/#how-to-check"><code>howToCheck</code></a> del
-				hallazgo, y luego <code>fails when:</code>), que el informe añade en Node a un resultado que
-				llega sin ellos; sus demás hallazgos sin decidir quedan como diga <code>cantTellAs</code>.
-				Para un pipeline que se condiciona a los fallos probables sin condicionarse a cada
-				pregunta. También el de una regla de buenas prácticas: una regla así, sin criterio de WCAG
-				asociado, nunca falla, y los hechos que constata tienden a fallo sin condiciones, así que un
-				nivel de encabezado saltado (<code>heading-order</code>, un <code>&lt;h1&gt;</code> y luego
-				un <code>&lt;h3&gt;</code>) es un <code>&lt;failure type="leanFail"&gt;</code> en{" "}
-				<code>Other checks</code>. Una regla cuyos criterios quedan todos fuera del objetivo del
-				análisis no condiciona la compilación, igual que con un fallo. Se lee sin distinguir
-				mayúsculas y minúsculas; cualquier otro valor lanza un <code>TypeError</code>.{" "}
-				<code>leaningFailures(result, {"{ wcagOnly }"})</code>, de <code>@surea11y/core</code>,
-				enumera los hallazgos que condiciona, antes de la línea base.
-			</>
-		),
-	},
-	{
-		id: "leanFailWcagOnly",
-		option: <code>leanFailWcagOnly</code>,
-		default: <code>false</code>,
-		effect: (
-			<>
-				Con <code>leanFailAs: 'failure'</code>, <code>true</code> se condiciona solo a los hallazgos
-				de reglas asociadas a un criterio de WCAG dentro del objetivo del análisis, y deja fuera las
-				tendencias de las reglas de buenas prácticas. Dado como lo escribe una línea de comandos o
-				una variable de entorno (<code>'true'</code>, <code>'false'</code>, <code>'1'</code>,{" "}
-				<code>'0'</code>, <code>1</code>, <code>0</code>), se lee como tal, con un aviso;
-				cualquier otra cadena o número se ignora con un aviso; un valor que no se puede leer (un{" "}
-				<code>BigInt</code>, un objeto) lanza un <code>TypeError</code>, igual que cualquier cosa
-				que no sea <code>true</code> o <code>false</code> con <code>strictOptions</code>.
-			</>
-		),
-	},
-	{
-		id: "includeNotApplicable",
-		option: <code>includeNotApplicable</code>,
-		default: <code>false</code>,
-		effect: <>Incluye las reglas <code>notApplicable</code> como pruebas omitidas. Se lee igual que <code>leanFailWcagOnly</code>.</>,
-	},
-	{
-		id: "baselineEntries",
-		option: <code>baselineEntries</code>,
-		default: "ninguno",
-		effect: (
-			<>
-				Entradas de <code>buildBaselineEntries()</code> de{" "}
-				<a href="/conformance/baseline/">la línea base</a>. Las ocurrencias fallidas registradas ahí
-				se descartan, exactamente como en SARIF. Acepta el archivo de línea base tal como se guardó
-				(<code>JSON.parse</code> del mismo) o su lista <code>entries</code>. Una regla cuyos fallos ya son todos conocidos es{" "}
-				<code>&lt;skipped message="N known failures recorded in the baseline"&gt;</code>, no una
-				prueba superada: no pasó. Una entrada escrita por la versión menor anterior, con un código
-				de motivo que ha cambiado desde entonces,{" "}
-				<a href="/conformance/baseline/#upgrading">sigue coincidiendo con el hallazgo con su código nuevo</a>. Con{" "}
-				<code>leanFailAs: 'failure'</code>, un hallazgo que tiende a fallo y tiene una entrada
-				marcada con <code>lean: 'fail'</code> (
-				<code>{"buildBaselineEntries(result, { leanFail: true })"}</code>) tampoco condiciona la
-				compilación, y el mensaje de <code>&lt;skipped&gt;</code> lo cuenta entre los{" "}
-				<code>known likely failures recorded in the baseline</code>.
-			</>
-		),
-	},
-	{
-		id: "packs",
-		option: <code>packs</code>,
-		default: "ninguno",
-		effect: (
-			<>
-				Los packs que ejecutó el análisis (<code>engineOptions.packs</code>): con{" "}
-				<code>leanFailAs: 'failure'</code>, los fallos probables de una regla de un pack dan los
-				pasos de su propio <code>meta.review</code>, como en el{" "}
-				<a href="/results-reports/html-report/">informe HTML</a>.
-			</>
-		),
-	},
-	{
-		id: "allowProfilesNotRun",
-		option: <code>allowProfilesNotRun</code>,
-		default: <code>false</code>,
-		effect: (
-			<>
-				Un análisis de <a href="/configuration/engine-options/#several-profiles">varios perfiles</a>{" "}
-				que ejecutó menos de los que pidió (<code>engine.profilesNotRun</code>) contó menos de lo que
-				se le pidió: cada perfil no ejecutado es un <code>&lt;error&gt;</code> en una suite{" "}
-				<code>Profiles</code>. <code>true</code> los convierte en omisiones. Se lee igual que{" "}
-				<code>leanFailWcagOnly</code>. Core 1.15.0 y posteriores.
-			</>
-		),
-	},
-	{
-		id: "name",
-		option: <code>name</code>,
-		default: <code>'surea11y'</code>,
-		effect: (
-			<>
-				El <code>name</code> del <code>&lt;testsuites&gt;</code> raíz, para distinguir los informes
-				de varias páginas en un mismo panel.
-			</>
-		),
-	},
-	{
-		id: "strictOptions",
-		option: <code>strictOptions</code>,
-		default: <code>false</code>,
-		effect: (
-			<>
-				<code>true</code> (o <code>'true'</code>, <code>'1'</code>, <code>1</code>) hace que un
-				interruptor dado como cualquier cosa distinta de <code>true</code> o <code>false</code>{" "}
-				lance un <code>TypeError</code>, como hace{" "}
-				<a href="/configuration/engine-options/#catching-mistakes-in-the-options-strictoptions">
-					<code>engineOptions.strictOptions</code>
-				</a>{" "}
-				en un análisis. Core 1.18.0 y posteriores.
-			</>
-		),
-	},
-];
-
 export function JunitReportContent() {
 	return (
 		<>
@@ -264,11 +120,14 @@ export function JunitReportContent() {
 				<a href="https://github.com/SureA11y/cli#readme">
 					<code>@surea11y/cli</code>
 				</a>
-				. Desde la línea de comandos no hace falta llamarla:{" "}
+				.
+			</p>
+			<p>
+				Desde la línea de comandos no hace falta llamarla:{" "}
 				<code>surea11y scan &lt;target&gt; --junit a11y.junit.xml</code> (CLI 1.1.0 o posterior)
 				escribe el informe por sí mismo, con las opciones predeterminadas más las{" "}
 				<code>baselineEntries</code> de su archivo <code>--baseline</code>. Ver{" "}
-				<a href="/configuration/ci-integration/#junit-test-reports">Integración con CI</a> para
+				<a href="/configuration/ci-integration/#junit-test-reports">Informes de pruebas JUnit</a> para
 				recetas de GitLab y Azure DevOps.
 			</p>
 
@@ -324,110 +183,36 @@ export function JunitReportContent() {
 					<strong>Una suite en verde con el nombre de un criterio</strong> significa que las reglas
 					que se ejecutaron para él no informaron ningún fallo. No significa que el criterio se
 					comprobara por completo, ni que se cumpla: la mayoría de los criterios tienen partes que
-					ninguna regla cubre (ver <a href="/conformance/wcag-mapping/">Mapeo de conformidad con WCAG</a>).
-					Su propiedad <code>criterionOutcome</code> lo dice: <code>cantTell</code> cuando las reglas
-					pasaron pero solo comprueban parte del criterio, lo que hoy ocurre con todos los criterios.
+					ninguna regla cubre (ver <a href="/conformance/wcag-mapping/">Mapeo de conformidad con WCAG</a>
+					). Su propiedad <code>criterionOutcome</code> lo dice: <code>cantTell</code> cuando las
+					reglas pasaron pero solo comprueban parte del criterio, lo que hoy ocurre con todos los
+					criterios.
 				</li>
 				<li>
 					<strong>Las suites siguen al criterio</strong>, porque es lo que la gente sigue, y{" "}
-					<strong>los testcases siguen a la regla</strong> y no a la ocurrencia, así que un defecto
+					<strong>los testcases siguen a la regla</strong> y no a la ocurrencia. Así, un defecto
 					repetido cuarenta veces en una página es una sola prueba fallida cuyo cuerpo enumera las
 					cuarenta, y los recuentos de pruebas se mantienen estables entre ejecuciones.
 				</li>
-				<li id="names-in-every-locale">
-					<strong>Los nombres son los mismos en todos los idiomas.</strong> Una suite se llama{" "}
-					<code>WCAG &lt;criterion&gt;</code> (<code>WCAG 1.4.3</code>), la suite de las reglas sin
-					criterio asociado <code>Other checks</code>, un testcase por su id de regla, y su{" "}
-					<code>classname</code> es <code>wcag-&lt;criterion&gt;</code> u <code>other</code>, sea
-					cual sea el <code>engineOptions.locale</code> con el que se ejecutó el análisis. El
-					historial de pruebas de la CI (GitLab, Jenkins, los generadores de informes de pruebas de
-					GitHub) se basa en estos nombres, así que un análisis leído en francés da las mismas
-					pruebas que uno leído en inglés. El título del criterio, que sí se traduce, es la propiedad{" "}
-					<code>title</code> de la suite (<code>Contrast: minimum</code>,{" "}
-					<code>Contraste (minimum)</code>). El texto propio de los hallazgos (el mensaje y la pista
-					de cada ocurrencia) está en el idioma del análisis; las palabras que el informe añade
-					alrededor están en inglés en todos los idiomas: el recuento con el que empieza un{" "}
-					<code>message</code> (
-					<code>1 failing occurrence: Cet élément &lt;img&gt; n’a pas d’attribut alt.</code>), las
-					etiquetas <code>selector:</code>, <code>html:</code> y <code>help:</code>, y los mensajes
-					de <code>&lt;skipped&gt;</code>.{" "}
-					<strong>Antes de core 1.12, el nombre de una suite llevaba el título del criterio</strong>{" "}
-					(<code>WCAG 1.1.1 Non-text content: text alternatives</code>), así que el primer informe
-					después de actualizar muestra cada prueba una vez como nueva en un panel que seguía los
-					nombres antiguos, y su historial vuelve a empezar desde ahí.
-				</li>
 				<li>
 					Las suites salen de las asociaciones de WCAG de cada regla, no de los compuestos, así que
-					cada regla que se ejecutó se informa aunque se hayan excluido los compuestos. El compuesto,
-					cuando se ejecutó, aporta la propiedad <code>title</code> de la suite y la propiedad{" "}
-					<code>criterionOutcome</code>, que cuenta las reglas personalizadas asociadas al criterio
-					igual que las incorporadas. Un criterio comprobado por varios compuestos (4.1.2: su nombre
-					accesible y su validez ARIA) toma el peor de sus resultados, ya que si falla una parte
-					falla el criterio, y el título que comparten sus títulos (<code>Name, role, value</code>). Una regla asociada a dos criterios aparece en ambas suites.
-					Una regla sin criterio asociado va a una suite final <code>Other checks</code> con{" "}
-					<code>classname="other"</code>.
+					cada regla que se ejecutó se informa aunque se hayan excluido los compuestos. Una regla
+					asociada a dos criterios aparece en ambas suites. Una regla sin criterio asociado va a una
+					suite final <code>Other checks</code> con <code>classname="other"</code>.
 				</li>
 				<li>
-					<strong>Las suites siguen el nivel y la versión de WCAG del análisis.</strong> Un criterio
-					que el análisis dejó fuera de <code>rulesResults</code> por ellos no tiene suite: un
-					criterio AAA con <code>engineOptions.wcagLevel: 'AA'</code> (<code>engine.wcagLevel</code>),
-					o 4.1.1 <span lang="en">Parsing</span> cuando{" "}
-					<code>{"includeRuleIds: ['duplicate-id']"}</code> se ejecutó con WCAG 2.2 (
-					<code>engine.wcagVersion</code>), que lo eliminó. Un criterio que el análisis sí informa
-					se conserva, como un resultado agregado nombrado por id por encima del nivel, uno{" "}
-					<a href="/results-reports/output-schema/#partly-checked">comprobado en parte</a>, o 4.1.1
-					en un análisis 2.2 que lo seleccionó. Una regla asociada solo a criterios que quedan fuera
-					va a <code>Other checks</code>, y sus fallos son{" "}
-					<code>
-						&lt;skipped message="Not counted: WCAG 1.4.6 is outside the scan's target, WCAG 2.2
-						AA; 1 failing occurrence"&gt;
-					</code>
-					, con las ocurrencias en <code>&lt;system-out&gt;</code>: la regla se ejecutó y falló, lo
-					que el informe muestra, pero una compilación AA no falla por un criterio AAA. Una regla
-					que no terminó sigue siendo un <code>&lt;error&gt;</code>. Un nivel que da la selección (
-					<code>runOnly.wcag.level</code>, o etiquetas de nivel) también se registra como{" "}
-					<code>engine.wcagLevel</code>, y filtra las suites de la misma forma. Un resultado que no
-					registra ni <code>engine.wcagLevel</code> ni <code>engine.wcagVersion</code>, como el de un
-					motor anterior, conserva todos los criterios.
+					El compuesto, cuando se ejecutó, aporta la propiedad <code>title</code> de la suite y su
+					propiedad <code>criterionOutcome</code>. <code>criterionOutcome</code> cuenta las reglas
+					personalizadas asociadas al criterio igual que las incorporadas.
 				</li>
 				<li>
-					<code>engine</code>, <code>schemaVersion</code>, <code>wcagVersion</code>,{" "}
-					<code>profile</code> (el primer perfil, en un análisis de varios), <code>profiles</code>{" "}
-					(solo en un análisis de varios perfiles: cada perfil que ejecutó, separados por comas),{" "}
-					<code>optInRules</code>, <code>packs</code> (los packs con los que se ejecutó el análisis,
-					como <code>name@version</code>, separados por comas:{" "}
-					<code>@surea11y/pack-en301549@1.5.0,pack-two@0.3.0</code>; core 1.18.0 y posteriores),
-					las condiciones de renderizado de{" "}
-					<a href="/results-reports/output-schema/">
-						<code>engine.environment</code>
-					</a>{" "}
-					(<code>layout</code> y, en un navegador, <code>viewport</code> como <code>1280x720</code>,{" "}
-					<code>devicePixelRatio</code>, <code>colorScheme</code>, <code>forcedColors</code> y{" "}
-					<code>fonts</code>),{" "}
-					<code>locale</code> y <code>url</code> de la ejecución se repiten como propiedades en cada
-					suite, cada una solo cuando el resultado la tiene. Un fallo que aparece y desaparece con el
-					ancho del viewport se puede atribuir al ancho que usó la ejecución. El ejemplo anterior es
-					un análisis en jsdom, que no tiene diseño.
-				</li>
-				<li>
-					Una página analizada con varios anchos de viewport da los mismos nombres de suite y de
-					test con cada ancho, y una vista de tests de CI puede fusionarlos. Escribe un archivo por
-					ancho, y nombra o agrupa los archivos por ancho en la configuración de informes de la CI;
-					la propiedad <code>viewport</code> registra qué ancho describe un archivo.
+					Un criterio comprobado por varios compuestos (4.1.2: su nombre accesible y su validez
+					ARIA) toma el peor de sus resultados, ya que si falla una parte falla el criterio. Su
+					título es el que comparten sus títulos (<code>Name, role, value</code>).
 				</li>
 				<li>
 					Las suites se ordenan por criterio, numéricamente (1.4.3 antes que 1.4.10), y los testcases
 					por id de regla.
-				</li>
-				<li>
-					Las propiedades <code>en301549</code> nombran la cláusula de EN 301 549 que reformula el
-					criterio, cuando la hay y el análisis pidió cláusulas de EN 301 549 (ver{" "}
-					<a href="/conformance/wcag-mapping/#en-301-549">EN 301 549</a>). Cada otro estándar que
-					figura en el <code>standards</code> del resultado añade propiedades con el nombre de su
-					clave, una por cada requisito suyo al que se asocian las reglas de la suite: el elemento de
-					lista de comprobación de un <a href="/configuration/packs/">pack</a> que agrupa la regla se
-					indica por su id, <code>&lt;property name="acme" value="acme-images"/&gt;</code>. Un
-					estándar que solo nombra una regla personalizada no añade ninguna propiedad.
 				</li>
 			</ul>
 			<p>
@@ -435,18 +220,151 @@ export function JunitReportContent() {
 				resultado completo que representa, así que se informa igual.
 			</p>
 
+			<h3 id="suite-names">Nombres de suites y pruebas</h3>
+			<ul>
+				<li id="names-in-every-locale">
+					<strong>Los nombres son los mismos en todos los idiomas.</strong> Una suite se llama{" "}
+					<code>WCAG &lt;criterion&gt;</code> (<code>WCAG 1.4.3</code>), y la suite de las reglas
+					sin criterio asociado <code>Other checks</code>. Un testcase se llama por su id de regla, y
+					su <code>classname</code> es <code>wcag-&lt;criterion&gt;</code> u <code>other</code>, sea
+					cual sea el <code>engineOptions.locale</code> con el que se ejecutó el análisis.
+				</li>
+				<li>
+					El historial de pruebas de la CI (GitLab, Jenkins, los generadores de informes de pruebas
+					de GitHub) se basa en estos nombres, así que un análisis leído en francés da las mismas
+					pruebas que uno leído en inglés. El título del criterio, que sí se traduce, es la propiedad{" "}
+					<code>title</code> de la suite (<code>Contrast: minimum</code>,{" "}
+					<code>Contraste (minimum)</code>).
+				</li>
+				<li>
+					El texto propio de los hallazgos, el mensaje y la pista de cada ocurrencia, está en el
+					idioma del análisis. Las palabras que el informe añade alrededor están en inglés en todos
+					los idiomas: el recuento con el que empieza un <code>message</code> (
+					<code>1 failing occurrence: Cet élément &lt;img&gt; n’a pas d’attribut alt.</code>), las
+					etiquetas <code>selector:</code>, <code>html:</code> y <code>help:</code>, y los mensajes
+					de <code>&lt;skipped&gt;</code>.
+				</li>
+				<li>
+					<strong>Antes de core 1.12, el nombre de una suite llevaba el título del criterio</strong>{" "}
+					(<code>WCAG 1.1.1 Non-text content: text alternatives</code>). El primer informe después
+					de actualizar desde esa versión muestra cada prueba una vez como nueva en un panel que
+					seguía los nombres antiguos, y su historial vuelve a empezar desde ahí.
+				</li>
+			</ul>
+
+			<h3 id="level-and-version">El nivel y la versión de WCAG del análisis</h3>
+			<p>
+				Las suites siguen el nivel y la versión de WCAG del análisis. Un criterio que el análisis
+				dejó fuera de <code>rulesResults</code> por ellos no tiene suite:
+			</p>
+			<ul>
+				<li>
+					un criterio AAA con <code>engineOptions.wcagLevel: 'AA'</code> (
+					<code>engine.wcagLevel</code>);
+				</li>
+				<li>
+					4.1.1 <span lang="en">Parsing</span> cuando{" "}
+					<code>{"includeRuleIds: ['duplicate-id']"}</code> se ejecutó con WCAG 2.2 (
+					<code>engine.wcagVersion</code>), que lo eliminó.
+				</li>
+			</ul>
+			<p>
+				Un criterio que el análisis sí informa se conserva, como un resultado agregado nombrado por
+				id por encima del nivel, uno{" "}
+				<a href="/results-reports/output-schema/#partly-checked">comprobado en parte</a>, o 4.1.1 en
+				un análisis 2.2 que lo seleccionó. Un nivel que da la selección (
+				<code>runOnly.wcag.level</code>, o etiquetas de nivel) también se registra como{" "}
+				<code>engine.wcagLevel</code>, y filtra las suites de la misma forma.
+			</p>
+			<p>
+				Una regla asociada solo a criterios que quedan fuera va a <code>Other checks</code>, y sus
+				fallos son{" "}
+				<code>
+					&lt;skipped message="Not counted: WCAG 1.4.6 is outside the scan's target, WCAG 2.2
+					AA; 1 failing occurrence"&gt;
+				</code>
+				, con las ocurrencias en <code>&lt;system-out&gt;</code>. La regla se ejecutó y falló, lo
+				que el informe muestra, pero una compilación AA no falla por un criterio AAA.
+			</p>
+			<p>
+				Una regla que no terminó sigue siendo un <code>&lt;error&gt;</code>. Un resultado que no
+				registra ni <code>engine.wcagLevel</code> ni <code>engine.wcagVersion</code>, como el de un
+				motor anterior, conserva todos los criterios.
+			</p>
+
+			<h3 id="suite-properties">Propiedades de las suites</h3>
+			<p>
+				Cada suite repite las propiedades de la ejecución, cada una solo cuando el resultado la
+				tiene:
+			</p>
+			<ul>
+				<li>
+					<code>engine</code>, <code>schemaVersion</code> y <code>wcagVersion</code>;
+				</li>
+				<li>
+					<code>profile</code> (el primer perfil, en un análisis de varios) y <code>profiles</code>{" "}
+					(solo en un análisis de varios perfiles: cada perfil que ejecutó, separados por comas);
+				</li>
+				<li>
+					<code>optInRules</code>;
+				</li>
+				<li>
+					<code>packs</code>: los packs con los que se ejecutó el análisis, como{" "}
+					<code>name@version</code>, separados por comas (
+					<code>@surea11y/pack-en301549@1.5.0,pack-two@0.3.0</code>; core 1.18.0 y posteriores);
+				</li>
+				<li>
+					las condiciones de renderizado de <code>engine.environment</code> (ver{" "}
+					<a href="/results-reports/output-schema/#rendering-conditions">Condiciones de renderizado</a>
+					): <code>layout</code> y, en un navegador, <code>viewport</code> como{" "}
+					<code>1280x720</code>, <code>devicePixelRatio</code>, <code>colorScheme</code>,{" "}
+					<code>forcedColors</code> y <code>fonts</code>;
+				</li>
+				<li>
+					<code>locale</code> y <code>url</code>.
+				</li>
+			</ul>
+			<p>
+				Un fallo que aparece y desaparece con el ancho del viewport se puede atribuir al ancho que
+				usó la ejecución. El ejemplo anterior es un análisis en jsdom, que no tiene diseño.
+			</p>
+			<p>
+				Una página analizada con varios anchos de viewport da los mismos nombres de suite y de test
+				con cada ancho, y una vista de tests de CI puede fusionarlos. Escribe un archivo por ancho, y
+				nombra o agrupa los archivos por ancho en la configuración de informes de la CI. La
+				propiedad <code>viewport</code> registra qué ancho describe un archivo.
+			</p>
+			<p>
+				Las propiedades <code>en301549</code> nombran la cláusula de EN 301 549 que reformula el
+				criterio, cuando la hay y el análisis pidió cláusulas de EN 301 549 (ver{" "}
+				<a href="/conformance/wcag-mapping/#en-301-549">EN 301 549</a>).
+			</p>
+			<p>
+				Cada otro estándar que figura en el <code>standards</code> del resultado añade propiedades
+				con el nombre de su clave, una por cada requisito suyo al que se asocian las reglas de la
+				suite. El elemento de lista de comprobación de un <a href="/configuration/packs/">pack</a>{" "}
+				que agrupa la regla se indica por su id:{" "}
+				<code>&lt;property name="acme" value="acme-images"/&gt;</code>. Un estándar que solo nombra
+				una regla personalizada no añade ninguna propiedad.
+			</p>
+
 			<h2 id="cross-frame-results">Resultados entre frames</h2>
 			<p>
 				Un resultado entre frames (ver{" "}
 				<a href="/results-reports/output-schema/#cross-frame-result">Esquema de salida</a>) da
-				primero las suites de la página y después las de cada frame, nombradas por la ruta del frame
-				(<code>Frame #checkout: WCAG 1.1.1</code>, igual en todos los idiomas) y con una propiedad{" "}
-				<code>frame</code> que la contiene, y el <code>classname</code> de sus testcases empieza por
-				ella (<code>frame #checkout wcag-1.1.1</code>), para que un fallo en un frame no se fusione
-				con los de la página en una CI que identifica las pruebas por el nombre de la suite o por{" "}
-				<code>classname</code> y <code>name</code>. Un frame que no respondió es una suite <code>Frame &lt;path&gt;</code> con
-				un testcase omitido, <code>Not scanned: &lt;error&gt;</code>: el frame no se comprobó, lo que
-				no es un aprobado. Los totales de <code>&lt;testsuites&gt;</code> cuentan todos los frames.
+				primero las suites de la página y después las de cada frame. Las suites de un frame se
+				nombran por la ruta del frame (<code>Frame #checkout: WCAG 1.1.1</code>, igual en todos los
+				idiomas), con una propiedad <code>frame</code> que la contiene. El <code>classname</code> de
+				sus testcases también empieza por ella (<code>frame #checkout wcag-1.1.1</code>).
+			</p>
+			<p>
+				Así, un fallo en un frame no se fusiona con los de la página en una CI que identifica las
+				pruebas por el nombre de la suite o por <code>classname</code> y <code>name</code>.
+			</p>
+			<p>
+				Un frame que no respondió es una suite <code>Frame &lt;path&gt;</code> con un testcase
+				omitido, <code>Not scanned: &lt;error&gt;</code>: el frame no se comprobó, lo que no es un
+				aprobado. Los totales de <code>&lt;testsuites&gt;</code> cuentan todos los frames.
 			</p>
 
 			<h2 id="outcomes">Resultados</h2>
@@ -463,8 +381,8 @@ export function JunitReportContent() {
 			<p>
 				Una regla <code>fail</code> que también tiene ocurrencias <code>cantTell</code> informa los
 				fallos en <code>&lt;failure&gt;</code> y las no decididas en{" "}
-				<code>&lt;system-out&gt;</code>, donde los paneles muestran la salida de las pruebas. Una regla{" "}
-				<code>cantTell</code> omitida hace lo mismo.
+				<code>&lt;system-out&gt;</code>, donde los paneles muestran la salida de las pruebas. Una
+				regla <code>cantTell</code> omitida hace lo mismo.
 			</p>
 			<p>
 				La línea <code>selector:</code> de un elemento dentro de un árbol shadow nombra primero los
@@ -475,16 +393,147 @@ export function JunitReportContent() {
 			</p>
 
 			<h2 id="options">Opciones</h2>
-			<DataTable
-				label="Opciones del informe JUnit"
-				rowKey="id"
-				columns={[
-					{ key: "option", label: "Opción", width: "22%" },
-					{ key: "default", label: "Por defecto", width: "14%" },
-					{ key: "effect", label: "Efecto", wrap: true },
-				]}
-				rows={optionRows}
-			/>
+			<dl>
+				<dt>
+					<code>cantTellAs</code> (por defecto <code>'skipped'</code>)
+				</dt>
+				<dd>
+					<code>'failure'</code> informa las reglas <code>cantTell</code> como{" "}
+					<code>&lt;failure type="cantTell"&gt;</code>, para un pipeline que no debe pasar mientras
+					quede algo sin decidir. Se lee sin distinguir mayúsculas y minúsculas; cualquier otro valor
+					lanza un <code>TypeError</code>, ya que uno mal escrito dejaría de condicionar la
+					compilación sin avisar.
+				</dd>
+
+				<dt>
+					<code>leanFailAs</code> (por defecto <code>'skipped'</code>)
+				</dt>
+				<dd>
+					<code>'failure'</code> informa como <code>&lt;failure type="leanFail"&gt;</code> una regla
+					entre cuyos hallazgos sin decidir hay uno que tiende a fallo (su{" "}
+					<a href="/results-reports/output-schema/#leans"><code>lean</code></a>). Sus demás hallazgos
+					sin decidir quedan como diga <code>cantTellAs</code>. Para un pipeline que se condiciona a
+					los fallos probables sin condicionarse a cada pregunta.
+				</dd>
+				<dd>
+					El fallo enumera esos hallazgos, cada uno con:
+					<ul>
+						<li>por qué probablemente falla (<code>likely fails:</code>);</li>
+						<li>la advertencia de la tendencia, cuando la tiene;</li>
+						<li>
+							cómo lo confirma una persona (<code>how to check:</code>, los pasos de{" "}
+							<a href="/results-reports/output-schema/#how-to-check"><code>howToCheck</code></a> del
+							hallazgo, y luego <code>fails when:</code>). El informe añade los pasos en Node a un
+							resultado que llega sin ellos.
+						</li>
+					</ul>
+				</dd>
+				<dd>
+					Los fallos probables de una regla de buenas prácticas también condicionan. Una regla así,
+					sin criterio de WCAG asociado, nunca falla, y los hechos que constata tienden a fallo sin
+					condiciones. Así, un nivel de encabezado saltado (<code>heading-order</code>, un{" "}
+					<code>&lt;h1&gt;</code> y luego un <code>&lt;h3&gt;</code>) es un{" "}
+					<code>&lt;failure type="leanFail"&gt;</code> en <code>Other checks</code>.
+				</dd>
+				<dd>
+					Una regla cuyos criterios quedan todos fuera del objetivo del análisis no condiciona la
+					compilación, igual que con un fallo. Se lee sin distinguir mayúsculas y minúsculas;
+					cualquier otro valor lanza un <code>TypeError</code>.{" "}
+					<code>leaningFailures(result, {"{ wcagOnly }"})</code>, de <code>@surea11y/core</code>,
+					enumera los hallazgos que condiciona, antes de la línea base.
+				</dd>
+
+				<dt>
+					<code>leanFailWcagOnly</code> (por defecto <code>false</code>)
+				</dt>
+				<dd>
+					Con <code>leanFailAs: 'failure'</code>, <code>true</code> se condiciona solo a los
+					hallazgos de reglas asociadas a un criterio de WCAG dentro del objetivo del análisis, y deja
+					fuera las tendencias de las reglas de buenas prácticas.
+				</dd>
+				<dd>
+					Dado como lo escribe una línea de comandos o una variable de entorno (<code>'true'</code>,{" "}
+					<code>'false'</code>, <code>'1'</code>, <code>'0'</code>, <code>1</code>, <code>0</code>),
+					se lee como tal, con un aviso. Cualquier otra cadena o número se ignora con un aviso. Un
+					valor que no se puede leer (un <code>BigInt</code>, un objeto) lanza un{" "}
+					<code>TypeError</code>, igual que cualquier cosa que no sea <code>true</code> o{" "}
+					<code>false</code> con <code>strictOptions</code>.
+				</dd>
+
+				<dt>
+					<code>includeNotApplicable</code> (por defecto <code>false</code>)
+				</dt>
+				<dd>
+					Incluye las reglas <code>notApplicable</code> como pruebas omitidas. Se lee igual que{" "}
+					<code>leanFailWcagOnly</code>.
+				</dd>
+
+				<dt>
+					<code>baselineEntries</code> (por defecto ninguno)
+				</dt>
+				<dd>
+					Entradas de <code>buildBaselineEntries()</code> (ver{" "}
+					<a href="/conformance/baseline/">Baseline / allowlist</a>). Las ocurrencias fallidas
+					registradas ahí se descartan, exactamente como en SARIF. Acepta el archivo de línea base tal
+					como se guardó (<code>JSON.parse</code> del mismo) o su lista <code>entries</code>.
+				</dd>
+				<dd>
+					Una regla cuyos fallos ya son todos conocidos es{" "}
+					<code>&lt;skipped message="N known failures recorded in the baseline"&gt;</code>, no una
+					prueba superada: no pasó. Una entrada escrita por la versión menor anterior, con un código
+					de motivo que ha cambiado desde entonces, sigue coincidiendo con el hallazgo con su código
+					nuevo (ver <a href="/conformance/baseline/#upgrading">Actualizar de versión</a>).
+				</dd>
+				<dd>
+					Con <code>leanFailAs: 'failure'</code>, un hallazgo que tiende a fallo y tiene una entrada
+					marcada con <code>lean: 'fail'</code> (
+					<code>{"buildBaselineEntries(result, { leanFail: true })"}</code>) tampoco condiciona la
+					compilación. El mensaje de <code>&lt;skipped&gt;</code> lo cuenta entre los{" "}
+					<code>known likely failures recorded in the baseline</code>.
+				</dd>
+
+				<dt>
+					<code>packs</code> (por defecto ninguno)
+				</dt>
+				<dd>
+					Los packs que ejecutó el análisis (<code>engineOptions.packs</code>). Con{" "}
+					<code>leanFailAs: 'failure'</code>, los fallos probables de una regla de un pack dan los
+					pasos de su propio <code>meta.review</code>, como en el{" "}
+					<a href="/results-reports/html-report/">informe HTML</a>.
+				</dd>
+
+				<dt>
+					<code>allowProfilesNotRun</code> (por defecto <code>false</code>)
+				</dt>
+				<dd>
+					Un análisis de <a href="/configuration/engine-options/#several-profiles">varios perfiles</a>{" "}
+					que ejecutó menos de los que pidió (<code>engine.profilesNotRun</code>) contó menos de lo
+					que se le pidió. Cada perfil no ejecutado es un <code>&lt;error&gt;</code> en una suite{" "}
+					<code>Profiles</code>; <code>true</code> los convierte en omisiones. Se lee igual que{" "}
+					<code>leanFailWcagOnly</code>. Core 1.15.0 y posteriores.
+				</dd>
+
+				<dt>
+					<code>name</code> (por defecto <code>'surea11y'</code>)
+				</dt>
+				<dd>
+					El <code>name</code> del <code>&lt;testsuites&gt;</code> raíz, para distinguir los informes
+					de varias páginas en un mismo panel.
+				</dd>
+
+				<dt>
+					<code>strictOptions</code> (por defecto <code>false</code>)
+				</dt>
+				<dd>
+					<code>true</code> (o <code>'true'</code>, <code>'1'</code>, <code>1</code>) hace que un
+					interruptor dado como cualquier cosa distinta de <code>true</code> o <code>false</code>{" "}
+					lance un <code>TypeError</code>, como hace{" "}
+					<a href="/configuration/engine-options/#catching-mistakes-in-the-options-strictoptions">
+						<code>engineOptions.strictOptions</code>
+					</a>{" "}
+					en un análisis. Core 1.18.0 y posteriores.
+				</dd>
+			</dl>
 			<p>
 				Las opciones <code>null</code> equivalen a no dar opciones. Una clave que el informe no lee
 				y que parece una errata de una que sí lee (<code>cantTelAs</code>, o <code>baseline</code>{" "}

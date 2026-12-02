@@ -49,54 +49,83 @@ export function ProceduresContent() {
 	return (
 		<>
 			<p>
-				A scan decides what rules can decide. The rest of an assessment is a person's: the
-				questions a scan leaves open (<code>cantTell</code>), and the parts of a criterion no rule
-				tests at all. Since <code>@surea11y/core</code> 1.15.0, core says how to do that part too:
-				a <strong>test procedure</strong> for every facet of each WCAG criterion its rules
-				evaluate, and of the best practices, with the steps, the tools it needs, and what passes
-				and what fails, in English, French, German, Spanish and Japanese. It is the same text a
-				finding's <a href="/results-reports/output-schema/#how-to-check">“How to check”</a> comes
-				from, so a team's manual checks and its scans read the same.
+				A scan decides what rules can decide. The rest of an assessment is a person's: the questions
+				a scan leaves open (<code>cantTell</code>), and the parts of a criterion no rule tests at
+				all.
 			</p>
 			<p>
-				Use them with no scan at all, for a manual audit; next to a scan, for what it leaves to a
-				person; or to explain a criterion whose rules found nothing but don't cover all of it. Like
-				the steps of a finding, procedures are guidance, not part of a finding's identity: their
-				wording may improve in any release.
+				Core says how to do that part too, since <code>@surea11y/core</code> 1.15.0. It gives a{" "}
+				<strong>test procedure</strong> for every facet of each WCAG criterion its rules evaluate,
+				and of the best practices. Each has the steps, the tools it needs, and what passes and what
+				fails, in English, French, German, Spanish and Japanese.
+			</p>
+			<p>
+				It is the same text a finding's{" "}
+				<a href="/results-reports/output-schema/#how-to-check">How to check</a> comes from, so a
+				team's manual checks and its scans read the same.
+			</p>
+			<p>Use the procedures:</p>
+			<ul>
+				<li>with no scan at all, for a manual audit;</li>
+				<li>next to a scan, for what it leaves to a person;</li>
+				<li>to explain a criterion whose rules found nothing but don't cover all of it.</li>
+			</ul>
+			<p>
+				Like the steps of a finding, procedures are guidance, not part of a finding's identity:
+				their wording may improve in any release.
 			</p>
 
 			<h2 id="see-them">See them</h2>
 			<p>
-				These two pages are core's own output for WCAG 2.2 Level A and AA, regenerated with each
-				release this site follows, and open from disk with nothing loaded from elsewhere:
+				These two pages are core's own output for WCAG 2.2 Level A and AA. They are regenerated
+				with each release this site follows, and open from disk with nothing loaded from elsewhere.
 			</p>
-			<ul>
-				<li>
-					<a href="/procedures/wcag-22-aa.html">The reference</a>: how to assess every criterion,
-					facet by facet, under WCAG's principles and guidelines.
-				</li>
-				<li>
-					<a href="/procedures/wcag-22-aa-checklist.html">The worksheet</a>: each check once, with
-					a result (<em>Not checked</em>, <em>Passes</em>, <em>Fails</em>, <em>Does not apply</em>)
-					and notes to record, kept in your browser and downloadable as JSON or CSV.
-				</li>
-			</ul>
+			<dl>
+				<dt><a href="/procedures/wcag-22-aa.html">The reference</a></dt>
+				<dd>How to assess every criterion, facet by facet, under WCAG's principles and guidelines.</dd>
+				<dt><a href="/procedures/wcag-22-aa-checklist.html">The worksheet</a></dt>
+				<dd>
+					Each check once, with a result (<em>Not checked</em>, <em>Passes</em>, <em>Fails</em>,{" "}
+					<em>Does not apply</em>) and notes to record. They're kept in your browser and can be
+					downloaded as JSON or CSV.
+				</dd>
+			</dl>
 			<p>
 				Both pages are held to core's own rules, in jsdom and in Chromium, in light and dark mode,
-				at the WCAG 2.2 AA profile: a skip link, one heading level at a time, labelled regions,
-				real lists and fieldsets, visible focus, nothing in color alone, a forced-colors theme
-				followed, a phone's width, and a printable layout.
+				at the WCAG 2.2 AA profile. They have:
 			</p>
+			<ul>
+				<li>a skip link;</li>
+				<li>one heading level at a time;</li>
+				<li>labelled regions;</li>
+				<li>real lists and fieldsets;</li>
+				<li>visible focus;</li>
+				<li>nothing in color alone;</li>
+				<li>a forced-colors theme followed;</li>
+				<li>a layout that works at a phone's width, and in print.</li>
+			</ul>
 
 			<h2 id="what-a-procedure-is">What a procedure is</h2>
 			<p>
-				A criterion has <strong>facets</strong>, the test objectives a person checks to assess it.
-				A facet a rule decides is <code>full</code>, one rules decide part of is{" "}
-				<code>partial</code>, and one only a person can judge is <code>manual</code>. A facet has a{" "}
-				<strong>general procedure</strong>: steps a person follows on a whole page, in a browser
-				with its developer tools, a keyboard and, where it matters, a screen reader; then what they
-				see if it passes and if it fails, naming the criterion it fails; and the{" "}
-				<strong>tools</strong> it needs besides a browser:
+				A criterion has <strong>facets</strong>: the test objectives a person checks to assess it.
+				How much of a facet rules decide is its automation:
+			</p>
+			<dl>
+				<dt><code>full</code></dt>
+				<dd>A rule decides it.</dd>
+				<dt><code>partial</code></dt>
+				<dd>Rules decide part of it.</dd>
+				<dt><code>manual</code></dt>
+				<dd>Only a person can judge it.</dd>
+			</dl>
+			<p>
+				A facet has a <strong>general procedure</strong>. It gives the steps a person follows on a
+				whole page, in a browser with its developer tools, a keyboard and, where it matters, a
+				screen reader. Then it says what they see if it passes and if it fails, naming the criterion
+				it fails.
+			</p>
+			<p>
+				It also lists the <strong>tools</strong> it needs besides a browser:
 			</p>
 			<DataTable
 				label="Tools a procedure may need"
@@ -107,38 +136,63 @@ export function ProceduresContent() {
 				]}
 				rows={toolRows}
 			/>
-			<ul>
-				<li>
-					A <strong>technology facet</strong> is one test a rule makes on one kind of element (an{" "}
-					<code>&lt;img&gt;</code> has an <code>alt</code> attribute). It has no procedure of its
-					own: <code>coveredBy</code> names the broader facet whose procedure assesses it, so a
-					checklist lists what a person does, once.
-				</li>
-				<li>
-					A <strong>variant</strong> is the narrower question one rule asks about one element: the
-					steps its undecided finding shows as <code>howToCheck</code>. A finding always shows its
-					variant, never the general text, and the two never contradict each other. Every reason
-					code a core rule can report as <code>cantTell</code> is under exactly one facet.
-				</li>
-				<li>
-					What no criterion requires is kept apart, under <code>best-practice</code>, so a
+			<dl>
+				<dt>Technology facet</dt>
+				<dd>
+					One test a rule makes on one kind of element (an <code>&lt;img&gt;</code> has an{" "}
+					<code>alt</code> attribute). It has no procedure of its own. <code>coveredBy</code> names
+					the broader facet whose procedure assesses it, so a checklist lists what a person does,
+					once.
+				</dd>
+				<dt>Variant</dt>
+				<dd>
+					The narrower question one rule asks about one element: the steps its undecided finding
+					shows as <code>howToCheck</code>. A finding always shows its variant, never the general
+					text, and the two never contradict each other. Every reason code a core rule can report as{" "}
+					<code>cantTell</code> is under exactly one facet.
+				</dd>
+				<dt><code>best-practice</code></dt>
+				<dd>
+					What no criterion requires is kept apart, under <code>best-practice</code>. So a
 					criterion's procedures never present advice as a failure.
-				</li>
-			</ul>
+				</dd>
+			</dl>
 
 			<h2 id="which-criteria-have-procedures">Which criteria have procedures</h2>
 			<p>
 				Every criterion a core rule evaluates, in full, in part or as <code>cantTell</code>, has a
-				procedure for every facet, the facets no rule checks included, since a person needs them
-				to finish what the scan began: 42 of the 87 criteria of WCAG 2.2 at levels A, AA and AAA
-				and 4.1.1 (removed in 2.2), with 186 facets, 63 procedures of their own and 123 technology
-				facets covered by one of them. Such a criterion is <code>complete</code>. The other 45
-				criteria, which no rule evaluates (1.2.3 Audio Description or Media Alternative, say), are
-				listed with their facets and no procedure: how to assess those by hand is outside core.
-				The best practices have one for each of their 14 facets: landmarks, page zones as landmarks, content in landmarks,
-				headings, table markup, ARIA roles, focus order, access keys, skip links, names and labels,
-				zoom, repeated names, new windows and downloads, and reduced motion.
+				procedure for every facet. That includes the facets no rule checks, since a person needs
+				them to finish what the scan began. Such a criterion is <code>complete</code>.
 			</p>
+			<p>For WCAG 2.2 at levels A, AA and AAA, plus 4.1.1 (removed in 2.2), that is:</p>
+			<ul>
+				<li>42 of the 87 criteria;</li>
+				<li>186 facets;</li>
+				<li>63 procedures of their own;</li>
+				<li>123 technology facets covered by one of them.</li>
+			</ul>
+			<p>
+				The other 45 criteria, which no rule evaluates (1.2.3 Audio Description or Media
+				Alternative, say), are listed with their facets and no procedure. How to assess those by
+				hand is outside core.
+			</p>
+			<p>The best practices have a procedure for each of their 14 facets:</p>
+			<ul>
+				<li>landmarks;</li>
+				<li>page zones as landmarks;</li>
+				<li>content in landmarks;</li>
+				<li>headings;</li>
+				<li>table markup;</li>
+				<li>ARIA roles;</li>
+				<li>focus order;</li>
+				<li>access keys;</li>
+				<li>skip links;</li>
+				<li>names and labels;</li>
+				<li>zoom;</li>
+				<li>repeated names;</li>
+				<li>new windows and downloads;</li>
+				<li>reduced motion.</li>
+			</ul>
 
 			<h2 id="reading-them">Reading them</h2>
 			<DataTable
@@ -151,14 +205,15 @@ export function ProceduresContent() {
 				rows={functionRows}
 			/>
 			<p>
-				In Node they come from <code>@surea11y/core</code>, which reads the dictionaries from
-				disk. Code that runs in a browser imports the same from{" "}
-				<code>@surea11y/core/procedures</code>, with a <code>From</code> suffix (
-				<code>proceduresFrom</code>, <code>listProceduresFrom</code>,{" "}
-				<code>procedureChecklistFrom</code>, <code>renderProceduresFrom</code>,{" "}
-				<code>procedureLanguagesFrom</code>), and passes the dictionaries it imports as{" "}
-				<code>{"@surea11y/core/procedures/<locale>"}</code>: it needs no file system and reaches none
-				of the rules.
+				In Node they come from <code>@surea11y/core</code>, which reads the dictionaries from disk.
+			</p>
+			<p>
+				Code that runs in a browser imports the same from <code>@surea11y/core/procedures</code>,
+				with a <code>From</code> suffix: <code>proceduresFrom</code>,{" "}
+				<code>listProceduresFrom</code>, <code>procedureChecklistFrom</code>,{" "}
+				<code>renderProceduresFrom</code>, <code>procedureLanguagesFrom</code>. It passes the
+				dictionaries it imports as <code>{"@surea11y/core/procedures/<locale>"}</code>. It needs no
+				file system and reaches none of the rules.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -180,15 +235,28 @@ export function ProceduresContent() {
 					"proceduresFrom({ en, fr }, '1.4.12', { locale: 'fr' });",
 				]}
 			/>
+			<p>Each facet carries:</p>
+			<dl>
+				<dt><code>label</code></dt>
+				<dd>What the facet checks.</dd>
+				<dt><code>automation</code></dt>
+				<dd>How much of it rules decide.</dd>
+				<dt><code>rules</code></dt>
+				<dd>The rules that claim it.</dd>
+				<dt><code>tools</code></dt>
+				<dd>The tools its procedure needs.</dd>
+				<dt><code>procedure</code></dt>
+				<dd>
+					<code>{"{ steps, passWhen, failWhen }"}</code>, or <code>null</code> for a technology
+					facet, with <code>coveredBy</code>.
+				</dd>
+				<dt><code>variants</code></dt>
+				<dd>Each exactly the <code>howToCheck</code> of that rule's finding for that code.</dd>
+			</dl>
 			<p>
-				Each facet carries its <code>label</code>, <code>automation</code>, the{" "}
-				<code>rules</code> that claim it, its <code>tools</code>, its <code>procedure</code> (
-				<code>{"{ steps, passWhen, failWhen }"}</code>, or <code>null</code> for a technology facet,
-				with <code>coveredBy</code>) and its <code>variants</code>, each exactly the{" "}
-				<code>howToCheck</code> of that rule's finding for that code. A text in another language
-				than the one read (an earlier WCAG's own title, such as 2.1's “Parsing” for 4.1.1, or a
-				text a locale lacks) says which, so a tool can mark it with <code>lang</code>, as WCAG 3.1.2
-				asks. Core's{" "}
+				A text in another language than the one read says which, so a tool can mark it with{" "}
+				<code>lang</code>, as WCAG 3.1.2 asks. That's an earlier WCAG's own title, such as 2.1's
+				“Parsing” for 4.1.1, or a text a locale lacks. Core's{" "}
 				<a href={`${core}/docs/PROCEDURES.md#the-shape`}><code>PROCEDURES.md</code></a> on GitHub
 				has the whole shape.
 			</p>
@@ -214,20 +282,28 @@ export function ProceduresContent() {
 				]}
 				rows={listOptionRows}
 			/>
-			<p>
-				WCAG's criteria are those the version has, at its levels: 2.0 and 2.1 list 4.1.1 as a
-				Level A criterion titled “Parsing”, 2.2 doesn't. A tool other than those in the table
-				above, or an automation level other than <code>full</code>, <code>partial</code> and{" "}
-				<code>manual</code>, throws, as an unknown level does: it would list nothing (core 1.18.0
-				and later). Given several filters, a facet must match each; a requirement's{" "}
-				<code>complete</code> stays its own.
-			</p>
+			<ul>
+				<li>
+					WCAG's criteria are those the version has, at its levels. 2.0 and 2.1 list 4.1.1 as a
+					Level A criterion titled “Parsing”; 2.2 doesn't.
+				</li>
+				<li>
+					An unknown tool, level or automation value throws, since it would list nothing (core
+					1.18.0 and later). The tools are those in the table above; the automation values are{" "}
+					<code>full</code>, <code>partial</code> and <code>manual</code>.
+				</li>
+				<li>
+					Given several filters, a facet must match each. A requirement's <code>complete</code>{" "}
+					stays its own.
+				</li>
+			</ul>
 
 			<h2 id="a-checklist">A checklist</h2>
 			<p>
 				<code>procedureChecklist</code> takes the same options and gives what a person does to
-				assess the standard, once each: an item per general procedure, with the technology facets
-				it also assesses in <code>covers</code>, and the rules behind it in <code>rules</code>.
+				assess the standard, once each. It has an item per general procedure, with the technology
+				facets it also assesses in <code>covers</code>, and the rules behind it in{" "}
+				<code>rules</code>.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -253,9 +329,9 @@ export function ProceduresContent() {
 			<p>
 				<code>renderProcedures</code> turns what <code>listProcedures</code>,{" "}
 				<code>procedureChecklist</code> or <code>proceduresFor</code> gives into a document a person
-				reads or works through: one self-contained HTML page, which opens from disk with no server,
-				network, font or script from elsewhere, or Markdown. The same input and options always
-				give the same page.
+				reads or works through. That's one self-contained HTML page, or Markdown. The page opens
+				from disk with no server, network, font or script from elsewhere. The same input and
+				options always give the same page.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -282,22 +358,46 @@ export function ProceduresContent() {
 				]}
 				rows={renderOptionRows}
 			/>
+
+			<h3 id="a-lists-page">A list's page</h3>
+			<p>A list's page is a reference for the standard. It has:</p>
+			<ul>
+				<li>its title and scope;</li>
+				<li>
+					what its results mean (the best practices count against no conformance, Level AAA is
+					advisory);
+				</li>
+				<li>“Before you start”;</li>
+				<li>a table of contents;</li>
+				<li>
+					each requirement with its facets: what each checks, how much of it rules decide, the
+					tools, the steps, what passes and what fails, and the rules that test it.
+				</li>
+			</ul>
+
+			<h3 id="a-checklists-page">A checklist's page</h3>
 			<p>
-				<strong>A list's page</strong> is a reference for the standard: its title and scope, what
-				its results mean (the best practices count against no conformance, Level AAA is advisory),
-				“Before you start”, a table of contents, and each requirement with its facets: what each
-				checks, how much of it rules decide, the tools, the steps, what passes and what fails, and
-				the rules that test it.
+				A checklist's page is a worksheet. Under each item a person records a result and notes. The
+				page:
 			</p>
-			<p>
-				<strong>A checklist's page</strong> is a worksheet. Under each item a person records a
-				result and notes; the page counts the results in a status message a screen reader
-				announces, keeps them in the browser (<code>localStorage</code>, keyed by the standard,
-				version and title), and downloads them as JSON, with each requirement's result rolled up
-				from its items, or as CSV, which a spreadsheet opens with its accents. A requirement fails
-				where one of its items fails, is <code>open</code> where one is not checked yet, is{" "}
-				<code>notApplicable</code> where none applies, and passes otherwise.
-			</p>
+			<ul>
+				<li>counts the results in a status message a screen reader announces;</li>
+				<li>
+					keeps them in the browser (<code>localStorage</code>, keyed by the standard, version and
+					title);
+				</li>
+				<li>
+					downloads them as JSON, with each requirement's result rolled up from its items, or as
+					CSV, which a spreadsheet opens with its accents.
+				</li>
+			</ul>
+			<p>A requirement's result rolls up from its items:</p>
+			<ul>
+				<li>it fails where one of its items fails;</li>
+				<li>it is <code>open</code> where one isn't checked yet;</li>
+				<li>it is <code>notApplicable</code> where none applies;</li>
+				<li>it passes otherwise.</li>
+			</ul>
 			<CodeBlock
 				lang="json"
 				lines={[
@@ -317,14 +417,21 @@ export function ProceduresContent() {
 					"}",
 				]}
 			/>
+
+			<h3 id="languages-and-fragments">Languages and fragments</h3>
 			<p>
-				A page's own words are in every language core ships, and so are the procedures, the facets'
-				labels and WCAG's principles, guidelines and criteria, the names as each language's
-				published translation of WCAG gives them. What is in another language than the page's is
-				marked with it, so a screen reader reads each part in its language.{" "}
+				A page's own words are in every language core ships. So are the procedures, the facets'
+				labels, and WCAG's principles, guidelines and criteria, named as each language's published
+				translation of WCAG names them.
+			</p>
+			<p>
+				What is in another language than the page's is marked with it, so a screen reader reads each
+				part in its language.
+			</p>
+			<p>
 				<code>fragment: true</code> gives the content alone, in a{" "}
-				<code>{'<div class="surea11y-procedures">'}</code> with its headings from <code>h1</code>,
-				for a documentation site that brings its own styles.
+				<code>{'<div class="surea11y-procedures">'}</code> with its headings from <code>h1</code>.
+				It's for a documentation site that brings its own styles.
 			</p>
 
 			<h2 id="from-the-cli">From the CLI</h2>
@@ -347,18 +454,21 @@ export function ProceduresContent() {
 			<h2 id="in-the-html-report">In the HTML report</h2>
 			<p>
 				The <a href="/results-reports/html-report/">HTML report</a> has a “What's left for a
-				person” section: every requirement of the standard scanned with a check no rule decides
-				in full, its outcome in the scan beside it, and, collapsed under it, those checks with their
-				steps. A requirement whose rules all pass is met only once its checks pass too, and the
-				report says so. <code>{"renderHtmlReport(result, { manualChecks: false })"}</code> leaves
-				the section out.
+				person” section. It lists every requirement of the standard scanned with a check no rule
+				decides in full, with its outcome in the scan beside it. Collapsed under it are those checks
+				with their steps.
+			</p>
+			<p>
+				A requirement whose rules all pass is met only once its checks pass too, and the report says
+				so. <code>{"renderHtmlReport(result, { manualChecks: false })"}</code> leaves the section
+				out.
 			</p>
 
 			<h2 id="uses">Uses</h2>
+			<h3 id="a-manual-audit">A manual audit, with no scan</h3>
 			<p>
-				<strong>A manual audit, with no scan.</strong> An auditor works through the worksheet of the
-				standard the audit is against, records each result and note, and downloads the JSON for
-				the report:
+				An auditor works through the worksheet of the standard the audit is against, records each
+				result and note, and downloads the JSON for the report:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -367,9 +477,10 @@ export function ProceduresContent() {
 					"fs.writeFileSync('audit-worksheet.html', renderProcedures(checklist, { title: 'Accessibility audit: example.com' }));",
 				]}
 			/>
+			<h3 id="a-test-runs-attachment">A test run's attachment</h3>
 			<p>
-				<strong>A test run's attachment.</strong> A Playwright test that scans a page can attach the
-				checks its rules don't decide, so they sit next to the scan in the test report:
+				A Playwright test that scans a page can attach the checks its rules don't decide, so they
+				sit next to the scan in the test report:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -384,9 +495,9 @@ export function ProceduresContent() {
 					"});",
 				]}
 			/>
+			<h3 id="a-session-with-a-screen-reader-user">A session with a screen reader user</h3>
 			<p>
-				<strong>A session with a screen reader user.</strong> Only what needs a screen reader, for a
-				session with a person who uses one every day:
+				Only what needs a screen reader, for a session with a person who uses one every day:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -395,24 +506,31 @@ export function ProceduresContent() {
 					"fs.writeFileSync('screen-reader-session.html', renderProcedures(sr, { title: 'Screen reader session' }));",
 				]}
 			/>
+			<h3 id="documentation">Documentation</h3>
 			<p>
-				<strong>Documentation.</strong> One Markdown file per standard in a documentation site or a
-				repository, regenerated when core is updated, so a team reads the same procedures its tools
-				use. <strong>One criterion, where it is needed:</strong> a tool that shows a finding can show
-				how to assess its whole criterion, with{" "}
+				One Markdown file per standard in a documentation site or a repository, regenerated when
+				core is updated. A team then reads the same procedures its tools use.
+			</p>
+			<h3 id="one-criterion-where-it-is-needed">One criterion, where it is needed</h3>
+			<p>
+				A tool that shows a finding can show how to assess its whole criterion, with{" "}
 				<code>{"renderProcedures(proceduresFor('1.4.12', { locale: 'de' }), { fragment: true })"}</code>.
 			</p>
 
 			<h2 id="a-packs-standard">A pack's standard</h2>
 			<p>
 				A <a href="/configuration/packs/#procedures">pack</a>'s standard can say how a person
-				assesses its own requirements, and every function above reads it given the packs: by its
-				own numbers and groups, in its own language where it declares one. A requirement that
-				restates a WCAG criterion takes that criterion's procedures, read as the requirement (“which
-				fails EN 301 549 9.1.4.3”). Since core 1.16.0, a facet also lists the core rules the
-				standard's mapping sends to what it assesses (<code>mappedRules</code>, and in a
-				checklist item's <code>mappedRules</code>), so a requirement or test only core's rules
-				check doesn't look unchecked.
+				assesses its own requirements. Every function above reads it when given the packs: by its
+				own numbers and groups, in its own language where it declares one.
+			</p>
+			<p>
+				A requirement that restates a WCAG criterion takes that criterion's procedures, read as the
+				requirement (“which fails EN 301 549 9.1.4.3”).
+			</p>
+			<p>
+				A facet also lists the core rules the standard's mapping sends to what it assesses (
+				<code>mappedRules</code>, and a checklist item's <code>mappedRules</code>; core 1.16.0 and
+				later). So a requirement or test only core's rules check doesn't look unchecked.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -427,14 +545,21 @@ export function ProceduresContent() {
 					"fs.writeFileSync('en-301-549.html', renderProcedures(procedureChecklist(options), { packs: [en301549] }));",
 				]}
 			/>
-			<p>
-				The <a href="/configuration/packs/#en-301-549-pack">EN 301 549 pack</a> gives, since its 1.2.0,
-				procedures for every chapter 9 clause whose criterion a core rule evaluates, in five
-				languages, and the <a href="/configuration/packs/#wai-aria-pack">WAI-ARIA pack</a> gives a
-				checklist for each of its requirements, with the roles, states and values that are valid
-				listed in full. A pack that gives no procedures changes nothing: WCAG's are the same with it
-				as without it.
-			</p>
+			<ul>
+				<li>
+					The <a href="/configuration/packs/#en-301-549-pack">EN 301 549 pack</a> (1.2.0 and later)
+					gives procedures for every chapter 9 clause whose criterion a core rule evaluates, in five
+					languages.
+				</li>
+				<li>
+					The <a href="/configuration/packs/#wai-aria-pack">WAI-ARIA pack</a> gives a checklist for
+					each of its requirements, with the roles, states and values that are valid listed in full.
+				</li>
+				<li>
+					A pack that gives no procedures changes nothing: WCAG's are the same with it as without
+					it.
+				</li>
+			</ul>
 		</>
 	);
 }

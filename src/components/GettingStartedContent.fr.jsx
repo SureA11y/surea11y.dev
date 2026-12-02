@@ -42,9 +42,9 @@ export function GettingStartedContent() {
 		<>
 			<h2>Installation</h2>
 			<p>
-				Il n’y a pas de commande d’installation unique : surea11y est un moteur central accompagné
-				d’une famille de bindings publiés séparément, donc le ou les paquets à installer dépendent
-				de la façon dont vous exécutez déjà vos tests ou vos scripts. Choisissez votre stack :
+				Il n’y a pas de commande d’installation unique. surea11y est un moteur central accompagné
+				d’une famille de bindings, chacun publié séparément. Les paquets à installer dépendent de la
+				façon dont vous exécutez déjà vos tests ou vos scripts.
 			</p>
 			<Callout tone="note" title="Vous ne savez pas par où commencer ?">
 				<p>
@@ -63,6 +63,30 @@ export function GettingStartedContent() {
 				]}
 				rows={choiceRows}
 			/>
+			<p>Ou choisissez selon votre stack :</p>
+			<dl>
+				<dt>Tests de bout en bout, qui pilotent un navigateur réel ou headless</dt>
+				<dd>
+					<a href="/getting-started/cypress/">Cypress</a>,{" "}
+					<a href="/getting-started/playwright/">Playwright</a>,{" "}
+					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
+					<a href="/getting-started/selenium/">Selenium</a> ou{" "}
+					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
+				</dd>
+				<dt>Tests unitaires et de composants, sur jsdom</dt>
+				<dd>
+					<a href="/getting-started/test-matchers/">test-matchers</a>, pour Jest ou Vitest.
+				</dd>
+				<dt>Des pages depuis un terminal ou un pipeline de CI, en HTML statique ou dans un navigateur</dt>
+				<dd>
+					La <a href="/getting-started/cli/">CLI</a>.
+				</dd>
+				<dt>Sans framework de test ni étape de build</dt>
+				<dd>
+					<a href="/getting-started/standalone/">Autonome</a> : installez directement{" "}
+					<code>@surea11y/core</code>, ou intégrez le bundle navigateur.
+				</dd>
+			</dl>
 
 			<h2>Un exemple en 5 minutes</h2>
 			<p>
@@ -149,63 +173,61 @@ export function GettingStartedContent() {
 					"  it, not that the page conforms.",
 				]}
 			/>
+			<h3>Lire le résultat</h3>
+			<dl>
+				<dt><code>fail</code></dt>
+				<dd>
+					Deux problèmes dont le moteur est certain : le texte à faible contraste, en échec aux seuils
+					AA et AAA, et l’absence de <code>&lt;title&gt;</code>.
+				</dd>
+				<dt><code>cantTell</code></dt>
+				<dd>
+					Deux questions pour une personne : « <span lang="en">Click here</span> » est-il un bon nom
+					de lien, et y a-t-il ici quelque chose qui demande un examen manuel ? La ligne{" "}
+					<code>needs review</code> indique qu’aucune des deux questions ne penche d’un côté : toutes
+					deux demandent donc une personne.
+				</dd>
+				<dt><code>notApplicable</code></dt>
+				<dd>
+					135 règles sans rien à vérifier. L’une d’elles est <code>target-size-minimum</code> : elle a
+					besoin d’une vraie mise en page CSS, dont une analyse de HTML statique ne dispose pas.{" "}
+					<code>--browser</code> la lui donne.
+				</dd>
+			</dl>
 			<p>
-				Deux problèmes dont le moteur est certain, qui donnent donc <code>fail</code> : le texte à
-				faible contraste, en échec aux seuils AA et AAA, et l’absence de{" "}
-				<code>&lt;title&gt;</code>. Puis une liste <code>cantTell</code> à examiner par une personne
-				(« <span lang="en">Click here</span> » est-il un bon nom de lien, y a-t-il ici quelque
-				chose qui demande un examen manuel) ; la ligne <code>needs review</code> indique qu’aucune
-				des deux questions ne penche d’un côté, si bien que toutes deux demandent une personne.
-				Parmi les 135 résultats <code>notApplicable</code> figure <code>target-size-minimum</code> :
-				cette règle ne peut pas s’exécuter sans une vraie mise en page CSS, dont une analyse de
-				HTML statique ne dispose pas (<code>--browser</code> la lui donne).
+				Le dernier bloc présente le même résultat par critère WCAG 2.2. 1.4.3, 1.4.6 et 2.4.2
+				donnent <code>fail</code>. Tous les autres critères vérifiés par l’analyse sont{" "}
+				<code>cantTell</code>, laissés à une personne. Les 2 sans rien à juger sont seulement comptés.
 			</p>
 			<p>
-				Le dernier bloc présente le même résultat par critère WCAG 2.2 : 1.4.3, 1.4.6 et 2.4.2
-				donnent <code>fail</code> ; tous les autres critères vérifiés par l’analyse sont{" "}
-				<code>cantTell</code>, laissés à une personne ; et les 2 sans rien à juger sont seulement
-				comptés. Aucun n’apparaît en <code>pass</code> : depuis <code>@surea11y/core</code> 1.14,
-				un critère ne réussit que si ses règles vérifient tout ce qu’il demande, et aucun ne le
-				fait encore, si bien que, lorsqu’elles réussissent toutes, le reste revient à une personne.
-				Voir <a href="/results-reports/output-schema/">Résultats et rapports</a> pour la
-				signification de chaque champ d’un résultat complet.
+				Aucun critère n’apparaît en <code>pass</code>. Un critère ne réussit que si ses règles
+				vérifient tout ce qu’il demande, et aucun ne le fait encore. Là où ses règles réussissent
+				toutes, le reste revient donc toujours à une personne. Voir{" "}
+				<a href="/results-reports/output-schema/">Résultats et rapports</a> pour la signification de
+				chaque champ d’un résultat complet.
 			</p>
-			<ul>
-				<li>
-					<strong>Tests de bout en bout, qui pilotent un navigateur réel ou headless :</strong>{" "}
-					<a href="/getting-started/cypress/">Cypress</a>,{" "}
-					<a href="/getting-started/playwright/">Playwright</a>,{" "}
-					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
-					<a href="/getting-started/selenium/">Selenium</a> ou{" "}
-					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
-				</li>
-				<li>
-					<strong>Tests unitaires et de composants, sur jsdom :</strong>{" "}
-					<a href="/getting-started/test-matchers/">test-matchers</a>, pour Jest ou Vitest.
-				</li>
-				<li>
-					<strong>Des pages depuis un terminal ou un pipeline de CI, en HTML statique ou dans un navigateur :</strong> la{" "}
-					<a href="/getting-started/cli/">CLI</a>.
-				</li>
-				<li>
-					<strong>Sans framework de test ni étape de build :</strong>{" "}
-					<a href="/getting-started/standalone/">autonome</a>, en installant directement{" "}
-					<code>@surea11y/core</code> ou en intégrant le bundle navigateur.
-				</li>
-			</ul>
 
 			<h2>Utilisation</h2>
 			<p>
-				Quelle que soit la façon dont vous lancez une analyse (jsdom, un vrai navigateur, n’importe
-				quel binding, la CLI), elle renvoie la même structure de résultat native :{" "}
-				<code>checksResults</code> (une entrée par règle, y compris chaque{" "}
-				<code>pass</code>/<code>notApplicable</code>, et non une liste « violations uniquement »)
-				et <code>rulesResults</code> (les agrégations par critère de succès WCAG). Ce{" "}
-				<strong>n’est pas</strong> la structure{" "}
+				Quelle que soit la façon dont vous lancez une analyse, elle renvoie la même structure de
+				résultat native : dans jsdom ou un vrai navigateur, depuis n’importe quel binding ou la CLI.
+				Elle a deux parties :
+			</p>
+			<dl>
+				<dt><code>checksResults</code></dt>
+				<dd>
+					Une entrée par règle, y compris chaque <code>pass</code> et <code>notApplicable</code>. Ce
+					n’est pas une liste « violations uniquement ».
+				</dd>
+				<dt><code>rulesResults</code></dt>
+				<dd>Les agrégations par critère de succès WCAG.</dd>
+			</dl>
+			<p>
+				Ce <strong>n’est pas</strong> la structure{" "}
 				<code>violations</code>/<code>passes</code>/<code>incomplete</code>/<code>inapplicable</code>{" "}
-				utilisée par d’autres outils de test d’accessibilité répandus : les noms de méthodes de
-				chaque binding reprennent les conventions courantes du domaine pour faciliter la migration,
-				mais le schéma de résultat, plus riche, est conservé tel quel. Voir{" "}
+				d’autres outils de test d’accessibilité répandus. Les noms de méthodes de chaque binding
+				reprennent les conventions courantes du domaine, pour que la migration paraisse familière,
+				mais le schéma de résultat, plus riche, reste tel quel. Voir{" "}
 				<a href="/results-reports/output-schema/">Résultats et rapports</a> pour le schéma complet.
 			</p>
 		</>

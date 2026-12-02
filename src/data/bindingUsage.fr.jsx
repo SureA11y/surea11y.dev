@@ -1,185 +1,268 @@
 import React from "react";
 
-/** Opens each binding's internals-hook passage; the snippet and its binding-specific note follow. */
+/** Opens each binding's internals-hook section; the snippet and its binding-specific note follow. */
 const webComponents = (
-	<p>
-		<strong>Composants web.</strong> Un composant qui garde ses <code>ElementInternals</code> dans
-		un champ privé, et se donne un nom, ses états ou un rôle par ce biais, ne peut être relu par
-		aucun script de la page. Par défaut, l’analyse pose donc une question sur ce composant
-		(<code>cantTell</code>) au lieu de le juger, et un rôle donné uniquement ainsi n’est pas
-		vérifié du tout. Si vous construisez ou testez une bibliothèque de composants, installez le
-		hook d’internals facultatif du binding avant que les scripts de la page elle-même ne
-		s’exécutent, et ces composants sont jugés comme n’importe quel autre contrôle :
-	</p>
+	<>
+		<h2>Composants web</h2>
+		<p>
+			Certains composants gardent leurs <code>ElementInternals</code> dans un champ privé et s’en
+			servent pour se donner un nom, leurs états ou un rôle. Aucun script de la page ne peut relire
+			cela. Par défaut, l’analyse pose donc une question sur ce composant (<code>cantTell</code>) au
+			lieu de le juger, et un rôle donné uniquement ainsi n’est pas vérifié du tout.
+		</p>
+		<p>
+			Si vous construisez ou testez une bibliothèque de composants, installez le hook d’internals
+			facultatif du binding avant que les scripts de la page elle-même ne s’exécutent. Ces
+			composants sont alors jugés comme n’importe quel autre contrôle :
+		</p>
+	</>
 );
 
 const hookCaveat = (repo) => (
 	<p>
 		Le hook est destiné aux exécutions de test et d’audit : il garde ce qu’il enregistre là où
 		n’importe quel script de la page peut le lire, c’est pourquoi il est facultatif. Sans lui,
-		l’analyse le signale une fois lorsqu’elle a posé une question sur de tels composants. La{" "}
+		l’analyse le signale une fois lorsqu’elle a posé une question sur de tels composants. Voir la{" "}
 		<a href={`https://github.com/SureA11y/${repo}#web-components-the-internals-hook`}>section du README sur le hook d’internals</a>{" "}
-		donne les détails.
+		pour les détails.
 	</p>
 );
 
-/** Opens each binding's listener- and live-region-hook passage; the snippet and its note follow. */
+/** Opens each binding's listener- and live-region-hook section; the snippet and its note follow. */
 const moreHooks = (
-	<p>
-		<strong>Gestionnaires de clic et régions live.</strong> Depuis core 1.14, il existe deux autres
-		hooks facultatifs. La plupart des pages ajoutent leurs gestionnaires de clic depuis un script,
-		où aucun script de la page ne peut les lister ensuite, si bien que l’analyse ne voit pas qu’un{" "}
-		<code>&lt;div role="button"&gt;</code> doté d’un écouteur de clic ne fait rien au clavier ;
-		avec le hook d’écouteurs, ce bouton échoue (<code>CLICK_HANDLER_NO_KEY_LISTENER</code>). Le
-		hook de régions live enregistre ce que reçoivent les régions live de la page : l’analyse pose
-		alors une question sur un message d’état ajouté avec son texte déjà dedans, que les lecteurs
-		d’écran n’annoncent souvent pas, et <code>announcements()</code> renvoie ce que la page a mis à
-		disposition pour être annoncé, afin qu’un test vérifie qu’une action a bien informé
-		l’utilisateur. Installez-les avant que les scripts de la page elle-même ne s’exécutent, comme
-		le hook d’internals :
-	</p>
+	<>
+		<h2>Gestionnaires de clic et régions live</h2>
+		<p>
+			Deux autres hooks facultatifs permettent à l’analyse de voir ce que les scripts de la page ne
+			peuvent pas lister ensuite :
+		</p>
+		<dl>
+			<dt>Le hook d’écouteurs</dt>
+			<dd>
+				La plupart des pages ajoutent leurs gestionnaires de clic depuis un script. Sans le hook,
+				l’analyse ne voit pas qu’un <code>&lt;div role="button"&gt;</code> doté d’un écouteur de
+				clic ne fait rien au clavier. Avec lui, ce bouton échoue
+				(<code>CLICK_HANDLER_NO_KEY_LISTENER</code>).
+			</dd>
+			<dt>Le hook de régions live</dt>
+			<dd>
+				Il enregistre ce que reçoivent les régions live de la page. L’analyse pose alors une
+				question sur un message d’état ajouté avec son texte déjà dedans, que les lecteurs d’écran
+				n’annoncent souvent pas. Et <code>announcements()</code> renvoie ce que la page a mis à
+				disposition pour être annoncé, afin qu’un test vérifie qu’une action a bien informé
+				l’utilisateur.
+			</dd>
+		</dl>
+		<p>
+			Installez-les avant que les scripts de la page elle-même ne s’exécutent, comme le hook
+			d’internals :
+		</p>
+	</>
 );
 
 const moreHooksCaveat = (repo) => (
-	<p>
-		Comme le hook d’internals, tous deux sont destinés aux exécutions de test et d’audit :
-		n’importe quel script de la page peut lire ce qu’ils enregistrent.{" "}
-		<code>announcements()</code> est ce que la page a mis à disposition pour être annoncé, pas ce
-		qu’un lecteur d’écran a dit, et vaut <code>null</code> sans le hook de régions live. Sans l’un
-		ou l’autre hook, <code>getScanNotes()</code> signale quand des constats que ce hook aurait
-		tranchés ont été jugés sans lui. Les sections du README sur le{" "}
-		<a href={`https://github.com/SureA11y/${repo}#click-handlers-added-from-script-the-listener-hook`}>hook d’écouteurs</a>{" "}
-		et le{" "}
-		<a href={`https://github.com/SureA11y/${repo}#live-regions-the-live-region-hook-and-announcements`}>hook de régions live</a>{" "}
-		donnent les détails.
-	</p>
+	<>
+		<p>
+			Comme le hook d’internals, tous deux sont destinés aux exécutions de test et d’audit :
+			n’importe quel script de la page peut lire ce qu’ils enregistrent.{" "}
+			<code>announcements()</code> est ce que la page a mis à disposition pour être annoncé, pas ce
+			qu’un lecteur d’écran a dit. Il vaut <code>null</code> sans le hook de régions live.
+		</p>
+		<p>
+			Sans l’un ou l’autre hook, <code>getScanNotes()</code> signale quand des constats que ce hook
+			aurait tranchés ont été jugés sans lui. Voir les sections du README sur le{" "}
+			<a href={`https://github.com/SureA11y/${repo}#click-handlers-added-from-script-the-listener-hook`}>hook d’écouteurs</a>{" "}
+			et le{" "}
+			<a href={`https://github.com/SureA11y/${repo}#live-regions-the-live-region-hook-and-announcements`}>hook de régions live</a>{" "}
+			pour les détails.
+		</p>
+	</>
 );
 
 /**
  * Several profiles and frames (binding 1.6.0), a time budget and a cap (binding 1.7.0), conditions, the severity gate and leaning
  * questions (binding 1.5.0), then a pointer to the
- * builder methods this page leaves to the binding's README.
+ * builder methods this page leaves to the binding's README. Ends with the
+ * "Next steps" heading that the example link and next-steps line sit under.
  */
 const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false } = {}) => (
 	<>
+		<h2>Plus d’options</h2>
+
+		<h3>Plusieurs profils à la fois</h3>
 		<p>
-			<strong>Plusieurs profils à la fois.</strong> Avec core 1.15 (binding 1.6.0),{" "}
-			<code>.options({"{ profile }"})</code> accepte aussi une liste, le profil d’un pack à côté de
-			celui des WCAG ou de celui d’un autre pack :{" "}
-			{cypress ? (
+			Avec core 1.15 et le binding 1.6.0 ou ultérieur, <code>.options({"{ profile }"})</code> accepte
+			aussi une liste : le profil d’un pack à côté de celui des WCAG ou de celui d’un autre pack.{" "}
+			{cypress ? (
 				<code>{".withPacks('@surea11y/pack-wai-aria').options({ profile: ['wcag22-aa', 'wai-aria-1.2'] })"}</code>
-			) : (
+			) : (
 				<code>{".withPacks(waiAria).options({ profile: ['wcag22-aa', 'wai-aria-1.2'] })"}</code>
 			)}{" "}
-			juge la page selon les WCAG et selon WAI-ARIA en une seule analyse. Une règle que les deux
-			exécutent est une seule vérification : son résultat est le pire, et ses{" "}
-			<code>verdicts</code> disent ce que chaque profil en conclut (voir{" "}
-			<a href="/configuration/engine-options/#several-profiles">Options du moteur</a>). Un profil
-			qui ne s’est pas exécuté figure dans <code>results.engine.profilesNotRun</code>, et{" "}
-			<code>getScanGaps()</code> le signale comme <code>'profile-not-run'</code>.
+			juge la page selon les WCAG et selon WAI-ARIA en une seule analyse.
 		</p>
+		<ul>
+			<li>
+				Une règle que les deux profils exécutent est une seule vérification. Son résultat est le
+				pire, et ses <code>verdicts</code> disent ce que chaque profil en conclut. Voir{" "}
+				<a href="/configuration/engine-options/#several-profiles">Plusieurs profils à la fois</a>{" "}
+				dans Options du moteur.
+			</li>
+			<li>
+				Un profil qui ne s’est pas exécuté figure dans <code>results.engine.profilesNotRun</code>,
+				et <code>getScanGaps()</code> le signale comme <code>'profile-not-run'</code>.
+			</li>
+		</ul>
+
+		<h3>Les frames, lues comme le navigateur les lit</h3>
+		<ul>
+			<li>
+				Un document affiché dans une frame n’est pas une page à part entière : ses règles de titre,
+				de langue, de viewport et de landmarks sont donc <code>notApplicable</code>.
+			</li>
+			<li>
+				Une frame sous <code>aria-hidden</code> ou <code>inert</code> est lue comme telle. Une frame
+				derrière une boîte de dialogue modale ouverte est laissée de côté. Une frame dans un shadow
+				root est lue à travers son hôte.
+			</li>
+			{cypress ? (
+				<li>
+					Cypress affiche l’application testée dans une frame de son exécuteur :{" "}
+					<code>.analyze()</code> passe donc <code>engineOptions.topLevelDocument: true</code> pour
+					elle. L’application est toujours jugée comme la page ; les frames qu’elle contient sont
+					lues comme des frames.
+				</li>
+			) : null}
+		</ul>
 		<p>
-			<strong>Les frames, lues comme le navigateur les lit.</strong> Depuis core 1.15, un document
-			affiché dans une frame n’est pas une page à part entière : ses règles de titre, de langue,
-			de viewport et de landmarks sont donc <code>notApplicable</code> ; une frame sous{" "}
-			<code>aria-hidden</code> ou <code>inert</code> est lue comme telle, une frame derrière une
-			boîte de dialogue modale ouverte est laissée de côté, et une frame dans un shadow root est
-			lue à travers son hôte.
-			{cypress ? (
-				<>
-					{" "}
-					Cypress affiche l’application testée dans une frame de son exécuteur : <code>.analyze()</code>{" "}
-					passe donc <code>engineOptions.topLevelDocument: true</code> pour elle, et l’application
-					est toujours jugée comme la page ; les frames qu’elle contient sont lues comme des frames.
-				</>
-			) : null}{" "}
-			Et là où seul WAI-ARIA ou le modèle de contenu HTML est enfreint, les règles de structure
-			ARIA et HTML posent désormais la question au lieu d’échouer (
-			<a href="/help/faq/#results-changed-1-15">ce qui a changé</a>) ; les constats gardent leurs
-			codes de raison, si bien que les baselines correspondent toujours. Un constat{" "}
-			<code>text-spacing-content-loss</code> est aussi illustré avec l’espacement appliqué, avec{" "}
-			<code>.screenshots()</code>.
+			Là où seul WAI-ARIA ou le modèle de contenu HTML est enfreint, les règles de structure ARIA et
+			HTML posent la question au lieu d’échouer. Les constats gardent leurs codes de raison, si bien
+			que les baselines correspondent toujours. Voir{" "}
+			<a href="/help/faq/#results-changed-1-15">« Mes résultats ont changé après la mise à jour vers core 1.15 »</a>{" "}
+			dans la FAQ. Avec <code>.screenshots()</code>, un constat{" "}
+			<code>text-spacing-content-loss</code> est aussi illustré avec l’espacement appliqué.
 		</p>
+
+		<h3>Un budget de temps et un plafond</h3>
 		<p>
-			<strong>Un budget de temps et un plafond.</strong> Avec core 1.18 (binding 1.7.0),{" "}
+			Avec core 1.18 et le binding 1.7.0 ou ultérieur,{" "}
 			<code>{".options({ timeBudgetMs: 20000 })"}</code> fait que l’analyse cesse de lancer des
-			règles une fois ce temps dépensé, feuilles de style {cypress ? "récupérées dans la page avant elle" : "que le binding récupère"}{" "}
-			comprises (la moitié du budget au plus). Une analyse interrompue n’est jamais une analyse
-			sans constat : <code>getScanGaps()</code> la signale comme <code>'scan-incomplete'</code>,
-			avec les règles qui ne se sont pas exécutées et les feuilles de style non lues,{" "}
-			<code>.analyze()</code> émet un avertissement et <code>formatFailures()</code> la liste.{" "}
-			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code> garde au plus ce nombre
-			d’occurrences par règle, les échecs d’abord, sans changer les résultats ni les seuils (voir{" "}
-			<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Options du moteur</a>).
+			règles une fois ce temps dépensé. Le budget comprend les feuilles de style{" "}
+			{cypress ? "récupérées dans la page avant elle" : "que le binding récupère"}, qui en prennent
+			la moitié au plus.
 		</p>
 		<p>
-			<strong>Mode sombre, largeurs de téléphone et seuil de gravité.</strong>{" "}
+			Une analyse interrompue n’est jamais une analyse sans constat. <code>getScanGaps()</code> la
+			signale comme <code>'scan-incomplete'</code>, avec les règles qui ne se sont pas exécutées et
+			les feuilles de style non lues. <code>.analyze()</code> émet un avertissement et{" "}
+			<code>formatFailures()</code> la liste.
+		</p>
+		<p>
+			<code>{".options({ output: { maxOccurrencesPerRule: 50 } })"}</code> garde au plus ce nombre
+			d’occurrences par règle, les échecs d’abord, sans changer les résultats ni les seuils. Voir{" "}
+			<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Un budget de temps</a> dans
+			Options du moteur.
+		</p>
+
+		<h3>Mode sombre, largeurs de téléphone et seuil de gravité</h3>
+		<p>
 			<code>{".conditions([{ colorScheme: 'dark' }, { width: 320 }])"}</code> analyse la page telle
-			qu’elle est, puis à nouveau sous chaque condition, et renvoie un seul résultat : le résultat
-			d’une règle est le pire de toutes les analyses, et chaque constat indique les conditions
-			sous lesquelles il a été vu. Chaque condition est une analyse complète, et{" "}
-			<code>.frames(true)</code> ne peut pas encore s’y combiner. {conditions}{" "}
+			qu’elle est, puis à nouveau sous chaque condition, et renvoie un seul résultat. Le résultat
+			d’une règle est le pire de toutes les analyses, et chaque constat indique les conditions sous
+			lesquelles il a été vu.
+		</p>
+		<p>
+			Chaque condition est une analyse complète, et <code>.frames(true)</code> ne peut pas encore
+			s’y combiner.{" "}
+			{conditions}
+		</p>
+		<p>
 			<code>{"getGatingFailures(results, { failOnSeverity: 'serious' })"}</code> renvoie les règles
-			en échec à cette gravité ou au-dessus, pour qu’un test bloque d’abord les problèmes graves et
-			critiques pendant que les autres restent signalés ; <code>formatFailures()</code> accepte la
+			en échec à cette gravité ou au-dessus. Un test peut bloquer d’abord sur les problèmes graves et
+			critiques, pendant que les autres restent signalés. <code>formatFailures()</code> accepte la
 			même option.
 		</p>
+
+		<h3>Des questions qui penchent, avec des étapes</h3>
 		<p>
-			<strong>Des questions qui penchent, avec des étapes.</strong> Depuis core 1.14, un constat{" "}
-			<code>cantTell</code> peut pencher vers <code>fail</code> ou <code>pass</code>, en disant
-			pourquoi, et porte <code>howToCheck</code>, les étapes qu’une personne suit pour y répondre.{" "}
-			<code>formatFailures()</code> liste les échecs probables juste après les échecs, et affiche
-			les étapes avec <code>{"{ howToCheck: true }"}</code>. Pour qu’un test échoue aussi sur les
-			échecs probables, ajoutez <code>leaningFailures(results)</code> de core au seuil.
+			Un constat <code>cantTell</code> peut pencher vers <code>fail</code> ou <code>pass</code>, en
+			disant pourquoi. Il porte aussi <code>howToCheck</code>, les étapes qu’une personne suit pour
+			y répondre.
+		</p>
+		<ul>
+			<li>
+				<code>formatFailures()</code> liste les questions probablement en échec juste après les
+				échecs, et affiche les étapes avec <code>{"{ howToCheck: true }"}</code>.
+			</li>
+			<li>
+				Pour qu’un test échoue aussi sur les échecs probables, ajoutez{" "}
+				<code>leaningFailures(results)</code> de core au seuil.
+			</li>
 			{cypress ? (
-				<>
-					{" "}
+				<li>
 					Dans Cypress, les étapes viennent du plugin : <code>setupNodeEvents</code> doit renvoyer
 					ce que renvoie <code>surea11y(on, config)</code>. Sans cela, le résultat n’a pas
 					d’étapes, et rien n’échoue.
-				</>
+				</li>
 			) : null}
-		</p>
-		<p>
-			<code>A11yCoreBuilder</code> a aussi <code>.wcagLevel()</code>, qui limite les critères
-			rapportés à un niveau WCAG sans changer les règles exécutées ;{" "}
-			<code>.includeMode('or')</code>, qui exécute les règles d’une étiquette plus les règles que
-			vous nommez ; <code>.plannedChecks()</code> et <code>.plannedCriteria()</code>, qui listent
-			ce qu’une analyse vérifiera avant qu’elle ne s’exécute, pour qu’une sélection qui n’exécute
-			rien ne passe pas pour une analyse sans échec ;{" "}
+		</ul>
+
+		<h3>Autres méthodes du builder</h3>
+		<dl>
+			<dt><code>.wcagLevel()</code></dt>
+			<dd>Limite les critères rapportés à un niveau WCAG sans changer les règles exécutées.</dd>
+			<dt><code>.includeMode('or')</code></dt>
+			<dd>Exécute les règles d’une étiquette plus les règles que vous nommez.</dd>
+			<dt><code>.plannedChecks()</code> et <code>.plannedCriteria()</code></dt>
+			<dd>
+				Listent ce qu’une analyse vérifiera avant qu’elle ne s’exécute, pour qu’une sélection qui
+				n’exécute rien ne passe pas pour une analyse sans constat.
+			</dd>
 			{logger ? (
 				<>
-					<code>.logger()</code>, qui envoie les avertissements de lacunes d’analyse à votre propre
-					journal ;{" "}
+					<dt><code>.logger()</code></dt>
+					<dd>Envoie les avertissements de lacunes d’analyse à votre propre journal.</dd>
 				</>
 			) : null}
-			<code>.fetchStyleSheets(false)</code>, qui empêche <code>.analyze()</code> de récupérer les
-			feuilles de style d’autres origines que la page ne peut pas lire elle-même, pour les règles
-			qui lisent le CSS ; et <code>getScanNotes(results)</code>, qui indique comment la page a été
-			analysée. Le{" "}
-			<a href={`https://github.com/SureA11y/${repo}#readme`}>README du binding</a> les décrit
-			chacun.
+			<dt><code>.fetchStyleSheets(false)</code></dt>
+			<dd>
+				Empêche <code>.analyze()</code> de récupérer les feuilles de style d’autres origines que la
+				page ne peut pas lire elle-même, pour les règles qui lisent le CSS.
+			</dd>
+			<dt><code>getScanNotes(results)</code></dt>
+			<dd>Indique comment la page a été analysée.</dd>
+		</dl>
+		<p>
+			Voir le <a href={`https://github.com/SureA11y/${repo}#readme`}>README du binding</a> pour
+			chacune.
 		</p>
+
+		<h2>Étapes suivantes</h2>
 	</>
 );
 
 export const bindingUsage = {
 	cypress: {
 		intro: (
-			<p>
-				<a href="https://www.cypress.io/">Cypress</a> est un framework JavaScript de tests de bout
-				en bout qui exécute vos tests dans le navigateur lui-même, à côté de l’application testée.
-				surea11y s’y intègre via le binding{" "}
-				<a href="https://github.com/SureA11y/cypress"><code>@surea11y/cypress</code></a>.
-			</p>
+			<>
+				<p>
+					<a href="https://www.cypress.io/">Cypress</a> est un framework JavaScript de tests de bout
+					en bout qui exécute vos tests dans le navigateur lui-même, à côté de l’application testée.
+					surea11y s’y intègre via le binding{" "}
+					<a href="https://github.com/SureA11y/cypress"><code>@surea11y/cypress</code></a>.
+				</p>
+				<h2>Installation</h2>
+			</>
 		),
 		install: ["npm install @surea11y/core @surea11y/cypress cypress"],
 		installNote: (
-			<p>
-				<code>cypress</code> est déclaré dans <code>peerDependencies</code> : il vous faut votre
-				propre installation de Cypress pour que les types et le runtime soient résolus, comme pour
-				n’importe quelle spec Cypress.
-			</p>
+			<>
+				<p>
+					<code>cypress</code> est déclaré dans <code>peerDependencies</code>. Il vous faut votre
+					propre installation de Cypress pour que les types et le runtime soient résolus, comme pour
+					n’importe quelle spec Cypress.
+				</p>
+				<h2>Utilisation</h2>
+			</>
 		),
 		usage: [
 			"// cypress/e2e/my-page.cy.js",
@@ -202,24 +285,29 @@ export const bindingUsage = {
 		],
 		note: (
 			<p>
-				Pas d’argument de constructeur <code>{"{ page }"}</code>/<code>{"{ browser }"}</code>/
-				<code>{"{ driver }"}</code>, contrairement aux bindings basés sur un pilote : Cypress
-				n’a pas de tel handle. <code>cy</code> est disponible dans chaque fichier de spec et{" "}
+				Contrairement aux bindings basés sur un pilote, le builder ne prend pas d’argument{" "}
+				<code>{"{ page }"}</code>, <code>{"{ browser }"}</code> ou <code>{"{ driver }"}</code> :
+				Cypress n’a pas de tel handle. <code>cy</code> est disponible dans chaque fichier de spec et{" "}
 				<em>est</em> le pilote.{" "}
-				<strong><code>analyze()</code> renvoie un chainable Cypress, pas une Promise : ne faites
+				<strong><code>analyze()</code> renvoie un chainable Cypress, pas une Promise. Ne faites
 				pas de <code>await</code> dessus</strong> ; appelez <code>.then()</code> comme ci-dessus.
 			</p>
 		),
 		packs: (
-			<p>
-				Un <a href="/configuration/packs/">pack</a> se prépare dans Node, et un test Cypress
-				s’exécute dans le navigateur : dans Cypress, <code>.withPacks()</code> prend donc le
-				nom de module de chaque pack (un nom de paquet, ou un chemin depuis la racine du projet), et
-				le plugin du binding, <code>@surea11y/cypress/plugin</code>, le prépare dans Node :
-				enregistrez-le en renvoyant <code>surea11y(on, config)</code> depuis <code>setupNodeEvents</code>.{" "}
-				<code>{".options({ profile })"}</code> choisit le profil du pack. Un pack qui ne s’exécute
-				pas est signalé comme une lacune d’analyse <code>'pack-skipped'</code>.
-			</p>
+			<>
+				<p>
+					Un <a href="/configuration/packs/">pack</a> se prépare dans Node, et un test Cypress
+					s’exécute dans le navigateur. Dans Cypress, <code>.withPacks()</code> prend donc le nom de
+					module de chaque pack : un nom de paquet, ou un chemin depuis la racine du projet.
+				</p>
+				<p>
+					Le plugin du binding, <code>@surea11y/cypress/plugin</code>, prépare le pack dans Node.
+					Enregistrez-le en renvoyant <code>surea11y(on, config)</code> depuis{" "}
+					<code>setupNodeEvents</code>. <code>{".options({ profile })"}</code> choisit le profil du
+					pack. Un pack qui ne s’exécute pas est signalé comme une lacune d’analyse{" "}
+					<code>'pack-skipped'</code>.
+				</p>
+			</>
 		),
 		internals: {
 			intro: webComponents,
@@ -235,7 +323,7 @@ export const bindingUsage = {
 					<code>window:before:load</code> de Cypress. Pour une seule visite, passez-le à{" "}
 					<code>cy.visit()</code> sous la forme <code>{"{ onBeforeLoad: installInternalsHook }"}</code>.
 					Il s’exécute avec l’<code>eval</code> de la fenêtre de l’application, ce qui fonctionne parce
-					que Cypress retire par défaut la Content Security Policy de l’application ; les frames à
+					que Cypress retire par défaut la Content Security Policy de l’application. Les frames à
 					l’intérieur de l’application ne le reçoivent pas.
 				</p>
 			),
@@ -271,8 +359,8 @@ export const bindingUsage = {
 			cypress: true,
 			conditions: (
 				<>
-					Une largeur passe par <code>cy.viewport()</code> ; un schéma de couleurs exige un
-					navigateur de la famille Chromium (Chrome, Edge, Electron), et dans Firefox{" "}
+					Une largeur passe par <code>cy.viewport()</code>. Un schéma de couleurs exige un
+					navigateur de la famille Chromium (Chrome, Edge, Electron) ; dans Firefox,{" "}
 					<code>.analyze()</code> échoue avant toute analyse.
 				</>
 			),
@@ -282,22 +370,28 @@ export const bindingUsage = {
 
 	playwright: {
 		intro: (
-			<p>
-				<a href="https://playwright.dev/">Playwright</a> est un framework de tests de bout en bout
-				multinavigateur de Microsoft, qui pilote de vrais moteurs Chromium, Firefox et WebKit
-				depuis Node.js. surea11y s’y intègre via le binding{" "}
-				<a href="https://github.com/SureA11y/playwright"><code>@surea11y/playwright</code></a>.
-			</p>
+			<>
+				<p>
+					<a href="https://playwright.dev/">Playwright</a> est un framework de tests de bout en bout
+					multinavigateur de Microsoft, qui pilote de vrais moteurs Chromium, Firefox et WebKit
+					depuis Node.js. surea11y s’y intègre via le binding{" "}
+					<a href="https://github.com/SureA11y/playwright"><code>@surea11y/playwright</code></a>.
+				</p>
+				<h2>Installation</h2>
+			</>
 		),
 		install: [
 			"npm install @surea11y/core @surea11y/playwright playwright",
 			"npx playwright install chromium",
 		],
 		installNote: (
-			<p>
-				La seconde commande est importante : chaque test lance un vrai navigateur, et{" "}
-				<code>npm install</code> seul ne le télécharge pas.
-			</p>
+			<>
+				<p>
+					La seconde commande est importante : chaque test lance un vrai navigateur, et{" "}
+					<code>npm install</code> seul ne le télécharge pas.
+				</p>
+				<h2>Utilisation</h2>
+			</>
 		),
 		usage: [
 			"const { chromium } = require('playwright');",
@@ -376,20 +470,26 @@ export const bindingUsage = {
 
 	puppeteer: {
 		intro: (
-			<p>
-				<a href="https://pptr.dev/">Puppeteer</a> est une bibliothèque Node.js qui pilote
-				Chrome/Chromium, en mode headless ou complet, via le protocole DevTools : de l’automatisation et
-				du scripting de navigateur, souvent utilisés pour les tests, mais pas un framework de test
-				en soi. surea11y s’y intègre via le binding{" "}
-				<a href="https://github.com/SureA11y/puppeteer"><code>@surea11y/puppeteer</code></a>.
-			</p>
+			<>
+				<p>
+					<a href="https://pptr.dev/">Puppeteer</a> est une bibliothèque Node.js qui pilote Chrome
+					ou Chromium, en mode headless ou complet, via le protocole DevTools. Elle sert à
+					l’automatisation et au scripting de navigateur, souvent pour les tests, mais ce n’est pas
+					un framework de test en soi. surea11y s’y intègre via le binding{" "}
+					<a href="https://github.com/SureA11y/puppeteer"><code>@surea11y/puppeteer</code></a>.
+				</p>
+				<h2>Installation</h2>
+			</>
 		),
 		install: ["npm install @surea11y/core @surea11y/puppeteer puppeteer"],
 		installNote: (
-			<p>
-				Puppeteer télécharge sa propre version de Chrome lors de <code>npm install</code> :
-				contrairement à Playwright, il n’y a pas d’étape distincte d’installation du navigateur.
-			</p>
+			<>
+				<p>
+					Puppeteer télécharge sa propre version de Chrome lors de <code>npm install</code>.
+					Contrairement à Playwright, il n’y a pas d’étape distincte d’installation du navigateur.
+				</p>
+				<h2>Utilisation</h2>
+			</>
 		),
 		usage: [
 			"const puppeteer = require('puppeteer');",
@@ -421,7 +521,7 @@ export const bindingUsage = {
 				<p>
 					Appelez-le avant <code>page.goto()</code>. Il s’exécute via{" "}
 					<code>page.evaluateOnNewDocument()</code> : un seul appel couvre les frames et les navigations
-					de la page pendant toute sa durée de vie, dans Chrome et Firefox ; un nouvel onglet que la page
+					de la page pendant toute sa durée de vie, dans Chrome et Firefox. Un nouvel onglet que la page
 					ouvre elle-même ne le reçoit pas.
 				</p>
 			),
@@ -451,7 +551,7 @@ export const bindingUsage = {
 			conditions: (
 				<>
 					Dans Firefox, les largeurs fonctionnent, mais un schéma de couleurs exige le protocole
-					DevTools, que Puppeteer n’a que dans Chrome : <code>.analyze()</code> y est donc rejeté avant
+					DevTools, que Puppeteer n’a que dans Chrome. <code>.analyze()</code> y est donc rejeté avant
 					toute analyse.
 				</>
 			),
@@ -461,22 +561,28 @@ export const bindingUsage = {
 
 	selenium: {
 		intro: (
-			<p>
-				<a href="https://www.selenium.dev/"><span lang="en">Selenium WebDriver</span></a> est la norme historique pour
-				piloter de vrais navigateurs depuis n’importe quel langage : l’outil d’automatisation
-				multinavigateur le plus établi, couramment utilisé pour les tests de bout en bout.
-				surea11y s’y intègre via le binding{" "}
-				<a href="https://github.com/SureA11y/selenium"><code>@surea11y/selenium</code></a>.
-			</p>
+			<>
+				<p>
+					<a href="https://www.selenium.dev/"><span lang="en">Selenium WebDriver</span></a> est la norme historique pour
+					piloter de vrais navigateurs depuis n’importe quel langage. C’est l’outil d’automatisation
+					multinavigateur le plus établi, couramment utilisé pour les tests de bout en bout.
+					surea11y s’y intègre via le binding{" "}
+					<a href="https://github.com/SureA11y/selenium"><code>@surea11y/selenium</code></a>.
+				</p>
+				<h2>Installation</h2>
+			</>
 		),
 		install: ["npm install @surea11y/core @surea11y/selenium selenium-webdriver"],
 		installNote: (
-			<p>
-				<code>selenium-webdriver</code> inclut Selenium Manager, qui télécharge et gère
-				automatiquement le <code>chromedriver</code> correspondant la première fois que vous créez
-				un pilote : pas de serveur Selenium séparé, pas d’installation manuelle du pilote (Chrome
-				lui-même doit déjà être présent sur la machine).
-			</p>
+			<>
+				<p>
+					<code>selenium-webdriver</code> inclut Selenium Manager. Il télécharge et gère le{" "}
+					<code>chromedriver</code> correspondant la première fois que vous créez un pilote : pas de
+					serveur Selenium séparé, pas d’installation manuelle du pilote. Chrome lui-même doit déjà
+					être présent sur la machine.
+				</p>
+				<h2>Utilisation</h2>
+			</>
 		),
 		usage: [
 			"const { Builder, Browser } = require('selenium-webdriver');",
@@ -500,8 +606,8 @@ export const bindingUsage = {
 		note: (
 			<p>
 				Le builder prend <code>{"{ driver }"}</code> (un <code>WebDriver</code> Selenium), là où
-				Puppeteer/Playwright prennent <code>{"{ page }"}</code> : c’est la seule différence de
-				construction. Tout le reste est identique.
+				Puppeteer et Playwright prennent <code>{"{ page }"}</code>. C’est la seule différence de
+				construction ; tout le reste est identique.
 			</p>
 		),
 		internals: {
@@ -514,14 +620,23 @@ export const bindingUsage = {
 				"await driver.get('https://example.com/');",
 			],
 			note: (
-				<p>
-					Appelez-le avant <code>driver.get()</code>. Le WebDriver classique ne peut pas exécuter
-					un script avant ceux de la page, donc le hook utilise WebDriver BiDi quand la session le prend
-					en charge (Chrome, Edge et Firefox, avec BiDi activé à la construction du driver, comme
-					ci-dessus), et sinon le protocole DevTools dans Chrome et Edge ; il se résout en{" "}
-					<code>'bidi'</code> ou <code>'cdp'</code>. Dans une session classique sous Safari, ou sous
-					Firefox sans BiDi, l’appel est rejeté.
-				</p>
+				<>
+					<p>
+						Appelez-le avant <code>driver.get()</code>. Le WebDriver classique ne peut pas exécuter
+						un script avant ceux de la page, donc le hook utilise :
+					</p>
+					<ul>
+						<li>
+							WebDriver BiDi quand la session le prend en charge : Chrome, Edge et Firefox, avec
+							BiDi activé à la construction du pilote, comme ci-dessus.
+						</li>
+						<li>Sinon, le protocole DevTools dans Chrome et Edge.</li>
+					</ul>
+					<p>
+						Il se résout en <code>'bidi'</code> ou <code>'cdp'</code>. Dans une session classique
+						sous Safari, ou sous Firefox sans BiDi, l’appel est rejeté.
+					</p>
+				</>
 			),
 			caveat: hookCaveat("selenium"),
 		},
@@ -549,7 +664,7 @@ export const bindingUsage = {
 		more: alsoAvailable("selenium", {
 			conditions: (
 				<>
-					Dans Chrome et Edge, les deux passent par le protocole DevTools ; dans les autres
+					Dans Chrome et Edge, les deux passent par le protocole DevTools. Dans les autres
 					navigateurs, une largeur redimensionne la fenêtre, et un schéma de couleurs fait rejeter{" "}
 					<code>.analyze()</code> avant toute analyse.
 				</>
@@ -560,20 +675,25 @@ export const bindingUsage = {
 
 	webdriverio: {
 		intro: (
-			<p>
-				<a href="https://webdriver.io/">WebdriverIO</a> est un framework Node.js d’automatisation
-				de tests fondé sur le protocole WebDriver, qui prend en charge les tests de bout en bout
-				comme les tests de composants. surea11y s’y intègre via le binding{" "}
-				<a href="https://github.com/SureA11y/webdriverio"><code>@surea11y/webdriverio</code></a>.
-			</p>
+			<>
+				<p>
+					<a href="https://webdriver.io/">WebdriverIO</a> est un framework Node.js d’automatisation
+					de tests fondé sur le protocole WebDriver, qui prend en charge les tests de bout en bout
+					comme les tests de composants. surea11y s’y intègre via le binding{" "}
+					<a href="https://github.com/SureA11y/webdriverio"><code>@surea11y/webdriverio</code></a>.
+				</p>
+				<h2>Installation</h2>
+			</>
 		),
 		install: ["npm install @surea11y/core @surea11y/webdriverio webdriverio"],
 		installNote: (
-			<p>
-				WebdriverIO v9 gère automatiquement un <code>chromedriver</code> local la première fois
-				qu’il lance Chrome : une installation neuve suffit pour lancer à elle seule un vrai Chrome
-				headless.
-			</p>
+			<>
+				<p>
+					WebdriverIO v9 gère lui-même un <code>chromedriver</code> local la première fois qu’il
+					lance Chrome. Une installation neuve suffit pour lancer un vrai Chrome headless.
+				</p>
+				<h2>Utilisation</h2>
+			</>
 		),
 		usage: [
 			"const { remote } = require('webdriverio');",
@@ -599,15 +719,17 @@ export const bindingUsage = {
 			"await browser.deleteSession();",
 		],
 		note: (
-			<p>
-				<strong>Forcez le WebDriver classique, et non BiDi, pour ce type de charge.</strong>{" "}
-				WebdriverIO v9 utilise le protocole BiDi par défaut ; lors des tests, une session de longue
-				durée émettant de nombreux appels <code>browser.execute()</code> (exactement ce que fait
-				une analyse) se dégradait fortement sous BiDi : la latence par analyse passait d’environ
-				2 s à plusieurs minutes. Forcer le WebDriver classique avec{" "}
-				<code>'wdio:enforceWebDriverClassic': true</code>, comme ci-dessus, a donné un temps
-				stable d’environ 150 ms par analyse.
-			</p>
+			<>
+				<h3>Forcez le WebDriver classique, et non BiDi</h3>
+				<p>
+					WebdriverIO v9 utilise le protocole BiDi par défaut. Une analyse émet de nombreux appels{" "}
+					<code>browser.execute()</code> dans une session de longue durée, et sous BiDi cela se
+					dégradait fortement lors des tests : la latence par analyse passait d’environ 2 s à
+					plusieurs minutes. Forcer le WebDriver classique avec{" "}
+					<code>'wdio:enforceWebDriverClassic': true</code>, comme ci-dessus, a donné un temps stable
+					d’environ 150 ms par analyse.
+				</p>
+			</>
 		),
 		internals: {
 			intro: webComponents,
@@ -616,13 +738,15 @@ export const bindingUsage = {
 				"await browser.url('https://example.com/');",
 			],
 			note: (
-				<p>
-					Appelez-le avant <code>browser.url()</code> ; dans le testrunner WDIO, dans un hook{" "}
-					<code>before</code>. Il utilise <code>browser.addInitScript()</code> dans une session BiDi, et
-					sinon le protocole DevTools via chromedriver dans Chrome et Edge, ce qui couvre la session
-					classique recommandée ci-dessus. Dans une session classique sous Firefox ou Safari, l’appel est
-					rejeté.
-				</p>
+				<>
+					<p>
+						Appelez-le avant <code>browser.url()</code> ; dans le testrunner WDIO, dans un hook{" "}
+						<code>before</code>. Il utilise <code>browser.addInitScript()</code> dans une session
+						BiDi. Sinon, il utilise le protocole DevTools via chromedriver dans Chrome et Edge, ce qui
+						couvre la session classique recommandée ci-dessus.
+					</p>
+					<p>Dans une session classique sous Firefox ou Safari, l’appel est rejeté.</p>
+				</>
 			),
 			caveat: hookCaveat("webdriverio"),
 		},
@@ -640,8 +764,8 @@ export const bindingUsage = {
 			note: (
 				<p>
 					Tous deux s’installent comme le hook d’internals, dans les mêmes sessions, avant{" "}
-					<code>browser.url()</code> (dans le testrunner WDIO, dans un hook <code>before</code>), et se
-					résolvent en <code>'bidi'</code> ou <code>'cdp'</code>.
+					<code>browser.url()</code> (dans le testrunner WDIO, dans un hook <code>before</code>). Ils
+					se résolvent en <code>'bidi'</code> ou <code>'cdp'</code>.
 				</p>
 			),
 			caveat: moreHooksCaveat("webdriverio"),
@@ -650,7 +774,7 @@ export const bindingUsage = {
 			conditions: (
 				<>
 					Dans Chrome et Edge, les deux passent par le protocole DevTools, en session classique comme
-					BiDi ; dans les autres navigateurs, une largeur redimensionne la fenêtre, et un schéma de
+					BiDi. Dans les autres navigateurs, une largeur redimensionne la fenêtre, et un schéma de
 					couleurs fait rejeter <code>.analyze()</code> avant toute analyse.
 				</>
 			),

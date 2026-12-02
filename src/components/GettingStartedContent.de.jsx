@@ -42,9 +42,9 @@ export function GettingStartedContent() {
 		<>
 			<h2>Installation</h2>
 			<p>
-				Es gibt keinen einzelnen Installationsbefehl — surea11y besteht aus einer Core-Engine und
-				einer Familie separat veröffentlichter Bindings. Welche Pakete Sie installieren, hängt
-				also davon ab, wie Sie Tests oder Skripte bereits ausführen. Wählen Sie Ihren Stack:
+				Es gibt keinen einzelnen Installationsbefehl. surea11y besteht aus einer Core-Engine und
+				einer Familie von Bindings, die jeweils einzeln veröffentlicht werden. Welche Pakete Sie
+				installieren, hängt davon ab, wie Sie Tests oder Skripte bereits ausführen.
 			</p>
 			<Callout tone="note" title="Unsicher, wo Sie anfangen sollen?">
 				<p>
@@ -63,10 +63,34 @@ export function GettingStartedContent() {
 				]}
 				rows={choiceRows}
 			/>
+			<p>Oder wählen Sie Ihren Stack:</p>
+			<dl>
+				<dt>End-to-End-Tests mit einem echten oder Headless-Browser</dt>
+				<dd>
+					<a href="/getting-started/cypress/">Cypress</a>,{" "}
+					<a href="/getting-started/playwright/">Playwright</a>,{" "}
+					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
+					<a href="/getting-started/selenium/">Selenium</a> oder{" "}
+					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
+				</dd>
+				<dt>Unit- und Komponententests gegen jsdom</dt>
+				<dd>
+					<a href="/getting-started/test-matchers/">test-matchers</a>, für Jest oder Vitest.
+				</dd>
+				<dt>Seiten im Terminal oder in einer CI-Pipeline, als statisches HTML oder im Browser</dt>
+				<dd>
+					Die <a href="/getting-started/cli/">CLI</a>.
+				</dd>
+				<dt>Kein Test-Framework, kein Build-Schritt</dt>
+				<dd>
+					<a href="/getting-started/standalone/">Standalone</a>: Installieren Sie{" "}
+					<code>@surea11y/core</code> direkt oder binden Sie das Browser-Bundle ein.
+				</dd>
+			</dl>
 
 			<h2>Ein Beispiel in 5 Minuten</h2>
 			<p>
-				Mit der CLI sehen Sie am schnellsten ein echtes Ergebnis — ohne Browser-Setup, ohne
+				Mit der CLI sehen Sie am schnellsten ein echtes Ergebnis: ohne Browser-Setup, ohne
 				Test-Framework. Scannen Sie eine minimale Seite:
 			</p>
 			<CodeBlock lang="html" lines={[
@@ -149,65 +173,61 @@ export function GettingStartedContent() {
 					"  it, not that the page conforms.",
 				]}
 			/>
+			<h3>Das Ergebnis lesen</h3>
+			<dl>
+				<dt><code>fail</code></dt>
+				<dd>
+					Zwei Probleme, bei denen sich die Engine sicher ist: der kontrastarme Text, der sowohl am
+					AA- als auch am AAA-Verhältnis scheitert, und das fehlende <code>&lt;title&gt;</code>.
+				</dd>
+				<dt><code>cantTell</code></dt>
+				<dd>
+					Zwei Fragen für eine Person: Ist „<span lang="en">Click here</span>“ ein guter Linkname,
+					und muss hier etwas manuell angesehen werden? Die Zeile <code>needs review</code> zeigt,
+					dass keine der beiden Fragen in eine Richtung tendiert, beide brauchen also eine Person.
+				</dd>
+				<dt><code>notApplicable</code></dt>
+				<dd>
+					135 Regeln, bei denen es nichts zu prüfen gab. Eine davon ist{" "}
+					<code>target-size-minimum</code>: Sie braucht echtes CSS-Layout, und das hat ein Scan von
+					statischem HTML nicht. <code>--browser</code> gibt ihr eines.
+				</dd>
+			</dl>
 			<p>
-				Zwei Probleme, bei denen sich die Engine sicher ist, sodass sie <code>fail</code> ergeben:
-				der kontrastarme Text, der sowohl am AA- als auch am AAA-Verhältnis scheitert, und das
-				fehlende <code>&lt;title&gt;</code>. Dann eine <code>cantTell</code>-Liste zur manuellen
-				Prüfung (ist „<span lang="en">Click here</span>“ ein guter Linkname, gibt es hier etwas,
-				das manuell angesehen werden muss); die Zeile <code>needs review</code> zeigt, dass keine
-				der beiden Fragen in eine Richtung tendiert, beide brauchen also eine Person. Unter den 135{" "}
-				<code>notApplicable</code>-Ergebnissen ist <code>target-size-minimum</code>: Diese Regel
-				kann ohne echtes CSS-Layout nicht laufen, und das hat ein Scan von statischem HTML nicht (
-				<code>--browser</code> gibt ihr eines).
+				Der letzte Block zeigt dasselbe Ergebnis nach WCAG-2.2-Erfolgskriterium. 1.4.3, 1.4.6 und
+				2.4.2 ergeben <code>fail</code>. Jedes andere Kriterium, das der Scan prüft, ist{" "}
+				<code>cantTell</code> und bleibt einer Person überlassen. Die 2, bei denen es nichts zu
+				beurteilen gab, werden nur gezählt.
 			</p>
 			<p>
-				Der letzte Block zeigt dasselbe Ergebnis nach WCAG-2.2-Erfolgskriterium: 1.4.3, 1.4.6 und
-				2.4.2 ergeben <code>fail</code>; jedes andere Kriterium, das der Scan prüft, ist{" "}
-				<code>cantTell</code> und bleibt einer Person überlassen; und die 2, bei denen es nichts zu
-				beurteilen gab, werden nur gezählt. Keines steht unter <code>pass</code>: Seit{" "}
-				<code>@surea11y/core</code> 1.14 gilt ein Kriterium nur dann als bestanden, wenn seine
-				Regeln alles prüfen, was es verlangt, und das tut noch keines. Ergeben sie alle{" "}
-				<code>pass</code>, bleibt der Rest also Sache einer Person. Unter{" "}
+				Kein Kriterium steht unter <code>pass</code>. Ein Kriterium gilt nur dann als bestanden,
+				wenn seine Regeln alles prüfen, was es verlangt, und das tut noch keines. Ergeben seine
+				Regeln alle <code>pass</code>, bleibt der Rest also Sache einer Person. Unter{" "}
 				<a href="/results-reports/output-schema/">Ergebnisse und Berichte</a> erfahren Sie, was
 				jedes Feld eines vollständigen Ergebnisses bedeutet.
 			</p>
-			<ul>
-				<li>
-					<strong>End-to-End-Tests mit einem echten oder Headless-Browser:</strong>{" "}
-					<a href="/getting-started/cypress/">Cypress</a>,{" "}
-					<a href="/getting-started/playwright/">Playwright</a>,{" "}
-					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
-					<a href="/getting-started/selenium/">Selenium</a> oder{" "}
-					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
-				</li>
-				<li>
-					<strong>Unit- und Komponententests gegen jsdom:</strong>{" "}
-					<a href="/getting-started/test-matchers/">test-matchers</a>, für Jest oder Vitest.
-				</li>
-				<li>
-					<strong>Seiten im Terminal oder in einer CI-Pipeline, als statisches HTML oder im Browser:</strong> die{" "}
-					<a href="/getting-started/cli/">CLI</a>.
-				</li>
-				<li>
-					<strong>Kein Test-Framework, kein Build-Schritt:</strong>{" "}
-					<a href="/getting-started/standalone/">Standalone</a> — installieren Sie{" "}
-					<code>@surea11y/core</code> direkt oder binden Sie das Browser-Bundle ein.
-				</li>
-			</ul>
 
 			<h2>Verwendung</h2>
 			<p>
-				Egal, wie Sie einen Scan ausführen — jsdom, ein echter Browser, ein beliebiges Binding,
-				die CLI —, er liefert dieselbe native Ergebnisform: <code>checksResults</code> (ein
-				Eintrag pro Regel, einschließlich jedes <code>pass</code>/<code>notApplicable</code> —
-				keine Liste nur mit Verstößen) und <code>rulesResults</code> (Zusammenfassungen pro
-				WCAG-Erfolgskriterium). Das ist <strong>nicht</strong> die Form{" "}
-				<code>violations</code>/<code>passes</code>/<code>incomplete</code>/<code>inapplicable</code>,
-				die andere verbreitete Werkzeuge für Barrierefreiheitstests verwenden — die Methodennamen
-				der einzelnen Bindings orientieren sich an gängigen Konventionen in diesem Bereich, damit
-				der Umstieg vertraut wirkt, aber das reichhaltigere Ergebnisschema bleibt unverändert.
-				Das vollständige Schema finden Sie unter{" "}
-				<a href="/results-reports/output-schema/">Ergebnisse und Berichte</a>.
+				Egal, wie Sie einen Scan ausführen, er liefert dieselbe native Ergebnisform: in jsdom oder
+				einem echten Browser, aus jedem Binding oder der CLI. Sie hat zwei Teile:
+			</p>
+			<dl>
+				<dt><code>checksResults</code></dt>
+				<dd>
+					Ein Eintrag pro Regel, einschließlich jedes <code>pass</code> und{" "}
+					<code>notApplicable</code>. Es ist keine Liste nur mit Verstößen.
+				</dd>
+				<dt><code>rulesResults</code></dt>
+				<dd>Zusammenfassungen pro WCAG-Erfolgskriterium.</dd>
+			</dl>
+			<p>
+				Das ist <strong>nicht</strong> die Form{" "}
+				<code>violations</code>/<code>passes</code>/<code>incomplete</code>/<code>inapplicable</code>{" "}
+				anderer verbreiteter Werkzeuge für Barrierefreiheitstests. Die Methodennamen der einzelnen
+				Bindings folgen gängigen Konventionen in diesem Bereich, damit der Umstieg vertraut wirkt,
+				aber das reichhaltigere Ergebnisschema bleibt, wie es ist. Das vollständige Schema finden
+				Sie unter <a href="/results-reports/output-schema/">Ergebnisse und Berichte</a>.
 			</p>
 		</>
 	);

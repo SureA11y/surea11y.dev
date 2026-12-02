@@ -6,44 +6,62 @@ export function AccessibilityStatementContent() {
 	return (
 		<>
 			<p>
-				Diese Erklärung gilt für <strong>surea11y.dev</strong>, die Website, die Sie gerade lesen
-				— nicht für die Barrierefreiheitsbefunde, die ein Scan Ihrer eigenen Website liefert;
-				diese werden unter <a href="/conformance/wcag-mapping/">Konformität</a> behandelt.
+				Diese Erklärung gilt für <strong>surea11y.dev</strong>, die Website, die Sie gerade lesen.
+				Sie gilt nicht für die Befunde, die ein Scan Ihrer eigenen Website liefert: Diese
+				behandelt <a href="/conformance/wcag-mapping/">Konformität</a>.
 			</p>
 
 			<h2>Konformitätsziel</h2>
 			<p>
 				Diese Website soll{" "}
 				<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> auf Stufe AA erfüllen. Sie folgt
-				denselben Markenregeln, die für jede Produktoberfläche von SureA11y gelten: Farbe ist nie
-				das einzige Signal (Status- und Aktiv-Zustände kombinieren Farbe immer mit einem zweiten
-				Hinweis — einer Unterstreichung, einem Symbol, einem Wort), jedes interaktive
-				Bedienelement hat einen sichtbaren Fokusrahmen und eine Zielgröße von mindestens 44 px, und
-				jedes Icon, das nicht rein dekorativ ist, hat eine Textalternative.
+				denselben Markenregeln, die für jede Produktoberfläche von SureA11y gelten:
 			</p>
+			<ul>
+				<li>
+					Farbe ist nie das einzige Signal. Status- und Aktiv-Zustände kombinieren Farbe immer mit
+					einem zweiten Hinweis: einer Unterstreichung, einem Symbol, einem Wort.
+				</li>
+				<li>
+					Jedes interaktive Bedienelement hat einen sichtbaren Fokusrahmen und eine Zielgröße von
+					mindestens 44 px.
+				</li>
+				<li>Jedes Icon, das nicht rein dekorativ ist, hat eine Textalternative.</li>
+			</ul>
 
 			<h2>Wie diese Website getestet wird</h2>
 			<p>
-				Diese Website wird vom selben Team gebaut, das <code>@surea11y/core</code> entwickelt —
-				es wäre seltsam, gerade hier auf Tests mit der eigenen Engine zu verzichten. Jede Änderung
-				wird mit <code>@surea11y/core</code> selbst gescannt, in einem echten Browser (Chromium,
-				über <code>@surea11y/playwright</code>), gegen WCAG 2.2 AA bei 375 und 1280 px Breite, und
-				nichts wird veröffentlicht, solange dieser Scan ein <code>fail</code> meldet. Jeder echte
-				Befund wird behoben, nicht wegdiskutiert. Dieser Scan hat eigene, ehrliche Grenzen (siehe{" "}
-				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>): Er sieht einen Zustand
-				jeder Seite, bei diesen beiden Breiten, und was er nicht entscheiden kann, meldet er als{" "}
-				<code>cantTell</code>, damit eine Person es prüft.
+				Diese Website wird vom selben Team gebaut, das <code>@surea11y/core</code> entwickelt. Es
+				wäre seltsam, gerade hier auf Tests mit der eigenen Engine zu verzichten.
+			</p>
+			<p>
+				Jede Änderung wird mit <code>@surea11y/core</code> selbst gescannt, in einem echten
+				Browser (Chromium, über <code>@surea11y/playwright</code>), gegen WCAG 2.2 AA bei 375 und
+				1280 px Breite. Nichts wird veröffentlicht, solange dieser Scan ein <code>fail</code>{" "}
+				meldet. Jeder echte Befund wird behoben, nicht wegdiskutiert.
+			</p>
+			<p>
+				Dieser Scan hat eigene, ehrliche Grenzen. Er sieht einen Zustand jeder Seite, bei diesen
+				beiden Breiten. Was er nicht entscheiden kann, meldet er als <code>cantTell</code>, damit
+				eine Person es prüft. Siehe{" "}
+				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
 			</p>
 			<p>
 				<strong>Automatisierte Scans sind immer nur eine Untergrenze, keine Obergrenze</strong>, deshalb sind sie
-				nicht die einzige Prüfung, die diese Website erhält. Änderungen werden außerdem manuell
-				auf Barrierefreiheit getestet — Navigation nur mit der Tastatur, ein Durchgang mit einem
-				Screenreader und eine Prüfung der Dinge, die kein automatisiertes Werkzeug überhaupt
-				beurteilen kann (ob eine Überschrift tatsächlich beschreibt, was folgt, ob die
-				Fokusreihenfolge der visuellen Reihenfolge entspricht, ob Inhalte, die erst nach einer
-				Interaktion erscheinen, trotzdem erreichbar sind) — dieselbe Haltung „automatisierte
-				Werkzeuge können Ihnen nicht alles sagen“, auf der das ganze Projekt aufbaut.
+				nicht die einzige Prüfung, die diese Website erhält. Auf dieser Haltung baut das ganze
+				Projekt auf: Automatisierte Werkzeuge können Ihnen nicht alles sagen. Änderungen werden
+				außerdem manuell auf Barrierefreiheit getestet:
 			</p>
+			<ul>
+				<li>Navigation nur mit der Tastatur;</li>
+				<li>ein Durchgang mit einem Screenreader;</li>
+				<li>
+					eine Prüfung der Dinge, die kein automatisiertes Werkzeug überhaupt beurteilen kann: ob
+					eine Überschrift tatsächlich beschreibt, was folgt, ob die Fokusreihenfolge der
+					visuellen Reihenfolge entspricht, ob Inhalte, die erst nach einer Interaktion
+					erscheinen, trotzdem erreichbar sind.
+				</li>
+			</ul>
 
 			<h2>Bekannte Lücken</h2>
 			<ul>

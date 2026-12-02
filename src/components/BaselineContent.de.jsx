@@ -48,11 +48,13 @@ export function BaselineContent() {
 	return (
 		<>
 			<p>
-				Ein striktes CI-Gate („Build bei jedem <code>fail</code>-Ergebnis abbrechen“) blockiert
-				die Einführung, wenn ein Team eine bestehende, unvollkommene Website zum ersten Mal
-				scannt — es kann nichts ausliefern, bis jeder bereits vorhandene Verstoß behoben ist. Mit
-				einer Baseline kann ein Team sagen: „Diese N sind bereits bekannt — daran soll das Gate nicht
-				scheitern, wohl aber sofort, sobald ein tatsächlich neuer auftaucht.“
+				Ein striktes CI-Gate („Build bei jedem <code>fail</code>-Ergebnis abbrechen“) blockiert die
+				Einführung. Ein Team, das eine bestehende, unvollkommene Website zum ersten Mal scannt,
+				kann nichts ausliefern, bis jeder bereits vorhandene Verstoß behoben ist.
+			</p>
+			<p>
+				Mit einer Baseline kann das Team sagen: „Diese N sind bereits bekannt. Daran soll das Gate
+				nicht scheitern, wohl aber sofort, sobald ein tatsächlich neuer auftaucht.“
 			</p>
 			<CodeBlock
 				lines={[
@@ -66,156 +68,194 @@ export function BaselineContent() {
 				]}
 			/>
 			<p>
-				Die Baseline-Datei ist dafür gedacht, in git committet zu werden. Weitere bekannte
-				Barrieren hinzunehmen, statt sie zu beheben, wird so zu einer expliziten, überprüfbaren
-				Entscheidung — ein
-				neuer Verstoß erscheint als neue Zeile im Diff der Datei in einem PR, nicht als stille
-				Änderung einer Zahl.
+				Committen Sie die Baseline-Datei in git. Weitere bekannte Barrieren hinzunehmen, wird so
+				zu einer expliziten, überprüfbaren Entscheidung: Ein neuer Verstoß erscheint als neue Zeile
+				im Diff der Datei in einem PR, nicht als stille Änderung einer Zahl.
 			</p>
 
 			<h2>Wann das nützlich ist</h2>
-			<ul>
-				<li>
-					<strong>Scans auf einer bestehenden Website einführen.</strong> Der oben beschriebene
-					Ausgangsfall: Ein erster Scan einer gewachsenen Website kann Hunderte bereits
-					vorhandener Verstöße zutage fördern. Werden sie einmal in die Baseline aufgenommen, ist
-					Gating sofort möglich, statt „erst alles beheben“ zu verlangen.
-				</li>
-				<li>
-					<strong>Schrittweise Behebung mit sichtbarem Burn-down.</strong> Beheben Sie Verstöße
-					in Etappen und erzeugen Sie die Baseline regelmäßig mit{" "}
+			<dl>
+				<dt>Scans auf einer bestehenden Website einführen</dt>
+				<dd>
+					Ein erster Scan einer gewachsenen Website kann Hunderte bereits vorhandener Verstöße
+					zutage fördern. Werden sie einmal in die Baseline aufgenommen, ist Gating sofort möglich,
+					statt „erst alles beheben“ zu verlangen.
+				</dd>
+				<dt>Schrittweise Behebung mit sichtbarem Burn-down</dt>
+				<dd>
+					Beheben Sie Verstöße in Etappen und erzeugen Sie die Baseline von Zeit zu Zeit mit{" "}
 					<code>--write-baseline</code> neu. Der git-Diff jeder Neuerzeugung <em>schrumpft</em>,
-					weil Einträge verschwinden — die Datei selbst wird zum Fortschrittsprotokoll, und ein
-					PR, der eine Reihe von Problemen behebt, zeigt genau, was bereinigt wurde.
-				</li>
-				<li>
-					<strong>Inhalte von Drittanbietern, die Sie nicht kontrollieren.</strong> Eine Seite
-					bettet ein Widget ein (Chat-Bubble, Werbefläche, Zahlungs-iframe) mit bekannten
+					weil Einträge verschwinden. Die Datei wird zum Fortschrittsprotokoll, und ein PR, der eine
+					Reihe von Problemen behebt, zeigt genau, was bereinigt wurde.
+				</dd>
+				<dt>Inhalte von Drittanbietern, die Sie nicht kontrollieren</dt>
+				<dd>
+					Eine Seite bettet ein Widget ein (Chat-Bubble, Werbefläche, Zahlungs-iframe) mit bekannten
 					Verstößen, die Sie nicht beheben können. Genau diese Vorkommen in die Baseline
 					aufzunehmen ist präziser, als den ganzen Teilbaum per <code>excludeSelectors</code>{" "}
 					auszuschließen (siehe{" "}
-					<a href="/configuration/engine-options/#rule-scoped-excludeselectors">den Leitfaden zu den Engine-Optionen</a>) — neue Probleme,
-					die irgendwo sonst in der Nähe entstehen, auch in Ihrem eigenen Code, lösen das Gate
+					<a href="/configuration/engine-options/#rule-scoped-excludeselectors"><code>excludeSelectors</code> pro Regel</a>
+					). Neue Probleme irgendwo in der Nähe, auch in Ihrem eigenen Code, lösen das Gate
 					weiterhin ganz normal aus.
-				</li>
-				<li>
-					<strong>Sicherheitsnetz gegen Regressionen während eines großen Refactorings.</strong>{" "}
-					Mitten in einer Migration können einige Regeln vorübergehend und berechtigterweise
-					fehlschlagen, auf eine Weise, die bereits erfasst ist und über viele PRs hinweg behoben
-					wird. Wenn diese bekannte, in Arbeit befindliche Menge in der Baseline steht, werden{" "}
-					<em>davon unabhängige</em> neue Regressionen aus anderen PRs im selben Zeitraum
-					trotzdem erkannt, statt das Gate ganz abzuschalten oder jeden PR daran scheitern zu
-					lassen.
-				</li>
-				<li>
-					<strong>Schrittweise Einführung einer neuen oder strengeren Regel.</strong> Sie
-					aktivieren eine Regel (oder eine ganze WCAG-Stufe), die die Codebasis noch nicht
-					erfüllt: Nehmen Sie die bestehenden Lücken in die Baseline auf, aktivieren Sie das
-					Gating sofort und verhindern Sie jeden <em>neuen</em> Verstoß gegen diese Regel,
-					während der Rückstand separat abgearbeitet wird — statt mit dem Aktivieren der Regel zu
-					warten, bis die Codebasis bereits konform ist.
-				</li>
-			</ul>
+				</dd>
+				<dt>Sicherheitsnetz gegen Regressionen während eines großen Refactorings</dt>
+				<dd>
+					Mitten in einer Migration können einige Regeln eine Zeit lang fehlschlagen, auf eine
+					Weise, die bereits erfasst ist und über viele PRs hinweg behoben wird. Steht diese
+					bekannte Menge in der Baseline, werden <em>davon unabhängige</em> neue Regressionen aus
+					anderen PRs trotzdem erkannt. Sie müssen das Gate weder abschalten noch jeden PR daran
+					scheitern lassen.
+				</dd>
+				<dt>Schrittweise Einführung einer neuen oder strengeren Regel</dt>
+				<dd>
+					Aktivieren Sie eine Regel, oder eine ganze WCAG-Stufe, die die Codebasis noch nicht
+					erfüllt. Nehmen Sie die bestehenden Lücken in die Baseline auf und aktivieren Sie das
+					Gating sofort: Kein <em>neuer</em> Verstoß gegen diese Regel kommt hinzu, während der
+					Rückstand separat abgearbeitet wird. Sie müssen nicht warten, bis die Codebasis konform
+					ist.
+				</dd>
+			</dl>
 
 			<h2>Wie das Matching funktioniert</h2>
 			<p>
 				Nichts an der Form eines Vorkommens ist eine perfekte, von der Position auf der Seite
-				unabhängige Identität (siehe{" "}
-				<a href="/results-reports/output-schema/">das Ausgabeschema</a>): <code>selector</code> und{" "}
-				<code>structuralPath</code> werden beide aus der Position des Elements im DOM abgeleitet
-				und können sich deshalb verschieben, wenn sich <em>unabhängiges</em> Markup an anderer
-				Stelle der Seite ändert, obwohl sich das gemeldete Element selbst nie geändert hat.
+				unabhängige Identität (siehe <a href="/results-reports/output-schema/">Ausgabeschema</a>).{" "}
+				<code>selector</code> und <code>structuralPath</code> werden beide aus der Position des
+				Elements im DOM abgeleitet. Beide können sich verschieben, wenn sich{" "}
+				<em>unabhängiges</em> Markup an anderer Stelle der Seite ändert, obwohl sich das gemeldete
+				Element selbst nicht geändert hat.
 			</p>
 			<p>Stattdessen ist die Identität eines Baseline-Eintrags:</p>
 			<CodeBlock lines={["ruleId + reasonCode + html"]} />
+			<dl>
+				<dt><code>reasonCode</code></dt>
+				<dd>
+					Der regelspezifische Code aus <code>occurrence.data.details.reasonCode</code>.
+					Standardmäßig <code>"DEFAULT"</code>, wenn eine Regel keinen setzt oder etwas anderes als
+					einen nicht leeren String setzt.
+				</dd>
+				<dt><code>html</code></dt>
+				<dd>Das Outer-HTML-Snippet des Vorkommens.</dd>
+			</dl>
 			<p>
-				Dabei ist <code>reasonCode</code> der regelspezifische Code aus{" "}
-				<code>occurrence.data.details.reasonCode</code> (standardmäßig <code>"DEFAULT"</code>,{" "}
-				wenn eine Regel keinen setzt oder etwas anderes als einen nicht leeren String setzt), und{" "}
-				<code>html</code> ist das Outer-HTML-Snippet des
-				Vorkommens. Das ist inhaltsbasiert statt positionsbasiert: Es bleibt stabil, wenn sich
-				das gemeldete Element auf der Seite verschiebt (eine Umsortierung, ein unabhängiges
-				Geschwisterelement kommt hinzu oder fällt weg), solange sich das Markup des gemeldeten
-				Elements selbst nicht ändert. Bei einem Befund zur Seite selbst, der an{" "}
-				<code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code> gemeldet wird (<a href="/rules/html-lang-attr-present/"><code>html-lang-attr-present</code></a>,{" "}
-				<a href="/rules/bypass-blocks-present/"><code>bypass-blocks-present</code></a>, <a href="/rules/landmark-one-main/"><code>landmark-one-main</code></a>), ist der Ausschnitt
-				nur das Start-Tag, sodass eine Änderung am Inhalt der Seite ihn nicht neu macht. Der
-				Ausschnitt wird mit den Attributen jedes Tags nach Namen sortiert und mit sortierten
-				Klassennamen verglichen, sodass ein Build, der <code>class="b a" src</code> schreibt, wo
-				der vorige <code>src class="a b"</code> geschrieben hat, übereinstimmt; Baseline-Dateien,
-				die vorher geschrieben wurden, stimmen weiterhin überein, da der Vergleich beim Abgleich
-				erfolgt. Klassennamen werden nur an Leerzeichen, Tabulatoren und Zeilenumbrüchen getrennt,
-				wie HTML sie trennt: <code>class="a&nbsp;b"</code> mit einem geschützten Leerzeichen ist
-				eine Klasse und passt nicht auf <code>class="a b"</code>. Ein Start-Tag, das die
-				Längengrenze des Ausschnitts abschneidet, wird so weit sortiert, wie es reicht.{" "}
-				<code>selector</code> wird zwar weiterhin in der Baseline-Datei gespeichert, aber nur als
-				Kontext für Menschen beim Lesen eines Diffs — für das Matching eines Befunds mit{" "}
-				<code>html</code> wird er nie verwendet.
+				Das ist inhaltsbasiert statt positionsbasiert. Es bleibt stabil, wenn sich das gemeldete
+				Element auf der Seite verschiebt (eine Umsortierung, ein unabhängiges Geschwisterelement
+				kommt hinzu oder fällt weg), solange sich sein eigenes Markup nicht ändert.
 			</p>
+			<p>
+				Bei einem Befund zur Seite selbst, der an <code>&lt;html&gt;</code> oder{" "}
+				<code>&lt;body&gt;</code> gemeldet wird, ist der Ausschnitt nur das Start-Tag. Eine Änderung
+				am Inhalt der Seite macht den Befund also nicht neu. Beispiele:{" "}
+				<a href="/rules/html-lang-attr-present/"><code>html-lang-attr-present</code></a>,{" "}
+				<a href="/rules/bypass-blocks-present/"><code>bypass-blocks-present</code></a>,{" "}
+				<a href="/rules/landmark-one-main/"><code>landmark-one-main</code></a>.
+			</p>
+
+			<h3 id="how-the-snippet-is-compared">Wie der Ausschnitt verglichen wird</h3>
+			<ul>
+				<li>
+					Die Attribute jedes Tags werden nach Namen sortiert verglichen, die Klassennamen ebenfalls
+					sortiert. Ein Build, der <code>class="b a" src</code> schreibt, wo der vorige{" "}
+					<code>src class="a b"</code> geschrieben hat, stimmt überein. Der Vergleich erfolgt beim
+					Abgleich, also stimmen ältere Baseline-Dateien genauso überein.
+				</li>
+				<li>
+					Klassennamen werden nur an Leerzeichen, Tabulatoren und Zeilenumbrüchen getrennt, wie HTML
+					sie trennt. <code>class="a&nbsp;b"</code> mit einem geschützten Leerzeichen ist eine
+					Klasse und passt nicht auf <code>class="a b"</code>.
+				</li>
+				<li>
+					Ein Start-Tag, das die Längengrenze des Ausschnitts abschneidet, wird so weit sortiert,
+					wie es reicht.
+				</li>
+				<li>
+					<code>selector</code> wird weiterhin in der Baseline-Datei gespeichert, aber nur als
+					Kontext für Menschen beim Lesen eines Diffs. Für das Matching eines Befunds mit{" "}
+					<code>html</code> wird er nie verwendet.
+				</li>
+			</ul>
+
+			<h3 id="when-a-finding-has-no-markup">Wenn ein Befund kein Markup hat</h3>
 			<p id="findings-without-markup">
-				Ein Befund ohne <code>html</code> (ein Scan mit <code>output.includeHtml: false</code> oder
-				ein Vorkommen, das eine Regel ohne Markup meldet) wird seit core 1.18.0 über seinen{" "}
-				<code>selector</code> benannt: <code>ruleId + reasonCode + selector</code>, bei einem
-				Element in einem Shadow Root mit den Selektoren der Shadow-Hosts davor. Vorher teilten sich
-				alle Fehler einer Regel und eines Codes einen Schlüssel, und ein neuer Verstoß zählte als
-				einer der bekannten. Ein solcher Schlüssel hängt von der Position ab, er{" "}
-				<strong>ändert sich also, wenn sich der Selektor ändert</strong>: Ein nicht zugehöriges
-				Geschwisterelement vor dem Element oder ein Wrapper darum macht den Befund neu und seinen
-				alten Eintrag veraltet, und ein behobenes Element, an dessen Stelle ein anderes
-				fehlschlägt, gilt als bekannt. Lassen Sie <code>includeHtml</code> beim Erstellen einer
-				Baseline nach Möglichkeit eingeschaltet. Ein Eintrag ohne <code>html</code> und ohne{" "}
-				<code>selector</code> passt weiterhin auf einen solchen Befund, nachdem jeder Befund unter
-				seinem eigenen Schlüssel gesucht wurde.
+				Ein Befund ohne <code>html</code> wird über seinen <code>selector</code> benannt:{" "}
+				<code>ruleId + reasonCode + selector</code>. Bei einem Element in einem Shadow Root stehen
+				die Selektoren der Shadow-Hosts davor. Das betrifft einen Scan mit{" "}
+				<code>output.includeHtml: false</code> oder ein Vorkommen, das eine Regel ohne Markup
+				meldet. Es setzt core 1.18.0 oder neuer voraus; vorher teilten sich alle Fehler einer Regel
+				und eines Codes einen Schlüssel, und ein neuer Verstoß zählte als bekannt.
 			</p>
+			<p>
+				Ein solcher Schlüssel hängt von der Position ab, er <strong>ändert sich also, wenn sich der
+				Selektor ändert</strong>. Ein nicht zugehöriges Geschwisterelement vor dem Element oder ein
+				Wrapper darum macht den Befund neu und seinen alten Eintrag veraltet. Ein behobenes Element,
+				an dessen Stelle ein anderes fehlschlägt, gilt als bekannt. Lassen Sie{" "}
+				<code>includeHtml</code> beim Erstellen einer Baseline nach Möglichkeit eingeschaltet.
+			</p>
+			<p>
+				Ein Eintrag ohne <code>html</code> und ohne <code>selector</code> passt weiterhin auf einen
+				solchen Befund, nachdem jeder Befund unter seinem eigenen Schlüssel gesucht wurde.
+			</p>
+
+			<h3 id="dynamic-markup">Dynamisches Markup</h3>
 			<p>
 				<strong>Bekannte Einschränkung</strong>: Ein Element, dessen <em>eigenes</em> Markup
 				dynamischen Inhalt enthält (einen Zeitstempel, einen Live-Zähler, eine zufällig erzeugte
-				id), stimmt zwischen zwei Scans nie mit sich selbst überein, da sich sein{" "}
-				<code>html</code>-Snippet jedes Mal unterscheidet. Wenn Ihre Seiten diesen Fall
-				betreffen, hilft der Baseline-Mechanismus für diese Regeln und Elemente nicht — siehe
+				id), stimmt zwischen zwei Scans nie mit sich selbst überein. Sein <code>html</code>-Snippet
+				unterscheidet sich jedes Mal. Für diese Regeln und Elemente hilft die Baseline nicht; siehe
 				„Alternative“ unten.
 			</p>
+
+			<h3 id="counts-frames-and-compact-results">Zählung, Frames und kompakte Ergebnisse</h3>
 			<p>
-				<strong>Das Matching zählt Vorkommen, nicht nur deren Vorhandensein.</strong> Wenn eine Seite 3 Elemente
-				enthält, die byte-identische <code>ruleId</code>+<code>reasonCode</code>+<code>html</code>{" "}
-				erzeugen (z. B. dieselbe fehlerhafte Komponente dreimal wiederholt), und die Baseline nur
-				1 davon erfasst hat, meldet ein neuer Scan 1 bekanntes und 2 neue Vorkommen — nicht alle
-				3 als bekannt.
+				<strong>Das Matching zählt Vorkommen, nicht nur deren Vorhandensein.</strong> Angenommen,
+				eine Seite enthält 3 Elemente mit byte-identischer{" "}
+				<code>ruleId</code>+<code>reasonCode</code>+<code>html</code> (dieselbe fehlerhafte
+				Komponente dreimal), und die Baseline hat nur 1 davon erfasst. Dann meldet ein neuer Scan 1
+				bekanntes und 2 neue Vorkommen, nicht alle 3 als bekannt.
 			</p>
 			<p>
-				Ein Befund in einem Frame eines Frame-übergreifenden Ergebnisses
-				(<code>runa11yCoreAcrossFrames</code>) wird zusätzlich an seinem Frame unterschieden: Sein
-				Eintrag speichert den <strong>Pfad</strong> des Frames, die Selektoren der Frame-Elemente,
-				die zu ihm führen (<code>"frame": ["#checkout"]</code>), und passt nur auf einen Befund im
-				Frame unter diesem Pfad. Dieselbe fehlerhafte Komponente in der Seite und in einem Frame
-				ergibt zwei Befunde. Einträge ohne <code>frame</code> gehören zur Seite selbst, sodass eine
-				Baseline aus einem Scan eines einzelnen Dokuments weiterhin auf die Seite passt.
+				Ein Befund in einem Frame eines Frame-übergreifenden Ergebnisses (
+				<code>runa11yCoreAcrossFrames</code>) wird zusätzlich an seinem Frame unterschieden. Sein
+				Eintrag speichert den <strong>Pfad</strong> des Frames: die Selektoren der Frame-Elemente,
+				die zu ihm führen (<code>"frame": ["#checkout"]</code>). Er passt nur auf einen Befund im
+				Frame unter diesem Pfad.
+			</p>
+			<p>
+				Dieselbe fehlerhafte Komponente in der Seite und in einem Frame ergibt zwei Befunde.
+				Einträge ohne <code>frame</code> gehören zur Seite selbst, sodass eine Baseline aus einem
+				Scan eines einzelnen Dokuments weiterhin auf die Seite passt.
 			</p>
 			<p>
 				Ein kompaktes Ergebnis (<code>engineOptions.output.detail: 'findings'</code>, siehe{" "}
 				<a href="/results-reports/output-schema/#top-level-result">Ausgabeschema</a>) wird als das
 				vollständige Ergebnis gelesen, für das es steht, und daher genauso gemeldet.
 			</p>
+
+			<h3 id="stale-entries">Veraltete Einträge</h3>
 			<p>
 				Baseline-Einträge, die in einem neuen Scan auf nichts mehr passen, werden als{" "}
-				<strong>veraltet</strong> (<span lang="en">stale</span>) gemeldet: Der Verstoß wurde
-				vielleicht behoben, oder das Markup des Elements hat sich geändert, oder der Scan hat es
-				nicht erreicht (ein anderer Viewport, Bereich oder Regelsatz). Das ist rein informativ und
-				lässt den Build nie fehlschlagen; sehen Sie sich diese Einträge an und erzeugen Sie die
-				Baseline dann regelmäßig mit <code>--write-baseline</code> neu, um sie zu bereinigen.
+				<strong>veraltet</strong> (<span lang="en">stale</span>) gemeldet. Der Verstoß wurde
+				vielleicht behoben, das Markup des Elements hat sich geändert, oder der Scan hat es nicht
+				erreicht (ein anderer Viewport, Bereich oder Regelsatz).
+			</p>
+			<p>
+				Das ist rein informativ und lässt den Build nie fehlschlagen. Sehen Sie sich diese Einträge
+				an und erzeugen Sie die Baseline von Zeit zu Zeit mit <code>--write-baseline</code> neu, um
+				sie zu bereinigen.
 			</p>
 
 			<h2 id="findings-that-lean-fail">Befunde mit Tendenz zu <code>fail</code></h2>
 			<p>
-				Eine Baseline hält Fehlschläge fest. Ein unentschiedener Befund ist keiner, aber seit 1.14
-				tendieren manche zu <code>fail</code>: Die Hinweise der Seite deuten auf einen Fehlschlag,
-				ohne ihn zu beweisen (ihr <code>lean</code>, siehe{" "}
-				<a href="/results-reports/output-schema/#leans">Ausgabeschema</a>). Ein Build, der an ihnen
-				scheitert (<code>leanFailAs</code> im{" "}
+				Eine Baseline hält Fehlschläge fest. Ein unentschiedener Befund ist keiner, aber manche
+				tendieren zu <code>fail</code>: Die Hinweise der Seite deuten auf einen Fehlschlag, ohne ihn
+				zu beweisen. Siehe <a href="/results-reports/output-schema/#leans">Tendenzen</a>.
+			</p>
+			<p>
+				Ein Build kann an ihnen scheitern, mit <code>leanFailAs</code> im{" "}
 				<a href="/results-reports/junit-report/#options">JUnit</a>- und im{" "}
-				<a href="/results-reports/sarif-report/#options">SARIF</a>-Bericht), braucht einen Weg, die
-				bereits vorhandenen einer Seite zu akzeptieren, so wie er ihre Fehlschläge akzeptiert.
-				Fordern Sie sie beim Erstellen der Baseline an:
+				<a href="/results-reports/sarif-report/#options">SARIF</a>-Bericht. Dann braucht er einen
+				Weg, die bereits vorhandenen einer Seite zu akzeptieren, so wie er ihre Fehlschläge
+				akzeptiert. Fordern Sie sie beim Erstellen der Baseline an:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -238,42 +278,58 @@ export function BaselineContent() {
 			/>
 			<p>
 				Ein solcher Eintrag passt nur auf einen Befund mit Tendenz zu <code>fail</code> und
-				derselben Identität, ein gewöhnlicher Eintrag nur auf einen Fehlschlag. Unter{" "}
-				<code>leanFailAs</code> scheitert JUnit nicht an einem Befund, auf den er passt (seine{" "}
-				<code>&lt;skipped&gt;</code>-Meldung zählt ihn zu den bekannten wahrscheinlichen
-				Fehlschlägen), und SARIF belässt ihn bei <code>warning</code>. Ohne{" "}
-				<code>leanFailAs</code> ändern die Einträge nichts, und <code>matchBaseline</code> lässt
-				sie aus seinen Zählungen heraus, veraltete eingeschlossen, außer mit{" "}
-				<code>{"{ leanFail: true }"}</code>: Dann vergleicht es sie in <code>leanFail</code> (
-				<code>{"{ total, knownCount, newCount, newOccurrences, staleCount }"}</code>).{" "}
-				<code>--write-baseline</code> schreibt nur Fehlschläge.
+				derselben Identität. Ein gewöhnlicher Eintrag passt nur auf einen Fehlschlag.
 			</p>
+			<p>Was diese Einträge bewirken:</p>
+			<ul>
+				<li>
+					Unter <code>leanFailAs</code> scheitert JUnit nicht an einem Befund, auf den sie passen.
+					Seine <code>&lt;skipped&gt;</code>-Meldung zählt ihn zu den bekannten wahrscheinlichen
+					Fehlschlägen.
+				</li>
+				<li>Unter <code>leanFailAs</code> belässt SARIF einen solchen Befund bei <code>warning</code>.</li>
+				<li>Ohne <code>leanFailAs</code> ändern die Einträge nichts.</li>
+				<li>
+					<code>matchBaseline</code> lässt sie aus seinen Zählungen heraus, veraltete
+					eingeschlossen, außer mit <code>{"{ leanFail: true }"}</code>. Dann vergleicht es sie in{" "}
+					<code>leanFail</code> (
+					<code>{"{ total, knownCount, newCount, newOccurrences, staleCount }"}</code>).
+				</li>
+				<li><code>--write-baseline</code> schreibt nur Fehlschläge.</li>
+			</ul>
 			<p>
-				Leans kommen in Minor-Releases hinzu, ein Upgrade kann also wahrscheinliche Fehlschläge
-				bringen, die die Baseline nicht enthält: Erstellen Sie sie nach einem Upgrade mit{" "}
-				<code>leanFail: true</code> neu und prüfen Sie den Diff. Wie Leans ausgewählt und gemessen
-				werden, steht in{" "}
+				Tendenzen kommen in Minor-Releases hinzu, ein Upgrade kann also wahrscheinliche
+				Fehlschläge bringen, die die Baseline nicht enthält. Erstellen Sie sie nach einem Upgrade
+				mit <code>leanFail: true</code> neu und prüfen Sie den Diff. Wie Tendenzen ausgewählt und
+				gemessen werden, steht in{" "}
 				<a href={`${core}/docs/LEANS.md`}>
 					<code>LEANS.md</code>
 				</a>{" "}
-				auf GitHub.
+				(auf GitHub).
 			</p>
 
 			<h2 id="upgrading">Upgrade</h2>
 			<p>
 				Die Identität eines Befunds enthält seinen Reason-Code, und ein Minor-Release kann einem
-				Befund einen neuen geben: Eine Regel, die keinen gab (<code>DEFAULT</code>), gibt jetzt
-				einen, oder ein Code wird nach Ursache in zwei geteilt (siehe{" "}
+				Befund einen neuen geben. Eine Regel, die keinen gab (<code>DEFAULT</code>), gibt einen,
+				oder ein Code wird nach Ursache in zwei geteilt. Siehe{" "}
 				<a href={`${core}/docs/API_STABILITY.md#finding-identity`}>Identität eines Befunds</a> in{" "}
-				<code>API_STABILITY.md</code> auf GitHub). Der Befund ist derselbe, und eine vor dem Upgrade
-				geschriebene Baseline passt weiterhin auf ihn: Jede Verschiebung steht in{" "}
-				<code>src/baseline-moves.json</code> (Regel, alter Code, neue Codes), und ein Eintrag unter
-				dem alten Code passt auf den Befund unter einem neuen, wenn der Rest seiner Identität, die
-				Regel, das Markup und der Frame, gleich ist. <code>matchBaseline</code> und die Option{" "}
-				<code>baselineEntries</code> des SARIF- und des JUnit-Berichts lesen sie alle. Ein Eintrag
-				wird zuerst unter dem eigenen Code des Befunds gesucht, geht also nie an einen verschobenen
-				Befund, wenn ein anderer Befund genau diese Identität hat.
+				<code>API_STABILITY.md</code> (auf GitHub).
 			</p>
+			<p>
+				Der Befund ist derselbe, und eine vor dem Upgrade geschriebene Baseline passt weiterhin auf
+				ihn. Jede Verschiebung steht in <code>src/baseline-moves.json</code> (Regel, alter Code,
+				neue Codes). Ein Eintrag unter dem alten Code passt auf den Befund unter einem neuen, wenn
+				der Rest seiner Identität (die Regel, das Markup und der Frame) gleich ist.
+			</p>
+			<p>
+				<code>matchBaseline</code> und die Option <code>baselineEntries</code> des SARIF- und des
+				JUnit-Berichts lesen sie alle. Ein Eintrag wird zuerst unter dem eigenen Code des Befunds
+				gesucht. Er geht also nie an einen verschobenen Befund, wenn ein anderer Befund genau diese
+				Identität hat.
+			</p>
+
+			<h3 id="moves-by-release">Verschiebungen nach Release</h3>
 			<p>
 				Die Tabelle gilt für ein Minor-Release: Eine Verschiebung steht darin ab dem Release, mit
 				dem sie kam, bis zum nächsten Minor-Release, das sie entfernt. 1.15, 1.16 und 1.17 haben
@@ -290,10 +346,10 @@ export function BaselineContent() {
 				rows={baselineMoves118}
 			/>
 			<p>
-				Beide sind Teilungen: Der alte Code bleibt für die anderen Befunde der Regel. Eine von
-				1.17 geschriebene Baseline passt also unter 1.18.x weiter auf diese, nicht aber unter
-				1.19: Bringen Sie sie unter 1.18.x auf den aktuellen Stand, wie unten beschrieben, bevor
-				Sie auf 1.19 wechseln.
+				Beide sind Teilungen: Der alte Code bleibt für die anderen Befunde der Regel. Eine von 1.17
+				geschriebene Baseline passt also unter 1.18.x weiter auf diese, nicht aber unter 1.19.
+				Bringen Sie sie unter 1.18.x auf den aktuellen Stand, wie unten beschrieben, bevor Sie auf
+				1.19 wechseln.
 			</p>
 			<p>1.14 hat diese verschoben, gegenüber 1.13, und 1.15 hat sie entfernt:</p>
 			<DataTable
@@ -308,19 +364,23 @@ export function BaselineContent() {
 			/>
 			<p>
 				Eine von 1.13 geschriebene Baseline passt also unter 1.14.x weiter auf diese, nicht aber
-				unter 1.15: Dort ist ein Eintrag unter einem alten Code veraltet, und sein Befund ist neu.
-				Bringen Sie eine solche Baseline unter 1.14.x auf den aktuellen Stand, wie unten beschrieben,
-				bevor Sie auf 1.15 wechseln; <code>migrateBaselineEntries</code> kennt diese Verschiebungen
-				in 1.15 nicht mehr. Eine von 1.14 geschriebene Baseline passt unter 1.15, 1.16
+				unter 1.15. Dort ist ein Eintrag unter einem alten Code veraltet, und sein Befund ist neu.
+				Bringen Sie eine solche Baseline unter 1.14.x auf den aktuellen Stand, wie unten
+				beschrieben, bevor Sie auf 1.15 wechseln: <code>migrateBaselineEntries</code> kennt diese
+				Verschiebungen in 1.15 nicht. Eine von 1.14 geschriebene Baseline passt unter 1.15, 1.16
 				und 1.17 weiter.
 			</p>
+
+			<h3 id="bringing-a-baseline-up-to-date">Eine Baseline auf den aktuellen Stand bringen</h3>
 			<p>
 				Die Baseline nach einem Upgrade mit <code>--write-baseline</code> (oder{" "}
 				<code>buildBaselineEntries</code>) neu zu erzeugen, schreibt jeden Befund unter seinem
-				aktuellen Code und macht die Tabelle überflüssig. Es akzeptiert aber auch jeden Befund, den
-				das Upgrade neu meldet; prüfen Sie also den Diff. Um die Codes zu aktualisieren, ohne etwas
-				Neues zu akzeptieren, schreiben Sie die Datei mit <code>migrateBaselineEntries</code> aus{" "}
-				<code>@surea11y/core/baseline</code> um:
+				aktuellen Code. Die Tabelle wird überflüssig. Es akzeptiert aber auch jeden Befund, den das
+				Upgrade neu meldet; prüfen Sie also den Diff.
+			</p>
+			<p>
+				Um die Codes zu aktualisieren, ohne etwas Neues zu akzeptieren, schreiben Sie die Datei mit{" "}
+				<code>migrateBaselineEntries</code> aus <code>@surea11y/core/baseline</code> um:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -340,46 +400,57 @@ export function BaselineContent() {
 				genau einem neuen wurde (das <code>DEFAULT</code> von <code>img-alt-present</code>), keine
 				Teilung.
 			</p>
+
+			<h3 id="when-an-outcome-changes">Wenn sich ein Ergebnis ändert</h3>
 			<p>
-				Ein Befund, dessen Ergebnis sich mit dem Upgrade geändert hat, ist etwas anderes: Eine
-				Regel, die jetzt mit <code>fail</code> bewertet, wonach sie fragte, oder nach dem fragt, was
-				sie mit <code>fail</code> bewertete, gibt einen Befund, den die Baseline nicht enthielt,
-				oder keinen mehr, den sie enthielt, und das{" "}
-				<a href={`${core}/CHANGELOG.md`}>Changelog</a> sagt, warum. Dasselbe gilt für einen Befund,
-				der keine Tendenz zu <code>fail</code> mehr hat: In 1.18 beurteilt{" "}
-				<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>{" "}
+				Ein Befund, dessen Ergebnis sich mit dem Upgrade geändert hat, ist etwas anderes. Eine
+				Regel, die mit <code>fail</code> bewertet, wonach sie fragte, oder nach dem fragt, was sie
+				mit <code>fail</code> bewertete, gibt einen Befund, den die Baseline nicht enthielt, oder
+				keinen mehr, den sie enthielt. Das <a href={`${core}/CHANGELOG.md`}>Changelog</a> sagt,
+				warum.
+			</p>
+			<p>
+				Dasselbe gilt für einen Befund, der keine Tendenz zu <code>fail</code> mehr hat. In 1.18
+				beurteilt <a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>{" "}
 				<code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;time&gt;</code> und
-				ähnliche Elemente nach ihrer Rolle, sodass <code>&lt;p aria-label&gt;</code>{" "}
-				<code>ARIA_ATTR_PROHIBITED</code> ohne Tendenz ergibt, wo es{" "}
+				ähnliche Elemente nach ihrer Rolle. So ergibt <code>&lt;p aria-label&gt;</code>{" "}
+				<code>ARIA_ATTR_PROHIBITED</code> ohne Tendenz, wo es{" "}
 				<code>ARIA_ATTR_PROHIBITED_ROLELESS_NEEDS_REVIEW</code> mit Tendenz zu <code>fail</code>{" "}
-				ergab. Ein dafür mit <code>leanFail: true</code> geschriebener Eintrag ist jetzt veraltet.
+				ergab. Ein dafür mit <code>leanFail: true</code> geschriebener Eintrag ist unter 1.18
+				veraltet.
 			</p>
 
 			<h2 id="several-profiles">Ein Scan mehrerer Profile</h2>
 			<p>
 				Ein Ergebnis <a href="/configuration/engine-options/#several-profiles">mehrerer Profile</a>{" "}
 				(<code>engineOptions.profile</code> als Liste, ab core 1.15.0) führt jeden Befund einmal
-				auf, mit dem, was jedes Profil daraus macht, in <code>verdicts</code>. Ein Baseline-Eintrag
-				ist der Befund, nach Regel, Reason-Code und Markup, ein Eintrag deckt ihn also unter jedem
-				Profil ab, und eine aus dem Scan eines einzigen Profils geschriebene Baseline passt weiterhin
-				auf dieselben Befunde in einem Scan mehrerer.
+				auf. Was jedes Profil daraus macht, steht in <code>verdicts</code>.
+			</p>
+			<p>
+				Ein Baseline-Eintrag ist der Befund, nach Regel, Reason-Code und Markup. Ein Eintrag deckt
+				ihn also unter jedem Profil ab, und eine aus dem Scan eines einzigen Profils geschriebene
+				Baseline passt weiterhin auf dieselben Befunde in einem Scan mehrerer.
 			</p>
 
 			<h2 id="scanning-at-several-viewport-widths">Scannen bei mehreren Viewport-Breiten</h2>
 			<p>
 				Ein Baseline-Eintrag hält den Viewport nicht fest, und das Matching verwendet ihn nicht:
 				Dasselbe Element mit demselben Mangel passt bei jeder Breite. Das passt zu einer Seite,
-				deren Befunde nicht von ihrem Layout abhängen. Eine layoutabhängige Regel wie{" "}
+				deren Befunde nicht von ihrem Layout abhängen.
+			</p>
+			<p>
+				Eine layoutabhängige Regel kann bei einer Breite fehlschlagen und bei einer anderen nicht.
+				Beispiele sind{" "}
 				<a href="/rules/text-spacing-content-loss/">
 					<code>text-spacing-content-loss</code>
 				</a>{" "}
-				oder{" "}
+				und{" "}
 				<a href="/rules/target-size-minimum/">
 					<code>target-size-minimum</code>
-				</a>{" "}
-				kann bei einer Breite fehlschlagen und bei einer anderen nicht. Führen Sie daher für eine
-				Seite, die bei mehreren Breiten gescannt wird, <strong>eine Baseline pro Breite</strong>:{" "}
-				<code>a11y-baseline-390.json</code>, <code>a11y-baseline-1280.json</code>.
+				</a>
+				. Führen Sie für eine Seite, die bei mehreren Breiten gescannt wird,{" "}
+				<strong>eine Baseline pro Breite</strong>: <code>a11y-baseline-390.json</code>,{" "}
+				<code>a11y-baseline-1280.json</code>.
 			</p>
 			<p>
 				Eine einzige Baseline, die aus allen Breiten geschrieben wurde, steuert den Build trotzdem
@@ -404,57 +475,81 @@ export function BaselineContent() {
 			<p>
 				<code>--baseline &lt;path&gt;</code> lehnt eine Datei, die nicht{" "}
 				<code>{"{ version: 1, entries: [...] }"}</code> ist, mit einem klaren Fehler (Exit-Code 2)
-				ab, statt ein älteres oder anderes Format zu erraten, und seit <code>@surea11y/cli</code>{" "}
-				1.6.0 auch eine mit einem Eintrag, der keiner ist, vor dem Scan, mit Datei und Eintrag
-				im Fehler. <code>matchBaseline</code> und die
-				Option <code>baselineEntries</code> der SARIF- und JUnit-Reporter nehmen die Datei so, wie
-				sie gespeichert ist (<code>JSON.parse</code> davon), oder ihre <code>entries</code>-Liste.{" "}
-				<code>null</code> oder keine Baseline hat keine Einträge, also ist jeder Fehlschlag neu.
-				Seit core 1.16.0 wirft alles andere einen <code>TypeError</code> mit{" "}
-				<code>code: 'INVALID_BASELINE'</code> und einer Meldung, die sagt, was falsch ist: ein
-				String oder ein Objekt ohne <code>entries</code>-Liste, ein Eintrag, der kein Objekt ist
-				oder keine <code>ruleId</code> hat, ein <code>reasonCode</code>, <code>selector</code> oder{" "}
-				<code>html</code>, der weder ein String noch <code>null</code> ist, oder ein{" "}
-				<code>frame</code>, der keine Liste von Strings ist. <code>migrateBaselineEntries</code>{" "}
-				prüft ihn genauso. Früher wurde ein solcher Wert als leere Baseline gelesen, wodurch jeder
-				Fehlschlag kommentarlos neu war.
+				ab. Es versucht nicht, ein älteres oder anderes Format zu erraten. Seit{" "}
+				<code>@surea11y/cli</code> 1.6.0 lehnt es auch eine Datei mit einem Eintrag ab, der keiner
+				ist, vor dem Scan, mit Datei und Eintrag im Fehler.
+			</p>
+			<p>
+				<code>matchBaseline</code> und die Option <code>baselineEntries</code> der SARIF- und
+				JUnit-Reporter nehmen die Datei so, wie sie gespeichert ist (<code>JSON.parse</code> davon),
+				oder ihre <code>entries</code>-Liste. <code>null</code> oder keine Baseline hat keine
+				Einträge, also ist jeder Fehlschlag neu.
+			</p>
+			<p>
+				Alles andere wirft einen <code>TypeError</code> mit <code>code: 'INVALID_BASELINE'</code>{" "}
+				(ab core 1.16.0; frühere Versionen lasen es als leere Baseline, wodurch jeder Fehlschlag
+				kommentarlos neu war). Die Meldung sagt, was falsch ist:
+			</p>
+			<ul>
+				<li>ein String oder ein Objekt ohne <code>entries</code>-Liste;</li>
+				<li>ein Eintrag, der kein Objekt ist oder keine <code>ruleId</code> hat;</li>
+				<li>
+					ein <code>reasonCode</code>, <code>selector</code> oder <code>html</code>, der weder ein
+					String noch <code>null</code> ist;
+				</li>
+				<li>ein <code>frame</code>, der keine Liste von Strings ist.</li>
+			</ul>
+			<p>
+				<code>migrateBaselineEntries</code> prüft ihn genauso.
 			</p>
 
 			<h2 id="incomplete-scan">Ein unvollständiger Scan</h2>
 			<p>
 				Ein Scan, der nicht alles geprüft hat, was er ausgewählt hat, kann nicht sagen, dass er
-				nichts Neues gefunden hat. Wenn sein Zeitbudget (<code>engineOptions.timeBudgetMs</code>,
-				siehe <a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine-Optionen</a>)
-				aufgebraucht war, bevor jede Regel lief, ergänzt <code>matchBaseline</code> seine Rückgabe
-				um <code>{"incomplete: { notRun }"}</code>, die IDs der Regeln, die nicht liefen: Ein Gate,
-				das <code>newCount</code> liest, muss auch bei <code>incomplete</code> fehlschlagen, wie es
-				die Reporter für SARIF und JUnit tun (ein Fehler je nicht ausgeführter Regel). Schreiben Sie
-				aus einem solchen Scan keine Baseline: Sie enthält keinen der Fehler der Regeln, die nicht
+				nichts Neues gefunden hat. Sein Zeitbudget (<code>engineOptions.timeBudgetMs</code>, siehe{" "}
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine-Optionen</a>)
+				kann aufgebraucht sein, bevor jede Regel lief. Dann ergänzt <code>matchBaseline</code>{" "}
+				seine Rückgabe um <code>{"incomplete: { notRun }"}</code>, die IDs der Regeln, die nicht
 				liefen.
 			</p>
 			<p>
-				Ein durch <code>engineOptions.output.maxOccurrencesPerRule</code> begrenztes Ergebnis
-				(siehe <a href="/results-reports/output-schema/#occurrence-cap">Ausgabeschema</a>) listet
-				nur einen Teil der Vorkommen jeder Regel und kann daher keine vollständige Baseline bilden:
-				Die weggelassenen Fehler bekommen keinen Eintrag, und jeder spätere Scan findet sie neu.{" "}
-				<code>buildBaselineEntries</code> warnt, wenn es ein solches Ergebnis erhält oder eines,
-				das sein Zeitbudget abgebrochen hat; schreiben Sie die Baseline aus einem Scan ohne
-				Obergrenze. Beim Abgleich mit einer Baseline lässt sich ein Fehler, den die Obergrenze
-				weggelassen hat, nicht mit ihren Einträgen vergleichen, er zählt also als neu:{" "}
-				<code>matchBaseline</code> zählt ihn zu <code>totalFail</code> und <code>newCount</code> und
-				nennt die Zahl in <code>incomplete.occurrencesOmitted</code>. Mit{" "}
-				<code>leanFail: true</code> zählt ein weggelassener Befund mit Tendenz zu <code>fail</code>{" "}
-				ebenso als neu: <code>leanFail</code> zählt ihn zu seinem <code>total</code> und{" "}
-				<code>newCount</code>, und <code>incomplete.occurrencesOmittedLeaningFail</code> nennt die
-				Zahl. Die Einträge, auf die er gepasst hätte, können dann als veraltet zählen.
+				Ein Gate, das <code>newCount</code> liest, muss auch bei <code>incomplete</code>{" "}
+				fehlschlagen, wie es die Reporter für SARIF und JUnit tun (ein Fehler je nicht ausgeführter
+				Regel). Schreiben Sie aus einem solchen Scan keine Baseline: Sie enthält keinen der Fehler
+				der Regeln, die nicht liefen.
+			</p>
+
+			<h3 id="capped-results">Begrenzte Ergebnisse</h3>
+			<p>
+				Ein durch <code>engineOptions.output.maxOccurrencesPerRule</code> begrenztes Ergebnis (siehe{" "}
+				<a href="/results-reports/output-schema/#occurrence-cap">Ausgabeschema</a>) listet nur einen
+				Teil der Vorkommen jeder Regel. Es kann keine vollständige Baseline bilden: Die
+				weggelassenen Fehler bekommen keinen Eintrag, und jeder spätere Scan findet sie neu.
+			</p>
+			<p>
+				<code>buildBaselineEntries</code> warnt, wenn es ein solches Ergebnis erhält oder eines, das
+				sein Zeitbudget abgebrochen hat. Schreiben Sie die Baseline aus einem Scan ohne Obergrenze.
+			</p>
+			<p>
+				Beim Abgleich mit einer Baseline lässt sich ein Fehler, den die Obergrenze weggelassen hat,
+				nicht mit ihren Einträgen vergleichen; er zählt also als neu. <code>matchBaseline</code>{" "}
+				zählt ihn zu <code>totalFail</code> und <code>newCount</code> und nennt die Zahl in{" "}
+				<code>incomplete.occurrencesOmitted</code>.
+			</p>
+			<p>
+				Mit <code>leanFail: true</code> zählt ein weggelassener Befund mit Tendenz zu{" "}
+				<code>fail</code> ebenso als neu. <code>leanFail</code> zählt ihn zu seinem{" "}
+				<code>total</code> und <code>newCount</code>, und{" "}
+				<code>incomplete.occurrencesOmittedLeaningFail</code> nennt die Zahl. Die Einträge, auf die
+				er gepasst hätte, können dann als veraltet zählen.
 			</p>
 
 			<h2>Kombination mit <code>--json</code></h2>
 			<p>
 				Wenn <code>--baseline</code> oder <code>--write-baseline</code> zusammen mit{" "}
 				<code>--json</code> verwendet wird, erhält das ausgegebene Objekt neben dem normalen
-				Engine-Ergebnis einen Schlüssel <code>baseline</code> (das betrifft nur die CLI-Ausgabe —
-				es ist nicht Teil des im Ausgabeschema beschriebenen Ergebnisvertrags der Engine):
+				Engine-Ergebnis einen Schlüssel <code>baseline</code>. Das betrifft nur die CLI-Ausgabe: Es
+				ist nicht Teil des im Ausgabeschema beschriebenen Ergebnisvertrags der Engine.
 			</p>
 			<ul>
 				<li>
@@ -471,14 +566,14 @@ export function BaselineContent() {
 
 			<h2>Alternative: zwei Scans selbst vergleichen</h2>
 			<p>
-				Wenn Ihre Seiten nicht in dieses Modell passen (viel dynamischer Inhalt innerhalb der
-				gemeldeten Elemente selbst), bleibt als Ausweg immer, zwei vollständige{" "}
-				<code>--json</code>-Ausgaben selbst zu vergleichen — siehe{" "}
+				Vielleicht passen Ihre Seiten nicht in dieses Modell, mit viel dynamischem Inhalt innerhalb
+				der gemeldeten Elemente selbst. Als Ausweg bleibt immer, zwei vollständige{" "}
+				<code>--json</code>-Ausgaben selbst zu vergleichen. Siehe{" "}
 				<a href={`${core}/docs/INTEGRATION.md#ci-gating-a-build-on-the-result`}>
 					<code>INTEGRATION.md</code>
-				</a>
-				. Damit haben Sie die volle Kontrolle über die Identitäts- und Matching-Logik, müssen sie
-				aber selbst schreiben.
+				</a>{" "}
+				(auf GitHub). Damit haben Sie die volle Kontrolle über die Identitäts- und Matching-Logik,
+				müssen sie aber selbst schreiben.
 			</p>
 		</>
 	);

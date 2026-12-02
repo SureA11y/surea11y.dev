@@ -4,758 +4,6 @@ import { DataTable } from "./design-system/data/DataTable.jsx";
 
 const core = "https://github.com/SureA11y/core/blob/main";
 
-const topLevelRows = [
-	{ id: "engine.tag", field: <code>engine.tag</code>, meaning: <>Le tag d’identité propre au moteur, actuellement <code>"a11ycore"</code>. Chaque règle (intégrée ou personnalisée) le porte dans <code>meta.tags</code> ; les <code>ruleId</code> des règles, eux, sont nus (sans préfixe).</> },
-	{
-		id: "engine.version",
-		field: <code>engine.version</code>,
-		meaning: (
-			<>
-				La version de <code>@surea11y/core</code> qui a produit le résultat, par exemple{" "}
-				<code>"1.11.1"</code> : c’est elle qu’il faut citer dans un rapport de bug, et elle permet
-				de distinguer des résultats de deux versions. Un résultat peut changer d’une version à
-				l’autre sans que sa forme change, donc ce n’est pas <code>schemaVersion</code>. Les
-				générateurs <a href="/results-reports/sarif-report/">SARIF</a> et{" "}
-				<a href="/results-reports/earl-report/">EARL</a> l’utilisent comme version de l’outil
-				lorsque vous n’en indiquez aucune.
-			</>
-		),
-	},
-	{
-		id: "engine.schemaVersion",
-		field: <code>engine.schemaVersion</code>,
-		meaning: (
-			<>
-				La version du schéma de résultat (<code>"1.0.0"</code>). Elle change si la forme décrite
-				ici évolue un jour de façon incompatible : fixez-vous dessus si vous analysez la sortie
-				par programme. Voir{" "}
-				<a href={`${core}/docs/API_STABILITY.md`}><code>API_STABILITY.md</code></a> pour la liste
-				complète des champs stables et instables et la politique d’incrément de version.
-			</>
-		),
-	},
-	{
-		id: "engine.locale",
-		field: <code>engine.locale</code>,
-		meaning: (
-			<>
-				Le dictionnaire que l’exécution a réellement utilisé. <code>requested</code> est votre{" "}
-				<code>engineOptions.locale</code> après suppression des espaces (<code>"en"</code> si vous
-				n’avez rien passé ou autre chose qu’une chaîne) ; <code>resolved</code> est la locale dont
-				le dictionnaire a été utilisé ; <code>reason</code> explique la correspondance entre les
-				deux. Comme le repli vers une autre langue se fait en douceur et chaîne par chaîne,{" "}
-				<strong>demander une langue que le build n’embarque pas produit du texte en anglais, et
-				non une erreur</strong> : ce champ vous permet de le savoir sans lire les chaînes.
-				Indiqué une fois par résultat : une exécution utilise un seul dictionnaire du début à la
-				fin.
-			</>
-		),
-	},
-	{
-		id: "engine.locale.reason",
-		field: <code>engine.locale.reason</code>,
-		meaning: (
-			<>
-				<code>"ok"</code> : vous avez obtenu le dictionnaire demandé, et il contient toutes les
-				clés. <code>"primary-subtag"</code> : votre code comportait une sous-étiquette sans
-				dictionnaire propre, donc sa langue de base a été utilisée : <code>"de-DE"</code> se
-				résout en <code>"de"</code>. <code>"dictionary-not-loaded"</code> : le projet fournit
-				cette langue, mais ce build ne l’embarque pas et aucune n’a été fournie (le bundle
-				navigateur autonome, sans son fichier de langue séparé). <code>"unknown-locale"</code> :
-				le projet n’a aucune traduction de ce type. <code>"partial-dictionary"</code> : le
-				dictionnaire a été utilisé, mais il lui manque des clés présentes en anglais, si bien que
-				ces chaînes se sont rabattues sur l’anglais. Considérez cet ensemble comme ouvert : de
-				futures versions pourront le compléter.
-			</>
-		),
-	},
-	{
-		id: "engine.wcagVersion",
-		field: <code>engine.wcagVersion</code>,
-		meaning: (
-			<>
-				La version de WCAG par rapport à laquelle cette exécution a vérifié : votre{" "}
-				<code>engineOptions.wcagVersion</code>, ou le <code>wcagVersion</code> du profil de pack
-				que l’exécution a appliqué, ou ce qu’impliquaient vos tags d’origine de version, ou la
-				valeur par défaut <code>"2.2"</code>. Pour le critère 4.1.1 Analyse syntaxique, elle
-				explique pourquoi{" "}
-				<strong>une règle associée uniquement à ce critère ne peut pas renvoyer{" "}
-				<code>fail</code></strong> : la version 2.2 l’a retiré, et les errata de 2023 des
-				versions 2.0 et 2.1 le considèrent comme toujours satisfait (voir{" "}
-				<code>checksResults[i].wcagVersionScope</code> ci-dessous). Indiquée une fois par
-				résultat : une exécution a une seule cible du début à la fin.
-			</>
-		),
-	},
-	{
-		id: "engine.wcagLevel",
-		field: <code>engine.wcagLevel</code>,
-		meaning: (
-			<>
-				Le niveau WCAG qui a filtré les critères signalés, <code>"A"</code>, <code>"AA"</code>{" "}
-				ou <code>"AAA"</code> : <code>engineOptions.wcagLevel</code> quand il a été fourni et est
-				valide, sinon le niveau que donne la sélection (<code>runOnly.wcag.level</code>, ou le
-				niveau le plus élevé que nomment ses tags de version/niveau, ceux d’un profil compris).
-				Les agrégations WCAG au-dessus de ce niveau ne figurent pas dans{" "}
-				<code>rulesResults</code>, bien que leurs règles se soient exécutées et figurent dans{" "}
-				<code>checksResults</code> ; une agrégation que la sélection a nommée par son id est
-				signalée quoi que dise <code>engineOptions.wcagLevel</code>. Absent quand l’analyse
-				n’avait pas de niveau, comme une analyse complète ou une analyse qui ne nomme que des
-				règles, qui signale tous les niveaux. Les reporters filtrent par ce niveau les critères
-				qu’ils nomment. Voir{" "}
-				<a href="/configuration/engine-options/#giving-the-level-of-a-scan-that-names-checks-wcaglevel">
-					Donner le niveau d’une analyse qui nomme des vérifications
-				</a>
-				.
-			</>
-		),
-	},
-{
-		id: "engine.profile",
-		field: <code>engine.profile</code>,
-		meaning: (
-			<>
-				Présent seulement quand un <code>engineOptions.profile</code> a sélectionné les règles de
-				cette exécution ; nomme le profil, en minuscules (dans une analyse de plusieurs profils, le
-				premier qui s’est exécuté). Absent quand aucun n’a été demandé, et
-				aussi quand un profil a été demandé mais ne s’est pas appliqué (nom inconnu, ou un include
-				dans <code>runOnly</code> ou <code>engineOptions</code> a choisi les règles à sa place) : sa
-				présence est donc ce qui confirme qu’une exécution a vraiment visé ce profil. Voir{" "}
-				<a href="/configuration/engine-options/#conformance-profiles">Profils de conformité</a>.
-			</>
-		),
-	},
-	{
-		id: "engine.profiles",
-		field: <code>engine.profiles</code>,
-		meaning: (
-			<>
-				Une analyse de plusieurs profils uniquement (<code>engineOptions.profile</code> sous forme
-				de liste) : les profils qui se sont exécutés, dans l’ordre demandé.{" "}
-				<code>engine.profile</code> est alors le premier d’entre eux. Voir{" "}
-				<a href="#several-profiles">Plusieurs profils</a>.
-			</>
-		),
-	},
-	{
-		id: "engine.profilesNotRun",
-		field: <code>engine.profilesNotRun</code>,
-		meaning: (
-			<>
-				Une analyse de plusieurs profils uniquement, et seulement quand l’un d’eux ne s’est pas
-				exécuté : <code>{"[{ profile, reason }]"}</code>, avec pour <code>reason</code>{" "}
-				<code>unknown-profile</code> (profil inexistant), <code>pack-skipped</code> (son pack a été
-				ignoré, voir <code>skippedPacks</code>), <code>timeBudget</code> (le budget de temps de
-				l’analyse s’est épuisé avant son démarrage ; voir{" "}
-				<a href="#incomplete-scan">Une analyse incomplète</a>) ou{" "}
-				<code>overridden-by-selection</code> (une
-				inclusion dans <code>runOnly</code>, ou des identifiants de règle ou des tags dans{" "}
-				<code>engineOptions</code>, choisit les règles à sa place, comme pour un seul profil ; c’est
-				le cas pour l’analyse de chaque profil). L’ensemble des raisons est ouvert.
-			</>
-		),
-	},
-	{
-		id: "engine.profileExcludes",
-		field: <code>engine.profileExcludes</code>,
-		meaning: (
-			<>
-				Présent seulement quand le profil appliqué écarte des règles :{" "}
-				<code>{"{ rules, criteria, requirements }"}</code>, les règles qu’il nomme, les critères
-				WCAG qu’il écarte et les exigences de sa norme que la loi qu’il sert ne demande pas
-				(expérimental jusqu’à la 1.20.0, et seulement quand il y en a ; voir{" "}
-				<a href="/configuration/packs/#laws">Packs</a>). Les règles qu’il nomme, les règles dont il
-				écarte tous les critères, les agrégations WCAG de ces critères et celles de ces exigences
-				ne se sont pas exécutées ; une règle qui vérifie aussi un
-				critère que le profil conserve s’est exécutée, et compte pour ce critère. Cela restreint
-				l’analyse sans changer ce que WCAG exige. Aucun profil intégré
-				n’écarte quoi que ce soit.
-			</>
-		),
-	},
-	{
-		id: "engine.law",
-		field: <code>engine.law</code>,
-		meaning: (
-			<>
-				Présent seulement quand le profil appliqué nomme une loi, celle au titre de laquelle la
-				norme d’un pack est évaluée (voir <a href="/configuration/packs/#laws">Packs</a>) :{" "}
-				<code>{"{ id, name, jurisdiction, lang }"}</code>, avec dans <code>lang</code> la langue
-				dans laquelle est rédigé <code>name</code>. Dans une analyse de plusieurs profils,
-				seulement quand tous servent la même loi ; celle de chaque profil est dans{" "}
-				<code>profiles[name].law</code>. Core énonce la loi ; il ne décide jamais à qui elle
-				s’applique. Stable depuis core 1.18.0.
-			</>
-		),
-	},
-	{
-		id: "engine.optInRules",
-		field: <code>engine.optInRules</code>,
-		meaning: (
-			<>
-				Présent seulement quand <code>engineOptions.optInRules</code> a exécuté au moins une règle
-				optionnelle que le reste de la sélection n’aurait pas exécutée. Liste leurs tags. Sa
-				présence signifie que le résultat inclut des règles pour des exigences au-delà de la norme
-				visée : un échec peut donc ne pas être un échec WCAG. Voir{" "}
-				<a href="/configuration/engine-options/#running-every-rule-optinrules">Exécuter toutes les règles</a>.
-			</>
-		),
-	},
-	{
-		id: "engine.mappings",
-		field: <code>engine.mappings</code>,
-		meaning: (
-			<>
-				Présent seulement quand l’exécution nomme une norme autre que WCAG dans{" "}
-				<code>meta.normativeMappings</code>, via <code>engineOptions.mappings</code> ou le profil
-				d’une norme. Les liste sous forme canonique : <code>"en301549"</code> pour toutes les
-				versions, <code>"en301549:V3.2.1"</code> pour une seule. Son absence signifie que chaque
-				résultat ne nomme que WCAG. Voir{" "}
-				<a href="/configuration/engine-options/#other-standards-mappings">Autres normes</a>.
-			</>
-		),
-	},
-	{
-		id: "engine.packs",
-		field: <code>engine.packs</code>,
-		meaning: (
-			<>
-				Présent seulement quand l’analyse s’est exécutée avec <code>engineOptions.packs</code> :
-				chaque pack qui s’est exécuté, sous la forme <code>name@version</code>, trié par nom. Voir{" "}
-				<a href="/configuration/packs/">Packs</a>.
-			</>
-		),
-	},
-	{
-		id: "engine.outputDetail",
-		field: <code>engine.outputDetail</code>,
-		meaning: (
-			<>
-				Présent seulement quand <code>engineOptions.output.detail</code> vaut{" "}
-				<code>'findings'</code>, sous la forme <code>"findings"</code> : chaque résultat de
-				vérification <code>pass</code> ou <code>notApplicable</code> qui ne liste aucune occurrence
-				est compact, <code>{"{ ruleId, outcome, type }"}</code> plus sa <code>margin</code> ou son{" "}
-				<code>error</code> s’il en a, sans le titre, la description et le <code>meta</code>, qui
-				appartiennent au catalogue et sont les mêmes sur chaque page. Les résultats{" "}
-				<code>fail</code> et <code>cantTell</code>, les agrégations et <code>engine</code> restent
-				complets : aucun verdict ne change. Les reporters (SARIF, JUnit, le rapport HTML, EARL, les
-				fonctions de baseline) lisent un résultat compact comme le résultat complet, en le
-				complétant à partir du catalogue de core. Un résultat que ce catalogue ne pourrait pas
-				compléter reste complet : chaque résultat de vérification d’une analyse avec{" "}
-				<code>packs</code>, celui d’une règle personnalisée, et celui dont les{" "}
-				<code>messages</code> de l’analyse ont modifié le titre ou la description. Le résultat
-				d’une page vide passe d’environ 263 Ko à 90 Ko.
-			</>
-		),
-	},
-	{
-		id: "engine.incomplete",
-		field: <code>engine.incomplete</code>,
-		meaning: (
-			<>
-				Présent seulement quand l’analyse n’a pas exécuté toutes les règles qu’elle a
-				sélectionnées, ou n’a pas lu toutes les feuilles de style qu’elle récupère, parce que son{" "}
-				<code>engineOptions.timeBudgetMs</code> s’est épuisé avant (voir{" "}
-				<a href="#incomplete-scan">Une analyse incomplète</a>) :{" "}
-				<code>{"{ reason, timeBudgetMs, rulesNotRun }"}</code>. <code>reason</code> vaut{" "}
-				<code>"timeBudget"</code>, <code>timeBudgetMs</code> est le budget donné et{" "}
-				<code>rulesNotRun</code> le nombre d’entrées de <code>notRun</code>. Dans une analyse de
-				plusieurs profils, <code>profilesNotRun</code> compte les profils non démarrés. Depuis{" "}
-				<code>runa11yCoreInPageAsync</code>, du bundle pour navigateur,{" "}
-				<code>styleSheetsNotRead</code> liste les feuilles de style qu’elle n’avait pas encore
-				récupérées quand la moitié du budget que peut prendre la récupération s’est épuisée (
-				<code>rulesNotRun</code> vaut alors <code>0</code> si toutes les règles se sont exécutées).
-				Un tel résultat n’est jamais un résultat sans constat : les règles de <code>notRun</code>{" "}
-				n’ont rien vérifié, et les agrégations qui les regroupent sont <code>cantTell</code>.
-			</>
-		),
-	},
-	{
-		id: "engine.occurrenceCap",
-		field: <code>engine.occurrenceCap</code>,
-		meaning: (
-			<>
-				Présent seulement quand <code>engineOptions.output.maxOccurrencesPerRule</code> a laissé
-				des occurrences hors du résultat :{" "}
-				<code>{"{ maxOccurrencesPerRule, occurrencesOmitted, rulesCapped }"}</code>, le plafond, le
-				nombre total d’occurrences laissées de côté, et pour combien de règles. Chacun de ces
-				résultats de vérification indique les siennes (<code>occurrencesOmitted</code>). Aucun
-				résultat, aucune agrégation ni aucun décompte ne change ; voir{" "}
-				<a href="#occurrence-cap">Un résultat plafonné</a>.
-			</>
-		),
-	},
-	{
-		id: "engine.environment",
-		field: <code>engine.environment</code>,
-		meaning: (
-			<>
-				Les conditions dans lesquelles la page a été rendue, lues sur la page au début de
-				l’analyse, avant l’exécution de toute règle. Les règles qui mesurent la mise en page,
-				comme{" "}
-				<a href="/rules/text-spacing-content-loss/">
-					<code>text-spacing-content-loss</code>
-				</a>
-				, peuvent donner un autre résultat pour le même balisage à une autre largeur de viewport
-				ou pendant que des polices web sont encore en cours de chargement : c’est donc ce dont
-				vous avez besoin pour reproduire une exécution. <code>layout</code> indique si la page
-				avait une mise en page : <code>false</code> dans jsdom et les autres émulateurs de DOM, et
-				le viewport et les autres champs de rendu sont alors omis, puisqu’ils ne décrivent rien
-				de mesuré ; seuls <code>internalsHook</code>, <code>listenerHook</code> et{" "}
-				<code>liveRegionHook</code> peuvent figurer à côté, là où la page les exécute. Dans un navigateur, <code>viewport</code> vaut{" "}
-				<code>innerWidth</code>/<code>innerHeight</code> en pixels CSS,{" "}
-				<code>devicePixelRatio</code> celui de la page (le zoom du navigateur s’y reflète aussi),{" "}
-				<code>colorScheme</code> ce à quoi correspond <code>prefers-color-scheme</code>,{" "}
-				<code>forcedColors</code> si <code>forced-colors: active</code> correspond (
-				<code>"active"</code> sous le contraste élevé de Windows ou les couleurs forcées émulées de
-				Chromium, <code>"none"</code> sinon ; les règles mesurent les propres couleurs de la page
-				dans les deux cas, voir{" "}
-				<a href={`${core}/docs/LAYOUT_MEASUREMENT.md#forced-colors`}>Forced colors</a>),{" "}
-				<code>forcedColorsCss</code> vaut <code>true</code> sous couleurs forcées lorsque le CSS
-				de la page elle-même y réagit d’une façon que l’analyse ne peut pas neutraliser (une
-				media query <code>forced-colors</code>, qui correspond toujours, ou une couleur système
-				comme <code>GrayText</code>, qui prend toujours celle de la palette forcée), si bien que
-				les résultats de contraste peuvent différer d’une analyse sans couleurs forcées, et{" "}
-				<code>fonts</code> vaut <code>"loading"</code> tant qu’une des polices de la page est
-				encore en cours de chargement, <code>"loaded"</code> sinon. Un champ que la page ne peut
-				pas fournir est omis. Lire ces valeurs n’ajoute aucun non-déterminisme : comme le DOM, ce
-				sont des entrées. Pour des résultats comparables d’une exécution à l’autre, attendez{" "}
-				<code>document.fonts.ready</code> avant d’analyser. <code>images</code> vaut{" "}
-				<code>"loading"</code> tant qu’une image est encore en cours de chargement,{" "}
-				<code>"loaded"</code> sinon : une image qui arrive plus tard peut déplacer ce que les règles
-				de mise en page ont mesuré, donc pour des résultats comparables, analysez après l’événement{" "}
-				<code>load</code> de la page. Une image avec <code>loading="lazy"</code> est ignorée,
-				puisqu’elle attend que le lecteur fasse défiler la page. <code>animationsSettled</code> est
-				le nombre d’animations et de transitions en cours que l’analyse a figées : pour l’analyse,
-				une animation finie (un fondu d’apparition) est lue à sa fin et une animation qui se répète
-				indéfiniment (un texte défilant, un indicateur de chargement) à son début, et chacune est
-				remise exactement où elle était ensuite, si bien qu’une page analysée pendant un fondu
-				d’apparition donne le même résultat qu’une page analysée après. Le navigateur n’affiche
-				jamais l’état figé, puisque l’analyse est une seule tâche synchrone.{" "}
-				<code>contentVisibilitySkipped</code> est le nombre d’éléments avec <code>content-visibility: auto</code> dont le navigateur avait sauté le contenu, comme il le fait hors de l’écran : l’analyse met ce contenu en page tel qu’il est une fois près du viewport, puis laisse le navigateur le sauter à nouveau (voir <a href={`${core}/docs/LAYOUT_MEASUREMENT.md#skipped-content`}><code>LAYOUT_MEASUREMENT.md</code></a> sur GitHub) ; absent s’il n’y en avait aucun. <code>internalsHook</code> n’est présent que là où la page exécute le hook d’internals
-				optionnel (<code>internalsHookScript()</code>, voir{" "}
-				<a href={`${core}/docs/INTEGRATION.md#reading-private-elementinternals-the-internals-hook`}>
-					<code>INTEGRATION.md</code>
-				</a>
-				) dans le document analysé, avec ou sans mise en page : <code>"early"</code> quand il a
-				été installé avant les scripts de la page et reste l’<code>attachInternals</code> de la
-				page, si bien que l’analyse a lu les <code>ElementInternals</code> de chaque élément
-				personnalisé et qu’un élément qui n’en a pas ne pose aucune question ;{" "}
-				<code>"late"</code> quand il a été installé après eux, ou que la page a remplacé{" "}
-				<code>attachInternals</code> après lui, si bien que seuls les internals attachés après
-				lui ont été lus. Sans hook, le champ est absent et le résultat est le même qu’avant.{" "}
-				<code>listenerHook</code> fonctionne de même pour le hook d’écouteurs optionnel (
-				<code>listenerHookScript()</code>, voir{" "}
-				<a href={`${core}/docs/INTEGRATION.md#seeing-listeners-added-from-script-the-listener-hook`}>
-					<code>INTEGRATION.md</code>
-				</a>
-				) : <code>"early"</code> quand il a été installé avant les scripts de la page et reste
-				l’<code>addEventListener</code> de la page, si bien que les règles clavier ont vu chaque
-				écouteur ajouté par script et qu’un écouteur absent prouve qu’il n’y en a pas ;{" "}
-				<code>"late"</code> quand il a été installé après eux, ou que la page a remplacé{" "}
-				<code>addEventListener</code> après lui. <code>liveRegionHook</code> n’est présent que là
-				où la page exécute le hook de régions live optionnel (<code>liveRegionHookScript()</code>,
-				voir{" "}
-				<a href={`${core}/docs/INTEGRATION.md#seeing-what-live-regions-are-given-the-live-region-hook`}>
-					<code>INTEGRATION.md</code>
-				</a>
-				) : <code>"early"</code> quand il a été installé avant la fin du chargement du document,
-				si bien qu’il a vu chaque changement des régions live de la page depuis ;{" "}
-				<code>"late"</code> sinon.
-				Chaque frame d’un <a href="#cross-frame-result">résultat multi-frames</a> porte le sien.
-			</>
-		),
-	},
-	{ id: "url", field: <code>url</code>, meaning: <>L’argument <code>pageUrl</code> que vous avez passé, ou <code>document.location.href</code> si vous avez passé <code>null</code> ou l’avez omis (ou avez passé autre chose qu’une chaîne, ce qui journalise aussi un <code>console.warn</code>), ou <code>null</code> si ni l’un ni l’autre n’est disponible.</> },
-	{ id: "title", field: <code>title</code>, meaning: <><code>document.title</code> au moment de l’analyse, ou <code>null</code>.</> },
-	{
-		id: "timestamp",
-		field: <code>timestamp</code>,
-		meaning: (
-			<>
-				<strong>Non généré automatiquement.</strong> Défini uniquement si vous passez{" "}
-				<code>engineOptions.timestamp</code> sous forme de date et heure ISO 8601 (
-				<code>new Date().toISOString()</code>) ; tout autre texte est écarté avec un
-				avertissement. Le moteur n’a pas d’horloge intégrée (déterministe par conception). Si vous voulez un horodatage d’analyse
-				dans le résultat, fournissez-le vous-même.
-			</>
-		),
-	},
-	{
-		id: "perfStats",
-		field: <code>perfStats</code>,
-		meaning: <><code>null</code> sauf si <code>engineOptions.perfStats: true</code>. Temps et compteurs internes ; forme non couverte par ce document, à considérer comme réservée au débogage.</>,
-	},
-	{
-		id: "contextSelector",
-		field: <code>contextSelector</code>,
-		meaning: (
-			<>
-				L’argument <code>contextSelector</code> que vous avez passé (sans espaces superflus) : une
-				chaîne, un tableau de chaînes (analyse multizone, voir{" "}
-				<a href="/configuration/engine-options/">Options du moteur</a>), ou <code>null</code> s’il
-				est absent ou vide.
-				</>
-				),
-				},
-				{
-				id: "contextMatch",
-				field: <code>contextMatch</code>,
-				meaning: (
-					<>
-						La façon dont le <code>contextSelector</code> a été résolu, ou <code>null</code> s’il n’y
-						en avait pas. <code>elementCount</code> est le nombre d’éléments distincts trouvés, les
-						racines de l’analyse. <code>unmatchedSelectors</code> liste chaque sélecteur, tel que vous
-						l’avez donné, qui ne correspondait à aucun élément ; une chaîne séparée par des virgules
-						compte ici pour un seul sélecteur, comme elle compte pour un seul appel à{" "}
-						<code>querySelectorAll</code>.{" "}
-						<strong>Un <code>elementCount</code> de 0 signifie que rien n’a été analysé</strong> : la
-						page n’a pas cette zone, chaque entrée de <code>checksResults</code> et de{" "}
-						<code>rulesResults</code> vaut <code>notApplicable</code>, et le résultat ne dit rien de la
-						page. Présentez-le comme une zone introuvable, pas comme une analyse sans constat. Un
-						sélecteur que le navigateur ne sait pas analyser n’atteint jamais un résultat : l’analyse
-						lève une erreur avec <code>code: 'INVALID_CONTEXT_SELECTOR'</code> (voir{" "}
-						<a href="/configuration/engine-options/">Options du moteur</a>).
-					</>
-				),
-				},
-	{
-		id: "checksResults",
-		field: <code>checksResults</code>,
-		meaning: (
-			<>
-				Une entrée par <strong>règle atomique</strong> exécutée (toute règle non écartée par{" "}
-				<code>runOnly</code>, voir <a href="/configuration/engine-options/">Options du moteur</a>).{" "}
-				<strong>Chaque règle chargée produit une entrée, même celles dont le résultat est{" "}
-				<code>notApplicable</code></strong> : ce n’est pas une liste limitée aux violations.
-			</>
-		),
-	},
-	{
-		id: "rulesResults",
-		field: <code>rulesResults</code>,
-		meaning: (
-			<>
-				Une entrée par <strong>règle composite (agrégation)</strong>{" "}
-				exécutée ; voir <a href="#composite-result">Un résultat composite</a> et{" "}
-				<a href="/conformance/wcag-mapping/">Conformité</a>. En principe une par critère de succès
-				WCAG ; une exécution sous le profil d’une norme dotée de ses propres agrégations reçoit aussi
-				celles-ci (avec <code>meta.standard</code>). Il contient les agrégations que la sélection
-				retient, et les agrégations des critères vérifiés par une règle que la sélection a nommée
-				seule (par son id, par exemple), qui peuvent être{" "}
-				<a href="#partly-checked">partiellement vérifiés</a> (voir{" "}
-				<a href="/configuration/engine-options/#which-criteria-a-scan-reports">Les critères que rapporte une analyse</a>
-				). Tableau vide quand ni l’une ni l’autre n’en donne.
-			</>
-		),
-	},
-	{
-		id: "standards",
-		field: <code>standards</code>,
-		meaning: (
-			<>
-				Présent seulement quand le résultat nomme une norme autre que WCAG dans une entrée de{" "}
-				<code>meta.normativeMappings</code> ou dans le <code>meta.standard</code> d’une agrégation :
-				un <code>{"{ key, standard, titleLang?, note? }"}</code> par norme enregistrée qu’il nomme,
-				y compris celle d’un pack, dans l’ordre du registre. <code>key</code> est la clé de la norme
-				(<code>"en301549"</code>), <code>standard</code> le nom que portent ses entrées (
-				<code>"EN 301 549"</code>), <code>titleLang</code> la langue dans laquelle sont rédigés les
-				titres de ses propres agrégations quand ce n’est pas celle de l’analyse, et{" "}
-				<code>note</code> le texte affiché au-dessus de ses propres agrégations dans le rapport
-				HTML, dans la langue de l’analyse. Les reporters le lisent à la place du registre, si bien
-				qu’un résultat enregistré s’affiche de la même façon où qu’il soit rendu, que cette
-				installation connaisse la norme ou non. Une norme que seule une règle personnalisée nomme
-				n’est pas listée.
-			</>
-		),
-	},
-	{
-		id: "skippedPacks",
-		field: <code>skippedPacks</code>,
-		meaning: (
-			<>
-				Présent seulement quand un pack de <code>engineOptions.packs</code> ne s’est pas exécuté :
-				chacun sous la forme <code>{"{ name, reason }"}</code>, <code>name</code> valant{" "}
-				<code>null</code> quand le pack n’en avait pas. Dans une page (
-				<code>runa11yCoreInPage</code>), <code>name</code> est le <code>name@version</code> fourni,
-				et la raison indique pourquoi la page ne l’a pas exécuté : aucun appel à{" "}
-				<code>packScript</code> n’a enregistré exactement l’ensemble nommé, ou le script a été
-				préparé avec une autre version de core. Chacun est aussi journalisé avec{" "}
-				<code>console.warn</code>.
-			</>
-		),
-	},
-	{
-		id: "notRun",
-		field: <code>notRun</code>,
-		meaning: (
-			<>
-				Présent seulement quand le budget de temps de l’analyse (
-				<code>engineOptions.timeBudgetMs</code>) s’est épuisé avant que toutes les règles
-				sélectionnées aient démarré : chaque règle non démarrée,{" "}
-				<code>{'{ ruleId, reason: "timeBudget" }'}</code>, avec <code>profile</code> dans une
-				analyse de plusieurs profils. Une telle règle n’a pas d’entrée dans{" "}
-				<code>checksResults</code>. Un profil que le budget a laissé sans démarrer (
-				<code>engine.profilesNotRun</code>, raison <code>timeBudget</code>) a toutes les règles
-				qu’il sélectionne listées, avec son <code>profile</code> ; celle qu’un autre profil a
-				exécutée garde l’entrée de ce profil dans <code>checksResults</code>.{" "}
-				<code>engine.incomplete</code> est alors défini.
-			</>
-		),
-	},
-	{
-		id: "overriddenBuiltinIds",
-		field: <code>overriddenBuiltinIds</code>,
-		meaning: (
-			<>
-				Les ids de règle pour lesquels une entrée de <code>engineOptions.customRules</code>{" "}
-				partageait son <code>id</code> avec une règle intégrée, si bien que l’implémentation
-				personnalisée a remplacé la règle intégrée pour cette analyse (voir{" "}
-				<a href="/configuration/engine-options/">Options du moteur</a>). Toujours un tableau ;
-				vide en l’absence de collision. Également journalisé via <code>console.warn</code> au
-				moment de l’analyse, puisqu’une règle personnalisée homonyme a autant de chances d’être
-				une collision accidentelle qu’un remplacement délibéré.
-				</>
-				),
-				},
-				{
-				id: "skippedCustomRules",
-				field: <code>skippedCustomRules</code>,
-				meaning: (
-					<>
-						Les entrées de <code>engineOptions.customRules</code> qui n’ont pas été exécutées, chacune
-						sous la forme <code>{"{ id, reason }"}</code> (<code>id</code> vaut <code>null</code>{" "}
-						lorsque l’entrée n’en avait pas) : pas d’id, un <code>runInPage</code> qui n’est pas une
-						fonction ou ne peut pas être reconstruit à partir de son code source, un <code>meta</code>{" "}
-						qui échoue à la validation, un id qu’une autre règle personnalisée porte déjà, ou l’id d’une
-						règle composite ; ou une règle valide que la sélection de l’exécution ne retient pas (sous
-						un profil ou une cible WCAG, une règle portant le tag <code>best-practice</code> ou sans
-						tag WCAG), dont la <code>reason</code> indique comment la sélectionner ; ou une règle
-						que les exclusions de la sélection écartent (<code>excludeRuleIds</code>,{" "}
-						<code>excludeTestIds</code>, <code>excludeTags</code>, <code>rules.exclude</code>…),
-						dont la <code>reason</code> est <code>excluded by the selection.</code> et qui a aussi{" "}
-						<code>excluded: true</code>, pour qu’un outil distingue le choix de l’appelant d’une
-						lacune sans lire la raison. Toujours un tableau ; vide lorsque toutes les règles
-						personnalisées ont été exécutées. Chacune est aussi journalisée avec{" "}
-						<code>console.warn</code>, sauf une règle exclue, que l’appelant a demandé d’écarter. Une règle listée
-						ici ne figure dans aucun résultat, ce qui permet de distinguer une analyse qui l’a écartée
-						d’une analyse où elle a donné <code>pass</code>.
-					</>
-				),
-				},
-				];
-
-const occurrenceRows = [
-	{
-		id: "selector",
-		field: <code>selector</code>,
-		meaning: (
-			<>
-				Un sélecteur CSS construit au mieux pour retrouver l’élément signalé (voir{" "}
-				<code>helpers.buildSelector</code> dans <code>RULE_AUTHORING.md</code>). Un id, un test id,
-				un <code>name</code> ou un <code>aria-label</code> ne sert de point d’ancrage que lorsqu’aucun
-				autre élément du document ne le porte, éléments masqués, exclus et hors périmètre compris,
-				puisque <code>querySelector</code> le résout sur tout le document ; sinon, le sélecteur est
-				un chemin. Son unicité n’est pas garantie pour toutes les structures DOM : un élément situé
-				dans une shadow root est nommé dans son propre arbre (<code>structuralPath</code> le situe),
-				et le chemin d’un élément très profond est raccourci par le haut. Sur 255 pages de test et
-				pages réelles, 15 des 39 857 sélecteurs ne désignaient pas exactement leur élément, tous
-				de ces types. Une valeur de plus de 256 caractères ne sert pas non plus d’ancre, si bien
-				qu’un sélecteur reste court quoi que la page mette dans un attribut, et un caractère de
-				contrôle dans une valeur est échappé comme le lit CSS (<code>\a </code> pour un saut de
-				ligne). L’exception est une règle dont le constat <em>est</em> un élément absent :{" "}
-				<code>page-title-present</code> signale un <code>&lt;title&gt;</code> manquant avec le
-				sélecteur de <code>&lt;head&gt;</code>, là où il devrait se trouver (<code>&lt;html&gt;</code>{" "}
-				sans <code>&lt;head&gt;</code>), et un <code>html</code> valant{" "}
-				<code>&lt;title&gt;(missing)&lt;/title&gt;</code>, qui n’existe pas sur la page. Ce{" "}
-				<code>html</code> est une constante, donc l’empreinte qu’il alimente reste stable, mais{" "}
-				<strong>ne le considérez pas comme du vrai balisage sans vérifier que la règle a signalé
-				quelque chose qui existe</strong>. Pour un élément situé dans un arbre shadow, <code>selector</code> se résout
-				dans sa shadow root, et <code>shadowHostSelectors</code> indique comment y parvenir.
-				</>
-				),
-				},
-				{
-				id: "shadowHostSelectors",
-				field: <code>shadowHostSelectors</code>,
-				meaning: (
-					<>
-						Présent uniquement pour un élément situé dans un arbre shadow : les sélecteurs des shadow
-						hosts qui y mènent, du plus externe au plus interne, chacun résolu dans l’arbre qui le
-						contient, de sorte que{" "}
-						<code>document.querySelector(s[0]).shadowRoot.querySelector(s[1])…shadowRoot.querySelector(selector)</code>{" "}
-						trouve l’élément. Deux composants au contenu identique donnent le même{" "}
-						<code>selector</code> et se distinguent ici. Comme <code>selector</code>, il ne fait pas
-						partie de l’identité d’un constat. Le{" "}
-						<a href="/results-reports/html-report/">rapport HTML</a>,{" "}
-						<a href="/results-reports/sarif-report/">SARIF</a> (<code>logicalLocations</code>),{" "}
-						<a href="/results-reports/junit-report/">JUnit</a> et les entrées de baseline affichent
-						les deux comme un seul emplacement, les hôtes puis le sélecteur joints par{" "}
-						<code>{" >>> "}</code> (<code>{"#card >>> img"}</code>).
-					</>
-				),
-				},
-	{
-		id: "html",
-		field: <code>html</code>,
-		meaning: (
-			<>
-				Un extrait outer-HTML de l’élément signalé, coupé à 2 000 caractères : utile pour montrer
-				l’élément et, pour un élément situé dans un arbre shadow, à lire avec{" "}
-				<code>shadowHostSelectors</code>. Pour <code>&lt;html&gt;</code>,{" "}
-				<code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>, qui contiennent toute la page,
-				c’est la seule balise ouvrante (<code>&lt;html class="x"&gt;</code>), si bien qu’un constat
-				portant sur la page garde son identité quand le reste du contenu change.
-			</>
-		),
-	},
-	{
-		id: "structuralPath",
-		field: <code>structuralPath</code>,
-		meaning: (
-			<>
-				Le chemin d’indices de frères de l’élément signalé, depuis <code>documentElement</code>{" "}
-				jusqu’à lui (par ex. <code>[1, 0, 2]</code>) ; <code>[]</code> si l’élément <em>est</em>{" "}
-				<code>documentElement</code>, <code>null</code> s’il n’a pas pu être déterminé, ce qui
-				inclut tout élément situé dans un arbre shadow (utilisez alors{" "}
-				<code>shadowHostSelectors</code> et <code>selector</code>). Un
-				mécanisme d’identification d’élément plus robuste que <code>selector</code> seul : il
-				résiste à des changements du DOM qui casseraient une chaîne de sélecteur (le renommage
-				d’un id ou d’une classe, par exemple), au{" "}
-				<strong>prix de ne pas pouvoir servir de vrai sélecteur CSS</strong>.
-			</>
-		),
-	},
-	{
-		id: "summary",
-		field: <code>summary</code>,
-		meaning: (
-			<>
-				Lisible par un humain, déjà localisé (« <span lang="en">This button has no accessible name.</span> »).
-				Depuis core 1.18.0, un nombre décimal y est écrit avec le séparateur décimal de la langue
-				du message, non de sa région : « 2,85:1 » en français, en allemand et en espagnol,
-				« 2.85:1 » en anglais et en japonais. Le texte de la page qu’il cite (un id, un rôle, un
-				libellé) est coupé à 120 caractères, et une liste qu’il cite s’arrête après cinq éléments
-				avec <code>…</code>.
-			</>
-		),
-	},
-	{ id: "hint", field: <code>hint</code>, meaning: "Conseil de correction lisible par un humain, déjà localisé." },
-	{
-		id: "i18n",
-		field: <code>i18n</code>,
-		meaning: (
-			<>
-				Les clés de traduction brutes derrière <code>summary</code>/<code>hint</code>, si vous
-				voulez les afficher vous-même dans une autre langue sans relancer l’analyse.{" "}
-				<code>null</code> si l’occurrence n’a pas utilisé d’i18n à base de clés.{" "}
-				<code>params</code> garde chaque valeur non formatée, un nombre décimal avec un point (
-				<code>ratio: "2.85"</code>, une chaîne), et <code>data.details</code> et{" "}
-				<code>metrics</code> gardent des nombres : seul le texte du message suit la langue.
-			</>
-		),
-	},
-	{
-		id: "data.visibilityFilter",
-		field: <code>data.visibilityFilter</code>,
-		meaning: (
-			<>
-				Présent sur la plupart des occurrences : pourquoi le moteur a jugé cet élément éligible
-				(ou non) selon le modèle d’éligibilité utilisé par la règle. <code>eligible</code> en est
-				le résultat (absent sur les constats de niveau page de{" "}
-				<code>bypass-blocks-present</code>, <code>html-lang-attr-present</code> et{" "}
-				<code>page-title-present</code>) ; <code>targetSet</code> indique quel modèle l’a produit (<code>'dom'</code> :
-				visibilité DOM/CSS brute, pour la plupart des règles ; <code>'acc'</code> : éligibilité
-				selon l’arbre d’accessibilité). <code>accEligible</code> reprend <code>eligible</code>{" "}
-				uniquement lorsque <code>targetSet</code> vaut <code>'acc'</code>, sinon{" "}
-				<code>null</code>. <code>reasons</code> est une liste de codes d’exclusion lisibles par
-				une machine lorsque <code>eligible: false</code>.
-			</>
-		),
-	},
-	{
-		id: "data.details",
-		field: <code>data.details</code>,
-		meaning: (
-			<>
-				Données structurées propres à la règle (métriques calculées, références résolues),{" "}
-				<strong>non normatives</strong> : utiles pour construire une interface plus riche ou pour
-				déboguer, mais elles ne changent jamais le sens de <code>outcome</code>/
-				<code>severity</code>. Leur forme varie selon la règle ; considérez-les comme un contexte
-				supplémentaire fourni au mieux, pas comme un contrat stable. La seule exception est{" "}
-				<code>data.details.reasonCode</code>, qui <strong>est</strong> stable : il identifie{" "}
-				<em>lequel</em> des constats d’une règle il s’agit, et forme avec <code>ruleId</code> et{" "}
-				<code>html</code> l’empreinte sur laquelle reposent les baselines et SARIF. Une règle peut recevoir un
-				nouveau code de raison dans une version mineure, ou en scinder un selon sa cause ; voir{" "}
-				<a href={`${core}/docs/API_STABILITY.md#finding-identity`}>
-					<code>API_STABILITY.md</code>
-				</a>
-				. Les champs de taille et de ratio d’un échec de contraste (<code>metrics.ratio</code>,{" "}
-				<code>metrics.threshold</code>, et, dans <code>typography</code>,{" "}
-				<code>fontSizePx</code>, <code>fontSizePt</code>, <code>fontWeight</code>,{" "}
-				<code>isBold</code> et <code>isLargeText</code>) sont stables eux aussi, pour qu’un
-				rapport ou un pack sache quel type de texte a échoué, de même que <code>element</code>{" "}
-				dans les constats de <code>list-children-valid</code>, <code>parentElement</code> dans
-				ceux de <code>listitem-parent-valid</code> et <code>role</code> dans ceux de{" "}
-				<code>aria-role-name-present</code>, qui indiquent quel type de liste ou de widget a
-				échoué. Depuis core 1.16.0, c’est aussi le cas des mêmes champs <code>typography</code>{" "}
-				sur un constat de <code>contrast-computable</code> (le texte dont le contraste n’a pas pu
-				être calculé ; <code>isLargeText</code> selon la définition de core, 24 px, ou 14 pt et
-				gras), de <code>linkKind</code> dans les constats de <code>link-name-quality</code> et de{" "}
-				<code>identical-links-same-purpose</code> (ce dont le lien est fait : <code>text</code>,{" "}
-				<code>image</code>, <code>composite</code> ou <code>svg</code>), et de{" "}
-				<code>messageKind</code> dans les constats de <code>live-region-announcements</code> (le
-				type de message que la région déclare porter, lu dans son rôle et ses attributs de région
-				live, jamais dans son texte : <code>status</code>, <code>alert</code>, <code>log</code>,{" "}
-				<code>progress</code> ou <code>unknown</code>). <code>linkKind</code> et{" "}
-				<code>messageKind</code> peuvent gagner des valeurs dans une version mineure. C’est aussi
-				le cas de <code>data.details.evidenceState</code> (core 1.15.0 et
-				versions ultérieures) : sur un constat qui n’apparaît que dans un état où la règle a mis la
-				page et dont elle l’a sortie avant que le navigateur ne l’affiche, il nomme cet état (
-				<code>text-spacing</code>, sur les constats de <code>text-spacing-content-loss</code>{" "}
-				portant sur un texte coupé, superposé ou bloqué au défilement), pour qu’un outil puisse y
-				remettre la page avec <code>evidenceState()</code> afin d’illustrer le constat, comme le
-				font les <code>.screenshots()</code> des bindings. La page de chaque règle liste les champs que portent ses constats, sous « Ce que
-				rapporte un constat ».
-			</>
-		),
-	},
-	{
-		id: "occurrenceOutcome",
-		field: <code>occurrenceOutcome</code>,
-		meaning: (
-			<>
-				Le niveau auquel appartient cette occurrence, pour une règle qui a réparti ses constats
-				entre un niveau <code>fail</code> certain et un niveau <code>cantTell</code> à revoir.
-				Une règle qui ne signale qu’un seul niveau l’omet ; dans ce cas, l’<code>outcome</code>{" "}
-				du résultat lui-même est le niveau de l’occurrence.{" "}
-				<code>occurrenceOutcome(check, occurrence)</code>, de <code>@surea11y/core</code>, donne le
-				niveau tel que le lit chaque reporter, dans les deux cas ; depuis core 1.16.0, elle donne{" "}
-				<code>'pass'</code> pour une occurrence d’une vérification réussie, là où elle donnait{" "}
-				<code>null</code>, et depuis la 1.18.0 aussi pour une occurrence marquée{" "}
-				<code>'pass'</code> dans une vérification en échec ou non tranchée, là où elle donnait le
-				résultat de la vérification : SARIF, JUnit, le rapport HTML et les baselines ne comptent
-				donc plus une telle occurrence comme un échec. Un <code>switch</code> exhaustif sur cette
-				valeur a besoin d’un cas <code>'pass'</code>. Le résultat concorde toujours avec les
-				niveaux : toute occurrence de niveau <code>fail</code> le rend <code>fail</code>, et un{" "}
-				<code>fail</code> dont toutes les occurrences sont de niveau <code>cantTell</code> devient{" "}
-				<code>cantTell</code>, si bien que SARIF, JUnit, EARL et les baselines donnent une seule
-				réponse. Le moteur tranche pour une règle personnalisée ou de pack qui les renvoie en
-				désaccord, et lit le niveau qu’elle donne quelle que soit la casse (<code>'FAIL'</code>{" "}
-				est <code>fail</code>) ; toute autre valeur (<code>'bogus'</code>) est écartée, si bien que
-				l’occurrence prend le résultat de la règle, et c’est signalé dans l’<code>error</code> du
-				résultat. Sous la politique par défaut, une règle manuelle n’est jamais <code>fail</code>.
-				Les reporters lisent un résultat enregistré avant que le moteur ne le fasse selon la même
-				règle, sous la politique que consignent ses <code>engineOptions</code>, et recalculent ses
-				agrégations WCAG à partir de ce qu’ils ont lu.
-			</>
-		),
-	},
-	{ id: "uncertainty", field: <code>uncertainty</code>, meaning: <>Pourquoi ce constat n’a pas pu être tranché ; voir <a href="#uncertainty-codes">Codes d’incertitude</a> ci-dessous.</> },
-	{ id: "lean", field: <code>lean</code>, meaning: <>De quel côté penche ce constat non tranché, lorsque la page fournit des indices dans un sens ; voir <a href="#leans">Tendances</a> ci-dessous.</> },
-	{ id: "howToCheck", field: <code>howToCheck</code>, meaning: <>Comment une personne tranche ce constat ; voir <a href="#how-to-check">Comment vérifier</a> ci-dessous.</> },
-];
-
 const uncertaintyRows = [
 	{ id: "not-computable", code: <code>not-computable</code>, meaning: "Les éléments dont la règle avait besoin n’ont pas pu être lus dans cet environnement.", shape: "Une feuille de style d’une autre origine, une couleur d’arrière-plan qui ne se résout en aucune valeur, un src qui ne se résout pas." },
 	{ id: "runtime-dependent", code: <code>runtime-dependent</code>, meaning: "Le balisage ne permet pas de trancher, car c’est un script qui décide à l’exécution.", shape: "Un aria-controls qui désigne un élément que le widget construit à son ouverture." },
@@ -784,18 +32,20 @@ const outcomeRows = [
 	{ id: "notApplicable", outcome: <code>notApplicable</code>, meaning: "La règle n’a trouvé aucun élément auquel elle s’applique sur cette page ou dans ce périmètre.", manual: "Oui" },
 ];
 
+
 export function OutputSchemaContent() {
 	return (
 		<>
 			<p>
 				Voici la forme exacte de l’objet renvoyé par <code>runDomRulesInPage(...)</code> /{" "}
-				<code>runa11yCoreInPage(...)</code> (voir{" "}
-				<a href={`${core}/docs/INTEGRATION.md`}><code>INTEGRATION.md</code></a> pour savoir
-				lequel appeler). Chaque exemple de cette page est une sortie réelle du moteur actuel (
-				<code>schemaVersion: "1.0.0"</code>), pas un exemple écrit à la main.{" "}
-				<code>runa11yCoreAcrossFrames</code> renvoie une forme différente, récursive, qui
-				enveloppe celle-ci ; voir <a href="#cross-frame-result">Résultat multi-frames</a>{" "}
-				ci-dessous.
+				<code>runa11yCoreInPage(...)</code>. Voir{" "}
+				<a href={`${core}/docs/INTEGRATION.md`}><code>INTEGRATION.md</code></a> pour savoir lequel
+				appeler. Chaque exemple de cette page est une sortie réelle du moteur actuel (
+				<code>schemaVersion: "1.0.0"</code>), pas un exemple écrit à la main.
+			</p>
+			<p>
+				<code>runa11yCoreAcrossFrames</code> renvoie une forme différente, récursive, qui enveloppe
+				celle-ci. Voir <a href="#cross-frame-result">Résultat multi-frames</a> ci-dessous.
 			</p>
 
 			<h2 id="top-level-result">Résultat de premier niveau</h2>
@@ -853,90 +103,710 @@ export function OutputSchemaContent() {
 					"}",
 				]}
 			/>
-			<DataTable
-				label="Champs du résultat de premier niveau"
-				rowKey="id"
-				columns={[
-					{ key: "field", label: "Champ", width: "22%" },
-					{ key: "meaning", label: "Signification", wrap: true },
-				]}
-				rows={topLevelRows}
-			/>
+
+			<h3 id="engine-fields">Champs du moteur</h3>
+			<dl>
+				<dt><code>engine.tag</code></dt>
+				<dd>
+					Le tag d’identité propre au moteur, actuellement <code>"a11ycore"</code>. Chaque règle,
+					intégrée ou personnalisée, le porte dans <code>meta.tags</code>. Les <code>ruleId</code>{" "}
+					des règles, eux, sont nus, sans préfixe.
+				</dd>
+
+				<dt><code>engine.version</code></dt>
+				<dd>
+					La version de <code>@surea11y/core</code> qui a produit le résultat, par exemple{" "}
+					<code>"1.11.1"</code>. Citez-la dans un rapport de bug, et servez-vous-en pour distinguer
+					des résultats de deux versions.
+				</dd>
+				<dd>
+					Un résultat peut changer d’une version à l’autre sans que sa forme change, donc ce n’est
+					pas <code>schemaVersion</code>. Les générateurs{" "}
+					<a href="/results-reports/sarif-report/">SARIF</a> et{" "}
+					<a href="/results-reports/earl-report/">EARL</a> l’utilisent comme version de l’outil
+					lorsque vous n’en indiquez aucune.
+				</dd>
+
+				<dt><code>engine.schemaVersion</code></dt>
+				<dd>
+					La version du schéma de résultat (<code>"1.0.0"</code>). Elle change si la forme décrite
+					ici évolue un jour de façon incompatible : fixez-vous dessus si vous analysez la sortie
+					par programme. Voir{" "}
+					<a href={`${core}/docs/API_STABILITY.md`}><code>API_STABILITY.md</code></a> pour la liste
+					complète des champs stables et instables et la politique d’incrément de version.
+				</dd>
+
+				<dt><code>engine.locale</code></dt>
+				<dd>
+					Le dictionnaire que l’exécution a réellement utilisé. <code>requested</code> est votre{" "}
+					<code>engineOptions.locale</code> après suppression des espaces (<code>"en"</code> si vous
+					n’avez rien passé ou autre chose qu’une chaîne). <code>resolved</code> est la locale dont
+					le dictionnaire a été utilisé. <code>reason</code> explique la correspondance entre les
+					deux.
+				</dd>
+				<dd>
+					Le repli vers une autre langue se fait en douceur et chaîne par chaîne, si bien que{" "}
+					<strong>demander une langue que le build n’embarque pas produit du texte en anglais, et
+					non une erreur</strong>. Ce champ vous permet de le savoir sans lire les chaînes. Il est
+					indiqué une fois par résultat : une exécution utilise un seul dictionnaire du début à la
+					fin.
+				</dd>
+
+				<dt><code>engine.locale.reason</code></dt>
+				<dd>
+					Pourquoi l’exécution a reçu ce dictionnaire. Considérez cet ensemble comme ouvert : de
+					futures versions pourront le compléter.
+				</dd>
+				<dd>
+					<code>"ok"</code> : vous avez obtenu le dictionnaire demandé, et il contient toutes les
+					clés.
+				</dd>
+				<dd>
+					<code>"primary-subtag"</code> : votre code comportait une sous-étiquette sans dictionnaire
+					propre, donc sa langue de base a été utilisée. <code>"de-DE"</code> se résout en{" "}
+					<code>"de"</code>.
+				</dd>
+				<dd>
+					<code>"dictionary-not-loaded"</code> : le projet fournit cette langue, mais ce build ne
+					l’embarque pas et aucune n’a été fournie (le bundle navigateur autonome, sans son fichier
+					de langue séparé).
+				</dd>
+				<dd>
+					<code>"unknown-locale"</code> : le projet n’a aucune traduction de ce type.
+				</dd>
+				<dd>
+					<code>"partial-dictionary"</code> : le dictionnaire a été utilisé, mais il lui manque des
+					clés présentes en anglais, si bien que ces chaînes se sont rabattues sur l’anglais.
+				</dd>
+
+				<dt><code>engine.wcagVersion</code></dt>
+				<dd>
+					La version de WCAG par rapport à laquelle cette exécution a vérifié : votre{" "}
+					<code>engineOptions.wcagVersion</code>, le <code>wcagVersion</code> du profil de pack que
+					l’exécution a appliqué, ce qu’impliquaient vos tags d’origine de version, ou sinon la
+					valeur par défaut <code>"2.2"</code>. Elle est indiquée une fois par résultat : une
+					exécution a une seule cible du début à la fin.
+				</dd>
+				<dd>
+					Pour le critère 4.1.1 Analyse syntaxique, elle explique pourquoi{" "}
+					<strong>une règle associée uniquement à ce critère ne peut pas renvoyer{" "}
+					<code>fail</code></strong> : la version 2.2 l’a retiré, et les errata de 2023 des versions
+					2.0 et 2.1 le considèrent comme toujours satisfait. Voir <code>wcagVersionScope</code>{" "}
+					dans <a href="#check-result">Un résultat de vérification</a>.
+				</dd>
+
+				<dt><code>engine.wcagLevel</code></dt>
+				<dd>
+					Le niveau WCAG qui a filtré les critères signalés : <code>"A"</code>, <code>"AA"</code>{" "}
+					ou <code>"AAA"</code>. C’est <code>engineOptions.wcagLevel</code> quand il a été fourni
+					et est valide. Sinon, c’est le niveau que donne la sélection : <code>runOnly.wcag.level</code>,
+					ou le niveau le plus élevé que nomment ses tags de version et de niveau, ceux d’un profil
+					compris.
+				</dd>
+				<dd>
+					Les agrégations WCAG au-dessus de ce niveau ne figurent pas dans{" "}
+					<code>rulesResults</code>, bien que leurs règles se soient exécutées et figurent dans{" "}
+					<code>checksResults</code>. Une agrégation que la sélection a nommée par son id est
+					signalée quoi que dise <code>engineOptions.wcagLevel</code>. Les reporters filtrent par ce
+					niveau les critères qu’ils nomment.
+				</dd>
+				<dd>
+					Absent quand l’analyse n’avait pas de niveau, comme une analyse complète ou une analyse
+					qui ne nomme que des règles, qui signale tous les niveaux. Voir{" "}
+					<a href="/configuration/engine-options/#giving-the-level-of-a-scan-that-names-checks-wcaglevel">
+						Donner le niveau d’une analyse qui nomme des vérifications
+					</a>
+					.
+				</dd>
+
+				<dt><code>engine.profile</code></dt>
+				<dd>
+					Le profil qui a sélectionné les règles de cette exécution (
+					<code>engineOptions.profile</code>), en minuscules. Dans une analyse de plusieurs profils,
+					le premier qui s’est exécuté.
+				</dd>
+				<dd>
+					Absent quand aucun n’a été demandé. Absent aussi quand un profil a été demandé mais ne
+					s’est pas appliqué : nom inconnu, ou un include dans <code>runOnly</code> ou{" "}
+					<code>engineOptions</code> a choisi les règles à sa place. Sa présence est donc ce qui
+					confirme qu’une exécution a vraiment visé ce profil. Voir{" "}
+					<a href="/configuration/engine-options/#conformance-profiles">Profils de conformité</a>.
+				</dd>
+
+				<dt><code>engine.profiles</code></dt>
+				<dd>
+					Une analyse de plusieurs profils uniquement (<code>engineOptions.profile</code> sous forme
+					de liste) : les profils qui se sont exécutés, dans l’ordre demandé.{" "}
+					<code>engine.profile</code> est alors le premier d’entre eux. Voir{" "}
+					<a href="#several-profiles">Plusieurs profils</a>.
+				</dd>
+
+				<dt><code>engine.profilesNotRun</code></dt>
+				<dd>
+					Une analyse de plusieurs profils uniquement, et seulement quand l’un d’eux ne s’est pas
+					exécuté : <code>{"[{ profile, reason }]"}</code>. L’ensemble des raisons est ouvert :
+				</dd>
+				<dd>
+					<code>unknown-profile</code> : profil inexistant.
+				</dd>
+				<dd>
+					<code>pack-skipped</code> : son pack a été ignoré ; voir <code>skippedPacks</code>.
+				</dd>
+				<dd>
+					<code>timeBudget</code> : le budget de temps de l’analyse s’est épuisé avant son
+					démarrage ; voir <a href="#incomplete-scan">Une analyse incomplète</a>.
+				</dd>
+				<dd>
+					<code>overridden-by-selection</code> : une inclusion dans <code>runOnly</code>, ou des
+					identifiants de règle ou des tags dans <code>engineOptions</code>, choisit les règles à sa
+					place, comme pour un seul profil. C’est le cas pour l’analyse de chaque profil.
+				</dd>
+
+				<dt><code>engine.profileExcludes</code></dt>
+				<dd>
+					Présent seulement quand le profil appliqué écarte des règles :{" "}
+					<code>{"{ rules, criteria, requirements }"}</code>. <code>rules</code> sont les règles
+					qu’il nomme, et <code>criteria</code> les critères WCAG qu’il écarte.{" "}
+					<code>requirements</code> sont les exigences de sa norme que la loi qu’il sert ne demande
+					pas : expérimental jusqu’à la 1.20.0, et présent seulement quand il y en a (voir{" "}
+					<a href="/configuration/packs/#laws">La loi pour laquelle un profil est utilisé</a>).
+				</dd>
+				<dd>
+					Les règles qu’il nomme, les règles dont il écarte tous les critères, les agrégations WCAG
+					de ces critères et celles de ces exigences ne se sont pas exécutées. Une règle qui
+					vérifie aussi un critère que le profil conserve s’est exécutée, et compte pour ce critère.
+				</dd>
+				<dd>
+					Cela restreint l’analyse sans changer ce que WCAG exige. Aucun profil intégré n’écarte
+					quoi que ce soit.
+				</dd>
+
+				<dt><code>engine.law</code></dt>
+				<dd>
+					Présent seulement quand le profil appliqué nomme une loi, celle au titre de laquelle la
+					norme d’un pack est évaluée : <code>{"{ id, name, jurisdiction, lang }"}</code>, avec dans{" "}
+					<code>lang</code> la langue dans laquelle est rédigé <code>name</code>. Core énonce la
+					loi ; il ne décide jamais à qui elle s’applique. Stable depuis core 1.18.0.
+				</dd>
+				<dd>
+					Dans une analyse de plusieurs profils, présent seulement quand tous servent la même loi.
+					Celle de chaque profil est dans <code>profiles[name].law</code>. Voir{" "}
+					<a href="/configuration/packs/#laws">La loi pour laquelle un profil est utilisé</a>.
+				</dd>
+
+				<dt><code>engine.optInRules</code></dt>
+				<dd>
+					Présent seulement quand <code>engineOptions.optInRules</code> a exécuté au moins une règle
+					optionnelle que le reste de la sélection n’aurait pas exécutée. Liste leurs tags. Sa
+					présence signifie que le résultat inclut des règles pour des exigences au-delà de la norme
+					visée : un échec peut donc ne pas être un échec WCAG. Voir{" "}
+					<a href="/configuration/engine-options/#running-every-rule-optinrules">Exécuter toutes les règles</a>.
+				</dd>
+
+				<dt><code>engine.mappings</code></dt>
+				<dd>
+					Présent seulement quand l’exécution nomme une norme autre que WCAG dans{" "}
+					<code>meta.normativeMappings</code>, via <code>engineOptions.mappings</code> ou le profil
+					d’une norme. Les liste sous forme canonique : <code>"en301549"</code> pour toutes les
+					versions, <code>"en301549:V3.2.1"</code> pour une seule. Son absence signifie que chaque
+					résultat ne nomme que WCAG. Voir{" "}
+					<a href="/configuration/engine-options/#other-standards-mappings">Autres normes</a>.
+				</dd>
+
+				<dt><code>engine.packs</code></dt>
+				<dd>
+					Présent seulement quand l’analyse s’est exécutée avec <code>engineOptions.packs</code> :
+					chaque pack qui s’est exécuté, sous la forme <code>name@version</code>, trié par nom. Voir{" "}
+					<a href="/configuration/packs/">Packs</a>.
+				</dd>
+
+				<dt><code>engine.outputDetail</code></dt>
+				<dd>
+					Présent seulement quand <code>engineOptions.output.detail</code> vaut{" "}
+					<code>'findings'</code>, sous la forme <code>"findings"</code>. Chaque résultat de
+					vérification <code>pass</code> ou <code>notApplicable</code> qui ne liste aucune
+					occurrence est alors compact : <code>{"{ ruleId, outcome, type }"}</code>, plus sa{" "}
+					<code>margin</code> ou son <code>error</code> s’il en a. Le résultat d’une page vide passe
+					d’environ 263 Ko à 90 Ko.
+				</dd>
+				<dd>
+					Le titre, la description et le <code>meta</code> sont omis : ils appartiennent au
+					catalogue et sont les mêmes sur chaque page. Les résultats <code>fail</code> et{" "}
+					<code>cantTell</code>, les agrégations et <code>engine</code> restent complets : aucun
+					verdict ne change.
+				</dd>
+				<dd>
+					Les reporters (SARIF, JUnit, le rapport HTML, EARL, les fonctions de baseline) lisent un
+					résultat compact comme le résultat complet, en le complétant à partir du catalogue de
+					core. Un résultat que le catalogue ne pourrait pas compléter reste complet : chaque
+					résultat de vérification d’une analyse avec <code>packs</code>, celui d’une règle
+					personnalisée, et celui dont les <code>messages</code> de l’analyse ont modifié le titre
+					ou la description.
+				</dd>
+
+				<dt><code>engine.incomplete</code></dt>
+				<dd>
+					Présent seulement quand <code>engineOptions.timeBudgetMs</code> s’est épuisé avant que
+					l’analyse ait exécuté toutes les règles qu’elle a sélectionnées, ou lu toutes les feuilles
+					de style qu’elle récupère : <code>{"{ reason, timeBudgetMs, rulesNotRun }"}</code>.{" "}
+					<code>reason</code> vaut <code>"timeBudget"</code>, <code>timeBudgetMs</code> est le
+					budget donné et <code>rulesNotRun</code> le nombre d’entrées de <code>notRun</code>. Voir{" "}
+					<a href="#incomplete-scan">Une analyse incomplète</a>.
+				</dd>
+				<dd>
+					Dans une analyse de plusieurs profils, <code>profilesNotRun</code> compte les profils non
+					démarrés. Depuis <code>runa11yCoreInPageAsync</code>, du bundle pour navigateur,{" "}
+					<code>styleSheetsNotRead</code> liste les feuilles de style pas encore récupérées quand la
+					moitié du budget que peut prendre la récupération s’est épuisée. <code>rulesNotRun</code>{" "}
+					vaut alors <code>0</code> si toutes les règles se sont exécutées.
+				</dd>
+				<dd>
+					Un tel résultat n’est jamais un résultat sans constat : les règles de <code>notRun</code>{" "}
+					n’ont rien vérifié, et les agrégations qui les regroupent sont <code>cantTell</code>.
+				</dd>
+
+				<dt><code>engine.occurrenceCap</code></dt>
+				<dd>
+					Présent seulement quand <code>engineOptions.output.maxOccurrencesPerRule</code> a laissé
+					des occurrences hors du résultat :{" "}
+					<code>{"{ maxOccurrencesPerRule, occurrencesOmitted, rulesCapped }"}</code>, le plafond, le
+					nombre total d’occurrences laissées de côté, et pour combien de règles. Chacun de ces
+					résultats de vérification indique les siennes (<code>occurrencesOmitted</code>). Aucun
+					résultat, aucune agrégation ni aucun décompte ne change ; voir{" "}
+					<a href="#occurrence-cap">Un résultat plafonné</a>.
+				</dd>
+
+				<dt><code>engine.environment</code></dt>
+				<dd>
+					Les conditions dans lesquelles la page a été rendue, lues au début de l’analyse, avant
+					l’exécution de toute règle. Les règles qui mesurent la mise en page, comme{" "}
+					<a href="/rules/text-spacing-content-loss/">
+						<code>text-spacing-content-loss</code>
+					</a>
+					, peuvent donner un autre résultat pour le même balisage à une autre largeur de viewport
+					ou pendant le chargement des polices web. C’est ce dont vous avez besoin pour reproduire
+					une exécution. Voir <a href="#rendering-conditions">Conditions de rendu</a>.
+				</dd>
+			</dl>
+
+			<h3 id="rendering-conditions">Conditions de rendu</h3>
+			<p>
+				Les champs de <code>engine.environment</code>. Un champ que la page ne peut pas fournir est
+				omis. Lire ces valeurs n’ajoute aucun non-déterminisme : comme le DOM, ce sont des entrées.
+				Chaque frame d’un <a href="#cross-frame-result">résultat multi-frames</a> porte les siennes.
+			</p>
+			<p>
+				Pour des résultats comparables d’une exécution à l’autre, attendez{" "}
+				<code>document.fonts.ready</code> et l’événement <code>load</code> de la page avant
+				d’analyser.
+			</p>
+			<dl>
+				<dt><code>layout</code></dt>
+				<dd>
+					Indique si la page avait une mise en page : <code>false</code> dans jsdom et les autres
+					émulateurs de DOM. Le viewport et les autres champs de rendu sont alors omis, puisqu’ils
+					ne décrivent rien de mesuré. Seuls <code>internalsHook</code>, <code>listenerHook</code>{" "}
+					et <code>liveRegionHook</code> peuvent figurer à côté, là où la page les exécute.
+				</dd>
+
+				<dt><code>viewport</code></dt>
+				<dd>
+					<code>innerWidth</code> et <code>innerHeight</code>, en pixels CSS.
+				</dd>
+
+				<dt><code>devicePixelRatio</code></dt>
+				<dd>Celui de la page. Le zoom du navigateur s’y reflète aussi.</dd>
+
+				<dt><code>colorScheme</code></dt>
+				<dd>
+					Ce à quoi correspond <code>prefers-color-scheme</code>.
+				</dd>
+
+				<dt><code>forcedColors</code></dt>
+				<dd>
+					Indique si <code>forced-colors: active</code> correspond : <code>"active"</code> sous le
+					contraste élevé de Windows ou les couleurs forcées émulées de Chromium, <code>"none"</code>{" "}
+					sinon. Les règles mesurent les propres couleurs de la page dans les deux cas ; voir{" "}
+					<a href={`${core}/docs/LAYOUT_MEASUREMENT.md#forced-colors`}><span lang="en">Forced colors</span></a>.
+				</dd>
+
+				<dt><code>forcedColorsCss</code></dt>
+				<dd>
+					<code>true</code> sous couleurs forcées lorsque le CSS de la page elle-même y réagit d’une
+					façon que l’analyse ne peut pas neutraliser : une media query <code>forced-colors</code>,
+					qui correspond toujours, ou une couleur système comme <code>GrayText</code>, qui prend
+					toujours celle de la palette forcée. Les résultats de contraste peuvent alors différer
+					d’une analyse sans couleurs forcées.
+				</dd>
+
+				<dt><code>fonts</code></dt>
+				<dd>
+					<code>"loading"</code> tant qu’une des polices de la page est encore en cours de
+					chargement, <code>"loaded"</code> sinon.
+				</dd>
+
+				<dt><code>images</code></dt>
+				<dd>
+					<code>"loading"</code> tant qu’une image est encore en cours de chargement,{" "}
+					<code>"loaded"</code> sinon. Une image qui arrive plus tard peut déplacer ce que les
+					règles de mise en page ont mesuré. Une image avec <code>loading="lazy"</code> est ignorée,
+					puisqu’elle attend que le lecteur fasse défiler la page.
+				</dd>
+
+				<dt><code>animationsSettled</code></dt>
+				<dd>
+					Le nombre d’animations et de transitions en cours que l’analyse a figées. Une animation
+					finie (un fondu d’apparition) est lue à sa fin, et une animation qui se répète
+					indéfiniment (un texte défilant, un indicateur de chargement) à son début.
+				</dd>
+				<dd>
+					Chacune est remise exactement où elle était ensuite, si bien qu’une page analysée pendant
+					un fondu d’apparition donne le même résultat qu’une page analysée après. Le navigateur
+					n’affiche jamais l’état figé, puisque l’analyse est une seule tâche synchrone.
+				</dd>
+
+				<dt><code>contentVisibilitySkipped</code></dt>
+				<dd>
+					Le nombre d’éléments avec <code>content-visibility: auto</code> dont le navigateur avait
+					sauté le contenu, comme il le fait hors de l’écran. L’analyse met ce contenu en page tel
+					qu’il est une fois près du viewport, puis laisse le navigateur le sauter à nouveau. Absent
+					s’il n’y en avait aucun. Voir{" "}
+					<a href={`${core}/docs/LAYOUT_MEASUREMENT.md#skipped-content`}><code>LAYOUT_MEASUREMENT.md</code></a>{" "}
+					sur GitHub.
+				</dd>
+
+				<dt><code>internalsHook</code></dt>
+				<dd>
+					Présent seulement là où la page exécute le hook d’internals optionnel (
+					<code>internalsHookScript()</code>, voir{" "}
+					<a href={`${core}/docs/INTEGRATION.md#reading-private-elementinternals-the-internals-hook`}>
+						<code>INTEGRATION.md</code>
+					</a>
+					) dans le document analysé, avec ou sans mise en page. Sans hook, le champ est absent.
+				</dd>
+				<dd>
+					<code>"early"</code> : installé avant les scripts de la page, et toujours
+					l’<code>attachInternals</code> de la page. L’analyse a lu les <code>ElementInternals</code>{" "}
+					de chaque élément personnalisé, si bien qu’un élément qui n’en a pas ne pose aucune
+					question.
+				</dd>
+				<dd>
+					<code>"late"</code> : installé après eux, ou la page a remplacé{" "}
+					<code>attachInternals</code> après lui. Seuls les internals attachés après lui ont été
+					lus.
+				</dd>
+
+				<dt><code>listenerHook</code></dt>
+				<dd>
+					De même pour le hook d’écouteurs optionnel (<code>listenerHookScript()</code>, voir{" "}
+					<a href={`${core}/docs/INTEGRATION.md#seeing-listeners-added-from-script-the-listener-hook`}>
+						<code>INTEGRATION.md</code>
+					</a>
+					).
+				</dd>
+				<dd>
+					<code>"early"</code> : installé avant les scripts de la page, et toujours
+					l’<code>addEventListener</code> de la page. Les règles clavier ont vu chaque écouteur ajouté
+					par script, si bien qu’un écouteur absent prouve qu’il n’y en a pas.
+				</dd>
+				<dd>
+					<code>"late"</code> : installé après eux, ou la page a remplacé{" "}
+					<code>addEventListener</code> après lui.
+				</dd>
+
+				<dt><code>liveRegionHook</code></dt>
+				<dd>
+					Présent seulement là où la page exécute le hook de régions live optionnel (
+					<code>liveRegionHookScript()</code>, voir{" "}
+					<a href={`${core}/docs/INTEGRATION.md#seeing-what-live-regions-are-given-the-live-region-hook`}>
+						<code>INTEGRATION.md</code>
+					</a>
+					).
+				</dd>
+				<dd>
+					<code>"early"</code> : installé avant la fin du chargement du document, si bien qu’il a vu
+					chaque changement des régions live de la page depuis. <code>"late"</code> sinon.
+				</dd>
+			</dl>
+
+			<h3 id="result-fields">Champs du résultat</h3>
+			<dl>
+				<dt><code>url</code></dt>
+				<dd>
+					L’argument <code>pageUrl</code> que vous avez passé. Si vous avez passé <code>null</code>,
+					l’avez omis ou avez passé autre chose qu’une chaîne (ce qui journalise aussi un{" "}
+					<code>console.warn</code>), <code>document.location.href</code>. <code>null</code> si ni
+					l’un ni l’autre n’est disponible.
+				</dd>
+
+				<dt><code>title</code></dt>
+				<dd>
+					<code>document.title</code> au moment de l’analyse, ou <code>null</code>.
+				</dd>
+
+				<dt><code>timestamp</code></dt>
+				<dd>
+					<strong>Non généré automatiquement.</strong> Défini uniquement si vous passez{" "}
+					<code>engineOptions.timestamp</code> sous forme de date et heure ISO 8601 (
+					<code>new Date().toISOString()</code>) ; tout autre texte est écarté avec un
+					avertissement. Le moteur n’a pas d’horloge intégrée, par conception, pour rester
+					déterministe. Si vous voulez un horodatage d’analyse dans le résultat, fournissez-le
+					vous-même.
+				</dd>
+
+				<dt><code>perfStats</code></dt>
+				<dd>
+					<code>null</code> sauf si <code>engineOptions.perfStats: true</code>. Temps et compteurs
+					internes. Leur forme n’est pas couverte par ce document : considérez-les comme réservés au
+					débogage.
+				</dd>
+
+				<dt><code>contextSelector</code></dt>
+				<dd>
+					L’argument <code>contextSelector</code> que vous avez passé, sans espaces superflus : une
+					chaîne, un tableau de chaînes (analyse multizone, voir{" "}
+					<a href="/configuration/engine-options/">Options du moteur</a>), ou <code>null</code> s’il
+					est absent ou vide.
+				</dd>
+
+				<dt><code>contextMatch</code></dt>
+				<dd>
+					La façon dont le <code>contextSelector</code> a été résolu, ou <code>null</code> s’il n’y
+					en avait pas. <code>elementCount</code> est le nombre d’éléments distincts trouvés : les
+					racines de l’analyse. <code>unmatchedSelectors</code> liste chaque sélecteur, tel que vous
+					l’avez donné, qui ne correspondait à aucun élément. Une chaîne séparée par des virgules
+					compte ici pour un seul sélecteur, comme elle compte pour un seul appel à{" "}
+					<code>querySelectorAll</code>.
+				</dd>
+				<dd>
+					<strong>Un <code>elementCount</code> de 0 signifie que rien n’a été analysé</strong> : la
+					page n’a pas cette zone, chaque entrée de <code>checksResults</code> et de{" "}
+					<code>rulesResults</code> vaut <code>notApplicable</code>, et le résultat ne dit rien de
+					la page. Présentez-le comme une zone introuvable, pas comme une analyse sans constat.
+				</dd>
+				<dd>
+					Un sélecteur que le navigateur ne sait pas analyser n’atteint jamais un résultat :
+					l’analyse lève une erreur avec <code>code: 'INVALID_CONTEXT_SELECTOR'</code> (voir{" "}
+					<a href="/configuration/engine-options/">Options du moteur</a>).
+				</dd>
+
+				<dt><code>checksResults</code></dt>
+				<dd>
+					Une entrée par <strong>règle atomique</strong> exécutée : toute règle non écartée par{" "}
+					<code>runOnly</code> (voir <a href="/configuration/engine-options/">Options du moteur</a>
+					).{" "}
+					<strong>Chaque règle chargée produit une entrée, même celles dont le résultat est{" "}
+					<code>notApplicable</code></strong> : ce n’est pas une liste limitée aux violations.
+				</dd>
+
+				<dt><code>rulesResults</code></dt>
+				<dd>
+					Une entrée par <strong>règle composite (agrégation)</strong> exécutée ; voir{" "}
+					<a href="#composite-result">Un résultat composite</a> et{" "}
+					<a href="/conformance/wcag-mapping/">Correspondance de conformité WCAG</a>. En principe une
+					par critère de succès WCAG. Une exécution sous le profil d’une norme dotée de ses propres
+					agrégations reçoit aussi celles-ci (avec <code>meta.standard</code>).
+				</dd>
+				<dd>
+					Il contient les agrégations que la sélection retient. Il contient aussi les agrégations
+					des critères vérifiés par une règle que la sélection a nommée seule (par son id, par
+					exemple), qui peuvent être <a href="#partly-checked">partiellement vérifiés</a> ; voir{" "}
+					<a href="/configuration/engine-options/#which-criteria-a-scan-reports">Les critères que rapporte une analyse</a>.
+					Tableau vide quand ni l’une ni l’autre n’en donne.
+				</dd>
+
+				<dt><code>standards</code></dt>
+				<dd>
+					Présent seulement quand le résultat nomme une norme autre que WCAG, dans une entrée de{" "}
+					<code>meta.normativeMappings</code> ou dans le <code>meta.standard</code> d’une
+					agrégation. Un <code>{"{ key, standard, titleLang?, note? }"}</code> par norme enregistrée
+					qu’il nomme, y compris celle d’un pack, dans l’ordre du registre.
+				</dd>
+				<dd>
+					<code>key</code> est la clé de la norme (<code>"en301549"</code>). <code>standard</code>{" "}
+					est le nom que portent ses entrées (<code>"EN 301 549"</code>). <code>titleLang</code> est
+					la langue dans laquelle sont rédigés les titres de ses propres agrégations, quand ce n’est
+					pas celle de l’analyse. <code>note</code> est le texte affiché au-dessus de ses propres
+					agrégations dans le rapport HTML, dans la langue de l’analyse.
+				</dd>
+				<dd>
+					Les reporters le lisent à la place du registre, si bien qu’un résultat enregistré
+					s’affiche de la même façon où qu’il soit rendu, que cette installation connaisse la norme
+					ou non. Une norme que seule une règle personnalisée nomme n’est pas listée.
+				</dd>
+
+				<dt><code>skippedPacks</code></dt>
+				<dd>
+					Présent seulement quand un pack de <code>engineOptions.packs</code> ne s’est pas exécuté :
+					chacun sous la forme <code>{"{ name, reason }"}</code>, <code>name</code> valant{" "}
+					<code>null</code> quand le pack n’en avait pas. Chacun est aussi journalisé avec{" "}
+					<code>console.warn</code>.
+				</dd>
+				<dd>
+					Dans une page (<code>runa11yCoreInPage</code>), <code>name</code> est le{" "}
+					<code>name@version</code> fourni, et la raison indique pourquoi la page ne l’a pas
+					exécuté : aucun appel à <code>packScript</code> n’a enregistré exactement l’ensemble nommé,
+					ou le script a été préparé avec une autre version de core.
+				</dd>
+
+				<dt><code>notRun</code></dt>
+				<dd>
+					Présent seulement quand le budget de temps de l’analyse (
+					<code>engineOptions.timeBudgetMs</code>) s’est épuisé avant que toutes les règles
+					sélectionnées aient démarré. Chaque règle non démarrée est listée sous la forme{" "}
+					<code>{'{ ruleId, reason: "timeBudget" }'}</code>, avec <code>profile</code> dans une
+					analyse de plusieurs profils. Une telle règle n’a pas d’entrée dans{" "}
+					<code>checksResults</code>. <code>engine.incomplete</code> est alors défini.
+				</dd>
+				<dd>
+					Un profil que le budget a laissé sans démarrer (<code>engine.profilesNotRun</code>, raison{" "}
+					<code>timeBudget</code>) a toutes les règles qu’il sélectionne listées, avec son{" "}
+					<code>profile</code>. Celle qu’un autre profil a exécutée garde l’entrée de ce profil dans{" "}
+					<code>checksResults</code>.
+				</dd>
+
+				<dt><code>overriddenBuiltinIds</code></dt>
+				<dd>
+					Les ids de règle pour lesquels une entrée de <code>engineOptions.customRules</code>{" "}
+					partageait son <code>id</code> avec une règle intégrée, si bien que l’implémentation
+					personnalisée a remplacé la règle intégrée pour cette analyse (voir{" "}
+					<a href="/configuration/engine-options/">Options du moteur</a>). Toujours un tableau ;
+					vide en l’absence de collision.
+				</dd>
+				<dd>
+					Également journalisé avec <code>console.warn</code> au moment de l’analyse, puisqu’une
+					règle personnalisée homonyme a autant de chances d’être une collision accidentelle qu’un
+					remplacement délibéré.
+				</dd>
+
+				<dt><code>skippedCustomRules</code></dt>
+				<dd>
+					Les entrées de <code>engineOptions.customRules</code> qui n’ont pas été exécutées, chacune
+					sous la forme <code>{"{ id, reason }"}</code> ; <code>id</code> vaut <code>null</code>{" "}
+					lorsque l’entrée n’en avait pas. Toujours un tableau ; vide lorsque toutes les règles
+					personnalisées ont été exécutées. Une règle listée ici ne figure dans aucun résultat, ce
+					qui permet de distinguer une analyse qui l’a écartée d’une analyse où elle a donné{" "}
+					<code>pass</code>.
+				</dd>
+				<dd>
+					Entrées invalides : pas d’id, un <code>runInPage</code> qui n’est pas une fonction ou ne
+					peut pas être reconstruit à partir de son code source, un <code>meta</code> qui échoue à
+					la validation, un id qu’une autre règle personnalisée porte déjà, ou l’id d’une règle
+					composite.
+				</dd>
+				<dd>
+					Règles non sélectionnées : une règle valide que la sélection de l’exécution ne retient
+					pas, comme une règle portant le tag <code>best-practice</code> ou sans tag WCAG sous un
+					profil ou une cible WCAG. Sa <code>reason</code> indique comment la sélectionner.
+				</dd>
+				<dd>
+					Règles exclues : une règle que les exclusions de la sélection écartent (
+					<code>excludeRuleIds</code>, <code>excludeTestIds</code>, <code>excludeTags</code>,{" "}
+					<code>rules.exclude</code>…). Sa <code>reason</code> est{" "}
+					<code>excluded by the selection.</code> et elle a <code>excluded: true</code>, pour qu’un
+					outil distingue le choix de l’appelant d’une lacune sans lire la raison.
+				</dd>
+				<dd>
+					Chacune est aussi journalisée avec <code>console.warn</code>, sauf une règle exclue, que
+					l’appelant a demandé d’écarter.
+				</dd>
+			</dl>
 
 			<h2 id="several-profiles">Plusieurs profils</h2>
 			<p>
 				Quand <code>engineOptions.profile</code> est une liste de deux profils ou plus (
 				<code>['wcag22-aa', 'wai-aria-1.2']</code>, voir{" "}
-				<a href="/configuration/engine-options/#several-profiles">Options du moteur</a>), chaque
-				profil juge la page comme le ferait une analyse de ce seul profil, et le résultat se lit
-				comme l’analyse d’un seul profil doté des règles de tous. Un nom unique, ou une liste d’un
-				seul élément, donne exactement le résultat de toujours, sans aucun des champs ci-dessous.
-				Core 1.15.0 et ultérieur.
+				<a href="/configuration/engine-options/#several-profiles">Plusieurs profils à la fois</a>),
+				chaque profil juge la page comme le ferait une analyse de ce seul profil. Le résultat se lit
+				comme l’analyse d’un seul profil doté des règles de tous. Core 1.15.0 et ultérieur.
 			</p>
-			<ul>
-				<li>
-					<strong><code>checksResults</code></strong> : chaque règle une seule fois.{" "}
-					<code>verdicts</code> est le résultat de chaque profil pour elle (
-					<code>{"{ 'wcag22-aa': 'cantTell', 'wai-aria-1.2': 'fail' }"}</code>), avec pour clé le
-					profil, pour les profils qui l’ont exécutée ; <code>outcome</code> est le pire d’entre
-					eux, <code>fail</code>, puis <code>cantTell</code>, puis <code>pass</code>, puis{" "}
-					<code>notApplicable</code>. Un outil de rapport qui lit <code>outcome</code> compte
-					l’analyse comme ce profil unique. <code>checkOutcome</code> est le résultat propre de la
-					règle, avant qu’une norme ne juge ses constats par code de raison : ce que lisent ses
-					critères WCAG, puisque l’échec, au sens d’une norme, d’un constat que les WCAG ne font que
-					questionner n’est pas un échec WCAG.
-				</li>
-				<li>
-					<strong>Chaque occurrence</strong> est listée une seule fois, avec{" "}
-					<code>verdicts</code> : ce que chaque profil en conclut. C’est son niveau, sauf si les
-					agrégations d’une norme jugent la règle par les codes de raison de ses constats : c’est
-					alors ce qu’elles en concluent (un <code>cantTell</code> WCAG dont une norme est certaine
-					y est un <code>fail</code>), ou <code>notApplicable</code> là où la norme ne le compte
-					pas. Un constat qui échoue pour un profil et pose une question pour un autre dit les
-					deux. <code>occurrenceOutcome</code> est le pire d’entre eux, quand il diffère de celui de
-					la vérification.
-				</li>
-				<li>
-					<strong><code>rulesResults</code></strong> : les agrégations de chaque profil, chacune
-					une seule fois, avec <code>profiles</code>, les profils qui la donnent. Une agrégation que
-					deux profils donnent avec des résultats différents (deux versions des WCAG, par exemple)
-					prend le pire.
-				</li>
-				<li>
-					<strong><code>profiles</code></strong> : pour chaque profil exécuté,{" "}
-					<code>{"{ wcagVersion, wcagLevel, standards, rulesResults }"}</code> (
-					<code>wcagLevel</code> seulement pour un profil qui vise un niveau WCAG), avec dans{" "}
-					<code>rulesResults</code> le résultat de chacune de ses agrégations, par id : ce qu’une
-					analyse de ce seul profil aurait rapporté. Un profil qui nomme une loi a aussi{" "}
+			<p>
+				Un nom unique, ou une liste d’un seul élément, donne exactement le résultat de toujours,
+				sans aucun des champs ci-dessous.
+			</p>
+			<dl>
+				<dt><code>checksResults</code></dt>
+				<dd>
+					Chaque règle une seule fois. <code>verdicts</code> est le résultat de chaque profil pour
+					elle, avec pour clé le profil, pour les profils qui l’ont exécutée (
+					<code>{"{ 'wcag22-aa': 'cantTell', 'wai-aria-1.2': 'fail' }"}</code>).
+				</dd>
+				<dd>
+					<code>outcome</code> est le pire d’entre eux : <code>fail</code>, puis{" "}
+					<code>cantTell</code>, puis <code>pass</code>, puis <code>notApplicable</code>. Un reporter
+					qui lit <code>outcome</code> compte l’analyse comme ce profil unique.
+				</dd>
+				<dd>
+					<code>checkOutcome</code> est le résultat propre de la règle, avant qu’une norme ne juge
+					ses constats par code de raison. C’est ce que lisent ses critères WCAG, puisque l’échec,
+					au sens d’une norme, d’un constat que les WCAG ne font que questionner n’est pas un échec
+					WCAG.
+				</dd>
+
+				<dt>Chaque occurrence</dt>
+				<dd>
+					Listée une seule fois, avec <code>verdicts</code> : ce que chaque profil en conclut. C’est
+					son niveau, sauf si les agrégations d’une norme jugent la règle par les codes de raison de
+					ses constats. C’est alors ce qu’elles en concluent (un <code>cantTell</code> WCAG dont une
+					norme est certaine y est un <code>fail</code>), ou <code>notApplicable</code> là où la
+					norme ne le compte pas.
+				</dd>
+				<dd>
+					Un constat qui échoue pour un profil et pose une question pour un autre dit les deux.{" "}
+					<code>occurrenceOutcome</code> est le pire d’entre eux, quand il diffère de celui de la
+					vérification.
+				</dd>
+
+				<dt><code>rulesResults</code></dt>
+				<dd>
+					Les agrégations de chaque profil, chacune une seule fois, avec <code>profiles</code>, les
+					profils qui la donnent. Une agrégation que deux profils donnent avec des résultats
+					différents (deux versions des WCAG, par exemple) prend le pire.
+				</dd>
+
+				<dt><code>profiles</code></dt>
+				<dd>
+					Pour chaque profil exécuté,{" "}
+					<code>{"{ wcagVersion, wcagLevel, standards, rulesResults }"}</code>.{" "}
+					<code>wcagLevel</code> n’y figure que pour un profil qui vise un niveau WCAG.{" "}
+					<code>rulesResults</code> est le résultat de chacune de ses agrégations, par id : ce
+					qu’une analyse de ce seul profil aurait rapporté. Un profil qui nomme une loi a aussi{" "}
 					<code>law</code>, comme <code>engine.law</code>.
-				</li>
-				<li>
-					<strong>Un profil qui ne compte aucun des constats d’une règle</strong> (il sélectionne
-					la règle, mais sa norme n’envoie ses constats vers aucune exigence) donne à la
-					vérification le résultat que lui donne une analyse de ce seul profil, celui de la règle,
-					et non <code>pass</code>.
-				</li>
-				<li>
-					<strong>La <code>policy</code> de l’analyse</strong> (ou <code>policyContract</code>)
-					s’applique à chaque verdict : là où elle n’autorise pas <code>fail</code>, une
-					vérification qu’une norme met en échec est <code>cantTell</code>, avec{" "}
-					<code>policyOutcome: 'fail'</code>, dans une analyse d’un profil comme de plusieurs.
-				</li>
-				<li>
-					<strong>Le budget de temps</strong> (<code>engineOptions.timeBudgetMs</code>) est celui
-					de toute l’analyse, non de chaque profil : chaque profil après le premier reçoit ce qu’il
-					en reste, et celui qui démarrerait sans rien est dans <code>engine.profilesNotRun</code>{" "}
-					comme <code>timeBudget</code>, une erreur dans SARIF et JUnit même avec{" "}
-					<code>allowProfilesNotRun</code>. Les règles que l’analyse d’un profil n’a pas démarrées
-					sont dans <code>notRun</code>, chacune avec son <code>profile</code>, et un profil non
-					démarré y a toutes ses règles.
-				</li>
-				<li>
-					<strong><code>severity</code></strong> : la plus élevée que lui donne un profil qui fait
-					échouer la règle ou pose une question à son sujet, quel que soit l’ordre dans lequel les
-					profils sont listés.
-				</li>
-			</ul>
+				</dd>
+
+				<dt>Un profil qui ne compte aucun des constats d’une règle</dt>
+				<dd>
+					Il sélectionne la règle, mais sa norme n’envoie ses constats vers aucune exigence. Il
+					donne à la vérification le résultat que lui donne une analyse de ce seul profil, celui de
+					la règle, et non <code>pass</code>.
+				</dd>
+
+				<dt>La <code>policy</code> de l’analyse</dt>
+				<dd>
+					Elle (ou <code>policyContract</code>) s’applique à chaque verdict. Là où elle n’autorise
+					pas <code>fail</code>, une vérification qu’une norme met en échec est{" "}
+					<code>cantTell</code>, avec <code>policyOutcome: 'fail'</code>, dans une analyse d’un
+					profil comme de plusieurs.
+				</dd>
+
+				<dt>Le budget de temps</dt>
+				<dd>
+					<code>engineOptions.timeBudgetMs</code> est celui de toute l’analyse, non de chaque
+					profil. Chaque profil après le premier reçoit ce qu’il en reste. Celui qui démarrerait sans
+					rien est dans <code>engine.profilesNotRun</code> comme <code>timeBudget</code> : une erreur
+					dans SARIF et JUnit, même avec <code>allowProfilesNotRun</code>.
+				</dd>
+				<dd>
+					Les règles que l’analyse d’un profil n’a pas démarrées sont dans <code>notRun</code>,
+					chacune avec son <code>profile</code>. Un profil non démarré y a toutes ses règles.
+				</dd>
+
+				<dt><code>severity</code></dt>
+				<dd>
+					La plus élevée que lui donne un profil qui fait échouer la règle ou pose une question à
+					son sujet, quel que soit l’ordre dans lequel les profils sont listés.
+				</dd>
+			</dl>
 			<DataTable
 				label="Ce qui lit un résultat de plusieurs profils"
 				rowKey="id"
@@ -950,7 +820,7 @@ export function OutputSchemaContent() {
 						reader: "SARIF, JUnit",
 						does: (
 							<>
-								Se basent sur <code>outcome</code> : l’échec de n’importe quel profil fait échouer le
+								Se basent sur <code>outcome</code> : l’échec de n’importe quel profil fait échouer le
 								build. Un profil demandé et non exécuté est une erreur, sauf avec{" "}
 								<code>allowProfilesNotRun</code> (
 								<a href="/results-reports/sarif-report/#options">SARIF</a>,{" "}
@@ -996,7 +866,7 @@ export function OutputSchemaContent() {
 						reader: "Bindings",
 						does: (
 							<>
-								Transmettent <code>engineOptions</code> ; avec des frames, le résultat de chaque frame
+								Transmettent <code>engineOptions</code> ; avec des frames, le résultat de chaque frame
 								est un résultat fusionné. Un profil non exécuté est une lacune d’analyse{" "}
 								<code>profile-not-run</code>.
 							</>
@@ -1008,36 +878,58 @@ export function OutputSchemaContent() {
 			<h2 id="incomplete-scan">Une analyse incomplète</h2>
 			<p>
 				Avec <code>engineOptions.timeBudgetMs</code> (voir{" "}
-				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Options du moteur</a>),
-				une analyse ne démarre plus de règle une fois ce nombre de millisecondes dépensé. Les
-				règles qu’elle n’a pas démarrées sont dans <code>notRun</code>, et{" "}
-				<code>engine.incomplete</code> indique que l’analyse a été interrompue.{" "}
-				<strong>Un tel résultat ne se lit jamais comme une réussite</strong> : les agrégations qui
-				regroupent ces règles sont <code>cantTell</code>, le{" "}
-				<a href="/results-reports/html-report/">rapport HTML</a> indique que l’analyse est
-				incomplète, <a href="/results-reports/sarif-report/">SARIF</a> donne une notification
-				d’erreur par règle non exécutée (<code>executionSuccessful: false</code>),{" "}
-				<a href="/results-reports/junit-report/">JUnit</a> une erreur par règle,{" "}
-				<a href="/results-reports/earl-report/">EARL</a> <code>earl:untested</code>, et{" "}
-				<code>matchBaseline</code> ajoute <code>incomplete</code> (voir{" "}
-				<a href="/conformance/baseline/#incomplete-scan">Baseline</a>).
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Un budget de temps</a>),
+				une analyse ne démarre plus de règle une fois ce nombre de millisecondes dépensé. Les règles
+				qu’elle n’a pas démarrées sont dans <code>notRun</code>, et <code>engine.incomplete</code>{" "}
+				indique que l’analyse a été interrompue.
 			</p>
+			<p>
+				<strong>Un tel résultat ne se lit jamais comme une réussite.</strong> Les agrégations qui
+				regroupent ces règles sont <code>cantTell</code>, et chaque générateur de rapport signale
+				l’interruption :
+			</p>
+			<ul>
+				<li>
+					le <a href="/results-reports/html-report/">rapport HTML</a> indique que l’analyse est
+					incomplète ;
+				</li>
+				<li>
+					<a href="/results-reports/sarif-report/">SARIF</a> donne une notification d’erreur par
+					règle non exécutée (<code>executionSuccessful: false</code>) ;
+				</li>
+				<li>
+					<a href="/results-reports/junit-report/">JUnit</a> donne une erreur par règle ;
+				</li>
+				<li>
+					<a href="/results-reports/earl-report/">EARL</a> donne <code>earl:untested</code> ;
+				</li>
+				<li>
+					<code>matchBaseline</code> ajoute <code>incomplete</code> (voir{" "}
+					<a href="/conformance/baseline/#incomplete-scan">Baseline</a>).
+				</li>
+			</ul>
 
 			<h2 id="occurrence-cap">Un résultat plafonné</h2>
 			<p>
 				Avec <code>engineOptions.output.maxOccurrencesPerRule</code> (voir{" "}
-				<a href="/configuration/engine-options/#a-cap-on-occurrences-outputmaxoccurrencesperrule">Options du moteur</a>),
-				chaque résultat de vérification garde au plus ce nombre d’occurrences : d’abord celles en
-				échec, puis celles non tranchées qui penchent vers l’échec, puis les autres, dans l’ordre
-				de la règle. Il compte celles laissées de côté dans <code>occurrencesOmitted</code>,{" "}
-				<code>occurrencesOmittedByOutcome</code> et <code>occurrencesOmittedLeaningFail</code>{" "}
-				(voir <a href="#check-result">Un résultat de vérification</a>), et{" "}
-				<code>engine.occurrenceCap</code> en fait la somme pour l’analyse. <code>outcome</code>,{" "}
-				<code>severity</code>, les agrégations, leurs décomptes et les blocages, y compris ceux sur
-				la tendance vers l’échec, sont ceux de toutes les occurrences trouvées par la règle, celles
-				laissées de côté comprises. Les reporters affichent « +N de plus ». Face à une baseline, un
-				échec que le plafond a laissé de côté compte comme nouveau (voir{" "}
-				<a href="/conformance/baseline/#incomplete-scan">Baseline</a>).
+				<a href="/configuration/engine-options/#a-cap-on-occurrences-outputmaxoccurrencesperrule">Un plafond d’occurrences</a>),
+				chaque résultat de vérification garde au plus ce nombre d’occurrences. Il garde d’abord celles
+				en échec, puis celles non tranchées qui penchent vers l’échec, puis les autres, dans l’ordre
+				de la règle.
+			</p>
+			<p>
+				Chaque résultat de vérification compte celles laissées de côté dans{" "}
+				<code>occurrencesOmitted</code>, <code>occurrencesOmittedByOutcome</code> et{" "}
+				<code>occurrencesOmittedLeaningFail</code> (voir{" "}
+				<a href="#check-result">Un résultat de vérification</a>). <code>engine.occurrenceCap</code>{" "}
+				en fait la somme pour l’analyse.
+			</p>
+			<p>
+				<code>outcome</code>, <code>severity</code>, les agrégations, leurs décomptes et les
+				blocages, y compris ceux sur la tendance vers l’échec, comptent toutes les occurrences
+				trouvées par la règle, celles laissées de côté comprises. Les reporters affichent « +N de
+				plus ». Face à une baseline, un échec que le plafond a laissé de côté compte comme nouveau
+				(voir <a href="/conformance/baseline/#incomplete-scan">Baseline</a>).
 			</p>
 
 			<h2 id="cross-frame-result">Résultat multi-frames (<code>runa11yCoreAcrossFrames</code>)</h2>
@@ -1046,8 +938,7 @@ export function OutputSchemaContent() {
 				<a href={`${core}/docs/INTEGRATION.md#cross-frame-scanning-including-cross-origin`}>
 					<code>INTEGRATION.md</code>
 				</a>
-				) renvoie une forme différente, récursive, au lieu d’un simple résultat de premier
-				niveau :
+				) renvoie une forme différente, récursive, au lieu d’un simple résultat de premier niveau :
 			</p>
 			<CodeBlock
 				lines={[
@@ -1064,69 +955,81 @@ export function OutputSchemaContent() {
 			<ul>
 				<li>
 					<code>topFrame</code> a exactement la forme du{" "}
-					<a href="#top-level-result">résultat de premier niveau</a>, pour le frame dans lequel
-					la fonction a été appelée.
+					<a href="#top-level-result">résultat de premier niveau</a>, pour le frame dans lequel la
+					fonction a été appelée.
 				</li>
 				<li>
 					<code>frames</code> contient une entrée par <code>&lt;iframe&gt;</code>/
-					<code>&lt;frame&gt;</code> enfant direct dans le périmètre analysé (shadow roots ouvertes
-					comprises, ainsi que le périmètre lui-même quand c’est un frame), sauf un frame que la page
-					n’affiche pas et un frame qu’exclut <code>excludeSelectors</code>, qui sont écartés avec
-					tout leur document. Chaque entrée nomme son élément frame : <code>selector</code> est un
-					sélecteur CSS de l’<code>&lt;iframe&gt;</code>/<code>&lt;frame&gt;</code> dans le document
-					parent, et <code>title</code> est l’attribut <code>title</code> de l’élément, ou{" "}
-					<code>null</code>, si bien que des frames qui chargent le même document se distinguent.{" "}
-					<code>url</code> est le document qu’affiche le frame ou, pour un frame qui n’a pas encore
-					navigué, son <code>src</code>. Un enfant
-					joignable (qui a appelé <code>a11yCoreEnableFrameResponder()</code>) fournit son propre{" "}
-					<code>{"{ url, topFrame, frames }"}</code> complet, y compris <em>ses propres</em>{" "}
-					<code>frames</code> imbriqués, récursivement, puisqu’un petit-enfant plus profond n’est
-					joignable que par l’intermédiaire de son parent immédiat. Un enfant injoignable (le cas
-					courant pour la plupart des contenus tiers intégrés : pas de responder coopératif, ou
-					délai dépassé) fournit à la place <code>{"{ url, error }"}</code>, sans interrompre le
-					reste de l’analyse.
+					<code>&lt;frame&gt;</code> enfant direct dans le périmètre analysé, shadow roots ouvertes
+					comprises, ainsi que le périmètre lui-même quand c’est un frame. Un frame que la page
+					n’affiche pas, et un frame qu’exclut <code>excludeSelectors</code>, sont écartés avec tout
+					leur document.
 				</li>
 				<li>
-					Il s’agit d’un <strong>arbre, pas d’une liste à plat</strong> : une différence
-					délibérée avec le <code>.frames(true)</code> du binding{" "}
-					<code>@surea11y/playwright</code>, qui <em>peut</em> aplatir parce que le{" "}
-					<code>page.frames()</code> de Playwright fournit déjà tous les frames quelle que soit
-					leur profondeur d’imbrication ; un relais <code>postMessage</code> n’a pas cette vue
-					globale, donc l’imbrication est exprimée par la structure.
-					</li>
-					<li>
-						<strong>Les générateurs de rapports prennent l’arbre tel quel.</strong>{" "}
-						<code>renderHtmlReport</code>, <code>renderSarifReport</code>,{" "}
-						<code>renderJunitReport</code>, <code>buildBaselineEntries</code>,{" "}
-						<code>matchBaseline</code> et <code>renderEarlReport</code> en rapportent chaque frame :
-						chaque frame qui a répondu, avec ses propres constats, localisés dans son propre
-						document, et chaque frame qui n’a pas répondu comme non analysé, pour que le trou dans
-						la couverture ne se lise pas comme une réussite. Un frame est nommé par son{" "}
-						<strong>chemin</strong>, les <code>selector</code> des éléments frame qui y mènent
-						depuis la page, du plus extérieur au plus intérieur (
-						<code>#checkout → iframe:nth-of-type(2)</code>). Ils lèvent une <code>TypeError</code>{" "}
-						pour tout ce qui n’est ni un résultat d’analyse ni un résultat multi-frames (un tableau,{" "}
-						<code>null</code> ou <code>undefined</code> issu d’une analyse qui a échoué), au lieu de
-						le présenter comme une analyse qui n’a rien trouvé.
-					</li>
-					<li>
-						<strong>Ils acceptent aussi l’analyse de frames d’un binding.</strong> Le{" "}
-						<code>.frames(true)</code> des bindings navigateur renvoie{" "}
-						<code>{"{ topFrame, frames }"}</code>, chaque frame étant un résultat simple (ou{" "}
-						<code>{"{ url, error }"}</code>) plutôt qu’une entrée imbriquée ; les générateurs de
-						rapports, <code>getMargins</code> et <code>flattenCrossFrameResult</code> lisent chacun de
-						ces frames comme analysé, nommé par le chemin <code>['iframe']</code>, puisqu’il ne porte
-						pas de <code>selector</code>.
-					</li>
-					<li>
-						<code>flattenCrossFrameResult(result)</code>, de <code>@surea11y/core</code>, liste les
-						frames tels que les lisent les générateurs de rapports :{" "}
-						<code>{"[{ frame: { path, title, url }, result }]"}</code>, ou <code>error</code> à la
-						place de <code>result</code> pour un frame qui n’a pas répondu, la page d’abord et chaque
-						frame avant les frames qu’il contient. Le <code>path</code> de la page est{" "}
-						<code>[]</code>. Un résultat d’analyse simple donne une seule entrée.
-					</li>
-					</ul>
+					Chaque entrée nomme son élément frame. <code>selector</code> est un sélecteur CSS de
+					l’<code>&lt;iframe&gt;</code>/<code>&lt;frame&gt;</code> dans le document parent.{" "}
+					<code>title</code> est l’attribut <code>title</code> de l’élément, ou <code>null</code>,
+					si bien que des frames qui chargent le même document se distinguent. <code>url</code> est
+					le document qu’affiche le frame ou, pour un frame qui n’a pas encore navigué, son{" "}
+					<code>src</code>.
+				</li>
+				<li>
+					Un enfant joignable (qui a appelé <code>a11yCoreEnableFrameResponder()</code>) fournit son
+					propre <code>{"{ url, topFrame, frames }"}</code> complet. Cela inclut{" "}
+					<em>ses propres</em> <code>frames</code> imbriqués, récursivement, puisqu’un petit-enfant
+					plus profond n’est joignable que par l’intermédiaire de son parent immédiat.
+				</li>
+				<li>
+					Un enfant injoignable fournit à la place <code>{"{ url, error }"}</code>, sans interrompre
+					le reste de l’analyse. C’est le cas courant pour la plupart des contenus tiers intégrés :
+					pas de responder coopératif, ou délai dépassé.
+				</li>
+				<li>
+					Il s’agit d’un <strong>arbre, pas d’une liste à plat</strong>, une différence délibérée
+					avec le <code>.frames(true)</code> du binding <code>@surea11y/playwright</code>. Celui-ci{" "}
+					<em>peut</em> aplatir, parce que le <code>page.frames()</code> de Playwright fournit déjà
+					tous les frames quelle que soit leur profondeur d’imbrication. Un relais{" "}
+					<code>postMessage</code> n’a pas cette vue globale, donc l’imbrication est exprimée par la
+					structure.
+				</li>
+				<li>
+					<strong>Les générateurs de rapports prennent l’arbre tel quel.</strong>{" "}
+					<code>renderHtmlReport</code>, <code>renderSarifReport</code>,{" "}
+					<code>renderJunitReport</code>, <code>buildBaselineEntries</code>,{" "}
+					<code>matchBaseline</code> et <code>renderEarlReport</code> en rapportent chaque frame.
+					Chaque frame qui a répondu donne ses propres constats, localisés dans son propre document.
+					Chaque frame qui n’a pas répondu apparaît comme non analysé, pour que le trou dans la
+					couverture ne se lise pas comme une réussite.
+				</li>
+				<li>
+					Un frame est nommé par son <strong>chemin</strong> : les <code>selector</code> des
+					éléments frame qui y mènent depuis la page, du plus extérieur au plus intérieur (
+					<code>#checkout → iframe:nth-of-type(2)</code>).
+				</li>
+				<li>
+					Les générateurs de rapports lèvent une <code>TypeError</code> pour tout ce qui n’est ni un
+					résultat d’analyse ni un résultat multi-frames (un tableau, <code>null</code> ou{" "}
+					<code>undefined</code> issu d’une analyse qui a échoué), au lieu de le présenter comme une
+					analyse qui n’a rien trouvé.
+				</li>
+				<li>
+					<strong>Ils acceptent aussi l’analyse de frames d’un binding.</strong> Le{" "}
+					<code>.frames(true)</code> des bindings navigateur renvoie{" "}
+					<code>{"{ topFrame, frames }"}</code>, chaque frame étant un résultat simple (ou{" "}
+					<code>{"{ url, error }"}</code>) plutôt qu’une entrée imbriquée. Les générateurs de
+					rapports, <code>getMargins</code> et <code>flattenCrossFrameResult</code> lisent chacun de
+					ces frames comme analysé, nommé par le chemin <code>['iframe']</code>, puisqu’il ne porte
+					pas de <code>selector</code>.
+				</li>
+				<li>
+					<code>flattenCrossFrameResult(result)</code>, de <code>@surea11y/core</code>, liste les
+					frames tels que les lisent les générateurs de rapports :{" "}
+					<code>{"[{ frame: { path, title, url }, result }]"}</code>, ou <code>error</code> à la
+					place de <code>result</code> pour un frame qui n’a pas répondu. La page vient d’abord, et
+					chaque frame avant les frames qu’il contient. Le <code>path</code> de la page est{" "}
+					<code>[]</code>. Un résultat d’analyse simple donne une seule entrée.
+				</li>
+			</ul>
 
 			<h2 id="check-result">Un résultat de vérification (<code>checksResults[i]</code>)</h2>
 			<CodeBlock
@@ -1206,239 +1109,349 @@ export function OutputSchemaContent() {
 					"}",
 				]}
 			/>
-			<p>Remarques :</p>
-			<ul>
-				<li>
-					<strong><code>outcome</code> et <code>outcomeNormalized</code></strong> : identiques,
-					sauf que <code>notApplicable</code> devient <code>"inapplicable"</code> dans{" "}
-					<code>outcomeNormalized</code>. Les deux sont fournis pour que vous puissiez vous
-					aligner soit sur votre propre vocabulaire, soit sur celui du moteur.
-				</li>
-				<li>
-					<strong>Sous la politique par défaut <code>a11y</code>, les règles{" "}
-					<code>type: "manual"</code> renvoient <code>cantTell</code> plutôt que{" "}
-					<code>fail</code>.</strong>{" "}
-					Si la logique propre d’une règle manuelle aurait conclu à <code>fail</code>, le moteur
-					le convertit en <code>cantTell</code> et ajoute une note explicative à{" "}
-					<code>error</code>. Ce comportement est imposé de façon centralisée (
-					<code>policy.coerceManualFailToCantTell</code>, activé par défaut sous le contrat de
-					politique <code>a11y</code> ; voir{" "}
-					<a href={`${core}/docs/POLICY.md`}><code>POLICY.md</code></a>), et ce n’est pas à chaque
-					règle d’y penser. Sous cette politique, <code>fail</code> est réservé aux constats déterministes{" "}
-					<code>type: "automatic"</code> uniquement.
-				</li>
-				<li>
-					<strong><code>meta.normativeMappings</code></strong> est ce qui relie un résultat de
-					vérification à un critère de succès WCAG. Une liste vide signifie que la règle n’a
-					aucune correspondance formelle dans ce résultat. Elle ne dit pas si la règle est
-					automatique ou manuelle : c’est <code>type</code> qui l’indique (
-					<code>aria-allowed-role</code>, par exemple, est automatique et n’a aucune
-					correspondance WCAG). Voir{" "}
-					<a href="/conformance/wcag-mapping/">Conformité</a> pour la façon dont elles sont
-					agrégées. <strong>La liste n’est pas réservée à WCAG.</strong> Quand l’analyse demande
-					une autre norme (<code>engineOptions.mappings</code>, ou le profil d’une norme), chaque
-					critère WCAG est suivi de l’exigence correspondante de cette norme, comme la clause d’EN
-					301 549 qui le reprend (
+			<p>Remarques sur ses champs :</p>
+			<dl>
+				<dt><code>outcome</code> et <code>outcomeNormalized</code></dt>
+				<dd>
+					Identiques, sauf que <code>notApplicable</code> devient <code>"inapplicable"</code> dans{" "}
+					<code>outcomeNormalized</code>. Les deux sont fournis pour que vous puissiez vous aligner
+					soit sur votre propre vocabulaire, soit sur celui du moteur.
+				</dd>
+
+				<dt>Règles manuelles (<code>type: "manual"</code>)</dt>
+				<dd>
+					<strong>Sous la politique par défaut <code>a11y</code>, elles renvoient{" "}
+					<code>cantTell</code> plutôt que <code>fail</code>.</strong> Si la logique propre d’une
+					règle manuelle aurait conclu à <code>fail</code>, le moteur le convertit en{" "}
+					<code>cantTell</code> et ajoute une note explicative à <code>error</code>.
+				</dd>
+				<dd>
+					Ce comportement est imposé de façon centralisée, et ce n’est pas à chaque règle d’y
+					penser : <code>policy.coerceManualFailToCantTell</code>, activé par défaut sous le contrat
+					de politique <code>a11y</code> (voir{" "}
+					<a href={`${core}/docs/POLICY.md`}><code>POLICY.md</code></a>). Sous cette politique,{" "}
+					<code>fail</code> est réservé aux constats déterministes <code>type: "automatic"</code>{" "}
+					uniquement.
+				</dd>
+
+				<dt><code>meta.normativeMappings</code></dt>
+				<dd>
+					Ce qui relie un résultat de vérification à un critère de succès WCAG. Voir{" "}
+					<a href="/conformance/wcag-mapping/">Correspondance de conformité WCAG</a> pour la façon
+					dont elles sont agrégées.
+				</dd>
+				<dd>
+					Une liste vide signifie que la règle n’a aucune correspondance formelle dans ce résultat.
+					Elle ne dit pas si la règle est automatique ou manuelle : c’est <code>type</code> qui
+					l’indique. <code>aria-allowed-role</code>, par exemple, est automatique et n’a aucune
+					correspondance WCAG.
+				</dd>
+				<dd>
+					<strong>La liste n’est pas réservée à WCAG.</strong> Quand l’analyse demande une autre
+					norme (<code>engineOptions.mappings</code>, ou le profil d’une norme), chaque critère WCAG
+					est suivi de l’exigence correspondante de cette norme. Pour EN 301 549, c’est la clause
+					qui le reprend, une entrée par version qui inclut le critère :{" "}
 					<code>{'{ standard: "EN 301 549", version: "V3.2.1" | "V4.1.1", requirement: "9.1.1.1", title, wcagSc: ["1.1.1"] }'}</code>
-					, une entrée par version qui inclut le critère) ; une règle peut aussi citer les documents
-					Understanding de WCAG (<code>type: "Understanding"</code>). Filtrez sur{" "}
-					<code>standard</code> (et sur l’absence de <code>type</code>) avant de lire{" "}
-					<code>requirement</code> comme un critère de succès. L’entrée WCAG d’un composite vient
-					toujours en premier. Voir <a href="/conformance/wcag-mapping/#en-301-549">EN 301 549</a>.
-				</li>
-				<li>
-					<strong><code>rollupIds</code></strong> liste les composites de{" "}
-					<code>rulesResults</code> qui regroupent cette règle dans cette exécution, y compris
-					celles signalées parce que la sélection a nommé la règle seule. Une liste vide
-					signifie que les résultats de la règle n’apparaissent dans aucune agrégation : qui ne lit
-					que <code>rulesResults</code> ne les voit jamais ; <code>heading-order</code>, par
-					exemple, n’appartient à aucune agrégation WCAG.
-				</li>
-				<li>
-					<strong><code>wcagVersionScope</code></strong> : présent uniquement lorsque la version
-					WCAG cible de l’exécution a transformé le <code>fail</code> de cette règle en{" "}
-					<code>cantTell</code>. Aujourd’hui, cela concerne une règle associée au critère 4.1.1
-					Analyse syntaxique (<code>duplicate-id</code>) : sous 2.2, qui a retiré ce critère, et
-					sous 2.0 et 2.1, dont les errata de 2023 le considèrent comme toujours satisfait pour
-					HTML et XML (<code>by: "errata"</code>). Un profil dont la norme conserve le texte du
-					4.1.1 (<code>en301549-v3.2.1</code>, ou le profil d’un pack avec{" "}
-					<code>keepsParsing</code>) n’est pas converti. <code>removedSc</code> liste les critères
-					concernés, <code>target</code> est la version de l’exécution, et <code>coercedFrom</code> est le
-					résultat que la règle a elle-même renvoyé. Les occurrences sont celles de la règle,
-					inchangées : rien n’a été supprimé, seul le verdict de conformité l’a été. Absent de
-					tous les autres résultats, et <strong>jamais</strong> signalé via <code>error</code> :
-					rien ne s’est mal passé. Voir{" "}
+					.
+				</dd>
+				<dd>
+					Une règle peut aussi citer les documents Understanding de WCAG (
+					<code>type: "Understanding"</code>). Filtrez sur <code>standard</code>, et sur l’absence
+					de <code>type</code>, avant de lire <code>requirement</code> comme un critère de succès.
+					L’entrée WCAG d’un composite vient toujours en premier. Voir{" "}
+					<a href="/conformance/wcag-mapping/#en-301-549">EN 301 549</a>.
+				</dd>
+
+				<dt><code>rollupIds</code></dt>
+				<dd>
+					Les composites de <code>rulesResults</code> qui regroupent cette règle dans cette
+					exécution, y compris celles signalées parce que la sélection a nommé la règle seule. Une
+					liste vide signifie que les résultats de la règle n’apparaissent dans aucune agrégation :
+					qui ne lit que <code>rulesResults</code> ne les voit jamais. <code>heading-order</code>,
+					par exemple, n’appartient à aucune agrégation WCAG.
+				</dd>
+
+				<dt><code>wcagVersionScope</code></dt>
+				<dd>
+					Présent uniquement lorsque la version WCAG cible de l’exécution a transformé le{" "}
+					<code>fail</code> de cette règle en <code>cantTell</code>. Cela concerne une règle associée
+					au critère 4.1.1 Analyse syntaxique (<code>duplicate-id</code>) : sous 2.2, qui a retiré ce
+					critère, et sous 2.0 et 2.1, dont les errata de 2023 le considèrent comme toujours
+					satisfait pour HTML et XML (<code>by: "errata"</code>).
+				</dd>
+				<dd>
+					Un profil dont la norme conserve le texte du 4.1.1 (<code>en301549-v3.2.1</code>, ou le
+					profil d’un pack avec <code>keepsParsing</code>) n’est pas converti.
+				</dd>
+				<dd>
+					<code>removedSc</code> liste les critères concernés, <code>target</code> est la version de
+					l’exécution, et <code>coercedFrom</code> est le résultat que la règle a elle-même renvoyé.
+					Les occurrences sont celles de la règle, inchangées : rien n’a été supprimé, seul le
+					verdict de conformité l’a été.
+				</dd>
+				<dd>
+					Absent de tous les autres résultats, et <strong>jamais</strong> signalé via{" "}
+					<code>error</code> : rien ne s’est mal passé. Voir{" "}
 					<a href="/configuration/engine-options/#filtering-by-wcag-version">Filtrer par version de WCAG</a>.
-				</li>
-				<li>
-					<strong><code>ancestorWalkLimit</code></strong> (core 1.16.0 et ultérieur) : le moteur
-					lit chaque ancêtre d’un élément, à travers les shadow roots et les slots, pour savoir si
-					quelque chose autour de lui le masque, jusqu’à 10 000 ancêtres : bien plus profond que ce
-					qu’affiche un navigateur. Un échec sur un élément imbriqué plus profondément n’est pas
-					certain, puisqu’un élément que le moteur n’a pas lu peut le masquer : son occurrence
-					passe donc au niveau <code>cantTell</code>, en gardant son code de raison, avec{" "}
-					<code>uncertainty.code: "not-computable"</code> et des étapes propres au moteur qui
-					demandent si l’élément est exposé. Le verdict de la règle sur chaque autre élément tient :
-					le résultat reste <code>fail</code> tant qu’il reste une occurrence de niveau{" "}
-					<code>fail</code>, et devient <code>cantTell</code> sinon (
-					<code>coercedFrom: "fail"</code>). Comme <code>wcagVersionScope</code>, il n’est pas
-					signalé via <code>error</code> : la règle s’est terminée.
-				</li>
-				<li>
-					<strong><code>data</code></strong> : présent seulement sur une règle qui rapporte quelque
-					chose sur la page entière, quel que soit son résultat. Aucune règle du cœur ne le fait
-					aujourd’hui. Comme <code>data.details</code> sur une occurrence, ce n’est pas un contrat
-					stable.
-					</li>
-					<li id="margin">
-						<strong><code>margin</code></strong> : présent seulement sur une règle qui en déclare une
-						dans le catalogue (<code>getChecksCatalog()[i].margin</code>,{" "}
-						<code>{"{ measure, unit, limit, band? }"}</code>), lorsqu’au moins un élément a atteint
-						le seuil de la règle et, si la déclaration a une <code>band</code>, s’en est approché
-						dans cette bande. <code>band.relative</code> est une fraction du seuil :{" "}
-						<code>contrast-minimum</code>, <code>contrast-enhanced</code> et{" "}
-						<code>link-in-text-block</code>, avec <code>0.1</code>, ne rapportent une marge que pour
-						un ratio à moins de 10 % de celui requis (de 4,5 à 4,95 pour 4,5:1, de 3 à 3,3 pour
-						3:1). <code>band.absolute</code> est une quantité en <code>unit</code> :{" "}
-						<code>target-size-minimum</code>, avec <code>6</code>, ne rapporte une cible que
-						jusqu’à 30 px, et <code>text-spacing-content-loss</code>, avec <code>8</code>, une ligne
-						qu’à partir de 6 px du bord de sa boîte. Un texte à 21:1 ou un bouton de 48 px n’est
-						proche de rien, et aucune marge ne le dit. Il désigne l’élément qui s’est le plus approché du seuil tout en le
-						respectant, si bien qu’un <code>pass</code> à 4,52:1 pour un seuil de 4,5:1, ou à 0,4 px
-						de tronquer le texte, se distingue d’un <code>pass</code> confortable. Il accompagne le
-						résultat et n’est pas un constat : il n’ajoute, ne retire ni ne modifie jamais une
-						occurrence, et les baselines, SARIF, JUnit et EARL l’ignorent. Il figure aussi sur les
-						résultats <code>fail</code> et <code>cantTell</code> lorsque certains éléments ont
-						satisfait la règle. <code>limit</code> vaut <code>min</code> quand la valeur doit atteindre
-						le seuil (contraste, taille) et <code>max</code> quand elle doit rester en dessous
-						(débordement) ; <code>headroom</code> est la marge restante, en <code>unit</code>, soit{" "}
-						<code>value - threshold</code> pour <code>min</code> et <code>threshold - value</code> pour{" "}
-						<code>max</code>, jamais négative. <code>threshold</code> est le seuil appliqué à cet
-						élément, qui peut varier d’un élément à l’autre (3:1 pour du texte de grande taille). Les
-						pixels sont donnés à une décimale : les pixels CSS et des seuils comme la moitié d’une
-						police de 15px sont fractionnaires, et un affichage les arrondit pour les personnes. Un
-						rapport de contraste n’est pas arrondi, puisque les WCAG n’arrondissent pas le contraste.
-						En cas d’égalité, c’est le premier élément dans l’ordre du document qui l’emporte, si bien
-						qu’une page donne toujours la même marge. <code>measure</code> et <code>unit</code> sont des
-						ensembles ouverts qui peuvent s’enrichir dans une version mineure ; <code>context</code> est
-						propre à la règle et, comme <code>data.details</code>, ce n’est pas un contrat stable.{" "}
-						<code>getMargins(result)</code> renvoie toutes les marges d’un résultat sous la forme{" "}
-						<code>{"[{ ruleId, ...margin }]"}</code>, triées par <code>ruleId</code> ; pour un
-						résultat multi-frames, celles de chaque frame, celles d’un frame enfant avec{" "}
-						<code>frame</code>, le chemin qui y mène.
-					</li>
-				<li>
-					<strong><code>excludedOccurrences</code></strong> : les éléments écartés avec{" "}
-					<code>excludeSelectors</code> (global, ou celui de la règle dans{" "}
-					<code>rules[ruleId]</code>) sont ignorés par toutes les règles, et le moteur y tient
-					chaque règle : une occurrence signalée sur un tel élément est écartée, quelle que soit la
-					façon dont la règle l’a trouvée, qu’elle nomme l’élément, un nœud de texte qu’il contient
-					ou seulement son sélecteur, et c’est vrai aussi d’un élément du document d’un frame situé
-					dans une zone écartée. Les règles de core n’en signalent jamais ; une règle de pack ou
-					personnalisée qui parcourt elle-même le document et oublie <code>helpers.isExcluded</code>{" "}
-					le peut. <code>dropped</code> les compte, et c’est aussi noté dans <code>error</code>,
-					pour que l’auteur de la règle le sache. Un résultat qui se retrouve sans occurrence n’a
-					rien trouvé hors de ces zones : il devient <code>notApplicable</code>, car le moteur ne
-					peut pas dire si le reste de la page était conforme ou si la règle n’avait rien à y juger.
-					Un résultat qui garde des occurrences prend le résultat qu’elles indiquent : un{" "}
+				</dd>
+
+				<dt><code>ancestorWalkLimit</code></dt>
+				<dd>
+					Core 1.16.0 et ultérieur. Le moteur lit chaque ancêtre d’un élément, à travers les shadow
+					roots et les slots, pour savoir si quelque chose autour de lui le masque. Il en lit
+					jusqu’à 10 000 : bien plus profond que ce qu’affiche un navigateur.
+				</dd>
+				<dd>
+					Un échec sur un élément imbriqué plus profondément n’est pas certain, puisqu’un élément que
+					le moteur n’a pas lu peut le masquer. Son occurrence passe au niveau <code>cantTell</code>,
+					en gardant son code de raison, avec <code>uncertainty.code: "not-computable"</code> et des
+					étapes propres au moteur qui demandent si l’élément est exposé.
+				</dd>
+				<dd>
+					Le verdict de la règle sur chaque autre élément tient. Le résultat reste{" "}
+					<code>fail</code> tant qu’il reste une occurrence de niveau <code>fail</code>, et devient{" "}
+					<code>cantTell</code> sinon (<code>coercedFrom: "fail"</code>). Comme{" "}
+					<code>wcagVersionScope</code>, il n’est pas signalé via <code>error</code> : la règle
+					s’est terminée.
+				</dd>
+
+				<dt><code>data</code></dt>
+				<dd>
+					Présent seulement sur une règle qui rapporte quelque chose sur la page entière, quel que
+					soit son résultat. Aucune règle de core ne le fait. Comme <code>data.details</code> sur
+					une occurrence, ce n’est pas un contrat stable.
+				</dd>
+
+				<dt id="margin"><code>margin</code></dt>
+				<dd>
+					Présent seulement sur une règle qui en déclare une dans le catalogue (
+					<code>getChecksCatalog()[i].margin</code>, <code>{"{ measure, unit, limit, band? }"}</code>
+					). Il désigne l’élément qui s’est le plus approché du seuil tout en le respectant. Ainsi,
+					un <code>pass</code> à 4,52:1 pour un seuil de 4,5:1, ou à 0,4 px de tronquer le texte, se
+					distingue d’un <code>pass</code> confortable.
+				</dd>
+				<dd>
+					Il figure lorsqu’au moins un élément a atteint le seuil de la règle et, si la déclaration
+					a une <code>band</code>, s’en est approché dans cette bande. Cela inclut les résultats{" "}
+					<code>fail</code> et <code>cantTell</code> lorsque certains éléments ont satisfait la
+					règle. Un texte à 21:1 ou un bouton de 48 px n’est proche de rien, et aucune marge ne le
+					dit.
+				</dd>
+				<dd>
+					<code>band.relative</code> est une fraction du seuil. <code>contrast-minimum</code>,{" "}
+					<code>contrast-enhanced</code> et <code>link-in-text-block</code>, avec <code>0.1</code>,
+					ne rapportent une marge que pour un ratio à moins de 10 % de celui requis : de 4,5 à 4,95
+					pour 4,5:1, de 3 à 3,3 pour 3:1.
+				</dd>
+				<dd>
+					<code>band.absolute</code> est une quantité en <code>unit</code>.{" "}
+					<code>target-size-minimum</code>, avec <code>6</code>, ne rapporte une cible que jusqu’à
+					30 px. <code>text-spacing-content-loss</code>, avec <code>8</code>, ne rapporte une ligne
+					qu’à partir de 6 px du bord de sa boîte.
+				</dd>
+				<dd>
+					Une marge accompagne le résultat et n’est pas un constat. Elle n’ajoute, ne retire ni ne
+					modifie jamais une occurrence, et les baselines, SARIF, JUnit et EARL l’ignorent.
+				</dd>
+				<dd>
+					<code>limit</code> vaut <code>min</code> quand la valeur doit atteindre le seuil
+					(contraste, taille) et <code>max</code> quand elle doit rester en dessous (débordement).{" "}
+					<code>headroom</code> est la marge restante, en <code>unit</code> :{" "}
+					<code>value - threshold</code> pour <code>min</code> et <code>threshold - value</code> pour{" "}
+					<code>max</code>, jamais négative.
+				</dd>
+				<dd>
+					<code>threshold</code> est le seuil appliqué à cet élément, qui peut varier d’un élément à
+					l’autre (3:1 pour du texte de grande taille). Les pixels sont donnés à une décimale : les
+					pixels CSS et des seuils comme la moitié d’une police de 15px sont fractionnaires, et un
+					affichage les arrondit pour les personnes. Un rapport de contraste n’est pas arrondi,
+					puisque les WCAG n’arrondissent pas le contraste.
+				</dd>
+				<dd>
+					En cas d’égalité, c’est le premier élément dans l’ordre du document qui l’emporte, si bien
+					qu’une page donne toujours la même marge. <code>measure</code> et <code>unit</code> sont
+					des ensembles ouverts qui peuvent s’enrichir dans une version mineure.{" "}
+					<code>context</code> est propre à la règle et, comme <code>data.details</code>, ce n’est
+					pas un contrat stable.
+				</dd>
+				<dd>
+					<code>getMargins(result)</code> renvoie toutes les marges d’un résultat sous la forme{" "}
+					<code>{"[{ ruleId, ...margin }]"}</code>, triées par <code>ruleId</code>. Pour un résultat
+					multi-frames, il renvoie celles de chaque frame, celles d’un frame enfant avec{" "}
+					<code>frame</code>, le chemin qui y mène.
+				</dd>
+
+				<dt><code>excludedOccurrences</code></dt>
+				<dd>
+					Les éléments écartés avec <code>excludeSelectors</code> (global, ou celui de la règle dans{" "}
+					<code>rules[ruleId]</code>) sont ignorés par toutes les règles, et le moteur y tient chaque
+					règle. Une occurrence signalée sur un tel élément est écartée, quelle que soit la façon
+					dont la règle l’a trouvée : qu’elle nomme l’élément, un nœud de texte qu’il contient ou
+					seulement son sélecteur. Il en va de même pour un élément du document d’un frame situé
+					dans une zone écartée.
+				</dd>
+				<dd>
+					Les règles de core n’en signalent jamais. Une règle de pack ou personnalisée qui parcourt
+					elle-même le document et oublie <code>helpers.isExcluded</code> le peut.{" "}
+					<code>dropped</code> les compte, et c’est aussi noté dans <code>error</code>, pour que
+					l’auteur de la règle le sache.
+				</dd>
+				<dd>
+					Un résultat qui se retrouve sans occurrence n’a rien trouvé hors de ces zones. Il devient{" "}
+					<code>notApplicable</code>, car le moteur ne peut pas dire si le reste de la page était
+					conforme ou si la règle n’avait rien à y juger.
+				</dd>
+				<dd>
+					Un résultat qui garde des occurrences prend le résultat qu’elles indiquent. Un{" "}
 					<code>fail</code> dont toutes les occurrences de niveau <code>fail</code> ont été écartées
 					devient <code>cantTell</code> s’il reste une occurrence de niveau <code>cantTell</code>,
-					et <code>pass</code> s’il ne reste que des occurrences de niveau <code>pass</code> ; un{" "}
-					<code>cantTell</code> qui ne garde que des réussites devient <code>pass</code>.{" "}
+					et <code>pass</code> s’il ne reste que des occurrences de niveau <code>pass</code>. Un{" "}
+					<code>cantTell</code> qui ne garde que des réussites devient <code>pass</code>.
+				</dd>
+				<dd>
 					<code>coercedFrom</code> indique ce que la règle a dit chaque fois que le résultat a
 					changé. Absent quand rien n’a été écarté, comme dans toute analyse sans exclusion.
-				</li>
-				<li>
-					<strong><code>error</code></strong> : présent quand la règle ne s’est pas terminée, ou
-					quand le moteur a modifié ou ignoré une partie de ce que la règle a renvoyé. Une règle qui
-					a levé une exception (ou renvoyé quelque chose qui n’est pas un résultat) apparaît
-					toujours sous la forme <code>outcome: "cantTell"</code> avec <code>occurrences: []</code>{" "}
-					et <code>error</code> contenant le message de l’exception : <code>cantTell</code> sans
-					occurrence et avec une <code>error</code> permet donc de reconnaître une règle qui ne
-					s’est pas terminée ; le moteur ne laisse jamais une règle défaillante faire planter toute
-					l’analyse. Sinon, <code>error</code> contient les notes du moteur, jointes par{" "}
-					<code>|</code> après toute <code>error</code> que la règle a elle-même renvoyée : la
-					conversion des échecs manuels décrite ci-dessus, un <code>outcome</code> ou une{" "}
-					<code>severity</code> hors de son ensemble, un <code>type</code> différent de celui de son
-					meta, des occurrences qui ne sont pas des objets (écartées), un <code>policyOutcome</code>{" "}
-					ou un <code>ruleSeverity</code> renvoyé par la règle (non retenu : le moteur définit les
-					deux), un <code>uncertainty.code</code> hors de l’ensemble fermé, un{" "}
-					<code>occurrenceOutcome</code> qui n’est aucun niveau, et des occurrences sur des éléments
-					écartés (supprimées ; voir <code>excludedOccurrences</code> ci-dessus). Ces résultats
-					gardent leurs autres occurrences : la règle s’est terminée. (Avant la 1.16.0, un <code>fail</code>{" "}
-					avant lequel s’arrêtait le parcours des ancêtres, limité à 200 étapes, était aussi noté
-					ici ; voir <code>ancestorWalkLimit</code> ci-dessus.)
-				</li>
-				<li>
-					<strong><code>occurrencesOmitted</code></strong>,{" "}
-					<strong><code>occurrencesOmittedByOutcome</code></strong> : présents seulement quand{" "}
-					<code>engineOptions.output.maxOccurrencesPerRule</code> a gardé moins d’occurrences que
-					la règle n’en a trouvé (voir <a href="#occurrence-cap">Un résultat plafonné</a>) : combien
-					ont été laissées de côté, et combien d’entre elles sont de chaque niveau (
-					<code>fail</code>, <code>cantTell</code>, <code>pass</code>, <code>notApplicable</code>,
-					chacun seulement quand il y en a).{" "}
-					<strong><code>occurrencesOmittedLeaningFail</code></strong>, seulement quand il y en a,
-					compte les occurrences non tranchées laissées de côté dont la <code>lean</code> penche
-					vers l’échec, celles que comptent les blocages sur la tendance (<code>leanFailAs</code>,
-					le <code>leanFail</code> de <code>matchBaseline</code>) ; <code>leaningFailures</code> ne
-					liste que celles gardées.
-				</li>
-				<li>
-					<strong><code>policyOutcome</code></strong> : présent quand les{" "}
-					<code>allowedOutcomes</code> de la politique n’autorisent pas le résultat trouvé par la
-					règle. Le résultat est alors <code>cantTell</code>, avec ici le résultat propre de la
-					règle et sans <code>error</code>, pour que les générateurs de rapports ne le lisent pas
-					comme une règle qui ne s’est pas terminée.
-				</li>
-				<li>
-					<strong><code>engineOptions</code></strong> sur chaque résultat est l’objet d’options{" "}
-					<em>résolu</em> (après application des valeurs par défaut de locale et de contraste),
-					et non littéralement ce que vous avez passé. Utile pour vérifier ce qu’une règle donnée
-					a réellement reçu, en particulier la <code>locale</code> résolue et{" "}
-					<code>contrast.mode</code>/<code>contrast.rootCanvasFallback</code>.{" "}
-					<code>contrast.rootCanvasFallback</code> vaut blanc lorsque l’appelant n’en a donné
-					aucun, et <code>contrast.rootCanvasFallbackSet</code> indique lequel des deux :{" "}
-					<code>true</code> pour une couleur donnée par l’appelant, <code>false</code> pour la
-					valeur par défaut. Il omet{" "}
-					<code>messages</code>, les dictionnaires avec lesquels l’exécution a traduit (un fichier de
-					locale séparé dans le bundle pour navigateur, ou vos propres chaînes) : ce sont des données,
-					pas un réglage, et une copie sur chaque résultat faisait peser une analyse des dizaines de
-					mégaoctets. <code>engine.locale</code> indique quel dictionnaire a été utilisé. Trois autres
-					options sont reprises telles que les règles les ont vues, pour que le résultat reste de
-					simples données que <code>JSON.stringify</code> et <code>structuredClone</code>{" "}
-					(<code>postMessage</code>) peuvent transporter : <code>probes</code> sous la forme de la
-					copie plafonnée que lisent les règles, <code>customRules</code> sous la forme{" "}
-					<code>{"[{ id }]"}</code>, une entrée par règle personnalisée dotée d’un id, sans ses
-					fonctions, et <code>styleSheetTexts</code> sous la forme <code>{"[{ href }]"}</code>,
-					une entrée par feuille fournie, sans son texte, puisque le CSS d’une page répété sur
-					chaque résultat était multiplié par le nombre de règles.
-					</li>
-			</ul>
+				</dd>
+
+				<dt><code>error</code></dt>
+				<dd>
+					Présent quand la règle ne s’est pas terminée, ou quand le moteur a modifié ou ignoré une
+					partie de ce que la règle a renvoyé.
+				</dd>
+				<dd>
+					Une règle qui a levé une exception, ou renvoyé quelque chose qui n’est pas un résultat,
+					apparaît toujours sous la forme <code>outcome: "cantTell"</code> avec{" "}
+					<code>occurrences: []</code> et <code>error</code> contenant le message de l’exception.{" "}
+					<code>cantTell</code> sans occurrence et avec une <code>error</code> permet donc de
+					reconnaître une règle qui ne s’est pas terminée. Le moteur ne laisse jamais une règle
+					défaillante faire planter toute l’analyse.
+				</dd>
+				<dd>
+					Sinon, <code>error</code> contient les notes du moteur, jointes par <code>|</code> après
+					toute <code>error</code> que la règle a elle-même renvoyée. Ces résultats gardent leurs
+					autres occurrences : la règle s’est terminée.
+				</dd>
+				<dd>
+					Le moteur note :
+					<ul>
+						<li>la conversion des échecs manuels décrite ci-dessus ;</li>
+						<li>un <code>outcome</code> ou une <code>severity</code> hors de son ensemble ;</li>
+						<li>un <code>type</code> différent de celui de son meta ;</li>
+						<li>des occurrences qui ne sont pas des objets (écartées) ;</li>
+						<li>
+							un <code>policyOutcome</code> ou un <code>ruleSeverity</code> renvoyé par la règle
+							(non retenu : le moteur définit les deux) ;
+						</li>
+						<li>un <code>uncertainty.code</code> hors de l’ensemble fermé ;</li>
+						<li>un <code>occurrenceOutcome</code> qui n’est aucun niveau ;</li>
+						<li>
+							des occurrences sur des éléments écartés (supprimées ; voir{" "}
+							<code>excludedOccurrences</code>).
+						</li>
+					</ul>
+				</dd>
+				<dd>
+					Un résultat de core antérieur à la 1.16.0 notait aussi ici un <code>fail</code> avant
+					lequel s’arrêtait le parcours des ancêtres, limité à 200 étapes ; voir{" "}
+					<code>ancestorWalkLimit</code>.
+				</dd>
+
+				<dt><code>occurrencesOmitted</code>, <code>occurrencesOmittedByOutcome</code></dt>
+				<dd>
+					Présents seulement quand <code>engineOptions.output.maxOccurrencesPerRule</code> a gardé
+					moins d’occurrences que la règle n’en a trouvé (voir{" "}
+					<a href="#occurrence-cap">Un résultat plafonné</a>). Combien ont été laissées de côté, et
+					combien d’entre elles sont de chaque niveau : <code>fail</code>, <code>cantTell</code>,{" "}
+					<code>pass</code>, <code>notApplicable</code>, chacun seulement quand il y en a.
+				</dd>
+
+				<dt><code>occurrencesOmittedLeaningFail</code></dt>
+				<dd>
+					Seulement quand il y en a : les occurrences non tranchées laissées de côté dont la{" "}
+					<code>lean</code> penche vers l’échec. Les blocages sur la tendance les comptent (
+					<code>leanFailAs</code>, le <code>leanFail</code> de <code>matchBaseline</code>).{" "}
+					<code>leaningFailures</code> ne liste que celles gardées.
+				</dd>
+
+				<dt><code>policyOutcome</code></dt>
+				<dd>
+					Présent quand les <code>allowedOutcomes</code> de la politique n’autorisent pas le
+					résultat trouvé par la règle. Le résultat est alors <code>cantTell</code>, avec ici le
+					résultat propre de la règle et sans <code>error</code>, pour que les générateurs de
+					rapports ne le lisent pas comme une règle qui ne s’est pas terminée.
+				</dd>
+
+				<dt><code>engineOptions</code></dt>
+				<dd>
+					L’objet d’options <em>résolu</em>, après application des valeurs par défaut de locale et
+					de contraste, et non littéralement ce que vous avez passé. Servez-vous-en pour vérifier ce
+					qu’une règle donnée a réellement reçu, en particulier la <code>locale</code> résolue et{" "}
+					<code>contrast.mode</code>/<code>contrast.rootCanvasFallback</code>.
+				</dd>
+				<dd>
+					<code>contrast.rootCanvasFallback</code> vaut blanc lorsque l’appelant n’en a donné aucun.{" "}
+					<code>contrast.rootCanvasFallbackSet</code> indique lequel des deux : <code>true</code>{" "}
+					pour une couleur donnée par l’appelant, <code>false</code> pour la valeur par défaut.
+				</dd>
+				<dd>
+					Il omet <code>messages</code>, les dictionnaires avec lesquels l’exécution a traduit (un
+					fichier de locale séparé dans le bundle pour navigateur, ou vos propres chaînes). Ce sont
+					des données, pas un réglage, et une copie sur chaque résultat ferait peser une analyse des
+					dizaines de mégaoctets. <code>engine.locale</code> indique quel dictionnaire a été utilisé.
+				</dd>
+				<dd>
+					Trois autres options sont reprises telles que les règles les ont vues, pour que le
+					résultat reste des données que <code>JSON.stringify</code> et{" "}
+					<code>structuredClone</code> (<code>postMessage</code>) transportent :
+					<ul>
+						<li><code>probes</code>, comme la copie plafonnée que lisent les règles ;</li>
+						<li>
+							<code>customRules</code>, sous la forme <code>{"[{ id }]"}</code> : une entrée par
+							règle personnalisée dotée d’un id, sans ses fonctions ;
+						</li>
+						<li>
+							<code>styleSheetTexts</code>, sous la forme <code>{"[{ href }]"}</code> : une entrée
+							par feuille fournie, sans son texte, car le CSS d’une page sur chaque résultat serait
+							multiplié par le nombre de règles.
+						</li>
+					</ul>
+				</dd>
+			</dl>
 
 			<h2 id="occurrence">Une occurrence (<code>occurrences[i]</code>)</h2>
 			<p>
-				Un <code>fail</code> en a toujours au moins une : le <code>fail</code> d’une règle
+				Un <code>fail</code> a toujours au moins une occurrence. Le <code>fail</code> d’une règle
 				personnalisée qui ne nomme aucun élément en reçoit une sur l’élément du document (
 				<code>selector: "html"</code>, code de raison <code>FAIL_WITHOUT_OCCURRENCE</code>).
-				Normalement présente uniquement lorsque <code>outcome</code> vaut <code>fail</code> ou{" "}
-				<code>cantTell</code> : un résultat <code>pass</code> a <code>occurrences: []</code>,
-				puisque ce moteur n’énumère pas les éléments qu’il a validés, seulement ceux qu’il a
-				signalés. Les règles de contraste font exception : leur <code>pass</code> porte une
-				occurrence qui décrit l’analyse (la quantité de texte éligible et calculable), avec un{" "}
-				<code>selector</code> vide, pour qu’un <code>pass</code> sans aucun texte se distingue d’un{" "}
+			</p>
+			<p>
+				Sinon, les occurrences ne sont normalement présentes que lorsque <code>outcome</code> vaut{" "}
+				<code>fail</code> ou <code>cantTell</code>. Un résultat <code>pass</code> a{" "}
+				<code>occurrences: []</code>, puisque ce moteur n’énumère pas les éléments qu’il a validés,
+				seulement ceux qu’il a signalés.
+			</p>
+			<p>
+				Les règles de contraste font exception : leur <code>pass</code> porte une occurrence qui
+				décrit l’analyse (la quantité de texte éligible et calculable), avec un{" "}
+				<code>selector</code> vide. Ainsi, un <code>pass</code> sans aucun texte se distingue d’un{" "}
 				<code>pass</code> sur une page pleine de texte.
-				</p>
+			</p>
 			<p>
 				Un <code>notApplicable</code> de core ne nomme aucune occurrence. Quand les règles de
 				contraste sont <code>notApplicable</code> parce qu’aucun texte n’avait d’arrière-plan
 				calculable, elles indiquent combien de texte elles ont examiné dans le propre{" "}
 				<code>data.details</code> du résultat (<code>eligibleTextCount</code>,{" "}
-				<code>computableTextCount</code>), et <code>contrast-computable</code> signale chaque
-				texte qu’elle n’a pas pu mesurer comme <code>cantTell</code> : la différence entre
-				« vérifié, rien à signaler » et « impossible à vérifier » est une différence que ce
-				moteur signale au lieu de la masquer. Une règle de pack ou personnalisée qui n’avait rien
-				à juger peut toujours joindre une occurrence unique expliquant pourquoi ; une telle
-				occurrence décrit l’analyse, pas un élément, donc son <code>selector</code> est vide.{" "}
+				<code>computableTextCount</code>). <code>contrast-computable</code> signale chaque texte
+				qu’elle n’a pas pu mesurer comme <code>cantTell</code>.
+			</p>
+			<p>
+				La différence entre « vérifié, rien à signaler » et « impossible à vérifier » est une
+				différence que ce moteur signale au lieu de la masquer. Une règle de pack ou personnalisée
+				qui n’avait rien à juger peut toujours joindre une occurrence unique expliquant pourquoi.
+				Une telle occurrence décrit l’analyse, pas un élément, donc son <code>selector</code> est
+				vide.
+			</p>
+			<p>
 				<strong>Ne lisez pas <code>occurrences.length</code> comme un nombre de violations sans
 				vérifier d’abord <code>outcome</code>.</strong>
 			</p>
@@ -1480,25 +1493,286 @@ export function OutputSchemaContent() {
 					"}",
 				]}
 			/>
-			<DataTable
-				label="Champs d’une occurrence"
-				rowKey="id"
-				columns={[
-					{ key: "field", label: "Champ", width: "22%" },
-					{ key: "meaning", label: "Signification", wrap: true },
-				]}
-				rows={occurrenceRows}
-			/>
+			<dl>
+				<dt><code>selector</code></dt>
+				<dd>
+					Un sélecteur CSS construit au mieux pour retrouver l’élément signalé (voir{" "}
+					<code>helpers.buildSelector</code> dans <code>RULE_AUTHORING.md</code>). Un id, un test
+					id, un <code>name</code> ou un <code>aria-label</code> ne sert d’ancre que lorsqu’aucun
+					autre élément du document ne le porte, éléments masqués, exclus et hors périmètre compris,
+					puisque <code>querySelector</code> le résout sur tout le document. Sinon, le sélecteur est
+					un chemin.
+				</dd>
+				<dd>
+					Une valeur de plus de 256 caractères ne sert pas non plus d’ancre, si bien qu’un
+					sélecteur reste court quoi que la page mette dans un attribut. Un caractère de contrôle
+					dans une valeur est échappé comme le lit CSS (<code>\a </code> pour un saut de ligne).
+				</dd>
+				<dd>
+					Son unicité n’est pas garantie pour toutes les structures DOM. Un élément situé dans une
+					shadow root est nommé dans son propre arbre (<code>shadowHostSelectors</code> y mène), et le
+					chemin d’un élément très profond est raccourci par le haut. Sur 255 pages de test et pages
+					réelles, 15 des 39 857 sélecteurs ne désignaient pas exactement leur élément, tous de ces
+					types.
+				</dd>
+				<dd>
+					Pour un élément situé dans un arbre shadow, <code>selector</code> se résout dans sa shadow
+					root, et <code>shadowHostSelectors</code> indique comment y parvenir.
+				</dd>
+				<dd>
+					Une exception : une règle dont le constat <em>est</em> un élément absent.{" "}
+					<code>page-title-present</code> signale un <code>&lt;title&gt;</code> manquant avec le
+					sélecteur de <code>&lt;head&gt;</code>, là où il devrait se trouver (
+					<code>&lt;html&gt;</code> sans <code>&lt;head&gt;</code>), et un <code>html</code> valant{" "}
+					<code>&lt;title&gt;(missing)&lt;/title&gt;</code>, qui n’existe pas sur la page.
+				</dd>
+				<dd>
+					Ce <code>html</code> est une constante, donc l’empreinte qu’il alimente reste stable.
+					Mais{" "}
+					<strong>ne le considérez pas comme du vrai balisage sans vérifier que la règle a signalé
+					quelque chose qui existe</strong>.
+				</dd>
+
+				<dt><code>shadowHostSelectors</code></dt>
+				<dd>
+					Présent uniquement pour un élément situé dans un arbre shadow : les sélecteurs des shadow
+					hosts qui y mènent, du plus externe au plus interne, chacun résolu dans l’arbre qui le
+					contient. Ainsi,{" "}
+					<code>document.querySelector(s[0]).shadowRoot.querySelector(s[1])…shadowRoot.querySelector(selector)</code>{" "}
+					trouve l’élément.
+				</dd>
+				<dd>
+					Deux composants au contenu identique donnent le même <code>selector</code> et se
+					distinguent ici. Comme <code>selector</code>, il ne fait pas partie de l’identité d’un
+					constat.
+				</dd>
+				<dd>
+					Le <a href="/results-reports/html-report/">rapport HTML</a>,{" "}
+					<a href="/results-reports/sarif-report/">SARIF</a> (<code>logicalLocations</code>),{" "}
+					<a href="/results-reports/junit-report/">JUnit</a> et les entrées de baseline affichent les
+					deux comme un seul emplacement : les hôtes puis le sélecteur, joints par{" "}
+					<code>{" >>> "}</code> (<code>{"#card >>> img"}</code>).
+				</dd>
+
+				<dt><code>html</code></dt>
+				<dd>
+					Un extrait outer-HTML de l’élément signalé, coupé à 2 000 caractères. Servez-vous-en pour
+					montrer l’élément et, pour un élément situé dans un arbre shadow, lisez-le avec{" "}
+					<code>shadowHostSelectors</code>.
+				</dd>
+				<dd>
+					Pour <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>,
+					qui contiennent toute la page, c’est la seule balise ouvrante (
+					<code>&lt;html class="x"&gt;</code>), si bien qu’un constat portant sur la page garde son
+					identité quand le reste du contenu change.
+				</dd>
+
+				<dt><code>structuralPath</code></dt>
+				<dd>
+					Le chemin d’indices de frères de l’élément signalé, depuis <code>documentElement</code>{" "}
+					jusqu’à lui (par ex. <code>[1, 0, 2]</code>). <code>[]</code> si l’élément <em>est</em>{" "}
+					<code>documentElement</code>. <code>null</code> s’il n’a pas pu être déterminé, ce qui
+					inclut tout élément situé dans un arbre shadow : utilisez alors{" "}
+					<code>shadowHostSelectors</code> et <code>selector</code>.
+				</dd>
+				<dd>
+					Un mécanisme d’identification d’élément plus robuste que <code>selector</code> seul. Il
+					résiste à des changements du DOM qui casseraient une chaîne de sélecteur (le renommage
+					d’un id ou d’une classe, par exemple), au{" "}
+					<strong>prix de ne pas pouvoir servir de vrai sélecteur CSS</strong>.
+				</dd>
+
+				<dt><code>summary</code></dt>
+				<dd>
+					Lisible par un humain, déjà localisé (« <span lang="en">This button has no accessible name.</span> »).
+					Le texte de la page qu’il cite (un id, un rôle, un libellé) est coupé à 120 caractères, et
+					une liste qu’il cite s’arrête après cinq éléments avec <code>…</code>.
+				</dd>
+				<dd>
+					Un nombre décimal y est écrit avec le séparateur décimal de la langue du message, non de
+					sa région : « 2,85:1 » en français, en allemand et en espagnol, « 2.85:1 » en anglais et
+					en japonais. Core 1.18.0 et ultérieur.
+				</dd>
+
+				<dt><code>hint</code></dt>
+				<dd>Conseil de correction lisible par un humain, déjà localisé.</dd>
+
+				<dt><code>i18n</code></dt>
+				<dd>
+					Les clés de traduction brutes derrière <code>summary</code>/<code>hint</code>, si vous
+					voulez les afficher vous-même dans une autre langue sans relancer l’analyse.{" "}
+					<code>null</code> si l’occurrence n’a pas utilisé d’i18n à base de clés.
+				</dd>
+				<dd>
+					<code>params</code> garde chaque valeur non formatée, un nombre décimal avec un point (
+					<code>ratio: "2.85"</code>, une chaîne). <code>data.details</code> et <code>metrics</code>{" "}
+					gardent des nombres : seul le texte du message suit la langue.
+				</dd>
+
+				<dt><code>data.visibilityFilter</code></dt>
+				<dd>
+					Présent sur la plupart des occurrences : pourquoi le moteur a jugé cet élément éligible
+					(ou non) selon le modèle d’éligibilité utilisé par la règle.
+				</dd>
+				<dd>
+					<code>eligible</code> en est le résultat. Il est absent sur les constats de niveau page de{" "}
+					<code>bypass-blocks-present</code>, <code>html-lang-attr-present</code> et{" "}
+					<code>page-title-present</code>.
+				</dd>
+				<dd>
+					<code>targetSet</code> indique quel modèle l’a produit : <code>'dom'</code> est la
+					visibilité DOM/CSS brute, pour la plupart des règles ; <code>'acc'</code> est
+					l’éligibilité selon l’arbre d’accessibilité. <code>accEligible</code> reprend{" "}
+					<code>eligible</code> uniquement lorsque <code>targetSet</code> vaut <code>'acc'</code>,
+					sinon <code>null</code>. <code>reasons</code> est une liste de codes d’exclusion lisibles
+					par une machine lorsque <code>eligible: false</code>.
+				</dd>
+
+				<dt><code>data.details</code></dt>
+				<dd>
+					Données structurées propres à la règle (métriques calculées, références résolues). Elles
+					sont <strong>non normatives</strong> : utiles pour construire une interface plus riche ou
+					pour déboguer, mais elles ne changent jamais le sens de <code>outcome</code>/
+					<code>severity</code>. Leur forme varie selon la règle ; considérez-les comme un contexte
+					supplémentaire fourni au mieux, pas comme un contrat stable.
+				</dd>
+				<dd>
+					La seule exception est <code>data.details.reasonCode</code>, qui <strong>est</strong>{" "}
+					stable. Il identifie <em>lequel</em> des constats d’une règle il s’agit, et forme avec{" "}
+					<code>ruleId</code> et <code>html</code> l’empreinte sur laquelle reposent les baselines
+					et SARIF. Une règle peut recevoir un nouveau code de raison dans une version mineure, ou en
+					scinder un selon sa cause ; voir{" "}
+					<a href={`${core}/docs/API_STABILITY.md#finding-identity`}>
+						<code>API_STABILITY.md</code>
+					</a>
+					.
+				</dd>
+				<dd>
+					Quelques autres champs sont stables eux aussi ; voir{" "}
+					<a href="#stable-detail-fields">Champs de détail stables</a>. La page de chaque règle
+					liste les champs que portent ses constats, sous « Ce que rapporte un constat ».
+				</dd>
+
+				<dt><code>occurrenceOutcome</code></dt>
+				<dd>
+					Le niveau auquel appartient cette occurrence, pour une règle qui a réparti ses constats
+					entre un niveau <code>fail</code> certain et un niveau <code>cantTell</code> à revoir. Une
+					règle qui ne signale qu’un seul niveau l’omet ; l’<code>outcome</code> du résultat
+					lui-même est alors le niveau de l’occurrence.
+				</dd>
+				<dd>
+					<code>occurrenceOutcome(check, occurrence)</code>, de <code>@surea11y/core</code>, donne
+					le niveau tel que le lit chaque reporter, dans les deux cas. Elle donne{" "}
+					<code>'pass'</code> pour une occurrence d’une vérification réussie, et pour une occurrence
+					marquée <code>'pass'</code> dans une vérification en échec ou non tranchée. SARIF, JUnit,
+					le rapport HTML et les baselines ne comptent pas une telle occurrence comme un échec.
+				</dd>
+				<dd>
+					Un <code>switch</code> exhaustif sur cette valeur a besoin d’un cas <code>'pass'</code>.
+					Avant core 1.16.0, elle donnait <code>null</code> pour une occurrence d’une vérification
+					réussie, et avant la 1.18.0 le résultat de la vérification pour une occurrence marquée{" "}
+					<code>'pass'</code>.
+				</dd>
+				<dd>
+					Le résultat concorde toujours avec les niveaux, si bien que SARIF, JUnit, EARL et les
+					baselines donnent une seule réponse. Toute occurrence de niveau <code>fail</code> le rend{" "}
+					<code>fail</code>, et un <code>fail</code> dont toutes les occurrences sont de niveau{" "}
+					<code>cantTell</code> devient <code>cantTell</code>. Sous la politique par défaut, une
+					règle manuelle n’est jamais <code>fail</code>.
+				</dd>
+				<dd>
+					Le moteur tranche pour une règle personnalisée ou de pack qui les renvoie en désaccord, et
+					lit le niveau qu’elle donne quelle que soit la casse (<code>'FAIL'</code> est{" "}
+					<code>fail</code>). Toute autre valeur (<code>'bogus'</code>) est écartée, si bien que
+					l’occurrence prend le résultat de la règle, et l’<code>error</code> du résultat le signale.
+				</dd>
+				<dd>
+					Les reporters lisent un résultat enregistré avant que le moteur ne le fasse selon la même
+					règle, sous la politique que consignent ses <code>engineOptions</code>, et recalculent ses
+					agrégations WCAG à partir de ce qu’ils ont lu.
+				</dd>
+
+				<dt><code>uncertainty</code></dt>
+				<dd>
+					Pourquoi ce constat n’a pas pu être tranché. Voir{" "}
+					<a href="#uncertainty-codes">Codes d’incertitude</a> ci-dessous.
+				</dd>
+
+				<dt><code>lean</code></dt>
+				<dd>
+					De quel côté penche ce constat non tranché, lorsque la page fournit des indices dans un
+					sens. Voir <a href="#leans">Tendances</a> ci-dessous.
+				</dd>
+
+				<dt><code>howToCheck</code></dt>
+				<dd>
+					Comment une personne tranche ce constat. Voir{" "}
+					<a href="#how-to-check">Comment vérifier</a> ci-dessous.
+				</dd>
+			</dl>
+
+			<h3 id="stable-detail-fields">Champs de détail stables</h3>
+			<p>
+				Outre <code>reasonCode</code>, ces champs de <code>data.details</code> sont stables, pour
+				qu’un rapport ou un pack sache quel type de texte, de liste, de widget, de lien ou de message
+				a échoué :
+			</p>
+			<ul>
+				<li>
+					les champs de taille et de ratio d’un échec de contraste : <code>metrics.ratio</code>,{" "}
+					<code>metrics.threshold</code>, et, dans <code>typography</code>,{" "}
+					<code>fontSizePx</code>, <code>fontSizePt</code>, <code>fontWeight</code>,{" "}
+					<code>isBold</code> et <code>isLargeText</code> ;
+				</li>
+				<li>
+					<code>element</code> dans les constats de <code>list-children-valid</code>,{" "}
+					<code>parentElement</code> dans ceux de <code>listitem-parent-valid</code> et{" "}
+					<code>role</code> dans ceux de <code>aria-role-name-present</code> ;
+				</li>
+				<li>
+					les mêmes champs <code>typography</code> sur un constat de{" "}
+					<code>contrast-computable</code>, le texte dont le contraste n’a pas pu être calculé, avec{" "}
+					<code>isLargeText</code> selon la définition de core : 24 px, ou 14 pt et gras (core
+					1.16.0 et ultérieur) ;
+				</li>
+				<li>
+					<code>linkKind</code> dans les constats de <code>link-name-quality</code> et de{" "}
+					<code>identical-links-same-purpose</code>, ce dont le lien est fait : <code>text</code>,{" "}
+					<code>image</code>, <code>composite</code> ou <code>svg</code> (core 1.16.0 et
+					ultérieur) ;
+				</li>
+				<li>
+					<code>messageKind</code> dans les constats de <code>live-region-announcements</code>, le
+					type de message que la région déclare porter : <code>status</code>, <code>alert</code>,{" "}
+					<code>log</code>, <code>progress</code> ou <code>unknown</code>. Il est lu dans son rôle et
+					ses attributs de région live, jamais dans son texte (core 1.16.0 et ultérieur) ;
+				</li>
+				<li>
+					<code>data.details.evidenceState</code> (core 1.15.0 et ultérieur), sur un constat qui
+					n’apparaît que dans un état où la règle a mis la page et dont elle l’a sortie avant que le
+					navigateur ne l’affiche. Il nomme cet état : <code>text-spacing</code>, sur les constats de{" "}
+					<code>text-spacing-content-loss</code> portant sur un texte coupé, superposé ou bloqué au
+					défilement.
+				</li>
+			</ul>
+			<p>
+				<code>linkKind</code> et <code>messageKind</code> peuvent gagner des valeurs dans une version
+				mineure. Avec <code>evidenceState</code>, un outil peut remettre la page dans cet état avec{" "}
+				<code>evidenceState()</code> afin d’illustrer le constat, comme le font les{" "}
+				<code>.screenshots()</code> des bindings.
+			</p>
 
 			<h3 id="uncertainty-codes">Codes d’incertitude</h3>
 			<p>
 				Un <code>cantTell</code> indique que le moteur n’a pas tranché. <code>uncertainty</code>{" "}
-				indique <strong>pourquoi</strong>, à partir d’un vocabulaire fermé, pour qu’un
-				consommateur puisse agir selon la raison plutôt que d’analyser une chaîne de résumé. Il
-				n’est présent que sur une occurrence de niveau <code>cantTell</code> : une occurrence de
-				niveau <code>fail</code> affirmerait que la règle a à la fois tranché et pas tranché,
-				donc le moteur le retire. Une incertitude dont le <code>code</code> ne fait pas partie des
-				codes ci-dessous est également écartée, et l’<code>error</code> de la règle nomme ce code.
+				indique <strong>pourquoi</strong>, à partir d’un vocabulaire fermé, pour qu’un consommateur
+				puisse agir selon la raison plutôt que d’analyser une chaîne de résumé.
+			</p>
+			<p>
+				Il n’est présent que sur une occurrence de niveau <code>cantTell</code> : une occurrence de
+				niveau <code>fail</code> affirmerait que la règle a à la fois tranché et pas tranché, donc
+				le moteur le retire. Une incertitude dont le <code>code</code> ne fait pas partie des codes
+				ci-dessous est également écartée, et l’<code>error</code> de la règle nomme ce code.
 			</p>
 			<DataTable
 				label="Codes d’incertitude"
@@ -1513,179 +1787,242 @@ export function OutputSchemaContent() {
 			<p>
 				<code>needed</code> indique, en une phrase, ce qui permettrait de trancher : ce que la
 				personne qui relit doit aller vérifier. <code>evidence</code> contient ce que la règle{" "}
-				<em>a</em> établi, pour que cette personne parte du travail du moteur au lieu de le
-				refaire ; sa forme est propre à la règle et, comme <code>data.details</code>, ne
-				constitue pas un contrat stable. Le <code>code</code>, lui, en est un : de nouveaux codes
-				peuvent être ajoutés dans une version mineure, mais un code existant ne change pas de
-				sens. Prévoyez donc un traitement pour les codes que vous connaissez et{" "}
+				<em>a</em> établi, pour que cette personne parte du travail du moteur au lieu de le refaire.
+				Sa forme est propre à la règle et, comme <code>data.details</code>, ne constitue pas un
+				contrat stable.
+			</p>
+			<p>
+				Le <code>code</code>, lui, est stable. De nouveaux codes peuvent être ajoutés dans une
+				version mineure, mais un code existant ne change pas de sens. Prévoyez un traitement pour les
+				codes que vous connaissez et{" "}
 				<strong>traitez un code inconnu comme « à revoir » plutôt que comme une erreur</strong>.
 			</p>
 			<p>
-				Toute règle automatique susceptible de renvoyer <code>cantTell</code> le fournit, et un
-				test y veille pour qu’une nouvelle règle ne puisse pas arriver sans lui. Le code{" "}
+				Toute règle automatique susceptible de renvoyer <code>cantTell</code> le fournit, et un test
+				y veille pour qu’une nouvelle règle ne puisse pas arriver sans lui. Le code{" "}
 				<code>out-of-scope</code> est ajouté par le moteur et non par une règle, sur les mêmes
 				occurrences que celles qui produisent un <code>wcagVersionScope</code> au niveau du
-				résultat. Les règles manuelles ne le portent pas : <code>judgement-required</code> est
-				précisément ce que signifie déjà <code>type: "manual"</code>, donc le répéter pour
-				chaque occurrence n’apporterait rien que le résultat ne dise déjà.
+				résultat.
+			</p>
+			<p>
+				Les règles manuelles ne le portent pas : <code>judgement-required</code> est précisément ce
+				que signifie déjà <code>type: "manual"</code>, donc le répéter pour chaque occurrence
+				n’apporterait rien que le résultat ne dise déjà.
 			</p>
 
 			<h3 id="leans">Tendances</h3>
 			<p>
 				Un <code>cantTell</code> peut tout de même pencher d’un côté. <code>lean</code> indique
-				lequel, lorsque la page fournit des indices en ce sens : <code>toward</code> est la
-				réponse que ces indices rendent probable, <code>why</code> dit en quoi consistent ces
-				indices, et <code>signals</code> liste les faits que la règle a lus, chacun sous la forme
-				d’un nom en kebab-case et d’une valeur simple, pour qu’un outil puisse les afficher ou les
-				pondérer. <code>caution</code> dit ce qui pourrait rendre la tendance fausse, lorsque{" "}
-				<code>uncertainty.needed</code> ne le dit pas clairement.{" "}
-				<strong>Le résultat reste <code>cantTell</code></strong> : une tendance est un conseil,
-				pas un verdict, et rien de ce qui lit les résultats ou les niveaux ne change à cause
-				d’elle. <a href={`${core}/docs/LEANS.md`}><code>LEANS.md</code></a> est le guide pour les
-				personnes qui lisent des rapports et celles qui construisent des outils : quels constats
-				penchent et pourquoi, comment une tendance est mesurée, et quelle confiance lui accorder.
+				lequel, lorsque la page fournit des indices en ce sens.{" "}
+				<strong>Le résultat reste <code>cantTell</code></strong> : une tendance est un conseil, pas
+				un verdict, et rien de ce qui lit les résultats ou les niveaux ne change à cause d’elle.
+			</p>
+			<dl>
+				<dt><code>toward</code></dt>
+				<dd>La réponse que ces indices rendent probable.</dd>
+
+				<dt><code>why</code></dt>
+				<dd>En quoi consistent ces indices.</dd>
+
+				<dt><code>signals</code></dt>
+				<dd>
+					Les faits que la règle a lus, chacun sous la forme d’un nom en kebab-case et d’une valeur
+					simple, pour qu’un outil puisse les afficher ou les pondérer.
+				</dd>
+
+				<dt><code>caution</code></dt>
+				<dd>
+					Ce qui pourrait rendre la tendance fausse, lorsque <code>uncertainty.needed</code> ne le
+					dit pas clairement.
+				</dd>
+
+				<dt><code>measured</code></dt>
+				<dd>
+					Présent une fois qu’une tendance a été comptée sur au moins cinq cas dont la réponse est
+					connue : combien de fois elle a eu raison (<code>agreed</code>) sur combien de cas (
+					<code>cases</code>), de quel corpus ils proviennent (<code>corpus</code>, avec la date de
+					lecture) et quelle version de core les a comptés (<code>coreVersion</code>).
+				</dd>
+
+				<dt><code>i18n</code></dt>
+				<dd>
+					Les clés et paramètres de <code>why</code> et <code>caution</code>, comme le fait le{" "}
+					<code>i18n</code> d’une occurrence pour <code>summary</code> et <code>hint</code>.{" "}
+					<code>why</code> et <code>caution</code> eux-mêmes sont dans la langue de l’analyse.
+				</dd>
+			</dl>
+			<p>
+				<a href={`${core}/docs/LEANS.md`}><code>LEANS.md</code></a> est le guide pour les personnes
+				qui lisent des rapports et celles qui construisent des outils : quels constats penchent et
+				pourquoi, comment une tendance est mesurée, et quelle confiance lui accorder.
 			</p>
 			<p>
 				<code>lean</code> n’est présent que là où la règle dispose d’indices.{" "}
-				<strong>Son absence est aussi une information</strong> : seule une personne peut juger
-				ce constat. Il n’est présent que sur une occurrence de niveau <code>cantTell</code>, comme{" "}
-				<code>uncertainty</code> ; le moteur le retire d’une occurrence tranchée, et retire une
-				tendance mal formée (un <code>toward</code> autre que <code>pass</code> ou{" "}
-				<code>fail</code>, ou sans <code>why</code>) sans toucher au constat.{" "}
-				<code>measured</code> apparaît une fois qu’une tendance a été comptée sur au moins cinq
-				cas dont la réponse est connue : combien de fois elle a eu raison (<code>agreed</code>)
-				sur combien de cas (<code>cases</code>), de quel corpus ils proviennent (
-				<code>corpus</code>, avec la date de lecture) et quelle version de core les a comptés (
-				<code>coreVersion</code>). Les comptes se font par règle, code de raison et sens, à partir
-				des cas de test des règles ACT du W3C, et le moteur les embarque, si bien qu’un résultat
-				obtenu par n’importe quel point d’entrée les a. Une tendance jamais comptée, ou comptée
-				sur moins de cas, n’en a pas ; il n’y a pas de score de confiance. Aucune n’en a encore :
-				le premier comptage, dans jsdom, a vu 9 tendances, aucune sur cinq cas.
+				<strong>Son absence est aussi une information</strong> : seule une personne peut juger ce
+				constat. Comme <code>uncertainty</code>, il n’est présent que sur une occurrence de niveau{" "}
+				<code>cantTell</code>. Le moteur le retire d’une occurrence tranchée. Il retire une tendance
+				mal formée (un <code>toward</code> autre que <code>pass</code> ou <code>fail</code>, ou sans{" "}
+				<code>why</code>) sans toucher au constat.
 			</p>
 			<p>
-				<code>why</code> et <code>caution</code> sont dans la langue de l’analyse ;{" "}
-				<code>i18n</code> contient leurs clés et paramètres, comme le fait le <code>i18n</code>{" "}
-				d’une occurrence pour <code>summary</code> et <code>hint</code>. Le moteur fait lui-même
-				pencher un constat : une règle associée uniquement à un critère que la version WCAG cible
-				a retiré, ou que les errata de 2023 considèrent comme satisfait, penche vers{" "}
-				<code>pass</code> à côté de son incertitude <code>out-of-scope</code>.
+				Les comptes de <code>measured</code> se font par règle, code de raison et sens, à partir des
+				cas de test des règles ACT du W3C. Le moteur les embarque, si bien qu’un résultat obtenu par
+				n’importe quel point d’entrée les a. Une tendance jamais comptée, ou comptée sur moins de
+				cas, n’en a pas ; il n’y a pas de score de confiance. Aucune n’en a encore : le premier
+				comptage, dans jsdom, a vu 9 tendances, aucune sur cinq cas.
+			</p>
+			<p>
+				Le moteur fait lui-même pencher un constat. Une règle associée uniquement à un critère que
+				la version WCAG cible a retiré, ou que les errata de 2023 considèrent comme satisfait,
+				penche vers <code>pass</code> à côté de son incertitude <code>out-of-scope</code>.
 			</p>
 			<p>
 				<code>reviewGroupOf(check, occurrence)</code>, de <code>@surea11y/core</code>, indique où
 				une occurrence se place dans une revue : <code>'fail'</code>, <code>'leanFail'</code>,{" "}
-				<code>'leanPass'</code> ou <code>'open'</code> (seule une personne peut juger), les
+				<code>'leanPass'</code> ou <code>'open'</code> (seule une personne peut juger). Ce sont les
 				groupes du <a href="/results-reports/html-report/">rapport HTML</a>.{" "}
-				<code>leaningFailures(result, {"{ wcagOnly }"})</code> liste les constats qui penchent
-				vers l’échec, ceux que compte un contrôle avec <code>leanFailAs</code> (
+				<code>leaningFailures(result, {"{ wcagOnly }"})</code> liste les constats qui penchent vers
+				l’échec, ceux que compte un contrôle avec <code>leanFailAs</code> (
 				<a href="/results-reports/junit-report/#options">JUnit</a>,{" "}
 				<a href="/results-reports/sarif-report/#options">SARIF</a>).
 			</p>
 			<p>
-				De nouvelles tendances arrivent dans les versions mineures, règle par règle, et une
-				tendance peut être retirée si la mesure montre qu’elle se trompe trop souvent : traitez
-				une tendance comme un conseil présent ou absent,{" "}
-				<strong>jamais comme une partie de l’identité d’un constat</strong>. Elle n’entre pas
-				dans l’empreinte.
+				De nouvelles tendances arrivent dans les versions mineures, règle par règle, et une tendance
+				peut être retirée si la mesure montre qu’elle se trompe trop souvent. Traitez une tendance
+				comme un conseil présent ou absent,{" "}
+				<strong>jamais comme une partie de l’identité d’un constat</strong>. Elle n’entre pas dans
+				l’empreinte.
 			</p>
 			<p>
 				La correspondance d’une norme répartit les constats selon leur <code>data.details</code>{" "}
-				(voir <a href="/configuration/packs/#sending-findings-to-requirements">Packs</a>), et une
-				tendance se trouve en dehors : <code>skip-link</code> y recopie donc aussi la direction de
-				sa tendance (core 1.16.0, stable depuis la 1.18.0) : <code>data.details.lean</code>{" "}
-				vaut <code>fail</code> ou <code>pass</code>, comme <code>lean.toward</code>, et est absent
-				quand le constat n’a pas de tendance. Le champ est stable ; les constats sur lesquels{" "}
-				<code>skip-link</code> penche, et dans quel sens, peuvent encore changer dans une version
-				mineure, comme toute tendance.
+				(voir{" "}
+				<a href="/configuration/packs/#sending-findings-to-requirements">Envoyer des constats vers des exigences</a>),
+				et une tendance se trouve en dehors. <code>skip-link</code> y recopie donc aussi la direction
+				de sa tendance : <code>data.details.lean</code> vaut <code>fail</code> ou <code>pass</code>,
+				comme <code>lean.toward</code>, et est absent quand le constat n’a pas de tendance. Core
+				1.16.0, stable depuis la 1.18.0.
+			</p>
+			<p>
+				Le champ est stable. Les constats sur lesquels <code>skip-link</code> penche, et dans quel
+				sens, peuvent encore changer dans une version mineure, comme toute tendance.
 			</p>
 
 			<h3 id="how-to-check">Comment vérifier</h3>
 			<p>
-				Un <code>cantTell</code> confie une question à une personne. <code>howToCheck</code> lui
-				dit comment y répondre : <code>steps</code>, quelques actions dans l’ordre, en partant de
-				l’élément que nomme le constat (« <span lang="en">Tab to the element.</span> », « <span lang="en">Watch whether the focus
-				indicator stays on it.</span> »), puis <code>passWhen</code> et <code>failWhen</code>, ce
-				qu’elle constate si la vérification réussit et si elle échoue, en nommant le critère en
-				cause. Core les a pour chaque code de raison de chaque règle de core susceptible de
-				renvoyer <code>cantTell</code>, tenues avec les{" "}
-				<a href="/conformance/procedures/">procédures pour évaluer chaque critère à la main</a>{" "}
-				(publiées comme dictionnaires de revue, <code>{"@surea11y/core/review/<locale>"}</code>), et
-				chaque occurrence de niveau <code>cantTell</code> reçoit l’entrée de son code, dans la
-				langue de l’analyse. Le constat d’une variante (<code>variantOf</code>) reçoit celle de sa
-				règle de base lorsqu’il n’en a pas de propre. Une règle de pack peut aussi les rédiger, en
-				anglais, et les dictionnaires de son pack peuvent les traduire (voir{" "}
-				<a href="/configuration/packs/#review-steps">Packs</a>) ; ses constats les reçoivent
-				lorsque les packs sont connus, comme <code>runDomRulesInPage</code> avec{" "}
-				<code>engineOptions.packs</code> et <code>addHowToCheck(result, {"{ packs }"})</code> les
-				connaissent. Il est absent d’une occurrence tranchée, du constat d’une règle
-				personnalisée, de celui d’une règle de remplacement (une règle personnalisée ou de pack
-				dans <code>overriddenBuiltinIds</code>), et de celui d’une règle de pack qui n’en rédige
-				pas.
+				Un <code>cantTell</code> confie une question à une personne. <code>howToCheck</code> lui dit
+				comment y répondre :
+			</p>
+			<dl>
+				<dt><code>steps</code></dt>
+				<dd>
+					Quelques actions dans l’ordre, en partant de l’élément que nomme le constat (
+					« <span lang="en">Tab to the element.</span> », « <span lang="en">Watch whether the focus indicator stays on it.</span> »).
+				</dd>
+
+				<dt><code>passWhen</code></dt>
+				<dd>Ce qu’elle constate si la vérification réussit.</dd>
+
+				<dt><code>failWhen</code></dt>
+				<dd>Ce qu’elle constate si elle échoue, en nommant le critère en cause.</dd>
+			</dl>
+			<p>
+				Core les a pour chaque code de raison de chaque règle de core susceptible de renvoyer{" "}
+				<code>cantTell</code>. Elles sont tenues avec les{" "}
+				<a href="/conformance/procedures/">Procédures de test</a> de core et publiées comme
+				dictionnaires de revue (<code>{"@surea11y/core/review/<locale>"}</code>). Chaque occurrence
+				de niveau <code>cantTell</code> reçoit l’entrée de son code, dans la langue de l’analyse. Le
+				constat d’une variante (<code>variantOf</code>) reçoit celle de sa règle de base lorsqu’il
+				n’en a pas de propre.
+			</p>
+			<p>
+				Une règle de pack peut aussi les rédiger, en anglais, et les dictionnaires de son pack
+				peuvent les traduire (voir{" "}
+				<a href="/configuration/packs/#review-steps">Comment une personne vérifie un cantTell</a>).
+				Ses constats les reçoivent lorsque les packs sont connus, comme <code>runDomRulesInPage</code>{" "}
+				avec <code>engineOptions.packs</code> et <code>addHowToCheck(result, {"{ packs }"})</code>{" "}
+				les connaissent.
+			</p>
+			<p>
+				<code>howToCheck</code> est absent d’une occurrence tranchée, du constat d’une règle
+				personnalisée, de celui d’une règle de remplacement (une règle personnalisée ou de pack dans{" "}
+				<code>overriddenBuiltinIds</code>), et de celui d’une règle de pack qui n’en rédige pas.
 			</p>
 			<p>
 				<strong>Les étapes sont ajoutées après l’analyse, dans Node, et non par le moteur dans la
-				page</strong> : le moteur est injecté dans chaque page et chaque frame qu’ouvre une
-				analyse, et n’a que faire d’un millier de phrases qu’aucune règle ne lit.{" "}
-				<code>runDomRulesInPage</code> les ajoute à son résultat. Un résultat de{" "}
-				<code>runa11yCoreInPage</code> exécuté dans une page (celui d’un binding, d’une extension)
-				revient sans elles ; <code>addHowToCheck(result)</code> en renvoie une copie qui les
-				contient, et <code>howToCheckFor(ruleId, reasonCode, locale)</code> donne celles d’un
-				constat. Les deux lisent les dictionnaires de revue de core sur le disque, et ont donc
-				besoin de Node ; un binding dont le code s’exécute dans un navigateur (Cypress) appelle{" "}
-				<code>applyHowToCheck(result, {"{ en, fr }"})</code> de{" "}
-				<code>@surea11y/core/how-to-check</code> avec les dictionnaires qu’il importe de{" "}
-				<code>{"@surea11y/core/review/<locale>"}</code>, et obtient les mêmes étapes (
-				<a href={`${core}/docs/BINDING_AUTHORS_GUIDE.md`}><code>BINDING_AUTHORS_GUIDE.md</code></a>{" "}
-				montre comment un binding s’y prend). Le{" "}
-				<a href="/results-reports/html-report/">rapport HTML</a> (<code>renderHtmlReport</code>)
-				les ajoute dans Node à un résultat qui arrive sans elles ; dans le navigateur (
-				<code>surea11y.report.js</code>), il affiche celles que porte le résultat. Un outil qui
-				affiche un résultat dans une autre langue que celle de l’analyse passe{" "}
-				<code>{"{ locale }"}</code> à <code>addHowToCheck</code> ou <code>applyHowToCheck</code> (
-				<code>{"addHowToCheck(result, { locale: 'de' })"}</code>, ou une liste de langues, la plus
-				souhaitée en premier ; <code>renderHtmlReport</code> n’en prend aucune) : les étapes sont
-				données dans cette langue, y compris celles déjà présentes, avec l’anglais pour toute
-				étape qui manque dans la langue.
+				page.</strong> Le moteur est injecté dans chaque page et chaque frame qu’ouvre une analyse,
+				et n’a que faire d’un millier de phrases qu’aucune règle ne lit.
 			</p>
 			<p>
-				Les étapes supposent un navigateur, ses outils de développement (l’arbre
-				d’accessibilité), un clavier et, pour certaines, un lecteur d’écran. Contrairement à{" "}
-				<code>uncertainty.needed</code>, qui dit en une phrase ce qui trancherait la question,
-				elles disent comment la trancher. Comme une tendance, elles sont une aide, pas une partie
-				de l’identité d’un constat, et leur formulation peut s’améliorer dans n’importe quelle
-				version.
+				<code>runDomRulesInPage</code> les ajoute à son résultat. Un résultat de{" "}
+				<code>runa11yCoreInPage</code> exécuté dans une page (celui d’un binding, d’une extension)
+				revient sans elles. <code>addHowToCheck(result)</code> en renvoie une copie qui les contient,
+				et <code>howToCheckFor(ruleId, reasonCode, locale)</code> donne celles d’un constat. Les deux
+				lisent les dictionnaires de revue de core sur le disque, et ont donc besoin de Node.
+			</p>
+			<p>
+				Un binding dont le code s’exécute dans un navigateur (Cypress) appelle{" "}
+				<code>applyHowToCheck(result, {"{ en, fr }"})</code> de{" "}
+				<code>@surea11y/core/how-to-check</code>, avec les dictionnaires qu’il importe de{" "}
+				<code>{"@surea11y/core/review/<locale>"}</code>, et obtient les mêmes étapes.{" "}
+				<a href={`${core}/docs/BINDING_AUTHORS_GUIDE.md`}><code>BINDING_AUTHORS_GUIDE.md</code></a>{" "}
+				montre comment un binding s’y prend.
+			</p>
+			<p>
+				Le <a href="/results-reports/html-report/">rapport HTML</a> (<code>renderHtmlReport</code>)
+				les ajoute dans Node à un résultat qui arrive sans elles. Dans le navigateur (
+				<code>surea11y.report.js</code>), il affiche celles que porte le résultat.
+			</p>
+			<p>
+				Un outil qui affiche un résultat dans une autre langue que celle de l’analyse passe{" "}
+				<code>{"{ locale }"}</code> à <code>addHowToCheck</code> ou <code>applyHowToCheck</code> :{" "}
+				<code>{"addHowToCheck(result, { locale: 'de' })"}</code>, ou une liste de langues, la plus
+				souhaitée en premier. Les étapes sont données dans cette langue, y compris celles déjà
+				présentes, avec l’anglais pour toute étape qui manque dans la langue.{" "}
+				<code>renderHtmlReport</code> n’en prend aucune.
+			</p>
+			<p>
+				Les étapes supposent un navigateur, ses outils de développement (l’arbre d’accessibilité),
+				un clavier et, pour certaines, un lecteur d’écran. Contrairement à{" "}
+				<code>uncertainty.needed</code>, qui dit en une phrase ce qui trancherait la question, elles
+				disent comment la trancher. Comme une tendance, elles sont une aide, pas une partie de
+				l’identité d’un constat, et leur formulation peut s’améliorer dans n’importe quelle version.
 			</p>
 			<p id="steps-that-name-the-case">
-				<strong>Des étapes qui nomment le cas.</strong> Depuis core 1.15.0, une étape,{" "}
-				<code>passWhen</code> ou <code>failWhen</code> peut nommer ce que son constat a trouvé :{" "}
+				<strong>Des étapes qui nomment le cas.</strong> Une étape, <code>passWhen</code> ou{" "}
+				<code>failWhen</code> peut nommer ce que son constat a trouvé (core 1.15.0 et ultérieur).{" "}
 				<code>{"{{name|text}}"}</code> se lit comme la valeur du constat pour <code>name</code>,
 				tirée de ses <code>i18n.params</code> ou de ses <code>data.details</code>, et comme{" "}
-				<code>text</code> quand il n’en a pas. Ainsi, une étape « <span lang="en">Open the popup,
-				which aria-haspopup says is a {"{{expectedRole|menu}}"}</span> » se lit « <span lang="en">…is
-				a listbox</span> » sur un constat dont les détails donnent{" "}
-				<code>expectedRole: 'listbox'</code>, et « <span lang="en">…is a menu</span> » dans{" "}
-				<code>howToCheckFor</code>, qui n’a pas de constat, et sur une page de procédures. Une valeur
-				tient sur une ligne d’au plus 120 caractères, et vient de la page : affichez-la comme du
-				texte, comme le fait le rapport HTML.{" "}
+				<code>text</code> quand il n’en a pas.
+			</p>
+			<p>
+				Ainsi, une étape « <span lang="en">Open the popup, which aria-haspopup says is a {"{{expectedRole|menu}}"}</span> »
+				se lit « <span lang="en">…is a listbox</span> » sur un constat dont les détails donnent{" "}
+				<code>expectedRole: 'listbox'</code>. Elle se lit « <span lang="en">…is a menu</span> » dans{" "}
+				<code>howToCheckFor</code>, qui n’a pas de constat, et sur une page de procédures.
+			</p>
+			<p>
+				Une valeur tient sur une ligne d’au plus 120 caractères, et vient de la page : affichez-la
+				comme du texte, comme le fait le rapport HTML.{" "}
 				<code>howToCheckFor(ruleId, code, locale, {"{ values }"})</code> les remplit avec les
 				valeurs données.
 			</p>
 			<p>
 				<strong>Les propres mots d’une norme.</strong> La norme d’un pack peut donner ses propres
-				étapes pour un code d’une règle de core (<code>standard.review</code>) : un constat sur
-				lequel seuls les profils de la norme posent une question les lit à la place de celles de
-				core, en anglais, si bien que la question d’une analyse WAI-ARIA nomme WAI-ARIA, et non le
-				critère WCAG 4.1.2. Là où un profil WCAG pose aussi la question, dans une analyse de
-				plusieurs profils, le constat lit celles de core.
+				étapes pour un code d’une règle de core (<code>standard.review</code>). Un constat sur lequel
+				seuls les profils de la norme posent une question les lit à la place de celles de core, en
+				anglais, si bien que la question d’une analyse WAI-ARIA nomme WAI-ARIA, et non le critère
+				WCAG 4.1.2. Là où un profil WCAG pose aussi la question, dans une analyse de plusieurs
+				profils, le constat lit celles de core.
 			</p>
 
 			<h2 id="composite-result">Un résultat composite (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Les composites agrègent plusieurs règles atomiques en un seul critère de succès WCAG (par
-				ex. <code>wcag-1.1.1-non-text-content</code> agrège 21 règles atomiques). Sous le profil d’une norme dotée de ses propres agrégations,
-				il y a aussi celles-ci, avec la formulation de la norme comme <code>title</code> et son nom
-				comme <code>meta.standard</code>. Leur forme
-				reprend l’enveloppe d’un résultat de vérification, avec un <code>data.details</code>{" "}
-				propre aux composites :
+				ex. <code>wcag-1.1.1-non-text-content</code> agrège 21 règles atomiques). Sous le profil
+				d’une norme dotée de ses propres agrégations, il y a aussi celles-ci, avec la formulation de
+				la norme comme <code>title</code> et son nom comme <code>meta.standard</code>. Leur forme
+				reprend l’enveloppe d’un résultat de vérification, avec un <code>data.details</code> propre
+				aux composites :
 			</p>
 			<CodeBlock
 				lines={[
@@ -1714,59 +2051,79 @@ export function OutputSchemaContent() {
 					"}",
 				]}
 			/>
+			<p>L’ordre de priorité de l’agrégation est déterministe, dans cet ordre :</p>
+			<ol>
+				<li>
+					<strong>Au moins une règle contributrice en <code>fail</code> → composite{" "}
+					<code>fail</code>.</strong>
+				</li>
+				<li>
+					Sinon,{" "}
+					<strong>au moins un <code>cantTell</code>, ou une règle contributrice qui ne s’est pas
+					exécutée du tout (<code>missingCount &gt; 0</code>) → composite{" "}
+					<code>cantTell</code></strong>.
+				</li>
+				<li>
+					Sinon,{" "}
+					<strong>toutes les contributrices en <code>notApplicable</code> → composite{" "}
+					<code>notApplicable</code></strong>, lorsque les règles trouvent chaque cas auquel le
+					critère s’applique, et <code>cantTell</code> (<code>partialCoverage</code>) sinon.
+				</li>
+				<li>
+					Sinon, <strong><code>pass</code></strong>, lorsque les règles vérifient tout ce que
+					demande le critère, et <code>cantTell</code> (<code>partialCheck</code>) sinon.
+				</li>
+			</ol>
 			<p>
-				Ordre de priorité de l’agrégation (déterministe, dans cet ordre) :{" "}
-				<strong>au moins une règle contributrice en <code>fail</code> → composite{" "}
-				<code>fail</code></strong> ; sinon{" "}
-				<strong>au moins un <code>cantTell</code> (ou une règle contributrice qui ne s’est pas
-				exécutée du tout, <code>missingCount &gt; 0</code>) → composite{" "}
-				<code>cantTell</code></strong> ; sinon{" "}
-				<strong>toutes les contributrices en <code>notApplicable</code> → composite{" "}
-				<code>notApplicable</code></strong>, lorsque les règles trouvent chaque cas auquel le
-				critère s’applique, et <code>cantTell</code> (<code>partialCoverage</code>) sinon ; sinon{" "}
-				<strong><code>pass</code></strong>, lorsque les règles vérifient tout ce que demande le
-				critère, et <code>cantTell</code> (<code>partialCheck</code>) sinon.{" "}
 				<strong>Aucun critère WCAG n’est encore répertorié comme entièrement vérifié, si bien
-				qu’aucune agrégation WCAG ne donne <code>pass</code> aujourd’hui.</strong> Voir{" "}
-				<a href="/conformance/wcag-mapping/">Conformité</a> pour ce que cela implique pour une
-				déclaration de conformité globale.
+				qu’aucune agrégation WCAG ne donne <code>pass</code>.</strong> Voir{" "}
+				<a href="/conformance/wcag-mapping/">Correspondance de conformité WCAG</a> pour ce que cela
+				implique pour une déclaration de conformité globale.
 			</p>
 			<p>
 				L’agrégation propre à une norme peut juger une règle d’après ses constats plutôt que dans
-				son ensemble (voir <a href="/configuration/packs/">Packs</a>) : sa contributrice indique
-				alors <code>byReasonCode: true</code>, <code>outcome</code> est le résultat de la règle
-				dans cette agrégation (un <code>fail</code> dont tous les constats relèvent d’ailleurs y
-				est un <code>pass</code>) et <code>checkOutcome</code> le résultat propre de la règle.
+				son ensemble (voir <a href="/configuration/packs/">Packs</a>). Sa contributrice indique
+				alors <code>byReasonCode: true</code>. <code>outcome</code> est le résultat de la règle dans
+				cette agrégation (un <code>fail</code> dont tous les constats relèvent d’ailleurs y est un{" "}
+				<code>pass</code>), et <code>checkOutcome</code> le résultat propre de la règle.
+			</p>
+			<p>
 				Lorsque les constats qui comptent pour l’agrégation nomment l’exigence à laquelle ils se
-				rattachent, <code>requirements</code> les liste, et le{" "}
-				<code>meta.normativeMappings</code> de l’agrégation nomme celles-là pour cette règle, et
-				non toutes les exigences que la règle vérifie.
+				rattachent, <code>requirements</code> les liste. Le <code>meta.normativeMappings</code> de
+				l’agrégation nomme alors celles-là pour cette règle, et non toutes les exigences que la
+				règle vérifie.
 			</p>
 			<p>
 				Les règles d’une agrégation WCAG sont sa propre liste plus chaque règle de{" "}
 				<code>engineOptions.customRules</code> qui s’est exécutée et qui est associée à l’un de ses
 				critères (par <code>meta.wcagSc</code> ou une entrée WCAG dans{" "}
-				<code>meta.normativeMappings</code>), marquée <code>custom: true</code> parmi les
-				contributrices et listée dans <code>customChecksIds</code>, pour qu’un lecteur voie quand une
-				règle personnalisée a déterminé le résultat. Les agrégations propres à une norme gardent
-				leurs listes.
+				<code>meta.normativeMappings</code>). Celles-ci sont marquées <code>custom: true</code> parmi
+				les contributrices et listées dans <code>customChecksIds</code>, pour qu’un lecteur voie
+				quand une règle personnalisée a déterminé le résultat. Les agrégations propres à une norme
+				gardent leurs listes.
 			</p>
 			<p id="partly-checked">
-				<strong>Un critère partiellement vérifié.</strong> Une analyse qui nomme des règles
-				plutôt que des critères (<code>{"includeRuleIds: ['link-name-present']"}</code>) reçoit
-				aussi les agrégations des critères que ces règles vérifient, quand la sélection ne les
-				retient pas elle-même (voir{" "}
+				<strong>Un critère partiellement vérifié.</strong> Une analyse qui nomme des règles plutôt
+				que des critères (<code>{"includeRuleIds: ['link-name-present']"}</code>) reçoit aussi les
+				agrégations des critères que ces règles vérifient, quand la sélection ne les retient pas
+				elle-même (voir{" "}
 				<a href="/configuration/engine-options/#which-criteria-a-scan-reports">Les critères que rapporte une analyse</a>
-				). La priorité ci-dessus les tranche comme les autres : une règle en échec fait échouer le
+				).
+			</p>
+			<p>
+				La priorité ci-dessus les tranche comme les autres : une règle en échec fait échouer le
 				critère, et les règles que l’analyse n’a pas sélectionnées l’empêchent de donner{" "}
 				<code>pass</code>. Chacune d’elles est une contributrice avec{" "}
 				<code>outcome: "missing"</code> et <code>notSelected: true</code>, comptée dans{" "}
-				<code>missingCount</code> comme avant. Quand ce sont elles qui rendent l’agrégation{" "}
-				<code>cantTell</code>, son <code>reasonCode</code> est{" "}
-				<code>composite.rollup.cantTell.notSelectedChild</code>, et le{" "}
-				<a href="/results-reports/html-report/">rapport HTML</a> indique « Vérifié en partie : 1 contrôle sur 2 n’a pas été sélectionné pour cette analyse ».{" "}
-				<code>composite.rollup.cantTell.missingChild</code> désigne toujours une règle qui ne s’est
-				pas exécutée pour une autre raison, comme une règle que le profil exclut (
+				<code>missingCount</code>.
+			</p>
+			<p>
+				Quand ce sont elles qui rendent l’agrégation <code>cantTell</code>, son{" "}
+				<code>reasonCode</code> est <code>composite.rollup.cantTell.notSelectedChild</code>, et le{" "}
+				<a href="/results-reports/html-report/">rapport HTML</a> indique « Vérifié en partie : 1
+				contrôle sur 2 n’a pas été sélectionné pour cette analyse ».{" "}
+				<code>composite.rollup.cantTell.missingChild</code> désigne une règle qui ne s’est pas
+				exécutée pour une autre raison, comme une règle que le profil exclut (
 				<code>engine.profileExcludes</code>), qui n’est jamais marquée <code>notSelected</code>.
 			</p>
 			<DataTable
@@ -1798,55 +2155,73 @@ export function OutputSchemaContent() {
 			</p>
 
 			<h2>Valeurs de sévérité et de confiance</h2>
-			<ul>
-				<li>
-					<code>severity</code> : <code>minor</code> &lt; <code>moderate</code> &lt;{" "}
-					<code>serious</code> &lt; <code>critical</code> ; l’évaluation par l’auteur de la
-					règle de l’impact sur les utilisateurs, indépendante de <code>confidence</code>. Un profil
-					peut donner une autre gravité à une règle (le <code>severity</code> d’un profil dans une
-					norme ou dans la liste de contrôle d’un pack) : sous ce profil, le résultat affiche celle du
-					profil, garde celle de la règle dans <code>ruleSeverity</code> (présent seulement dans ce
-					cas), et les agrégations prennent celle du profil. Dans une analyse de plusieurs profils,
-					c’est la gravité la plus élevée que lui donne un profil qui fait échouer la règle ou pose
-					une question à son sujet (la plus élevée de toutes quand aucun ne le fait), quel que soit
-					l’ordre dans lequel les profils sont listés.
-				</li>
-				<li>
-					<code>confidence</code> : <code>low</code> &lt; <code>medium</code> &lt;{" "}
-					<code>high</code> ; le degré de certitude du moteur quant à l’exactitude d’un verdict{" "}
-					<code>fail</code>/<code>cantTell</code>. Ce sont deux métadonnées informatives servant à
-					prioriser ; aucune ne change le sens de <code>outcome</code>.
-				</li>
-			</ul>
+			<dl>
+				<dt><code>severity</code></dt>
+				<dd>
+					<code>minor</code> &lt; <code>moderate</code> &lt; <code>serious</code> &lt;{" "}
+					<code>critical</code> : l’évaluation par l’auteur de la règle de l’impact sur les
+					utilisateurs, indépendante de <code>confidence</code>.
+				</dd>
+				<dd>
+					Un profil peut donner une autre gravité à une règle (le <code>severity</code> d’un profil
+					dans une norme ou dans la liste de contrôle d’un pack). Sous ce profil, le résultat
+					affiche celle du profil, garde celle de la règle dans <code>ruleSeverity</code> (présent
+					seulement dans ce cas), et les agrégations prennent celle du profil.
+				</dd>
+				<dd>
+					Dans une analyse de plusieurs profils, c’est la gravité la plus élevée que lui donne un
+					profil qui fait échouer la règle ou pose une question à son sujet (la plus élevée de
+					toutes quand aucun ne le fait), quel que soit l’ordre dans lequel les profils sont listés.
+				</dd>
+
+				<dt><code>confidence</code></dt>
+				<dd>
+					<code>low</code> &lt; <code>medium</code> &lt; <code>high</code> : le degré de certitude
+					du moteur quant à l’exactitude d’un verdict <code>fail</code>/<code>cantTell</code>.
+				</dd>
+			</dl>
+			<p>
+				Ce sont deux métadonnées informatives servant à prioriser ; aucune ne change le sens de{" "}
+				<code>outcome</code>.
+			</p>
 			<p>
 				<strong>Un <code>fail</code> n’est pas toujours <code>confidence: "high"</code>, et ce
-				n’est pas une contradiction.</strong> Le résultat décrit la procédure de décision (elle a
-				tranché la question sans deviner), tandis que <code>confidence</code> décrit le modèle
-				par rapport auquel cette décision a été prise. Quelques règles automatiques décident de
-				façon déterministe par rapport à quelque chose qui est lui-même une approximation (les
-				tables de rôles WAI-ARIA maintenues à la main, les correspondances de rôles natifs, un
-				arbre d’accessibilité déduit du balisage statique) et renvoient <code>medium</code> :{" "}
-				<code>aria-required-children</code>, <code>aria-prohibited-children</code>,{" "}
-				<code>aria-required-parent</code>, <code>aria-allowed-attr</code>,{" "}
-				<code>form-control-programmatic-label-present</code>,{" "}
-				<code>identical-iframes-same-purpose</code>,{" "}
-				<code>svg-image-text-alternative-present</code>, <code>target-size-minimum</code> et{" "}
-				<code>text-spacing-content-loss</code>.{" "}
-				<code>confidence</code> figure sur chaque résultat, donc un consommateur qui ne veut que
-				les échecs les plus certains peut filtrer directement dessus ;{" "}
-				<code>policy.allowedConfidence</code> ne le fera pas pour vous, puisqu’une valeur non
-				autorisée est remplacée par le <code>defaultConfidence</code> propre à la règle au lieu
-				de changer le résultat (voir{" "}
+				n’est pas une contradiction.</strong> Le résultat décrit la procédure de décision : elle a
+				tranché la question sans deviner. <code>confidence</code> décrit le modèle par rapport
+				auquel cette décision a été prise.
+			</p>
+			<p>
+				Quelques règles automatiques décident de façon déterministe par rapport à quelque chose qui
+				est lui-même une approximation : les tables de rôles WAI-ARIA maintenues à la main, les
+				correspondances de rôles natifs, un arbre d’accessibilité déduit du balisage statique. Elles
+				renvoient <code>medium</code> :
+			</p>
+			<ul>
+				<li><code>aria-required-children</code></li>
+				<li><code>aria-prohibited-children</code></li>
+				<li><code>aria-required-parent</code></li>
+				<li><code>aria-allowed-attr</code></li>
+				<li><code>form-control-programmatic-label-present</code></li>
+				<li><code>identical-iframes-same-purpose</code></li>
+				<li><code>svg-image-text-alternative-present</code></li>
+				<li><code>target-size-minimum</code></li>
+				<li><code>text-spacing-content-loss</code></li>
+			</ul>
+			<p>
+				<code>confidence</code> figure sur chaque résultat, donc un consommateur qui ne veut que les
+				échecs les plus certains peut filtrer directement dessus. <code>policy.allowedConfidence</code>{" "}
+				ne le fera pas pour vous : une valeur non autorisée est remplacée par le{" "}
+				<code>defaultConfidence</code> propre à la règle au lieu de changer le résultat (voir{" "}
 				<a href={`${core}/docs/POLICY.md`}><code>POLICY.md</code></a>).
 			</p>
 
 			<h2>Exemple commenté</h2>
 			<p>
 				Analyse de <code>&lt;img src="logo.png"&gt;</code> (sans <code>alt</code>) et de{" "}
-				<code>&lt;button&gt;&lt;/button&gt;</code> (sans nom accessible), limitée à ces deux
-				règles via <code>runOnly: {"{ includeRuleIds: [...] }"}</code> (voir{" "}
-				<a href="/configuration/engine-options/">Options du moteur</a> ; depuis la 1.10.0, un
-				simple tableau d’ids de règles fait la même chose) :
+				<code>&lt;button&gt;&lt;/button&gt;</code> (sans nom accessible), limitée à ces deux règles
+				via <code>runOnly: {"{ includeRuleIds: [...] }"}</code> (voir{" "}
+				<a href="/configuration/engine-options/">Options du moteur</a>). Un simple tableau d’ids de
+				règles fait la même chose, avec core 1.10.0 et ultérieur.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -1960,18 +2335,19 @@ export function OutputSchemaContent() {
 				]}
 			/>
 			<p>
-				(Version abrégée pour la lisibilité : le résultat réel inclut aussi{" "}
-				<code>title</code>/<code>description</code>/<code>i18n</code>/<code>meta</code>/
-				<code>engineOptions</code>/<code>schemaVersion</code> sur chaque entrée, conformément à
-				la forme complète ci-dessus, et chaque contributrice de chaque agrégation.{" "}
-				<code>rulesResults</code> contient les critères que vérifient les deux règles nommées :
-				1.1.1 pour <code>img-alt-present</code> et 4.1.2 pour <code>button-name-present</code>,
-				chacun <code>fail</code> parce que sa règle a échoué. Les autres règles de ces critères
-				n’ont pas été sélectionnées, elles sont donc <code>missing</code> avec{" "}
-				<code>notSelected: true</code> ; sans règle en échec, les critères seraient{" "}
-				<code>cantTell</code> (<code>notSelectedChild</code>),{" "}
-				<a href="#partly-checked">partiellement vérifiés</a>. Le <code>rollupIds</code> de chaque
-				résultat de vérification nomme son agrégation.)
+				Version abrégée pour la lisibilité. Le résultat réel inclut aussi <code>title</code>,{" "}
+				<code>description</code>, <code>i18n</code>, <code>meta</code>, <code>engineOptions</code>{" "}
+				et <code>schemaVersion</code> sur chaque entrée, conformément à la forme complète ci-dessus,
+				et chaque contributrice de chaque agrégation.
+			</p>
+			<p>
+				<code>rulesResults</code> contient les critères que vérifient les deux règles nommées : 1.1.1
+				pour <code>img-alt-present</code> et 4.1.2 pour <code>button-name-present</code>, chacun{" "}
+				<code>fail</code> parce que sa règle a échoué. Les autres règles de ces critères n’ont pas
+				été sélectionnées, elles sont donc <code>missing</code> avec <code>notSelected: true</code>.
+				Sans règle en échec, les critères seraient <code>cantTell</code> (
+				<code>notSelectedChild</code>), <a href="#partly-checked">partiellement vérifiés</a>. Le{" "}
+				<code>rollupIds</code> de chaque résultat de vérification nomme son agrégation.
 			</p>
 		</>
 	);

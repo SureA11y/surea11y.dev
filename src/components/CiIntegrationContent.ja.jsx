@@ -10,32 +10,45 @@ export function CiIntegrationContent() {
 				<a href="https://github.com/SureA11y/cli#readme">CLI</a>
 				（
 				<code>npx @surea11y/cli scan ...</code>
-				）を<span lang="en">GitHub Actions</span>、<span lang="en">Bitbucket Pipelines</span>、<span lang="en">GitLab CI</span>、<span lang="en">Azure DevOps</span>で実行する、そのまま貼り付けられるテンプレートです。CLIではなく自分のNodeスクリプトからライブラリーを直接呼び出す場合は、
+				）を<span lang="en">GitHub Actions</span>、<span lang="en">Bitbucket Pipelines</span>、<span lang="en">GitLab CI</span>、<span lang="en">Azure DevOps</span>で実行する、そのまま貼り付けられるテンプレートです。このページが扱うのは、パイプラインのステップとしてのCLIです。
+			</p>
+			<p>
+				自分のNodeスクリプトからライブラリーを呼び出す場合、結果でビルドをゲートする方法はGitHub上の
 				<a href={`${core}/docs/INTEGRATION.md#ci-gating-a-build-on-the-result`}>
 					<code>INTEGRATION.md</code>
 				</a>
-				を参照してください。このページが扱うのは、パイプラインのステップとしてのCLIに限られます。
+				を参照してください。
 			</p>
 			<p>
-				CLIは静的なHTMLをスキャンし、ページのJavaScriptは実行しません。ビルド済みのページやサーバーでレンダリングされたページには適していますが、クライアントサイドでレンダリングされるアプリや、レイアウトを必要とするルールには、代わりにいずれかの
+				CLIは静的なHTMLをスキャンし、ページのJavaScriptは実行しません。ビルド済みのページやサーバーでレンダリングされたページに適しています。クライアントサイドでレンダリングされるアプリや、レイアウトを必要とするルールには、代わりにいずれかの
 				<a href="/getting-started/">ブラウザーのバインディング</a>
 				でブラウザー内でスキャンしてください。
 			</p>
 			<p>
-				いずれのテンプレートも、パイプラインのゲートにはCLI自体の終了コードを使います（
-				<code>0</code>
-				は失敗となる判定結果なし、
-				<code>1</code>
-				は
-				<code>fail</code>
-				の判定結果が1件以上、
-				<code>--baseline</code>
-				を付けた場合は
-				<em>新しい</em>
-				<code>fail</code>
-				が1件以上、
-				<code>2</code>
-				は使い方の誤りまたはスキャンのエラー）。基本的な合否のゲートに、追加のスクリプトは必要ありません。パイプラインが成功したということは、どのチェックも（または新しいチェックが1つも）不合格にならなかったということです。適合性を主張するものではなく、
+				どのテンプレートも、追加のスクリプトなしで、CLI自体の終了コードをパイプラインのゲートに使います。
+			</p>
+			<dl>
+				<dt><code>0</code></dt>
+				<dd>
+					失敗なし。
+					<code>fail</code>
+					の判定結果はありません。
+				</dd>
+				<dt><code>1</code></dt>
+				<dd>
+					<code>fail</code>
+					の判定結果が1件以上。
+					<code>--baseline</code>
+					を付けた場合は、
+					<em>新しい</em>
+					<code>fail</code>
+					が1件以上。
+				</dd>
+				<dt><code>2</code></dt>
+				<dd>使い方の誤りまたはスキャンのエラー。</dd>
+			</dl>
+			<p>
+				パイプラインが成功したということは、どのチェックも（または新しいチェックが1つも）不合格にならなかったということです。適合性を主張するものではなく、
 				<code>cantTell</code>
 				の検出結果でパイプラインが失敗することもありません。
 			</p>
@@ -62,7 +75,7 @@ export function CiIntegrationContent() {
 			/>
 			<p>
 				<code>fail</code>
-				の判定結果が1つでも見つかった時点でジョブが失敗します。すでに違反を抱えている既存サイトでは、このステップを無効にするのではなく、以下のベースラインを使う例を参照してください。
+				の判定結果が1つでも見つかった時点でジョブが失敗します。すでに違反を抱えている既存サイトでも、このステップを無効にする必要はありません。以下のベースラインを使う例を使ってください。
 			</p>
 
 			<h3>ベースラインを使う（既存サイトで、新しい違反だけをゲートの対象にする）</h3>
@@ -93,9 +106,9 @@ export function CiIntegrationContent() {
 				<code>security-events: write</code>
 				の権限が必要で、
 				<strong>それ自体はジョブを失敗させません</strong>
-				。新しい違反でビルドも失敗させたい場合は、別のゲート用ステップ（または
+				。新しい違反でビルドも失敗させたい場合は、別のゲート用ステップか、
 				<code>continue-on-error</code>
-				と独自のチェック）と組み合わせてください。
+				と独自のチェックを組み合わせてください。
 			</p>
 			<p>
 				不合格寄りの検出結果は、既定では
@@ -104,15 +117,17 @@ export function CiIntegrationContent() {
 				<code>@surea11y/core/sarif</code>
 				の
 				<code>{"renderSarifReport(result, { leanFailAs: 'error' })"}</code>
-				で出力すると
+				でレポートを出力すると
 				<code>error</code>
-				になるため、エラーで止めるゲートは不合格の可能性が高いものでも止まります（
-				<a href="/results-reports/sarif-report/#options">SARIFのオプション</a>
-				）。
+				になるため、エラーで止めるゲートは不合格の可能性が高いものでも止まります。SARIFレポートの
+				<a href="/results-reports/sarif-report/#options">オプション</a>
+				を参照してください。
+			</p>
+			<p>
 				<code>{"buildBaselineEntries(result, { leanFail: true })"}</code>
-				で書いたベースラインは、ページにすでにあるものを受け入れます（
+				で書いたベースラインは、ページにすでにあるものを受け入れます。
 				<a href="/conformance/baseline/#findings-that-lean-fail">不適合の可能性が高い検出結果</a>
-				）。
+				を参照してください。
 			</p>
 			<CodeBlock
 				lang="yaml"
@@ -147,17 +162,25 @@ export function CiIntegrationContent() {
 				]}
 			/>
 			<p>
-				<a href="/results-reports/sarif-report/">SARIFレポートの形式</a>
-				と、既知の制限事項も確認してください。チェックアウトした
+				既知の制限事項があります。チェックアウトした
 				<strong>ローカルファイル</strong>
 				をスキャンした場合は<span lang="en">Code Scanning</span>のUIにインラインの注釈が付きますが、
 				<strong>公開中のURL</strong>
-				をスキャンした場合は付きません（SARIF/<span lang="en">Code Scanning</span>が検出結果を関連付けられるのは、リポジトリ内の実在するファイルだけです）。
+				をスキャンした場合は付きません。SARIFと<span lang="en">Code Scanning</span>が検出結果を関連付けられるのは、リポジトリ内の実在するファイルだけです。
+				<a href="/results-reports/sarif-report/">SARIFレポート</a>
+				を参照してください。
 			</p>
 
 			<h3 id="manual-checks-artifact">スキャンが人に任せるものを公開する</h3>
 			<p>
-				ゲートが判定するのは、ルールが判定できるものです。残りを実行のたびに人へ渡すには、HTMLレポートと、どのルールも完全には判定しないチェックのワークシート（<code>--manual-checks</code>。<code>@surea11y/cli</code> 1.5.0かつcore 1.15.0以降）を書き出し、両方を成果物としてアップロードします。どちらも終了コードを変えません。
+				ゲートが判定するのは、ルールが判定できるものです。残りを実行のたびに人へ渡すには、2つのファイルを書き出し、両方を成果物としてアップロードします。
+			</p>
+			<ul>
+				<li>HTMLレポート</li>
+				<li>どのルールも完全には判定しないチェックのワークシート（<code>--manual-checks</code>。<code>@surea11y/cli</code> 1.5.0かつcore 1.15.0以降が必要）</li>
+			</ul>
+			<p>
+				どちらも終了コードを変えません。
 				<a href="/conformance/procedures/">テスト手順</a>
 				を参照してください。
 			</p>
@@ -175,11 +198,11 @@ export function CiIntegrationContent() {
 
 			<h2><span lang="en">Bitbucket Pipelines</span></h2>
 			<p>
-				<span lang="en">Bitbucket Pipelines</span>には、<span lang="en">GitHub Code Scanning</span>に相当するSARIF対応の組み込みダッシュボードがありません。そのため、実用的な連携ポイントは
+				<span lang="en">Bitbucket Pipelines</span>には、<span lang="en">GitHub Code Scanning</span>のようなSARIFを読む組み込みダッシュボードがありません。そのため、実用的な連携ポイントは
 				<code>--sarif</code>
-				ではなく、CLIの終了コード（と、必要に応じてダウンロード可能なパイプラインの成果物としての
+				ではなくCLIの終了コードです。必要に応じて、
 				<code>--html</code>
-				）になります。
+				をダウンロード可能なパイプラインの成果物として追加します。
 			</p>
 			<CodeBlock
 				lang="yaml"
@@ -201,18 +224,21 @@ export function CiIntegrationContent() {
 			<p>
 				このステップは、ほかの
 				<code>script</code>
-				のエントリーとまったく同じように、CLIの終了コードでパイプラインを失敗させます。
+				のエントリーと同じように、CLIの終了コードでパイプラインを失敗させます。
 				<code>a11y-report.html</code>
-				（
+				はダウンロード可能なビルド成果物として添付されるので、レビュー担当者はローカルでスキャンを再実行せずにレポートを開けます。
 				<a href="/results-reports/html-report/">HTMLレポート</a>
-				を参照）はダウンロード可能なビルド成果物として添付されるので、レビュー担当者はローカルでスキャンを再実行せずにレポートを開けます。
+				を参照してください。
 			</p>
 
 			<h2 id="junit-test-reports">JUnitのテストレポート</h2>
 			<p>
-				GitLab、<span lang="en">Azure DevOps</span>、Jenkins、CircleCIは、<span lang="en">JUnit XML</span>をそれぞれのテストビューに表示します。WCAGの達成基準がスイートに、ルールがテストになります（
+				GitLab、<span lang="en">Azure DevOps</span>、Jenkins、CircleCIは、<span lang="en">JUnit XML</span>をそれぞれのテストビューに表示します。WCAGの達成基準がスイートに、ルールがテストになります。
 				<a href="/results-reports/junit-report/">JUnitレポート</a>
-				を参照）。CLIは
+				を参照してください。
+			</p>
+			<p>
+				CLIは
 				<code>--junit &lt;path&gt;</code>
 				（1.1.0以降の
 				<code>@surea11y/cli</code>
@@ -260,35 +286,51 @@ export function CiIntegrationContent() {
 				のルールは、失敗ではなくスキップされたテストとして表示されます。
 				<code>--baseline</code>
 				を付けた場合は、ベースラインにある不合格もスキップされたテストになります。
+			</p>
+			<p>
 				<code>cantTell</code>
 				のルールを失敗として表示するCLIのフラグはありません。
 				<code>--json</code>
 				でスキャン結果を保存し、
 				<code>@surea11y/core/junit</code>
-				の
-				<code>{"renderJunitReport(result, { cantTellAs: 'failure' })"}</code>
-				でレポートを生成してください（
-				<a href="/results-reports/junit-report/">JUnitレポート</a>
-				を参照）。それにはプロジェクト自身の
+				でレポートを生成してください。それにはプロジェクト自身の
 				<code>devDependencies</code>
 				に
 				<code>@surea11y/core</code>
-				が必要です。より狭い選択肢は
-				<code>{"{ leanFailAs: 'failure' }"}</code>
-				です。
-				<a href="/results-reports/output-schema/#leans">不合格寄り</a>
-				の
-				<code>cantTell</code>
-				の検出結果だけが不合格になり、それぞれに理由と確認の手順が付きます。どちらの場合も、変わるのはレポートであり、CLIの終了コードではありません。
+				が必要です。どちらのオプションでも、変わるのはレポートであり、CLIの終了コードではありません。
+			</p>
+			<dl>
+				<dt><code>{"renderJunitReport(result, { cantTellAs: 'failure' })"}</code></dt>
+				<dd>
+					すべての
+					<code>cantTell</code>
+					のルールが失敗になります。
+				</dd>
+				<dt><code>{"{ leanFailAs: 'failure' }"}</code></dt>
+				<dd>
+					より狭い選択肢です。不合格寄りの
+					<code>cantTell</code>
+					の検出結果だけが不合格になり、それぞれに理由と確認の手順が付きます。
+					<a href="/results-reports/output-schema/#leans">傾き</a>
+					を参照してください。
+				</dd>
+			</dl>
+			<p>
+				両方のオプションについては
+				<a href="/results-reports/junit-report/">JUnitレポート</a>
+				を参照してください。
 			</p>
 
 			<h2>無料枠やプライベートリポジトリの実行時間制限</h2>
 			<p>
-				パイプラインサービスの無料枠に実行時間の制限がある場合（たとえば<span lang="en">Bitbucket Pipelines</span>の無料枠は、プライベートワークスペースで月50分のビルド時間です）、静的なHTMLやサーバーでレンダリングされたHTMLを
+				無料枠の実行時間を制限しているパイプラインサービスもあります。たとえば<span lang="en">Bitbucket Pipelines</span>の無料枠は、プライベートワークスペースで月50分のビルド時間です。その場合、静的なHTMLやサーバーでレンダリングされたHTMLを対象にしたCLIの
 				<code>jsdom</code>
-				ベースでスキャンする方法（CLIが行っていること）は、実際のブラウザーを操作するよりはるかに低コストです。その代わりに失うもの（クライアントサイドでレンダリングされるコンテンツと実際のCSSレイアウトは対象外）については
+				ベースのスキャンは、実際のブラウザーを操作するよりはるかに低コストです。
+			</p>
+			<p>
+				その代わり、クライアントサイドでレンダリングされるコンテンツと実際のCSSレイアウトは対象外になります。GitHub上のCLIのドキュメントの
 				<a href="https://github.com/SureA11y/cli/blob/main/docs/CLI.md#what-it-can-and-cant-scan">
-					CLIのドキュメント
+					<span lang="en">What it can and can't scan</span>
 				</a>
 				を参照してください。
 			</p>
