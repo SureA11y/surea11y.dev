@@ -327,6 +327,12 @@ export function FaqContent() {
 							</li>
 						</ul>
 					</dd>
+					<dt>1.18.4 macht Scans wieder schnell</dt>
+					<dd>
+						1.18.3 machte Scans 6–50 % langsamer als 1.18.2, bei gleichen Ergebnissen. 1.18.4 holt die
+						Zeit zurück und ändert kein Ergebnis. Siehe{" "}
+						<a href="#scan-time">„Ein Scan dauert nach einem Update länger“</a>.
+					</dd>
 				</dl>
 				<p>Neu, und ohne Änderung, solange Sie es nicht nutzen:</p>
 				<ul>

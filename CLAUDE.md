@@ -1590,3 +1590,18 @@ already had. Every language:
   Packs (`^1.18.3`) and the homepage terminal follow.
 - `docs:sample-report` on Node 24 writes "TU" for "UTC" in the French report
   (an ICU difference, not core); keep the committed "UTC".
+
+## Core 1.18.4 update (2026-12-02)
+
+Pinned `@surea11y/core` 1.18.4 (bindings, CLI, test-matchers and packs
+unchanged), a speed fix: 1.18.3's check for text reaching into a box's border
+read every ancestor's border for every text, making scans 6–50% slower than
+1.18.2 with the same results. No rule text, review step, locale count, sample
+procedure or sample HTML report changed (only `engine.generated.json`'s
+version). Every language:
+
+- FAQ: a 1.18.4 entry in `#results-changed-1-18` (scans fast again, no result
+  changed), linking `#scan-time`.
+- Samples say core 1.18.4: the quickstart re-run with CLI 1.7.0 on core 1.18.4
+  gave the same output; CLI, test-matchers, Output schema, Packs (`^1.18.4`)
+  and the homepage terminal follow.

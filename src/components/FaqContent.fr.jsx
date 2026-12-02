@@ -331,6 +331,12 @@ export function FaqContent() {
 							</li>
 						</ul>
 					</dd>
+					<dt>La 1.18.4 rend aux analyses leur rapidité</dt>
+					<dd>
+						La 1.18.3 rendait les analyses de 6 à 50 % plus lentes que la 1.18.2, avec les mêmes
+						résultats. La 1.18.4 rétablit la durée et ne change aucun résultat. Voir{" "}
+						<a href="#scan-time">« Une analyse prend plus de temps après une mise à jour »</a>.
+					</dd>
 				</dl>
 				<p>Nouveau, et sans rien changer tant que vous ne l’utilisez pas :</p>
 				<ul>
