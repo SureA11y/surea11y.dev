@@ -6,7 +6,8 @@
  * the tagline is the homepage's English one. Uses the brand's light surface
  * and no green, which the site keeps for `pass`.
  *
- * Usage: npm run docs:og-image (needs network access for the Google Fonts)
+ * Usage: npm run docs:og-image (fonts come from the installed @fontsource
+ * packages, the same files the site serves; no network access needed)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -45,9 +46,24 @@ const mod = { exports: {} };
 new Function("module", "exports", "require", bundle.outputFiles[0].text)(mod, mod.exports, require);
 const { logo } = mod.exports;
 
-const css = ["fonts", "colors", "typography", "spacing"]
-	.map((name) => fs.readFileSync(path.join(ROOT, `src/styles/tokens/${name}.css`), "utf8"))
-	.join("\n");
+// The site's fonts.css imports package CSS a raw page can't resolve, so the
+// four faces this image uses are embedded from the same files.
+const face = (family, pkg, file, weight) => {
+	const data = fs.readFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`)).toString("base64");
+	return `@font-face { font-family: "${family}"; font-weight: ${weight}; font-style: normal;
+	src: url(data:font/woff2;base64,${data}) format("woff2"); }`;
+};
+const fonts = [
+	face("Space Grotesk", "space-grotesk", "space-grotesk-latin-400-normal.woff2", 400),
+	face("Space Grotesk", "space-grotesk", "space-grotesk-latin-700-normal.woff2", 700),
+	face("IBM Plex Mono", "ibm-plex-mono", "ibm-plex-mono-latin-400-normal.woff2", 400),
+	face("Public Sans", "public-sans", "public-sans-latin-400-normal.woff2", 400),
+].join("\n");
+const css =
+	fonts +
+	["colors", "typography", "spacing"]
+		.map((name) => fs.readFileSync(path.join(ROOT, `src/styles/tokens/${name}.css`), "utf8"))
+		.join("\n");
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
 ${css}
