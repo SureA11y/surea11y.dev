@@ -75,7 +75,10 @@ export function ResultsReportsContent() {
 				Pon los resultados de accesibilidad en la vista de pruebas que ya tiene tu CI, junto a tus
 				pruebas unitarias: GitLab, Azure DevOps, Jenkins, CircleCI. Cada criterio de WCAG es una
 				suite y cada regla una prueba, así que un defecto repetido en una página es una sola prueba
-				fallida. Un <code>cantTell</code> es una prueba omitida, salvo que elijas fallar por los que
+				fallida.
+			</p>
+			<p>
+				Un <code>cantTell</code> es una prueba omitida, salvo que elijas fallar por los que
 				tienden a <code>fail</code>. Una suite en verde significa que las reglas que se ejecutaron no
 				encontraron nada, no que el criterio se cumpla. Consulta{" "}
 				<a href="/results-reports/junit-report/">Informe JUnit</a>.

@@ -42,6 +42,10 @@ jobs:
         run: npm run docs:locales:check
       - name: Sample procedures match @surea11y/core
         run: npm run docs:sample-procedures:check
+      # Paragraphs grew release by release until the homepage had one of 335
+      # words; this fails a file that gains a long block (see the script).
+      - name: Paragraph length
+        run: npm run check:prose
       - run: npm run build
       - name: Links and anchors
         run: npm run check:links

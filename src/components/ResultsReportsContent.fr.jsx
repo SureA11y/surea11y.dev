@@ -76,7 +76,10 @@ export function ResultsReportsContent() {
 				Placez les résultats d’accessibilité dans la vue de tests que votre CI a déjà, à côté de
 				vos tests unitaires : GitLab, Azure DevOps, Jenkins, CircleCI. Chaque critère WCAG est une
 				suite et chaque règle un test, si bien qu’un défaut répété sur une page est un seul test en
-				échec. Un <code>cantTell</code> est un test ignoré, sauf si vous choisissez d’échouer sur
+				échec.
+			</p>
+			<p>
+				Un <code>cantTell</code> est un test ignoré, sauf si vous choisissez d’échouer sur
 				ceux qui penchent vers <code>fail</code>. Une suite au vert signifie que les règles
 				exécutées n’ont rien trouvé, pas que le critère est satisfait. Voir{" "}
 				<a href="/results-reports/junit-report/">Rapport JUnit</a>.

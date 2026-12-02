@@ -76,7 +76,10 @@ export function ResultsReportsContent() {
 				Bringen Sie Barrierefreiheitsergebnisse in die Testansicht, die Ihre CI schon hat, neben
 				Ihre Unit-Tests: GitLab, Azure DevOps, Jenkins, CircleCI. Jedes WCAG-Kriterium ist eine
 				Suite und jede Regel ein Test, sodass ein Fehler, der sich auf einer Seite wiederholt, ein
-				einziger fehlgeschlagener Test ist. Ein <code>cantTell</code> ist ein übersprungener Test,
+				einziger fehlgeschlagener Test ist.
+			</p>
+			<p>
+				Ein <code>cantTell</code> ist ein übersprungener Test,
 				außer Sie lassen Befunde mit Tendenz zu <code>fail</code> scheitern. Eine grüne Suite heißt,
 				dass die ausgeführten Regeln nichts gefunden haben, nicht dass das Kriterium erfüllt ist.
 				Siehe <a href="/results-reports/junit-report/">JUnit-Bericht</a>.

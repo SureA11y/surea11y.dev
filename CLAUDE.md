@@ -1421,6 +1421,24 @@ this, in every language:
   stretched over the card with `::after`.
 - Decorative separators are CSS (`content: "·" / ""`), not text.
 
+**Enforced in CI: `npm run check:prose`** (`scripts/check-prose.mjs`,
+source-only, no build). It counts the `<p>`, `<li>` and `<dd>` blocks in
+every content component over 80 words (90 in French, German and Spanish,
+240 characters in Japanese) and fails when a file has more than
+`scripts/prose-baseline.json` allows. The baseline holds the pages not yet
+rewritten; it only goes down (`--update` lowers counts and drops files at
+0, never raises one). A new file has none. Don't raise a count to get a
+change through: split the paragraph. `--verbose` lists each long block
+with its line. After rewriting a page, run `npm run check:prose --
+--update` and commit the lower baseline.
+
+**In a core update** (the work that made pages long in the first place):
+change the sentence that is now wrong rather than appending one; put what
+changed in the FAQ's dated `#results-changed-1-x` entry; add a new
+capability to the reference page that owns it, as a list item, a `<dl>`
+entry or a short paragraph; touch the homepage and section index pages
+only if the product's shape changed, and then by replacing, not adding.
+
 **Homepage done (branch `homepage-rewrite`)**: English ~2,240 → ~500 words
 of paragraph text, all five languages rewritten from it (`homepage.stats`
 split into five keys, reused verbatim). Order: lead → Four outcomes → What

@@ -73,7 +73,10 @@ export function ResultsReportsContent() {
 			<p>
 				Put accessibility results in the test view your CI already has, next to your unit tests:
 				GitLab, Azure DevOps, Jenkins, CircleCI. Each WCAG criterion is a suite and each rule a test,
-				so a defect repeated across a page is one failing test. A <code>cantTell</code> is a skipped
+				so a defect repeated across a page is one failing test.
+			</p>
+			<p>
+				A <code>cantTell</code> is a skipped
 				test, unless you choose to fail on the ones that lean <code>fail</code>. A green suite
 				means the rules that ran found nothing, not that the criterion is met. See{" "}
 				<a href="/results-reports/junit-report/">JUnit report</a>.
