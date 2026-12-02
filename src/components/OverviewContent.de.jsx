@@ -7,10 +7,10 @@ const core = "https://github.com/SureA11y/core/blob/main";
 
 const packageRows = [
 	{ id: "playwright", want: "Barrierefreiheit in Playwright-Tests prüfen", install: <><code>@surea11y/playwright</code> + <code>@surea11y/core</code></> },
-	{ id: "puppeteer", want: "…in Puppeteer-Tests", install: <><code>@surea11y/puppeteer</code> + <code>@surea11y/core</code></> },
-	{ id: "selenium", want: "…in Selenium-Tests", install: <><code>@surea11y/selenium</code> + <code>@surea11y/core</code></> },
-	{ id: "cypress", want: "…in Cypress-Tests", install: <><code>@surea11y/cypress</code> + <code>@surea11y/core</code></> },
-	{ id: "webdriverio", want: "…in WebdriverIO-Tests", install: <><code>@surea11y/webdriverio</code> + <code>@surea11y/core</code></> },
+	{ id: "puppeteer", want: "Barrierefreiheit in Puppeteer-Tests prüfen", install: <><code>@surea11y/puppeteer</code> + <code>@surea11y/core</code></> },
+	{ id: "selenium", want: "Barrierefreiheit in Selenium-Tests prüfen", install: <><code>@surea11y/selenium</code> + <code>@surea11y/core</code></> },
+	{ id: "cypress", want: "Barrierefreiheit in Cypress-Tests prüfen", install: <><code>@surea11y/cypress</code> + <code>@surea11y/core</code></> },
+	{ id: "webdriverio", want: "Barrierefreiheit in WebdriverIO-Tests prüfen", install: <><code>@surea11y/webdriverio</code> + <code>@surea11y/core</code></> },
 	{ id: "test-matchers", want: "Barrierefreiheit in Komponenten- oder Unit-Tests mit Jest/Vitest prüfen", install: <><code>@surea11y/test-matchers</code> + <code>@surea11y/core</code></> },
 	{ id: "cli", want: "Seiten im Terminal oder in einer CI-Pipeline scannen, als statisches HTML oder in Chromium", install: <code>@surea11y/cli</code> },
 	{ id: "pack-en301549", want: "Gegen die EN 301 549, die europäische Norm, prüfen, mit jedem der obigen", install: <><a href="/configuration/packs/#en-301-549-pack"><code>@surea11y/pack-en301549</code></a> + <code>@surea11y/core</code></> },
@@ -24,22 +24,18 @@ export function OverviewLead() {
 	return (
 		<>
 			<p>
-				<a href="https://github.com/SureA11y/core">@surea11y/core</a> ist eine <strong>Engine für Barrierefreiheitstests</strong>, die Sie in Ihrer
-				eigenen Testsuite, Ihrer CI-Pipeline oder über die Kommandozeile ausführen.
+				<a href="https://github.com/SureA11y/core">@surea11y/core</a> ist eine <strong>Engine für Barrierefreiheitstests</strong>.
+				Sie führen sie in Ihrer Testsuite, in CI oder auf der Kommandozeile aus.
 			</p>
 			<p>
-				Was sie unterscheidet, ist ihr Umgang mit den Fällen, die automatisierte Tests nicht
-				entscheiden können. Sie implementiert das offene{" "}
-				<a href="https://www.w3.org/TR/act-rules-format/">
-					<span lang="en">Accessibility Conformance Testing (ACT) Rules Format</span>
-				</a>{" "}
-				des W3C und wird am veröffentlichten Testkorpus von ACT geprüft, statt sich nur an sich
-				selbst zu messen. Sie meldet Befunde, Nicht-Befunde und, was selten ist, ausdrückliche
-				Unsicherheit. Die Ergebnisse lassen sich so nachprüfen, statt nur zu beruhigen.
+				Sie implementiert das{" "}
+				<a href="https://www.w3.org/TR/act-rules-format/"><span lang="en">ACT Rules Format</span></a>{" "}
+				des W3C und wird an den Testfällen geprüft, die ACT selbst veröffentlicht. Lässt sich ein
+				Fall nicht automatisch entscheiden, sagt sie das und erklärt Ihnen, wie Sie ihn selbst
+				prüfen.
 			</p>
 			<p>
-				<em>Sure</em> heißt Gewissheit über das, was feststeht, und Ehrlichkeit über das, was nicht
-				feststeht. Sie sagt Ihnen, was sie nicht sagen kann.
+				<em><span lang="en">Sure</span></em> heißt: Gewissheit über das, was bekannt ist, und Ehrlichkeit über das, was es nicht ist.
 			</p>
 		</>
 	);
@@ -48,16 +44,81 @@ export function OverviewLead() {
 export function OverviewContent() {
 	return (
 		<>
-			<h2>Kein einzelnes Produkt</h2>
+			<h2>Vier Ergebnisse</h2>
 			<p>
-				surea11y ist eine Familie von Paketen mit einer gemeinsamen Engine, kein Tool mit
-				nur einem Installationsbefehl. Installieren Sie das Paket, das zu Ihrer bisherigen Art zu
-				testen passt, zusammen mit <code>@surea11y/core</code>, der Engine, die es ausführt. core
-				allein installieren Sie, um die Engine auf ein DOM anzuwenden, das Sie bereits haben, oder um ein
-				eigenes Tool darauf aufzubauen:
+				Jede Regel trifft eine deterministische Entscheidung, mit einem von vier Ergebnissen:
+			</p>
+			<dl className="outcome-list">
+				<dt><ResultBadge lang="en" aria-hidden="true" state="fail" /> <code>fail</code></dt>
+				<dd>Ein Verstoß, der sich an der Seite nachweisen lässt. Objektiven Fällen vorbehalten.</dd>
+				<dt><ResultBadge lang="en" aria-hidden="true" state="pass" /> <code>pass</code></dt>
+				<dd>
+					Die Bedingung dieser Regel ist erfüllt. <strong>Keine Aussage darüber, dass die Seite barrierefrei ist.</strong>
+				</dd>
+				<dt><ResultBadge lang="en" aria-hidden="true" state="unknown" /> <code>cantTell</code></dt>
+				<dd>Eine Person muss entscheiden, und das Ergebnis sagt, was unklar war.</dd>
+				<dt><ResultBadge lang="en" aria-hidden="true" state="na" /> <code>notApplicable</code></dt>
+				<dd>Die Regel hat hier nichts zu prüfen.</dd>
+			</dl>
+			<p>
+				<code>cantTell</code> ist der Kern des Projekts. Eine Engine, die stillschweigend weglässt,
+				was sie nicht entscheiden kann, <strong>liefert Ihnen einen kürzeren Bericht und eine falsche Vorstellung von Abdeckung</strong>.
+			</p>
+			<p>
+				Das vollständige Ergebnis beschreibt das{" "}
+				<a href="/results-reports/output-schema/">Ausgabeschema</a>; wie sich Ergebnisse zu einem
+				Urteil je Kriterium zusammensetzen, die{" "}
+				<a href="/conformance/wcag-mapping/">WCAG-Konformitätszuordnung</a>.
+			</p>
+
+			<h2>Was ein cantTell Ihnen gibt</h2>
+			<p>Ein <code>cantTell</code> ist eine Frage, und sie kommt mit allem, was Sie zur Antwort brauchen.</p>
+			<dl>
+				<dt>Schritte zur Prüfung</dt>
+				<dd>
+					Einige Schritte, die bei dem genannten Element beginnen, und was Sie sehen, wenn es
+					erfüllt oder nicht erfüllt ist, in der Sprache des Scans. Siehe{" "}
+					<a href="/results-reports/output-schema/#how-to-check">So prüfen Sie es</a>.
+				</dd>
+				<dt>Eine Tendenz</dt>
+				<dd>
+					Gibt die Seite Anhaltspunkte, tendiert der Befund zu <code>pass</code> oder{" "}
+					<code>fail</code> und sagt, warum. Sobald eine Tendenz an mindestens fünf ACT-Testfällen
+					gezählt wurde, sagt sie, wie oft sie richtig lag; vorher nennt sie keine Zahl. Die
+					Entscheidung trifft weiterhin eine Person. Siehe{" "}
+					<a href="/results-reports/output-schema/#leans">Tendenzen</a>.
+				</dd>
+				<dt>Prüfverfahren</dt>
+				<dd>
+					Für jedes WCAG-Kriterium, das die Regeln bewerten: die Schritte, denen eine Person im
+					Browser folgt, die nötigen Werkzeuge und worauf zu achten ist. Nutzen Sie sie neben einem
+					Scan oder allein für eine manuelle Prüfung. Siehe{" "}
+					<a href="/conformance/procedures/">Prüfverfahren</a>, oder öffnen Sie das{" "}
+					<a href="/procedures/wcag-22-aa-checklist.html">Arbeitsblatt für WCAG 2.2 AA</a>.
+				</dd>
+				<dt>Ein Bericht in Prüfreihenfolge</dt>
+				<dd>
+					Der HTML-Bericht ordnet die Fragen in „Wahrscheinlich nicht erfüllt: bitte bestätigen“,
+					„Wahrscheinlich erfüllt: bitte bestätigen“ und „Muss eine Person prüfen“ und endet mit
+					dem, was ein Mensch noch prüfen muss, Kriterium für Kriterium. Siehe{" "}
+					<a href="/results-reports/html-report/">HTML-Bericht</a>, oder öffnen Sie einen{" "}
+					<a href="/sample-report.html">Beispielbericht</a>.
+				</dd>
+			</dl>
+			<p>
+				In CI können die JUnit- und SARIF-Berichte den Build außerdem an Befunden scheitern lassen,
+				die zu <code>fail</code> tendieren (standardmäßig aus). Eine{" "}
+				<a href="/conformance/baseline/">Baseline</a> akzeptiert die Befunde, die eine Seite schon
+				hat, sodass nur neue den Build brechen.
+			</p>
+
+			<h2>Eine Engine, mehrere Pakete</h2>
+			<p>
+				surea11y ist eine Familie von Paketen rund um eine Engine. Installieren Sie das Paket, das
+				zu Ihrer Art zu testen passt, zusammen mit <code>@surea11y/core</code>:
 			</p>
 			<DataTable
-				label="Wahl des passenden Pakets"
+				label="Welches Paket installieren"
 				rowKey="id"
 				columns={[
 					{ key: "want", label: "Ich möchte…", wrap: true },
@@ -66,297 +127,138 @@ export function OverviewContent() {
 				rows={packageRows}
 			/>
 			<p>
-				Installation und Verwendung pro Binding finden Sie unter{" "}
-				<a href="/getting-started/">Erste Schritte</a>. Wenn Sie ein Tool entwickeln, beschreibt{" "}
+				<a href="/getting-started/">Erste Schritte</a> beschreibt Installation und Verwendung jedes
+				Pakets. Um die Engine ohne Testsuite auszuprobieren, laden Sie das{" "}
+				<a href="/getting-started/standalone/#from-the-browser-console">Standalone-Bundle</a> in
+				eine beliebige Seite und scannen sie aus der Browser-Konsole.
+			</p>
+			<p>
+				Sie bauen ein eigenes Werkzeug auf der Engine?{" "}
 				<a href={`${core}/docs/BUILDING_ON_CORE.md`}><code>BUILDING_ON_CORE.md</code></a> (auf
-				GitHub, auf Englisch) den stabilen Vertrag, das Ausführen von Scans, die Wahl der Prüfungen
-				und wie man Ergebnisse darstellt, ohne mehr zu behaupten, als sie aussagen.
-			</p>
-			<p>
-				Für einen ersten Blick ohne Testsuite laden Sie das{" "}
-				<a href="/getting-started/standalone/">Standalone-Bundle</a> in eine Seite und scannen sie
-				aus der Browserkonsole: <code>await a11ycore.run()</code> scannt die Seite,{" "}
-				<code>a11ycore.table(result)</code> listet die Befunde auf, <code>a11ycore.highlight(result)</code>{" "}
-				umrahmt sie auf der Seite, und <code>await a11ycore.openReport(result)</code> öffnet den
-				HTML-Bericht.{" "}
-				<a href={`${core}/docs/INTEGRATION.md#from-the-browser-console`}>
-					<code>INTEGRATION.md</code>
-				</a>{" "}
-				(auf GitHub, auf Englisch) listet die weiteren Hilfsfunktionen auf, etwa{" "}
-				<code>a11ycore.inspect('headings')</code> für die Überschriften, Landmarks, Namen oder die
-				Fokusreihenfolge einer Seite.
+				GitHub, auf Englisch) beschreibt den stabilen Vertrag und wie Sie Ergebnisse darstellen,
+				ohne mehr zu behaupten, als sie aussagen.
 			</p>
 
-			<h2>Wie sich die Ergebnisse unterscheiden</h2>
-			<p>
-				Jede Regel trifft eine deterministische Entscheidung aus einem festen Vokabular von vier
-				Ergebnissen, nicht in der Form <code>violations</code>/<code>passes</code>/<code>incomplete</code>/
-				<code>inapplicable</code>, die andere verbreitete Tools für Barrierefreiheitstests
-				verwenden:
-			</p>
-			<ul className="outcome-list">
-				<li>
-					<ResultBadge lang="en" state="fail" /> (<code>fail</code>): ein Verstoß, der sich am DOM belegen
-					lässt. Objektiven, normativen Fällen vorbehalten.
-				</li>
-				<li>
-					<ResultBadge lang="en" state="pass" /> (<code>pass</code>): Die konkrete Bedingung dieser Regel ist
-					erfüllt.{" "}
-					<strong>Keine Aussage, dass die Seite barrierefrei ist.</strong>
-				</li>
-				<li>
-					<ResultBadge lang="en" state="unknown" /> (<code>cantTell</code>): Das muss ein Mensch entscheiden,
-					und das Ergebnis sagt, was unklar war.
-				</li>
-				<li>
-					<ResultBadge lang="en" state="na" /> (<code>notApplicable</code>): Die Vorbedingung der Regel ist
-					nicht gegeben.
-				</li>
-			</ul>
-			<p>
-				<code>cantTell</code> ist der Kern des Projekts. Eine Engine, die stillschweigend
-				verwirft, was sie nicht bestimmen kann,{" "}
-				<strong>liefert einen kürzeren Bericht und den trügerischen Eindruck vollständiger Abdeckung</strong>. Die
-				vollständige Struktur eines Ergebnisses finden Sie unter{" "}
-				<a href="/results-reports/output-schema/">Ergebnisse und Berichte</a>, und unter{" "}
-				<a href="/conformance/wcag-mapping/">Konformität</a>, wie sich einzelne Ergebnisse zu einem
-				WCAG-Urteil zusammenfassen, einschließlich der Frage, wie eine Ziel-Version von WCAG
-				(2.0/2.1/2.2) ermittelt und angewendet wird.
-			</p>
-			<p>
-				Ein <code>cantTell</code> lässt Sie nicht mit einer bloßen Frage zurück. Jeder Befund dieser
-				Art, den eine Regel von core meldet, sagt, wie er sich beantworten lässt: einige Schritte,
-				ausgehend von dem Element, das er nennt, und was Sie sehen, wenn es erfüllt ist und wenn
-				nicht, in der Sprache des Scans. Wo die Seite Anhaltspunkte liefert, zeigt der Befund
-				außerdem eine Tendenz zu <code>pass</code> oder <code>fail</code>, mit den Fakten, die er
-				gelesen hat, seiner Begründung und dem, was ihn falsch machen könnte. Jede Tendenz wird an
-				den ACT-Testfällen des W3C gezählt, und sobald sie an mindestens fünf gezählt wurde, sagt
-				sie, wie oft sie richtig lag; bis dahin trägt sie gar keine Zahl, nie eine Schätzung. Das
-				Ergebnis bleibt <code>cantTell</code>: Eine Tendenz ordnet die Fragen, beantworten muss sie
-				weiterhin eine Person. Siehe{" "}
-				<a href="/results-reports/output-schema/#how-to-check">So prüfen Sie es</a> und{" "}
-				<a href="/results-reports/output-schema/#leans">Tendenzen</a> im Ausgabeschema sowie{" "}
-				<a href={`${core}/docs/LEANS.md`}><code>LEANS.md</code></a> (auf GitHub, auf Englisch)
-				dazu, wann ein Befund eine Tendenz bekommt und wie weit man ihr trauen kann.
-			</p>
-			<p>
-				Ein Scan ist die halbe Bewertung, und die Engine liefert Ihnen auch die andere Hälfte. Für
-				jedes WCAG-Kriterium, das ihre Regeln bewerten, hat core ein Prüfverfahren für jeden Teil
-				davon: die Schritte, denen eine Person im Browser folgt, die Werkzeuge, die es braucht (eine
-				Tastatur, einen Screenreader, den Zoom), und was sie sieht, wenn es bestanden ist und wenn
-				nicht, in fünf Sprachen. Es ist derselbe Text, aus dem „So prüfen Sie es“ eines Befunds
-				stammt. Lesen Sie sie als Daten oder stellen Sie sie als Referenz dar oder als Arbeitsblatt,
-				das jedes Ergebnis festhält und pro Kriterium zusammenfasst, ohne Scan für ein manuelles
-				Audit oder neben einem für das, was er offen lässt. Siehe{" "}
-				<a href="/conformance/procedures/">Prüfverfahren</a>, oder öffnen Sie{" "}
-				<a href="/procedures/wcag-22-aa-checklist.html">das Arbeitsblatt für WCAG 2.2 AA</a>.
-			</p>
-			<p>
-				Der HTML-Bericht ordnet die Fragen so, wie eine prüfende Person sie abarbeitet:
-				„Wahrscheinlich nicht erfüllt: bitte bestätigen“, „Wahrscheinlich erfüllt: bitte
-				bestätigen“ und „Muss eine Person prüfen“. Jede Karte hat ihre Schritte unter „So prüfen Sie es“,
-				und die in den ersten beiden Gruppen sagen, warum sie tendieren, und ein letzter Abschnitt,
-				„Was ein Mensch noch prüfen muss“, führt Kriterium für Kriterium die Prüfungen auf, die keine
-				Regel vollständig entscheidet, jeweils neben dem Ergebnis des Scans. In CI können die JUnit- und SARIF-Berichte außerdem an
-				den Befunden scheitern, die zu <code>fail</code> tendieren, standardmäßig ausgeschaltet, und
-				eine Baseline kann die akzeptieren, die eine Seite schon hat, sodass nur neue den Build
-				brechen. Siehe <a href="/results-reports/html-report/">HTML-Bericht</a> und{" "}
-				<a href="/conformance/baseline/">Baseline / Allowlist</a>, oder öffnen Sie <a href="/sample-report.html">einen Beispielbericht</a>
-				zu einer kleinen Bezahlseite.
-			</p>
-			<p>
-				Ein <code>pass</code>, der knapp war, sagt es. Regeln, die gegen einen Grenzwert messen
-				(Kontrast, Zielgröße, Textabstände), melden eine <code>margin</code>, wenn der knappste
-				Fall nahe am Grenzwert lag: das Element, das ihm am nächsten kam und ihn trotzdem einhielt. Text mit 4,52:1 bei einem Minimum von
-				4,5:1 besteht, und die <code>margin</code> zeigt es. So können Sie ihn korrigieren, bevor eine
-				kleine Änderung ein <code>fail</code> daraus macht. Siehe{" "}
-				<a href="/results-reports/output-schema/#margin">Ausgabeschema</a>.
-			</p>
-			<p>
-				Nennen Sie den Standard, und die Engine wählt die Regeln.{" "}
-				<code>{"{ wcag: { version: '2.2', level: 'AA' } }"}</code> führt die Regeln für die A- und
-				AA-Kriterien von WCAG 2.2 aus, nach der Stufe, die jedes Kriterium in dieser Version hat, und{" "}
-				<code>bestPractices: true</code> ergänzt die Prüfungen, die WCAG nicht verlangt.{" "}
-				<code>profile: 'wcag21-aa'</code> tut dasselbe über einen Namen, für WCAG 2.0, 2.1 und 2.2
-				auf jeder Stufe, und lässt sich neben dem Profil eines Packs scannen. Ein Standard
-				über WCAG hinaus, etwa ein nationaler oder die eigene Richtlinie Ihrer Organisation, kommt als
-				Pack: Seine Regeln, Profile und Checklistenpunkte laufen neben denen von core und erscheinen
-				in jedem Bericht. Siehe{" "}
-				<a href="/configuration/engine-options/#selecting-which-rules-run">Engine-Optionen</a> und{" "}
-				<a href="/configuration/packs/">Packs</a>.
-			</p>
-			<p>
-				Nennen Sie mehrere Standards, und ein Scan beurteilt die Seite nach jedem.{" "}
-				<code>profile: ['wcag22-aa', 'wai-aria-1.2']</code> beurteilt sie zugleich nach WCAG und
-				nach WAI-ARIA: Jedes Profil entscheidet so, wie es ein Scan nur mit ihm täte, das Ergebnis
-				zählt als ein Scan mit den Regeln aller, und jeder Befund sagt, was jedes Profil daraus
-				macht. Ein Attribut, das eine Rolle nicht unterstützt, ist eine Frage für WCAG 4.1.2 und ein
-				Fehlschlag nach WAI-ARIA, und das Ergebnis sagt beides, sodass nichts doppelt gezählt wird
-				und nichts verloren geht. Siehe{" "}
-				<a href="/configuration/engine-options/#several-profiles">Engine-Optionen</a>.
-			</p>
-			<p>
-				Nennen Sie Prüfungen statt eines Standards, und das Ergebnis zeigt trotzdem, welche
-				WCAG-Kriterien sie betreffen. Ein Scan, der nur <code>link-name-present</code> ausführt,
-				meldet auch 2.4.4 und 4.1.2, dazu das AAA-Kriterium 2.4.9, wenn der Scan keine Stufe festlegt, und ein Kriterium, dessen übrige Prüfungen der Scan ausgelassen
-				hat, ergibt <code>cantTell</code> („Teilweise geprüft“ im HTML-Bericht), nicht{" "}
-				<code>pass</code>. <code>wcagLevel: 'AA'</code> legt die Stufe der Kriterien fest, die ein
-				Scan meldet, und die JUnit-, SARIF- und EARL-Berichte folgen ihr. So schlägt ein AA-Build
-				nicht wegen eines AAA-Kriteriums fehl.
-			</p>
-			<p>
-				Kein WCAG-Kriterium gilt als bestanden, nur weil Regeln, die einen Teil davon prüfen,
-				bestanden haben. Ein Kriterium ergibt <code>pass</code> nur, wenn seine Regeln alles prüfen,
-				was es verlangt, und noch keines wird so vollständig geprüft. Wo alle Regeln eines
-				Kriteriums bestehen, ergibt das Kriterium daher <code>cantTell</code>: Die Teile, die die
-				Regeln prüfen, sind erfüllt, den Rest prüft eine Person. Ein Bericht ohne Fehlschlag sagt
-				dasselbe unter seiner Überschrift: Keine Regel ist fehlgeschlagen, und das ist keine
-				Aussage über Konformität. Diese Kriterien als bestanden auszuweisen, wäre genau der
-				trügerische Eindruck vollständiger Abdeckung, den diese Engine vermeiden soll. Siehe{" "}
-				<a href="/conformance/wcag-mapping/">WCAG-Konformitätszuordnung</a>.
-			</p>
-			<p>
-				Ein WCAG-Fehlschlag ist ein WCAG-Fehlschlag, keine verletzte Spezifikation, die WCAG nicht
-				zählt. Wo nur WAI-ARIA oder das HTML-Inhaltsmodell verletzt ist und Name, Rolle und Wert,
-				auf die sich Menschen verlassen, das überstehen, fragen die ARIA- und HTML-Strukturregeln,
-				statt fehlzuschlagen, mit Schritten zur Prüfung. Das{" "}
-				<a href="/configuration/packs/#wai-aria-pack">WAI-ARIA-Pack</a> liest dieselben Befunde
-				nach den eigenen MUSTs von WAI-ARIA, sodass ein Team, das sich an die Spezifikation hält,
-				daran scheitern kann, wenn es das will.
-			</p>
-			<p>
-				Web Components werden nach dem beurteilt, was sie bereitstellen. Ein Custom Element, das
-				sich über <code>ElementInternals</code> einen Namen, Zustände oder eine Rolle gibt, wird daran
-				geprüft, wo die Engine sie lesen kann, und als Frage gemeldet, wo nicht. Für Test- und
-				Audit-Läufe ist <code>internalsHookScript()</code> ein optionales Skript, mit dem ein Scan
-				die <code>internals</code> liest, die eine Komponente privat hält. Solche Elemente ergeben
-				dann <code>pass</code> oder <code>fail</code> statt <code>cantTell</code>.{" "}
-				<a href={`${core}/docs/INTEGRATION.md#reading-private-elementinternals-the-internals-hook`}>
-					<code>INTEGRATION.md</code>
-				</a>{" "}
-				(auf GitHub) zeigt, wie Sie es vor den Skripten der Seite installieren.
-			</p>
-			<p>
-				Die Regeln erreichen vier Kriterien, die bisher keine Regel abdeckte: 3.3.1
-				„Fehlererkennung“ (ein als ungültig markiertes Feld, dessen Fehlermeldung fehlt, verborgen
-				oder nicht mit ihm verknüpft ist), 4.1.3 „Statusmeldungen“ (eine Live-Region, die
-				assistive Technologien nicht erreichen), 1.4.5 „Bilder eines Textes“ (in ein Bild
-				gezeichneter Text, der echter Text sein könnte) und, im Browser, 2.4.11 „Fokus nicht
-				verdeckt (Minimum)“ (eine fixierte oder sticky positionierte Kopfzeile, Fußzeile oder ein
-				Banner, hinter dem Elemente in der Tab-Reihenfolge den Fokus verborgen erhalten können,
-				bestätigt per Hit-Test). Alle vier stellen eine Frage, statt fehlzuschlagen. Zwei weitere
-				messen die Seite so, wie ein Browser sie bei geringer Breite darstellt: bei 320 CSS-Pixeln
-				Breite 1.4.10 „Umfluss (Reflow)“ (Inhalt, der die Seite seitlich scrollen lässt oder den der Rand
-				abschneidet), und bei 640, wie ein 1280 Pixel breites Fenster eine Seite bei 200 % Zoom
-				zeigt, 1.4.4 „Textgröße ändern“ (Text, den eine Box abschneidet oder kürzt). Beide stellen
-				eine Frage, schlagen nie fehl und gelten bei einem breiteren Viewport nicht: Scannen Sie
-				die Seite in dieser Breite, um sie zu prüfen. Neue Fragen gelten außerdem Optionsfeldern
-				und Kontrollkästchen ohne Gruppennamen (1.3.1), Symbolen wie ★, die als Grafik unter 3:1
-				liegen (1.4.11), und, in einem Scan mit Ziel AAA, einem Link, der nur „hier klicken“ heißt
-				und den erst sein Satz erklärt (2.4.9). Die Meldung
-				eines Befunds nennt die Ursache, wo die Regel sie kennt: warum ein Element keinen Namen
-				hat, einen wahrscheinlichen Tippfehler in einer Rolle, einem Attribut oder einem{" "}
-				<code>autocomplete</code>-Wert, was ein Element ausblendet. Die Tastaturregeln lesen Event-Handler aus dem Markup; mit{" "}
-				<code>listenerHookScript()</code>, einem weiteren optionalen Skript, das vor den Skripten
-				der Seite installiert wird, beurteilen sie auch per Skript hinzugefügte Listener. Ein{" "}
-				<code>role="button"</code> in der Tab-Reihenfolge mit einem Klick-Listener und ohne
-				Tasten-Listener an einer Stelle, die seine Tasten erreichen können (am Element, darin, an
-				seinen Vorfahren, an einem Shadow Root, in dem es liegt, am Dokument oder am Fenster), und
-				ohne Fokus-Listener, der einen hinzufügen könnte, ergibt <code>fail</code>: Eingabe- und Leertaste bewirken nichts.{" "}
-				<a href={`${core}/docs/INTEGRATION.md#seeing-listeners-added-from-script-the-listener-hook`}>
-					<code>INTEGRATION.md</code>
-				</a>{" "}
-				(auf GitHub) zeigt, wie Sie es installieren, und sein Gegenstück für Statusmeldungen, den
-				Live-Region-Hook.
-			</p>
-			<p>
-				Im Browser wird Kontrast so gemessen, wie die Seite gezeichnet wird: Text auf einer Seite
-				ohne eigenen Hintergrund, auf der Fläche, die der Browser malt, hell oder dunkel; generierter
-				Text aus <code>::before</code>, <code>::after</code> und Listenmarkern; ein geschlossenes{" "}
-				<code>&lt;select&gt;</code>. Diese Fälle wurden früher übersprungen oder als Frage gemeldet.
-				Text, der nur durch eine Kontur oder einen Schatten gezeichnet wird, ergibt jetzt{" "}
-				<code>fail</code>, wo jede Farbe, in der er gezeichnet wird, unter dem Verhältnis liegt. Ein einzelnes Zeichen, das für den Namen
-				eines Bedienelements steht, wie das „X“ in einer Schaltfläche namens „Schließen“, wird als
-				Frage gemeldet statt als <code>fail</code>: Ob es ein Icon oder ein Buchstabe ist, muss eine
-				Person entscheiden.
-			</p>
+			<h2>Was sie außerdem auszeichnet</h2>
+			<dl>
+				<dt>Einen Standard nennen, seine Regeln bekommen</dt>
+				<dd>
+					<code>{"{ wcag: { version: '2.2', level: 'AA' } }"}</code> oder{" "}
+					<code>profile: 'wcag21-aa'</code> führt die Regeln für diese Version und Stufe aus. Ein
+					Standard über WCAG hinaus, ein nationaler oder Ihr eigener, kommt als{" "}
+					<a href="/configuration/packs/">Pack</a>. Siehe{" "}
+					<a href="/configuration/engine-options/#selecting-which-rules-run">Auswählen, welche Regeln laufen</a>.
+				</dd>
+				<dt>Mehrere Standards in einem Scan</dt>
+				<dd>
+					<code>profile: ['wcag22-aa', 'wai-aria-1.2']</code> beurteilt die Seite nach jedem, und
+					jeder Befund sagt, was jedes Profil daraus macht. Nichts wird doppelt gezählt. Siehe{" "}
+					<a href="/configuration/engine-options/#several-profiles">Mehrere Profile zugleich</a>.
+				</dd>
+				<dt>Kein Kriterium gilt aufgrund teilweiser Belege als erfüllt</dt>
+				<dd>
+					Ein WCAG-Kriterium ist nur erfüllt, wenn seine Regeln alles prüfen, was es verlangt, und
+					das trifft noch auf keines zu. Ergeben alle Regeln eines Kriteriums <code>pass</code>,
+					kommt das Kriterium deshalb als <code>cantTell</code> zurück: Den Rest prüft eine Person.
+					Siehe <a href="/conformance/wcag-mapping/">WCAG-Konformitätszuordnung</a>.
+				</dd>
+				<dt>Knappe Ergebnisse werden markiert</dt>
+				<dd>
+					Kontrast, Zielgröße und Textabstände melden eine <code>margin</code>, wenn ein{" "}
+					<code>pass</code> nahe an der Grenze lag. Text mit 4,52:1 bei einem Minimum von 4,5:1
+					ergibt <code>pass</code>, und die Marge zeigt, wie knapp es war. Siehe{" "}
+					<a href="/results-reports/output-schema/#margin"><code>margin</code></a>.
+				</dd>
+				<dt>WCAG-Verstöße, keine Spezifikationsdetails</dt>
+				<dd>
+					Ist nur WAI-ARIA oder das HTML-Inhaltsmodell verletzt, und Name, Rolle und Wert, auf die
+					sich Menschen verlassen, funktionieren weiterhin, fragen die Regeln, statt
+					fehlzuschlagen. Um an der Spezifikation selbst scheitern zu lassen, fügen Sie das{" "}
+					<a href="/configuration/packs/#wai-aria-pack">WAI-ARIA-Pack</a> hinzu.
+				</dd>
+				<dt>Gemessen, wie der Browser zeichnet</dt>
+				<dd>
+					Im Browser wird Kontrast an der gezeichneten Seite gemessen, einschließlich generierten
+					Texts und der Zeichenfläche des Browsers selbst.
+				</dd>
+				<dt>Web Components und Listener aus Skripten</dt>
+				<dd>
+					Benutzerdefinierte Elemente werden nach dem Namen, der Rolle und den Zuständen geprüft,
+					die sie bereitstellen. Zwei optionale Hooks lassen einen Scan private{" "}
+					<code>ElementInternals</code> und per Skript hinzugefügte Event-Listener lesen. Siehe{" "}
+					<a href="/getting-started/standalone/#internals-hook">Web Components mit privaten Internals</a>{" "}
+					und{" "}
+					<a href="/getting-started/standalone/#listener-and-live-region-hooks">Klick-Handler und Live-Regionen</a>.
+				</dd>
+			</dl>
 
-			<h3 id="checked-against-the-act-corpus">Geprüft am ACT-Korpus</h3>
+			<h2 id="checked-against-the-act-corpus">Geprüft am ACT-Korpus</h2>
 			<p>
-				Die Engine bringt {rules.length} Regeln mit. Diejenigen mit einer Entsprechung in den{" "}
+				Die Engine enthält {rules.length} Regeln. Die mit einem Gegenstück in den{" "}
 				<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">W3C ACT Rules</span></a>{" "}
-				laufen gegen die Testfälle, die das W3C dafür veröffentlicht, also die Menge, die die
-				Implementierungsliste des W3C bewertet: 957 Beispiele über 60 ACT-Regeln. Für keines der
-				Beispiele, die ACT als bestanden oder nicht anwendbar markiert, meldet die Engine{" "}
-				<code>fail</code>; gegenüber diesem Korpus gibt es also keine Falsch-Positive. Das ist ein
-				Ergebnis für diese Beispiele, keine Garantie für jede Seite. Wo die Engine einen Fall nicht
-				entscheiden kann, meldet sie <code>cantTell</code>, was ACT einer automatisierten
-				Implementierung erlaubt.
+				laufen gegen die Testfälle, die das W3C für sie veröffentlicht: 957 Beispiele zu 60
+				ACT-Regeln.
 			</p>
 			<p>
-				Das gilt an beiden Orten, an denen die Engine läuft: in jsdom, wie test-matchers und die CLI
-				sie standardmäßig ausführen, und in Chromium, wie die Browser-Bindings es tun, wobei jeder Testfall als
-				echte Seite geladen wird, mit seinen Skripten und verlinkten Stylesheets. 22 Beispiele, die
-				ACT als nicht bestanden markiert, erkennt die Engine in jsdom nicht, in Chromium 18. Meist
-				geht es um Ermessensfragen wie die, ob eine Überschrift den Inhalt darunter beschreibt; die
-				vier, die der Browser erkennt, brauchen die Skripte oder Stylesheets der Seite selbst, die
-				jsdom nicht ausführt. Jedes einzelne, mit Begründung, steht in{" "}
-				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>.
+				Die Engine lässt keines der Beispiele scheitern, die ACT als erfüllt oder nicht anwendbar
+				kennzeichnet, weder in jsdom noch in Chromium. Sie meldet auf diesem Korpus also keine
+				Fehlalarme. Das ist ein Ergebnis für diese Beispiele, keine Garantie für jede Seite.
 			</p>
 			<p>
-				Zwei EARL-Implementierungsberichte halten das Ergebnis für jeden dieser Fälle fest,
-				bestandene und nicht anwendbare eingeschlossen. So lässt sich eine Regel, die stumm blieb,
-				weil nichts anwendbar war, von einer unterscheiden, die gar nicht implementiert ist:{" "}
-				<a href="https://surea11y.github.io/act-report/act-report.jsonld" lang="en">SureA11y</a>,
-				ausgeführt in jsdom, und{" "}
-				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld" lang="en">
-					SureA11y in a browser
-				</a>
-				, ausgeführt in Chromium. Zum Format siehe{" "}
-				<a href="/results-reports/earl-report/">EARL-Bericht</a>.
+				Von den Beispielen, die ACT als nicht erfüllt kennzeichnet, bleiben 22 in jsdom und 18 in
+				Chromium ohne Befund. Die meisten sind Ermessensfragen, etwa ob eine Überschrift den Inhalt
+				darunter beschreibt.{" "}
+				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a> (auf
+				GitHub, auf Englisch) erklärt jedes einzelne.
+			</p>
+			<p>
+				Zwei <a href="/results-reports/earl-report/">EARL</a>-Berichte halten das Ergebnis jedes
+				Falls fest, erfüllte und nicht anwendbare eingeschlossen:{" "}
+				<a href="https://surea11y.github.io/act-report/act-report.jsonld">in jsdom</a> und{" "}
+				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld">in Chromium</a>.
 			</p>
 
 			<h2>Grundprinzipien</h2>
-			<ul>
-				<li><strong>Deterministische Ausführung.</strong> Dieselbe Seite, unter denselben Bedingungen gerendert und mit denselben Optionen gescannt, erhält dieselben Entscheidungen. Laufzeiten, Zeitstempel und Angaben zur Umgebung im Ergebnis können sich zwischen Läufen trotzdem unterscheiden. Laufende Animationen und Übergänge werden für den Scan angehalten, sodass eine laufende Einblendung nicht verändert, was die Regeln messen.</li>
-				<li><strong>Bewusst konservativ.</strong> Die Regeln von core behalten <code>fail</code> objektiven, normativen Verstößen vor, damit Fehlalarme selten bleiben.</li>
-				<li><strong>Rückverfolgbarkeit zu Standards.</strong> Regeln sind, wo sinnvoll, dem zutreffenden WCAG-Erfolgskriterium zugeordnet.</li>
-				<li><strong>Stabile maschinenlesbare Ausgabe.</strong> Regel-IDs bleiben unabhängig von der Sprache stabil.</li>
-				<li><strong>Framework-unabhängig.</strong> Läuft in jsdom oder in jedem Framework zur Browser-Automatisierung.</li>
-				<li><strong>Erweiterbar.</strong> Eigene Regeln hinzufügen, Policies registrieren und Scans nach Regel-IDs, Tags oder WCAG-Version filtern.</li>
-				<li><strong>Lokalisierte Berichte.</strong> Lesbare Meldungen lassen sich übersetzen, ohne die maschinenlesbaren Daten zu berühren; derzeit mit <code>en</code>, <code>fr</code>, <code>de</code>, <code>es</code> und <code>ja</code>.</li>
-			</ul>
+			<dl>
+				<dt>Deterministisch</dt>
+				<dd>Dieselbe Seite erhält unter denselben Bedingungen und Optionen dieselben Entscheidungen. Animationen werden während des Scans angehalten.</dd>
+				<dt>Zurückhaltend</dt>
+				<dd><code>fail</code> ist objektiven Verstößen vorbehalten, damit Fehlalarme selten bleiben.</dd>
+				<dt>Nachvollziehbar</dt>
+				<dd>Regeln sind den WCAG-Erfolgskriterien zugeordnet, für die sie gelten.</dd>
+				<dt>Stabile Ausgabe</dt>
+				<dd>Regel-IDs und Ergebnisfelder ändern sich nicht mit der Sprache.</dd>
+				<dt>Framework-unabhängig</dt>
+				<dd>Läuft in jsdom oder in jedem Framework zur Browser-Automatisierung.</dd>
+				<dt>Erweiterbar</dt>
+				<dd>Fügen Sie eigene Regeln, Profile und Standards als Packs hinzu.</dd>
+				<dt>Lokalisiert</dt>
+				<dd>Meldungen auf Englisch, Französisch, Deutsch, Spanisch und Japanisch.</dd>
+			</dl>
 
 			<h2>Philosophie</h2>
-			<blockquote>
-				Automatisieren, was sich objektiv bestimmen lässt. Nie so tun, als ließe sich
-				automatisieren, was sich nicht bestimmen lässt.
-			</blockquote>
+			<p className="motto">
+				Automatisieren, was sich objektiv bestimmen lässt. Nie so tun, als ließe sich automatisieren, was sich nicht automatisieren lässt.
+			</p>
 			<p>
 				Manche WCAG-Anforderungen lassen sich mit voller Sicherheit prüfen. Andere brauchen
-				menschliches Urteil, Kenntnis des Kontexts oder eine Bewertung der Gebrauchstauglichkeit.
-				Eine einzelne Punktzahl oder ein Urteil „bestanden/nicht bestanden“ verwischt diesen
-				Unterschied; surea11y weist ihn aus. Deshalb gibt es <code>cantTell</code> und{" "}
-				<code>notApplicable</code> als Ergebnisse, und das prägt jede Regel der Engine.
+				menschliches Urteil oder Kenntnis des Kontexts. Eine einzelne Punktzahl verwischt diesen
+				Unterschied; surea11y weist ihn aus. Deshalb gibt es <code>cantTell</code>.
 			</p>
 
-			<h3>Was surea11y nicht findet</h3>
-			<p>Die Grenzen der Automatisierung klar zu benennen, gehört zur selben Philosophie. surea11y wird zum Beispiel nicht:</p>
+			<h2>Was surea11y nicht findet</h2>
+			<p>surea11y wird zum Beispiel nicht:</p>
 			<ul>
-				<li>bestätigen, dass ein Alternativtext <em>aussagekräftig</em> ist, nur dass er vorhanden ist (ein alt-Attribut <code>"image123.png"</code> besteht die objektive Prüfung und wird als Dateiname mit Tendenz zu <code>fail</code> als Frage gemeldet);</li>
-				<li>beurteilen, ob eine Farbkombination ästhetisch passt, nur ob sie das geltende Kontrastverhältnis erfüllt;</li>
-				<li>feststellen, ob eine Fehlermeldung das Problem tatsächlich <em>erklärt</em>, denn das hängt von Validierungslogik ab, die ein statischer Scan nicht sieht;</li>
-				<li>eine Tastaturfalle erkennen, denn das erfordert, echte Benutzerinteraktion über die Zeit zu simulieren, statt das DOM zu einem einzigen Zeitpunkt zu lesen;</li>
-				<li>die Seite selbst zoomen: Umfluss und abgeschnittener Text werden nur in einer Seite gemessen, die in der geringen Breite dargestellt ist, die sie nennen, und ob dort Inhalt oder eine Funktion verloren geht, entscheidet weiterhin eine Person.</li>
+				<li>bestätigen, dass ein Alternativtext <em>aussagekräftig</em> ist, nur dass er vorhanden ist (nach einem Alternativtext, der wie ein Dateiname aussieht, fragt es aber);</li>
+				<li>erkennen, ob eine Fehlermeldung das Problem tatsächlich <em>erklärt</em>;</li>
+				<li>eine Tastaturfalle erkennen, denn dafür braucht es echte Interaktion über die Zeit;</li>
+				<li>die Seite zoomen: Umfluss und abgeschnittener Text werden nur an einer Seite gemessen, die in der geringen Breite gescannt wurde, die sie nennen.</li>
 			</ul>
 			<p>
-				Einige implementierte Prüfungen melden <code>cantTell</code>, wenn eine Person entscheiden
-				muss. Andere Aspekte, darunter Tastaturfallen, prüft die Engine gar
-				nicht; sie brauchen eigene Tests. Kein <code>cantTell</code> steht für sie, ein Ergebnis
-				ohne <code>cantTell</code> heißt also nicht, dass sie abgedeckt wurden. Die vollständige Liste finden Sie unter{" "}
-				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>, und in den{" "}
-				<a href="/conformance/procedures/">Prüfverfahren</a> steht, wie eine Person die Kriterien
-				prüft, die die Regeln bewerten.
+				Einiges davon wird gar nicht geprüft, daher steht auch kein <code>cantTell</code> dafür:
+				Ein Ergebnis ohne <code>cantTell</code> heißt nicht, dass es abgedeckt wurde. Die
+				vollständige Liste steht unter{" "}
+				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
 			</p>
 		</>
 	);
