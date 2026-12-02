@@ -16,7 +16,7 @@ interface Props {
 	locale: Locale;
 }
 
-// The intro paragraph decides the page's language; rule titles in the tables
+// The intro paragraph decides the page's language; rule titles in the table
 // are localized independently, per rule, as far as each locale's overlay goes.
 const { module, locale } = localizedModule("component", "RulesIntroContent", Astro.props.locale);
 const { RulesIntroContent } = module;
@@ -27,13 +27,17 @@ const localizedRules = rules.map((r) => ({
 	...localizeRule(r, locale),
 	questions: (reviews as Record<string, unknown[]>)[r.ruleId]?.length ?? 0,
 }));
-const automatic = localizedRules.filter((r) => r.type === "automatic");
-const manual = localizedRules.filter((r) => r.type === "manual");
-// "{outcome}" stays in the translated heading so each language places the
+const automatic = localizedRules.filter((r) => r.type === "automatic").length;
+const manual = localizedRules.filter((r) => r.type === "manual").length;
+// "{outcome}" stays in the translated text so each language places the
 // <code> where its word order needs it.
-const heading = (key: string, n: number) => t(key, locale, { n }).split("{outcome}");
-const [autoBefore, autoAfter] = heading("rulesIndex.automaticHeading", automatic.length);
-const [manualBefore, manualAfter] = heading("rulesIndex.manualHeading", manual.length);
+const typeText = (key: string, n: number) => t(key, locale, { n }).split("{outcome}");
+const [autoBefore, autoAfter] = typeText("rulesIndex.automaticHeading", automatic);
+const [manualBefore, manualAfter] = typeText("rulesIndex.manualHeading", manual);
+
+const levels = ["A", "AA", "AAA"];
+const severities = ["critical", "serious", "moderate", "minor"];
+const all = t("rulesIndex.filterAll", locale);
 
 const available = translatedLocales("component", "RulesIntroContent").filter((l) =>
 	rules.every((r) => isRuleTranslated(r.ruleId, l))
@@ -47,12 +51,303 @@ const available = translatedLocales("component", "RulesIntroContent").filter((l)
 	translatedLocales={available}
 	toc={false}
 >
-	<h1>{label}</h1>
-	<RulesIntroContent />
+	<div class="rules-catalog">
+		<h1>{label}</h1>
+		<RulesIntroContent />
 
-	<h2>{autoBefore}<code>fail</code>{autoAfter}</h2>
-	<RulesTable caption={t("rulesIndex.automaticCaption", locale, { n: automatic.length })} rows={automatic} locale={locale} />
+		<ul class="rule-types">
+			<li class="rule-type rule-type-automatic">{autoBefore}<code>fail</code>{autoAfter}</li>
+			<li class="rule-type rule-type-manual">{manualBefore}<code>fail</code>{manualAfter}</li>
+		</ul>
 
-	<h2>{manualBefore}<code>fail</code>{manualAfter}</h2>
-	<RulesTable caption={t("rulesIndex.manualCaption", locale, { n: manual.length })} rows={manual} locale={locale} />
+		<!-- Shown by rules-filter.ts. Without JavaScript the full table stands alone. -->
+		<search class="rules-filter" aria-label={t("rulesIndex.filterLabel", locale)} hidden data-rules-filter
+			data-count={t("rulesIndex.filterCount", locale)}>
+			<div class="filter-field filter-query">
+				<label for="rules-filter-q">{t("rulesIndex.filterQuery", locale)}</label>
+				<input id="rules-filter-q" name="q" type="search" autocomplete="off" spellcheck="false"
+					aria-describedby="rules-filter-hint" />
+				<span id="rules-filter-hint" class="filter-hint">{t("rulesIndex.filterQueryHint", locale)}</span>
+			</div>
+			<div class="filter-field">
+				<label for="rules-filter-type">{t("rulesTable.type", locale)}</label>
+				<span class="select-wrap"><select id="rules-filter-type" name="type">
+					<option value="">{all}</option>
+					<option value="automatic" lang="en">automatic</option>
+					<option value="manual" lang="en">manual</option>
+				</select></span>
+			</div>
+			<div class="filter-field">
+				<label for="rules-filter-level">{t("rulesIndex.filterLevel", locale)}</label>
+				<span class="select-wrap"><select id="rules-filter-level" name="level">
+					<option value="">{all}</option>
+					{levels.map((l) => <option value={l}>{l}</option>)}
+					<option value="none">{t("rulesIndex.filterNoLevel", locale)}</option>
+				</select></span>
+			</div>
+			<div class="filter-field">
+				<label for="rules-filter-severity">{t("rulesTable.severity", locale)}</label>
+				<span class="select-wrap"><select id="rules-filter-severity" name="severity">
+					<option value="">{all}</option>
+					{severities.map((s) => <option value={s} lang="en">{s}</option>)}
+				</select></span>
+			</div>
+			<div class="filter-actions">
+				<div class="filter-count" role="status" data-rules-count></div>
+				<button type="button" class="filter-reset" data-rules-reset>{t("rulesIndex.filterReset", locale)}</button>
+			</div>
+		</search>
+
+		<RulesTable caption={t("rulesIndex.caption", locale, { n: rules.length })} rows={localizedRules} locale={locale} />
+
+		<div class="rules-empty" hidden data-rules-empty>
+			<p>{t("rulesIndex.filterNone", locale)}</p>
+			<button type="button" class="filter-reset" data-rules-reset>{t("rulesIndex.filterReset", locale)}</button>
+		</div>
+	</div>
+	<script>
+		import "../../../scripts/rules-filter";
+	</script>
 </BaseLayout>
+
+<style>
+	/* Markup arrives through BaseLayout's set:html, so selectors are :global(). */
+	:global(.rules-catalog .rule-types) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-6);
+		list-style: none;
+		padding: 0;
+		margin: var(--space-6) 0;
+	}
+
+	:global(.prose .rules-catalog .rule-types li) {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		font-weight: 400;
+		white-space: normal;
+	}
+
+	:global(.rules-catalog .rule-type) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--text-strong);
+		white-space: nowrap;
+	}
+
+	/* A shape, not a colour, tells the two types apart: a solid square for
+	   automatic (decides on its own), a hollow one for manual (asks a person).
+	   The word is always there too. */
+	:global(.rules-catalog .rule-type::before) {
+		content: "";
+		width: 0.6em;
+		height: 0.6em;
+		border-radius: 2px;
+		border: 2px solid var(--accent-2);
+		box-sizing: border-box;
+	}
+
+	:global(.rules-catalog .rule-type-automatic::before) {
+		background: var(--accent-2);
+	}
+
+	/* ---- Filter ------------------------------------------------------------ */
+	:global(.rules-catalog .rules-filter) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+		margin: var(--space-6) 0 var(--space-4);
+		padding: var(--space-4) var(--space-5) var(--space-5);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		background: var(--surface-raised);
+	}
+
+	:global(.rules-catalog .rules-filter[hidden]) {
+		display: none;
+	}
+
+	@media (min-width: 40rem) {
+		:global(.rules-catalog .rules-filter) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		:global(.rules-catalog .filter-query),
+		:global(.rules-catalog .filter-actions) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 75rem) {
+		:global(.rules-catalog .rules-filter) {
+			grid-template-columns: minmax(16rem, 2fr) repeat(3, minmax(9rem, 1fr));
+			align-items: start;
+		}
+
+		:global(.rules-catalog .filter-query) {
+			grid-column: auto;
+		}
+	}
+
+	:global(.rules-catalog .filter-field) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		min-width: 0;
+	}
+
+	:global(.rules-catalog .filter-field label) {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
+	:global(.rules-catalog .filter-field :is(input, select)) {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--target-min);
+		padding: 0 var(--space-3);
+		/* A control's outline needs 3:1 (WCAG 1.4.11); the hairline tokens are
+		   for decoration, so the muted text colour draws it (about 5:1). */
+		border: 1px solid var(--text-muted);
+		border-radius: var(--radius-md);
+		background: var(--surface);
+		color: var(--text-strong);
+		font-family: var(--font-body);
+		font-size: 1rem;
+	}
+
+	:global(.rules-catalog .filter-field select) {
+		appearance: none;
+		padding-right: var(--space-8);
+	}
+
+	/* The chevron is drawn beside the select, not as its background, so the
+	   select's text keeps a plain, measurable background. */
+	:global(.rules-catalog .select-wrap) {
+		position: relative;
+		display: block;
+	}
+
+	:global(.rules-catalog .select-wrap::after) {
+		content: "";
+		position: absolute;
+		right: 16px;
+		top: 50%;
+		width: 7px;
+		height: 7px;
+		margin-top: -6px;
+		border-right: 2px solid var(--text-muted);
+		border-bottom: 2px solid var(--text-muted);
+		transform: rotate(45deg);
+		pointer-events: none;
+	}
+
+	:global(.rules-catalog .filter-field :is(input, select):hover) {
+		border-color: var(--text-muted);
+	}
+
+	:global(.rules-catalog .filter-field :is(input, select):focus-visible),
+	:global(.rules-catalog .filter-reset:focus-visible) {
+		outline: 2px solid var(--focus-ring);
+		outline-offset: 2px;
+	}
+
+	:global(.rules-catalog .filter-hint) {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	:global(.rules-catalog .filter-actions) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		grid-column: 1 / -1;
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--border);
+	}
+
+	:global(.prose .rules-catalog .filter-count) {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--text-strong);
+	}
+
+	:global(.rules-catalog .filter-reset) {
+		min-height: var(--target-min);
+		padding: 0 var(--space-4);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-md);
+		background: transparent;
+		color: var(--text-strong);
+		font-family: var(--font-display);
+		font-size: var(--text-base);
+		cursor: pointer;
+	}
+
+	:global(.rules-catalog .filter-reset:hover) {
+		background: var(--surface-hover);
+	}
+
+	:global(.rules-catalog .filter-reset:active) {
+		background: var(--surface-press);
+	}
+
+	:global(.rules-catalog .rules-empty) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding: var(--space-6) var(--space-5);
+		border: 1px dashed var(--border-strong);
+		border-radius: var(--radius-lg);
+	}
+
+	:global(.rules-catalog .rules-empty[hidden]) {
+		display: none;
+	}
+
+	:global(.prose .rules-catalog .rules-empty p) {
+		margin: 0;
+		color: var(--text-strong);
+	}
+
+	/* ---- Table ------------------------------------------------------------- */
+	:global(.rules-catalog .rules-table tbody tr:hover) {
+		background: var(--surface-sunken) !important;
+	}
+
+	:global(.rules-catalog .rule-criteria) {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) var(--space-2);
+	}
+
+	:global(.rules-catalog .rule-weight) {
+		display: flex;
+		flex-direction: column;
+	}
+
+	:global(.rules-catalog .rule-confidence) {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+	}
+
+	:global(.rules-catalog .rules-table td:first-child a) {
+		font-weight: 600;
+	}
+</style>

@@ -378,9 +378,8 @@ whole `SectionMenu.astro` component are gone).
   `top-level-result`, etc. — targets of real cross-page links elsewhere on
   the site) pass through completely unchanged; only headings with no id get
   one. `src/components/TableOfContents.astro` renders the result as a
-  static link list — no scroll-spy/active-heading highlighting, since that
-  needs `IntersectionObserver` and this site ships zero client-side JS by
-  design.
+  static link list; since the design refresh, `enhance.ts` marks the section
+  being read (see "Design refresh").
 - `src/components/Breadcrumbs.astro` — derived from `siteTree` and the
   current URL for every hand-written page automatically. The generated
   `/rules/[slug]/` pages aren't (and shouldn't be) in `siteTree`, so
@@ -885,10 +884,10 @@ a role); every overlay follows it. Content pages, every language:
 
 Implemented most of `Revision_general_contenidos_estructura_surea11y.docx`
 (a Spanish-language content/structure audit), excluding two items that
-share a "no client-side JS" conflict with this site's deliberate zero-JS
-design (`TableOfContents.astro` already skips scroll-spy for the same
-reason): the rules-catalog search/filter, and global site search. Both
-are explicitly deferred, not built.
+shared a "no client-side JS" conflict with the site's zero-JS design at
+the time: the rules-catalog search/filter, and global site search. Both
+were built in the design refresh (2026-12-02), once the user allowed
+JavaScript as progressive enhancement.
 
 Done: the 132-vs-58-ACT-rules stat framing (now reads `{rules.length}
 accessibility rules · 58 validated against the ACT corpus`, sourced from
@@ -1469,3 +1468,75 @@ Several `<li id>`s became headings or `<dt>`s with the same id; new
 Local builds need Node >= 22.23.4: Homebrew `node@24`, with
 `export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`. `check:a11y
 -- --pages=/,/es/` runs locally in Chromium.
+
+## Design refresh (2026-12-02, branch `design-refresh`)
+
+The user asked for a professional, modern, attractive look that stays
+accessible and usable, and allowed JavaScript where it improves the
+experience. Rule kept throughout: **JavaScript is progressive enhancement
+only** — every page works without it; a control that needs it is rendered
+`hidden` and revealed by the script.
+
+- **Design system re-synced** from `../branding` (tokens `colors.css`,
+  `motion.css`; Button + `interaction.js`, Badge, Tag, Logo, ResultBadge +
+  `ResultGlyph`, `resultStates.js`). Two local differences are deliberate:
+  `typography.css` stays in `rem` (follows the reader's font size; upstream
+  is `px`), and `CodeBlock.jsx` keeps the site's Shiki highlighting and
+  focusable labelled region (upstream has neither); it also sets
+  `data-surface="dark"` on itself and tags the `$` prompt `.code-prompt`.
+  Components are server-rendered only, so Button's React hover state never
+  runs: hover/press styles are CSS.
+- **Dark theme**: `<html data-surface>` set before first paint by an inline
+  script in `BaseLayout` (saved choice, else the system setting; light
+  without JS); toggle in the header (`aria-pressed`). Use semantic tokens
+  only. CI scans the dark theme at 1280 px (`check:a11y --theme=dark`).
+- **Header** (`SiteNav.astro`): the six sections from 1180 px, search
+  button (Pagefind; `/` or Ctrl/⌘+K), theme toggle, language, GitHub, npm.
+  Deliberately **not sticky** (a fixed bar can cover focus, WCAG 2.4.11,
+  and eats the screen when zoomed) and opaque (a `backdrop-filter` made
+  contrast uncomputable). Sticky panels (sidebar, TOC rail) carry
+  `background: var(--surface)` for the same reason.
+- **Search**: `npm run build` = `astro build && pagefind --site dist`.
+  Only `data-pagefind-body` content is indexed (prose / landing); heading
+  anchors are `data-pagefind-ignore`. One index per language from `<html
+  lang>`. The dialog restores focus to where the reader was.
+- **Docs layout**: readable measure (46rem), larger h1 + lead paragraph,
+  h2 with a top rule, `<dl>` as term rows, inline code chips (plain in
+  tables), mouse-only `#` heading anchors (`aria-hidden`, `tabindex=-1`:
+  "On this page" gives everyone a link), previous/next links
+  (`PageNav.astro`, from `siteTree`), footer with link columns.
+- **`src/scripts/enhance.ts`**: theme, search, copy buttons on code blocks
+  (polite status "Copied"), "On this page" marking the section read
+  (`aria-current="location"`).
+- **Homepage** (`layout="landing"`; `HomeParts.jsx`, `styles/home.css`):
+  dark hero with the tagline, CTAs, stat tiles (`heroStats` export per
+  language) and an excerpt of the quickstart transcript; bands for the
+  outcomes, an example `cantTell` finding (real `img-alt-quality` output
+  from the sample report, steps from `rules.review.generated.json`),
+  package cards, features, ACT corpus, principles, philosophy, limits,
+  sections, About. **The hero terminal lines live in `index.astro` and
+  copy the quickstart in `GettingStartedContent.jsx`: re-copy them when the
+  quickstart is re-captured.** The example finding's summary and lean are
+  copied from core's output per language: re-check them on a core update.
+- **Rules**: rule pages get an "at a glance" `<dl>` card (id + copy
+  button, type, criteria, level, principle, confidence, severity,
+  questions), examples as cards side by side, "How to check" as step
+  cards, related rules as cards (`rule-page.ts`). The catalog is one table
+  with a type legend and a filter (`rules-filter.ts`: text, type, level,
+  severity; count in a status region; state kept in the URL).
+- **Softer palette** (user feedback: the dark theme too dark and flat, the
+  light one too white): `global.css` overrides the surface and hairline
+  tokens only — light page `#F1F2EE`, cards `#FAFAF8`, sunken `#EAECE7`;
+  dark page `#1B2120`, sunken `#161B1A`, raised `#232A28`. Text, accent and
+  result colours keep the brand values; every one stays at 4.96:1 or more
+  on every surface. Candidate for `../branding` once settled.
+- **Homepage follows the theme** (the always-dark hero made the theme
+  switch look like it only changed the header): hero and ACT band are a
+  solid 5% ultraviolet tint of the page. **No gradients behind text**: the
+  engine (rightly) can't compute contrast over one and asks on every line
+  (16 questions on `/`). Depth comes from the terminal's halo and shadow,
+  cast outward so it is behind no text's own background.
+- **Form controls** (catalog filter, search box) are outlined in
+  `--text-muted` (about 5:1), not `--border-strong` (about 1.8:1, below
+  WCAG 1.4.11's 3:1 for a control's boundary; decorative hairlines only).
+

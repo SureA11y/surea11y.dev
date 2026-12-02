@@ -67,7 +67,7 @@ const { html: headedHtml, headings } = processHeadings(rawHtml);
 const anchored = headedHtml.replace(
 	/<(h[23])([^>]*\sid="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/g,
 	(_m, tag, attrs, id, inner) =>
-		`<${tag}${attrs}>${inner}<a class="heading-anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a></${tag}>`,
+		`<${tag}${attrs}>${inner}<a class="heading-anchor" href="#${id}" aria-hidden="true" tabindex="-1" data-pagefind-ignore>#</a></${tag}>`,
 );
 const html = markCodeNoTranslate(localizeLinks(landing ? headedHtml : anchored, locale));
 ---
@@ -280,13 +280,15 @@ const html = markCodeNoTranslate(localizeLinks(landing ? headedHtml : anchored, 
 	}
 
 	@media (min-width: 900px) {
+		/* Sticky panels carry the page's own background, so what scrolls
+		   under them never shows through and their contrast is fixed. */
 		.sidebar-toggle {
 			border: none;
-			background: none;
+			background: var(--surface);
 			position: sticky;
-			top: calc(var(--header-height) + var(--space-6));
+			top: var(--space-6);
 			align-self: start;
-			max-height: calc(100vh - var(--header-height) - var(--space-12));
+			max-height: calc(100vh - var(--space-12));
 			overflow-y: auto;
 		}
 
@@ -316,10 +318,11 @@ const html = markCodeNoTranslate(localizeLinks(landing ? headedHtml : anchored, 
 	@media (min-width: 1200px) {
 		.toc-rail {
 			display: block;
+			background: var(--surface);
 			position: sticky;
-			top: calc(var(--header-height) + var(--space-6));
+			top: var(--space-6);
 			align-self: start;
-			max-height: calc(100vh - var(--header-height) - var(--space-12));
+			max-height: calc(100vh - var(--space-12));
 			overflow-y: auto;
 		}
 	}

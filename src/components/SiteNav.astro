@@ -46,15 +46,14 @@ const primary = siteTree.filter((section) => section.href !== "/");
 		<div class="header-tools">
 			<!-- Search and the theme switch need JavaScript; without it they
 			     stay hidden rather than doing nothing (enhance.ts reveals them). -->
-			<button type="button" class="search-button" data-search-open hidden>
+			<button type="button" class="search-button" data-search-open aria-label={t("search.button", locale)} hidden>
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 					<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
 				</svg>
-				<span class="search-label">{t("search.button", locale)}</span>
+				<span class="search-label" aria-hidden="true">{t("search.button", locale)}</span>
 				<kbd class="search-kbd" aria-hidden="true">/</kbd>
 			</button>
-			<button type="button" class="icon-link theme-toggle" data-theme-toggle aria-pressed="false" hidden>
-				<span class="visually-hidden">{t("theme.dark", locale)}</span>
+			<button type="button" class="icon-link theme-toggle" data-theme-toggle aria-pressed="false" aria-label={t("theme.dark", locale)} title={t("theme.dark", locale)} hidden>
 				<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
 				</svg>
@@ -92,12 +91,13 @@ const primary = siteTree.filter((section) => section.href !== "/");
 </header>
 
 <style>
+	/* Not sticky: a fixed bar can cover a focused element (WCAG 2.4.11) and
+	   takes a large share of the screen when the page is zoomed. Search is
+	   one key away anywhere on the page (/). */
 	.site-header {
-		position: sticky;
-		top: 0;
+		position: relative;
 		z-index: 20;
-		background: color-mix(in oklab, var(--surface) 92%, transparent);
-		backdrop-filter: saturate(1.4) blur(10px);
+		background: var(--surface);
 		border-bottom: 1px solid var(--border);
 	}
 

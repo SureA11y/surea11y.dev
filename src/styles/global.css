@@ -87,13 +87,38 @@ a:focus-visible {
 /* ---- Page frame ------------------------------------------------------------ */
 :root {
 	--header-height: 4rem;
-	/* Anchored headings land below the sticky header, not under it. */
-	scroll-padding-top: calc(var(--header-height) + 1rem);
+	scroll-padding-top: 1rem;
 	color-scheme: light;
 }
 
 [data-surface="dark"] {
 	color-scheme: dark;
+}
+
+/* The light theme is a step softer than the brand's paper (#F7F8F6) with
+   pure-white cards, which glared on bright screens. Contrast holds against
+   the darkest of these (#EAECE7): body text and links well above 7:1, the
+   muted grey and the n/a and "can't tell" result colours about 5:1. */
+:root,
+[data-surface="light"] {
+	--surface: #f1f2ee;
+	--surface-sunken: #eaece7;
+	--surface-raised: #fafaf8;
+	--border: #dcdfd8;
+	--border-strong: #b3b9b1;
+}
+
+/* The site's dark theme is a dimmed charcoal rather than the brand's
+   near-black ink (#101413), which read too heavy across whole pages.
+   Only the page surfaces and hairlines move; text, accents and result
+   colours keep the brand's dark values (contrast checked against the
+   lightest of these surfaces). Candidate for ../branding if it holds up. */
+[data-surface="dark"] {
+	--surface: #1b2120;
+	--surface-sunken: #161b1a;
+	--surface-raised: #232a28;
+	--border: #313a37;
+	--border-strong: #4b5652;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -152,7 +177,8 @@ a:focus-visible {
 	--pagefind-ui-primary: var(--link);
 	--pagefind-ui-text: var(--text-body);
 	--pagefind-ui-background: var(--surface-raised);
-	--pagefind-ui-border: var(--border-strong);
+	/* The search box outline needs 3:1 (WCAG 1.4.11). */
+	--pagefind-ui-border: var(--text-muted);
 	--pagefind-ui-tag: var(--surface-sunken);
 	--pagefind-ui-border-width: 1px;
 	--pagefind-ui-border-radius: 6px;

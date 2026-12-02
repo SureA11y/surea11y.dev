@@ -1,11 +1,10 @@
 import React from "react";
-import { DataTable } from "./design-system/data/DataTable.jsx";
-import { ResultBadge } from "./design-system/results/ResultBadge.jsx";
+import { Band, OutcomeCards, PackageCards, ExampleFinding } from "./HomeParts.jsx";
 import rules from "../data/rules.generated.json";
 
 const core = "https://github.com/SureA11y/core/blob/main";
 
-const packageRows = [
+const packages = [
 	{ id: "playwright", want: "Playwrightのテストにアクセシビリティチェックを追加する", install: <><code>@surea11y/playwright</code> + <code>@surea11y/core</code></> },
 	{ id: "puppeteer", want: "Puppeteerのテストにアクセシビリティチェックを追加する", install: <><code>@surea11y/puppeteer</code> + <code>@surea11y/core</code></> },
 	{ id: "selenium", want: "Seleniumのテストにアクセシビリティチェックを追加する", install: <><code>@surea11y/selenium</code> + <code>@surea11y/core</code></> },
@@ -19,6 +18,24 @@ const packageRows = [
 	{ id: "core", want: "手元にあるDOMに対してエンジンを実行する", install: <code>@surea11y/core</code> },
 	{ id: "core-build", want: "エンジンの上に独自のツール（CLI、拡張機能、ダッシュボード、レポート生成ツールなど）を作る", install: <code>@surea11y/core</code> },
 ];
+
+/* The hero's figures: a big value and what it counts. */
+export const heroStats = [
+	{ value: rules.length, label: "件のアクセシビリティルール" },
+	{ value: "60", label: "件のW3C ACTルールをW3Cのテストケースで検証", href: "#checked-against-the-act-corpus" },
+	{ value: "957", label: "件の参照ケース", href: "#checked-against-the-act-corpus" },
+];
+
+/* Caption of the hero's terminal. */
+export function HeroTerminalCaption() {
+	return (
+		<>
+			実際の出力の抜粋です。
+			<a href="/getting-started/">はじめに</a>
+			の例のページをCLIでスキャンしたものです。
+		</>
+	);
+}
 
 export function OverviewLead() {
 	return (
@@ -45,22 +62,19 @@ export function OverviewLead() {
 export function OverviewContent() {
 	return (
 		<>
+			<Band tone="sunken">
 			<h2>4つの判定結果</h2>
-			<p>どのルールも1つの決定論的な判定を行い、次の4つのいずれかを返します。</p>
-			<dl className="outcome-list">
-				<dt><ResultBadge lang="en" aria-hidden="true" state="fail" /> <code>fail</code></dt>
-				<dd>ページから証明できる違反です。客観的なケースだけに使います。</dd>
-				<dt><ResultBadge lang="en" aria-hidden="true" state="pass" /> <code>pass</code></dt>
-				<dd>
-					このルールの条件を満たしています。
-					<strong>ページがアクセシブルだという意味ではありません。</strong>
-				</dd>
-				<dt><ResultBadge lang="en" aria-hidden="true" state="unknown" /> <code>cantTell</code></dt>
-				<dd>人が判断する必要があり、結果には何が不明確だったかが示されます。</dd>
-				<dt><ResultBadge lang="en" aria-hidden="true" state="na" /> <code>notApplicable</code></dt>
-				<dd>このルールがここで確認するものはありません。</dd>
-			</dl>
-			<p>
+			<p className="home-intro">どのルールも1つの決定論的な判定を行い、次の4つのいずれかを返します。</p>
+			<OutcomeCards
+					items={[
+						{ state: "fail", code: "fail", children: <>ページから証明できる違反です。客観的なケースだけに使います。</> },
+						{ state: "pass", code: "pass", children: <>このルールの条件を満たしています。
+							<strong>ページがアクセシブルだという意味ではありません。</strong></> },
+						{ state: "unknown", code: "cantTell", children: <>人が判断する必要があり、結果には何が不明確だったかが示されます。</> },
+						{ state: "na", code: "notApplicable", children: <>このルールがここで確認するものはありません。</> },
+					]}
+				/>
+			<p className="home-statement">
 				<code>cantTell</code>
 				こそがこのプロジェクトの要です。判断できないものを黙って捨てるエンジンは、
 				<strong>短いレポートと、網羅できているという誤った感覚を生みます</strong>
@@ -73,20 +87,24 @@ export function OverviewContent() {
 				<a href="/conformance/wcag-mapping/">WCAG適合性との対応</a>
 				を参照してください。
 			</p>
+			</Band>
 
+			<Band>
 			<h2>cantTellが示すもの</h2>
-			<p>
+			<p className="home-intro">
 				<code>cantTell</code>
 				は問いであり、答えるために必要なものと一緒に届きます。
 			</p>
-			<dl>
-				<dt>確認の手順</dt>
+			<div className="home-split">
+			<div>
+			<dl className="home-points">
+				<div><dt>確認の手順</dt>
 				<dd>
 					示された要素から始まるいくつかの手順と、適合する場合・しない場合に見えるものを、スキャンの言語で示します。
 					<a href="/results-reports/output-schema/#how-to-check">確認方法</a>
 					を参照してください。
-				</dd>
-				<dt>傾き</dt>
+				</dd></div>
+				<div><dt>傾き</dt>
 				<dd>
 					ページに手がかりがあれば、検出結果は
 					<code>pass</code>
@@ -95,23 +113,23 @@ export function OverviewContent() {
 					のどちらかに傾き、その理由を示します。少なくとも5件のACTテストケースで数えられた傾きは、どのくらいの割合で正しかったかを示します。それまでは数値を示しません。判断するのは引き続き人です。
 					<a href="/results-reports/output-schema/#leans">傾き</a>
 					を参照してください。
-				</dd>
-				<dt>テスト手順</dt>
+				</dd></div>
+				<div><dt>テスト手順</dt>
 				<dd>
 					ルールが評価するWCAGの達成基準ごとに、人がブラウザーでたどる手順、必要なツール、確認すべき点を用意しています。スキャンと並べて使うことも、手動の監査に単独で使うこともできます。
 					<a href="/conformance/procedures/">テスト手順</a>
 					を参照するか、
 					<a href="/procedures/wcag-22-aa-checklist.html">WCAG 2.2 AAのワークシート</a>
 					を開いてください。
-				</dd>
-				<dt>確認する順に並んだレポート</dt>
+				</dd></div>
+				<div><dt>確認する順に並んだレポート</dt>
 				<dd>
 					HTMLレポートは問いを「不適合の可能性が高い: 確認してください」「適合の可能性が高い: 確認してください」「人による確認が必要」に分け、最後に人による確認が残っているものを達成基準ごとに示します。
 					<a href="/results-reports/html-report/">HTMLレポート</a>
 					を参照するか、
 					<a href="/sample-report.html">サンプルレポート</a>
 					を開いてください。
-				</dd>
+				</dd></div>
 			</dl>
 			<p>
 				CIでは、JUnitとSARIFのレポートで、
@@ -120,22 +138,25 @@ export function OverviewContent() {
 				<a href="/conformance/baseline/">ベースライン</a>
 				はページにすでにある検出結果を受け入れるので、ビルドを壊すのは新しいものだけです。
 			</p>
+			</div>
+			<ExampleFinding
+				locale="ja"
+				caption={<><a href="/sample-report.html">サンプルレポート</a>の検出結果です。代替テキストがファイル名になっている画像です。</>}
+				summary={<>この<code>{"<img>"}</code>のテキストによる代替「IMG_2041.jpg」はファイル名のように見えます。</>}
+				leanLabel="不適合の可能性が高い："
+				lean="ファイル名、Webアドレス、汎用的な語では、画像が何を示しているかは伝わりません。"
+			/>
+			</div>
+			</Band>
 
+			<Band tone="sunken">
 			<h2>1つのエンジン、複数のパッケージ</h2>
-			<p>
+			<p className="home-intro">
 				surea11yは、1つのエンジンを中心としたパッケージのファミリーです。普段のテスト方法に合うものを、
 				<code>@surea11y/core</code>
 				と一緒にインストールしてください。
 			</p>
-			<DataTable
-				label="インストールするパッケージ"
-				rowKey="id"
-				columns={[
-					{ key: "want", label: "やりたいこと", wrap: true },
-					{ key: "install", label: "インストールするもの", width: "26%" },
-				]}
-				rows={packageRows}
-			/>
+			<PackageCards items={packages} installLabel="インストールするもの" />
 			<p>
 				各パッケージのインストールと使い方は
 				<a href="/getting-started/">はじめに</a>
@@ -148,10 +169,12 @@ export function OverviewContent() {
 				<a href={`${core}/docs/BUILDING_ON_CORE.md`}><code>BUILDING_ON_CORE.md</code></a>
 				（英語）に、安定した契約と、結果が示す以上のことを主張せずに結果を見せる方法がまとめてあります。
 			</p>
+			</Band>
 
+			<Band>
 			<h2>そのほかの特長</h2>
-			<dl>
-				<dt>標準を指定すれば、そのルールが選ばれる</dt>
+			<dl className="home-features">
+				<div><dt>標準を指定すれば、そのルールが選ばれる</dt>
 				<dd>
 					<code>{"{ wcag: { version: '2.2', level: 'AA' } }"}</code>
 					または
@@ -161,15 +184,15 @@ export function OverviewContent() {
 					として追加します。
 					<a href="/configuration/engine-options/#selecting-which-rules-run">実行するルールの選択</a>
 					を参照してください。
-				</dd>
-				<dt>1回のスキャンで複数の標準</dt>
+				</dd></div>
+				<div><dt>1回のスキャンで複数の標準</dt>
 				<dd>
 					<code>profile: ['wcag22-aa', 'wai-aria-1.2']</code>
 					はページをそれぞれの標準で判定し、各検出結果にはプロファイルごとの扱いが示されます。二重に数えられることはありません。
 					<a href="/configuration/engine-options/#several-profiles">複数のプロファイルを同時に</a>
 					を参照してください。
-				</dd>
-				<dt>部分的な根拠では達成基準を適合としない</dt>
+				</dd></div>
+				<div><dt>部分的な根拠では達成基準を適合としない</dt>
 				<dd>
 					WCAGの達成基準が適合になるのは、そのルールが基準の求めることをすべて確認する場合だけで、そうした基準はまだありません。そのため、ある達成基準のルールがすべて
 					<code>pass</code>
@@ -178,8 +201,8 @@ export function OverviewContent() {
 					になり、残りは人が確認します。
 					<a href="/conformance/wcag-mapping/">WCAG適合性との対応</a>
 					を参照してください。
-				</dd>
-				<dt>ぎりぎりの合格を知らせる</dt>
+				</dd></div>
+				<div><dt>ぎりぎりの合格を知らせる</dt>
 				<dd>
 					コントラスト、ターゲットのサイズ、テキストの間隔は、
 					<code>pass</code>
@@ -188,16 +211,16 @@ export function OverviewContent() {
 					を報告します。最低4.5:1に対して4.52:1のテキストは合格し、marginでどれだけ近かったかがわかります。
 					<a href="/results-reports/output-schema/#margin"><code>margin</code></a>
 					を参照してください。
-				</dd>
-				<dt>仕様の細部ではなく、WCAGの不適合</dt>
+				</dd></div>
+				<div><dt>仕様の細部ではなく、WCAGの不適合</dt>
 				<dd>
 					WAI-ARIAやHTMLのコンテンツモデルにだけ違反していて、人が頼りにする名前、ロール、値が機能している場合、ルールは不合格にせず人の確認に回します。仕様そのものを基準に不合格にするには、
 					<a href="/configuration/packs/#wai-aria-pack">WAI-ARIAパック</a>
 					を追加します。
-				</dd>
-				<dt>ブラウザーが描画したとおりに測る</dt>
-				<dd>ブラウザーでは、生成されたテキストやブラウザー自身のキャンバスも含め、描画されたページでコントラストを測ります。</dd>
-				<dt>Webコンポーネントとスクリプトのリスナー</dt>
+				</dd></div>
+				<div><dt>ブラウザーが描画したとおりに測る</dt>
+				<dd>ブラウザーでは、生成されたテキストやブラウザー自身のキャンバスも含め、描画されたページでコントラストを測ります。</dd></div>
+				<div><dt>Webコンポーネントとスクリプトのリスナー</dt>
 				<dd>
 					カスタム要素は、公開している名前、ロール、状態で確認します。2つのオプトインのフックで、非公開の
 					<code>ElementInternals</code>
@@ -206,10 +229,13 @@ export function OverviewContent() {
 					と
 					<a href="/getting-started/standalone/#listener-and-live-region-hooks">クリックハンドラーとライブリージョン</a>
 					を参照してください。
-				</dd>
+				</dd></div>
 			</dl>
+			</Band>
 
+			<Band tone="feature">
 			<h2 id="checked-against-the-act-corpus">ACTコーパスによる検証</h2>
+			<div className="home-columns">
 			<p>
 				エンジンには{rules.length}件のルールがあります。
 				<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">W3C ACT Rules</span></a>
@@ -230,36 +256,43 @@ export function OverviewContent() {
 				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld">Chromiumでの結果</a>
 				です。
 			</p>
+			</div>
+			</Band>
 
+			<Band>
 			<h2>基本方針</h2>
-			<dl>
-				<dt>決定論的</dt>
-				<dd>同じ条件とオプションでスキャンした同じページは、同じ判定になります。アニメーションはスキャンの間止められます。</dd>
-				<dt>保守的</dt>
-				<dd><code>fail</code>は客観的な違反だけに使うので、誤った警告はまれです。</dd>
-				<dt>追跡できる</dt>
-				<dd>ルールは、適用されるWCAGの達成基準に紐付いています。</dd>
-				<dt>安定した出力</dt>
-				<dd>ルールIDと結果のフィールドは、言語によって変わりません。</dd>
-				<dt>フレームワークに依存しない</dt>
-				<dd>jsdomでも、どのブラウザー自動化フレームワークでも動きます。</dd>
-				<dt>拡張できる</dt>
-				<dd>独自のルール、プロファイル、標準をパックとして追加できます。</dd>
-				<dt>多言語対応</dt>
-				<dd>メッセージは英語、フランス語、ドイツ語、スペイン語、日本語で出力できます。</dd>
+			<dl className="home-principles">
+				<div><dt>決定論的</dt>
+				<dd>同じ条件とオプションでスキャンした同じページは、同じ判定になります。アニメーションはスキャンの間止められます。</dd></div>
+				<div><dt>保守的</dt>
+				<dd><code>fail</code>は客観的な違反だけに使うので、誤った警告はまれです。</dd></div>
+				<div><dt>追跡できる</dt>
+				<dd>ルールは、適用されるWCAGの達成基準に紐付いています。</dd></div>
+				<div><dt>安定した出力</dt>
+				<dd>ルールIDと結果のフィールドは、言語によって変わりません。</dd></div>
+				<div><dt>フレームワークに依存しない</dt>
+				<dd>jsdomでも、どのブラウザー自動化フレームワークでも動きます。</dd></div>
+				<div><dt>拡張できる</dt>
+				<dd>独自のルール、プロファイル、標準をパックとして追加できます。</dd></div>
+				<div><dt>多言語対応</dt>
+				<dd>メッセージは英語、フランス語、ドイツ語、スペイン語、日本語で出力できます。</dd></div>
 			</dl>
+			</Band>
 
+			<Band tone="sunken" className="home-philosophy">
 			<h2>考え方</h2>
-			<p className="motto">客観的に判断できることは自動化する。できないことを自動化したふりは決してしない。</p>
+			<p className="home-motto">客観的に判断できることは自動化する。できないことを自動化したふりは決してしない。</p>
 			<p>
 				WCAGの要件には、完全な確信を持ってチェックできるものもあれば、人の判断や文脈の知識が必要なものもあります。1つのスコアはその違いを押しつぶしてしまいますが、surea11yはその違いを報告します。
 				<code>cantTell</code>
 				があるのはそのためです。
 			</p>
+			</Band>
 
+			<Band>
 			<h2>surea11yが検出しないもの</h2>
-			<p>たとえばsurea11yは、次のことはしません。</p>
-			<ul>
+			<p className="home-intro">たとえばsurea11yは、次のことはしません。</p>
+			<ul className="home-limits">
 				<li>代替テキストが<em>意味のある</em>ものかどうかは確認せず、あるかどうかだけを確認します（ファイル名のように見える代替テキストについては人の確認に回します）。</li>
 				<li>エラーメッセージが問題を実際に<em>説明している</em>かどうかは判断しません。</li>
 				<li>キーボードトラップは検出しません。時間をかけた実際の操作が必要だからです。</li>
@@ -274,6 +307,7 @@ export function OverviewContent() {
 				<a href="/help/known-limitations/">既知の制限事項</a>
 				を参照してください。
 			</p>
+			</Band>
 		</>
 	);
 }

@@ -1,11 +1,10 @@
 import React from "react";
-import { DataTable } from "./design-system/data/DataTable.jsx";
-import { ResultBadge } from "./design-system/results/ResultBadge.jsx";
+import { Band, OutcomeCards, PackageCards, ExampleFinding } from "./HomeParts.jsx";
 import rules from "../data/rules.generated.json";
 
 const core = "https://github.com/SureA11y/core/blob/main";
 
-const packageRows = [
+const packages = [
 	{ id: "playwright", want: "Ajouter des vérifications d’accessibilité aux tests Playwright", install: <><code>@surea11y/playwright</code> + <code>@surea11y/core</code></> },
 	{ id: "puppeteer", want: "Ajouter des vérifications d’accessibilité aux tests Puppeteer", install: <><code>@surea11y/puppeteer</code> + <code>@surea11y/core</code></> },
 	{ id: "selenium", want: "Ajouter des vérifications d’accessibilité aux tests Selenium", install: <><code>@surea11y/selenium</code> + <code>@surea11y/core</code></> },
@@ -19,6 +18,23 @@ const packageRows = [
 	{ id: "core", want: "Exécuter le moteur sur un DOM dont je dispose déjà", install: <code>@surea11y/core</code> },
 	{ id: "core-build", want: "Créer mon propre outil sur le moteur : une CLI, une extension, un tableau de bord, un générateur de rapports", install: <code>@surea11y/core</code> },
 ];
+
+/* The hero's figures: a big value and what it counts. */
+export const heroStats = [
+	{ value: rules.length, label: "règles d’accessibilité" },
+	{ value: "60", label: "règles ACT du W3C vérifiées sur les cas de test du W3C", href: "#checked-against-the-act-corpus" },
+	{ value: "957", label: "cas de référence", href: "#checked-against-the-act-corpus" },
+];
+
+/* Caption of the hero's terminal. */
+export function HeroTerminalCaption() {
+	return (
+		<>
+			Extrait d’une sortie réelle : la CLI analyse la page d’exemple de{" "}
+			<a href="/getting-started/">Premiers pas</a>.
+		</>
+	);
+}
 
 export function OverviewLead() {
 	return (
@@ -44,23 +60,20 @@ export function OverviewLead() {
 export function OverviewContent() {
 	return (
 		<>
+			<Band tone="sunken">
 			<h2>Quatre résultats</h2>
-			<p>
+			<p className="home-intro">
 				Chaque règle prend une décision déterministe, avec l’un de ces quatre résultats :
 			</p>
-			<dl className="outcome-list">
-				<dt><ResultBadge lang="en" aria-hidden="true" state="fail" /> <code>fail</code></dt>
-				<dd>Une violation démontrable à partir de la page. Réservé aux cas objectifs.</dd>
-				<dt><ResultBadge lang="en" aria-hidden="true" state="pass" /> <code>pass</code></dt>
-				<dd>
-					La condition de cette règle est remplie. <strong>Ce n’est pas une affirmation que la page est accessible.</strong>
-				</dd>
-				<dt><ResultBadge lang="en" aria-hidden="true" state="unknown" /> <code>cantTell</code></dt>
-				<dd>Une personne doit trancher, et le résultat indique ce qui n’était pas clair.</dd>
-				<dt><ResultBadge lang="en" aria-hidden="true" state="na" /> <code>notApplicable</code></dt>
-				<dd>La règle n’a rien à vérifier ici.</dd>
-			</dl>
-			<p>
+			<OutcomeCards
+					items={[
+						{ state: "fail", code: "fail", children: <>Une violation démontrable à partir de la page. Réservé aux cas objectifs.</> },
+						{ state: "pass", code: "pass", children: <>La condition de cette règle est remplie. <strong>Ce n’est pas une affirmation que la page est accessible.</strong></> },
+						{ state: "unknown", code: "cantTell", children: <>Une personne doit trancher, et le résultat indique ce qui n’était pas clair.</> },
+						{ state: "na", code: "notApplicable", children: <>La règle n’a rien à vérifier ici.</> },
+					]}
+				/>
+			<p className="home-statement">
 				<code>cantTell</code> est la raison d’être du projet. Un moteur qui écarte en silence ce
 				qu’il ne peut pas trancher <strong>vous donne un rapport plus court et un faux sentiment de couverture</strong>.
 			</p>
@@ -70,40 +83,44 @@ export function OverviewContent() {
 				<a href="/conformance/wcag-mapping/">Correspondance de conformité WCAG</a> pour la façon
 				dont les résultats se combinent en un verdict par critère.
 			</p>
+			</Band>
 
+			<Band>
 			<h2>Ce qu’un cantTell vous apporte</h2>
-			<p>Un <code>cantTell</code> est une question, livrée avec ce qu’il faut pour y répondre.</p>
-			<dl>
-				<dt>Des étapes pour vérifier</dt>
+			<p className="home-intro">Un <code>cantTell</code> est une question, livrée avec ce qu’il faut pour y répondre.</p>
+			<div className="home-split">
+			<div>
+			<dl className="home-points">
+				<div><dt>Des étapes pour vérifier</dt>
 				<dd>
 					Quelques étapes à partir de l’élément qu’il désigne, et ce que vous verrez s’il réussit
 					ou s’il échoue, dans la langue de l’analyse. Voir{" "}
 					<a href="/results-reports/output-schema/#how-to-check">Comment vérifier</a>.
-				</dd>
-				<dt>Une tendance</dt>
+				</dd></div>
+				<div><dt>Une tendance</dt>
 				<dd>
 					Quand la page fournit des indices, le résultat penche vers <code>pass</code> ou{" "}
 					<code>fail</code> et dit pourquoi. Une fois qu’une tendance a été comptée sur au moins
 					cinq cas de test ACT, elle indique à quelle fréquence elle a eu raison ; avant cela, elle
 					ne donne aucun chiffre. La décision revient toujours à une personne. Voir{" "}
 					<a href="/results-reports/output-schema/#leans">Tendances</a>.
-				</dd>
-				<dt>Des procédures de test</dt>
+				</dd></div>
+				<div><dt>Des procédures de test</dt>
 				<dd>
 					Pour chaque critère WCAG que les règles évaluent : les étapes qu’une personne suit dans
 					un navigateur, les outils nécessaires et ce qu’il faut regarder. Utilisez-les à côté
 					d’une analyse, ou seules pour un audit manuel. Voir{" "}
 					<a href="/conformance/procedures/">Procédures de test</a>, ou ouvrez la{" "}
 					<a href="/procedures/wcag-22-aa-checklist.html">liste de travail WCAG 2.2 AA</a>.
-				</dd>
-				<dt>Un rapport dans l’ordre de revue</dt>
+				</dd></div>
+				<div><dt>Un rapport dans l’ordre de revue</dt>
 				<dd>
 					Le rapport HTML regroupe les questions en « Échec probable : à confirmer », « Réussite
 					probable : à confirmer » et « À examiner par une personne », et se termine par ce qui
 					reste à vérifier par une personne, critère par critère. Voir le{" "}
 					<a href="/results-reports/html-report/">Rapport HTML</a>, ou ouvrez un{" "}
 					<a href="/sample-report.html">exemple de rapport</a>.
-				</dd>
+				</dd></div>
 			</dl>
 			<p>
 				En CI, les rapports JUnit et SARIF peuvent aussi faire échouer le build sur les résultats
@@ -111,21 +128,24 @@ export function OverviewContent() {
 				<a href="/conformance/baseline/">baseline</a> accepte les résultats qu’une page a déjà, si
 				bien que seuls les nouveaux font échouer le build.
 			</p>
+			</div>
+			<ExampleFinding
+				locale="fr"
+				caption={<>Un résultat tiré de l’<a href="/sample-report.html">exemple de rapport</a> : une image dont le texte alternatif est un nom de fichier.</>}
+				summary={<>L’équivalent textuel de cet <code>{"<img>"}</code>, « IMG_2041.jpg », ressemble à un nom de fichier.</>}
+				leanLabel="Échec probable :"
+				lean="Un nom de fichier, une adresse web ou un mot générique ne dit pas ce que montre l’image."
+			/>
+			</div>
+			</Band>
 
+			<Band tone="sunken">
 			<h2>Un moteur, plusieurs paquets</h2>
-			<p>
+			<p className="home-intro">
 				surea11y est une famille de paquets autour d’un même moteur. Installez celui qui
 				correspond à votre façon de tester, avec <code>@surea11y/core</code> :
 			</p>
-			<DataTable
-				label="Quel paquet installer"
-				rowKey="id"
-				columns={[
-					{ key: "want", label: "Je veux…", wrap: true },
-					{ key: "install", label: "Installer", width: "26%" },
-				]}
-				rows={packageRows}
-			/>
+			<PackageCards items={packages} installLabel="Installer" />
 			<p>
 				<a href="/getting-started/">Premiers pas</a> détaille l’installation et l’utilisation de
 				chaque paquet. Pour essayer le moteur sans suite de tests, chargez le{" "}
@@ -138,50 +158,52 @@ export function OverviewContent() {
 				GitHub, en anglais) décrit le contrat stable et comment présenter les résultats sans leur
 				faire dire plus qu’ils ne disent.
 			</p>
+			</Band>
 
+			<Band>
 			<h2>Ce qui le distingue encore</h2>
-			<dl>
-				<dt>Nommez une norme, obtenez ses règles</dt>
+			<dl className="home-features">
+				<div><dt>Nommez une norme, obtenez ses règles</dt>
 				<dd>
 					<code>{"{ wcag: { version: '2.2', level: 'AA' } }"}</code> ou{" "}
 					<code>profile: 'wcag21-aa'</code> exécute les règles de cette version et de ce niveau.
 					Une norme au-delà de WCAG, nationale ou la vôtre, s’ajoute sous forme de{" "}
 					<a href="/configuration/packs/">pack</a>. Voir{" "}
 					<a href="/configuration/engine-options/#selecting-which-rules-run">Choisir les règles à exécuter</a>.
-				</dd>
-				<dt>Plusieurs normes en une seule analyse</dt>
+				</dd></div>
+				<div><dt>Plusieurs normes en une seule analyse</dt>
 				<dd>
 					<code>profile: ['wcag22-aa', 'wai-aria-1.2']</code> juge la page selon chacune, et chaque
 					résultat indique ce qu’en fait chaque profil. Rien n’est compté deux fois. Voir{" "}
 					<a href="/configuration/engine-options/#several-profiles">Plusieurs profils à la fois</a>.
-				</dd>
-				<dt>Aucun critère n’est satisfait sur des preuves partielles</dt>
+				</dd></div>
+				<div><dt>Aucun critère n’est satisfait sur des preuves partielles</dt>
 				<dd>
 					Un critère WCAG n’est satisfait que lorsque ses règles vérifient tout ce qu’il demande,
 					et aucun ne l’est encore. Quand toutes les règles d’un critère réussissent, le critère
 					revient donc <code>cantTell</code> : une personne vérifie le reste. Voir la{" "}
 					<a href="/conformance/wcag-mapping/">Correspondance de conformité WCAG</a>.
-				</dd>
-				<dt>Les réussites de justesse sont signalées</dt>
+				</dd></div>
+				<div><dt>Les réussites de justesse sont signalées</dt>
 				<dd>
 					Le contraste, la taille des cibles et l’espacement du texte signalent une{" "}
 					<code>margin</code> quand une réussite est passée près de la limite. Un texte à 4,52:1
 					pour un minimum de 4,5:1 réussit, et la marge montre à quel point c’était juste. Voir{" "}
 					<a href="/results-reports/output-schema/#margin"><code>margin</code></a>.
-				</dd>
-				<dt>Des échecs WCAG, pas des détails de spécification</dt>
+				</dd></div>
+				<div><dt>Des échecs WCAG, pas des détails de spécification</dt>
 				<dd>
 					Quand seuls WAI-ARIA ou le modèle de contenu HTML sont enfreints, et que le nom, le rôle
 					et la valeur dont les personnes dépendent fonctionnent toujours, les règles posent une
 					question au lieu d’échouer. Pour échouer sur la spécification elle-même, ajoutez le{" "}
 					<a href="/configuration/packs/#wai-aria-pack">pack WAI-ARIA</a>.
-				</dd>
-				<dt>Mesuré tel que le navigateur le dessine</dt>
+				</dd></div>
+				<div><dt>Mesuré tel que le navigateur le dessine</dt>
 				<dd>
 					Dans un navigateur, le contraste est mesuré sur la page peinte, y compris le texte généré
 					et le canevas du navigateur lui-même.
-				</dd>
-				<dt>Composants web et écouteurs ajoutés par script</dt>
+				</dd></div>
+				<div><dt>Composants web et écouteurs ajoutés par script</dt>
 				<dd>
 					Les éléments personnalisés sont vérifiés d’après le nom, le rôle et les états qu’ils
 					exposent. Deux hooks optionnels permettent à une analyse de lire les{" "}
@@ -190,10 +212,13 @@ export function OverviewContent() {
 					<a href="/getting-started/standalone/#internals-hook">Composants web aux internals privés</a>{" "}
 					et{" "}
 					<a href="/getting-started/standalone/#listener-and-live-region-hooks">Gestionnaires de clic et régions live</a>.
-				</dd>
+				</dd></div>
 			</dl>
+			</Band>
 
+			<Band tone="feature">
 			<h2 id="checked-against-the-act-corpus">Vérifié sur le corpus ACT</h2>
+			<div className="home-columns">
 			<p>
 				Le moteur fournit {rules.length} règles. Celles qui ont un équivalent dans les{" "}
 				<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">W3C ACT Rules</span></a>{" "}
@@ -218,27 +243,32 @@ export function OverviewContent() {
 				<a href="https://surea11y.github.io/act-report/act-report.jsonld">dans jsdom</a> et{" "}
 				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld">dans Chromium</a>.
 			</p>
+			</div>
+			</Band>
 
+			<Band>
 			<h2>Principes clés</h2>
-			<dl>
-				<dt>Déterministe</dt>
-				<dd>Une même page, dans les mêmes conditions et avec les mêmes options, reçoit les mêmes décisions. Les animations sont figées pendant l’analyse.</dd>
-				<dt>Prudent</dt>
-				<dd><code>fail</code> est réservé aux violations objectives, pour que les fausses alertes restent rares.</dd>
-				<dt>Traçable</dt>
-				<dd>Les règles sont associées aux critères de succès WCAG auxquels elles s’appliquent.</dd>
-				<dt>Sortie stable</dt>
-				<dd>Les identifiants de règle et les champs du résultat ne changent pas avec la langue.</dd>
-				<dt>Indépendant du framework</dt>
-				<dd>S’exécute dans jsdom ou dans n’importe quel framework d’automatisation de navigateur.</dd>
-				<dt>Extensible</dt>
-				<dd>Ajoutez vos propres règles, profils et normes sous forme de packs.</dd>
-				<dt>Localisé</dt>
-				<dd>Messages en anglais, français, allemand, espagnol et japonais.</dd>
+			<dl className="home-principles">
+				<div><dt>Déterministe</dt>
+				<dd>Une même page, dans les mêmes conditions et avec les mêmes options, reçoit les mêmes décisions. Les animations sont figées pendant l’analyse.</dd></div>
+				<div><dt>Prudent</dt>
+				<dd><code>fail</code> est réservé aux violations objectives, pour que les fausses alertes restent rares.</dd></div>
+				<div><dt>Traçable</dt>
+				<dd>Les règles sont associées aux critères de succès WCAG auxquels elles s’appliquent.</dd></div>
+				<div><dt>Sortie stable</dt>
+				<dd>Les identifiants de règle et les champs du résultat ne changent pas avec la langue.</dd></div>
+				<div><dt>Indépendant du framework</dt>
+				<dd>S’exécute dans jsdom ou dans n’importe quel framework d’automatisation de navigateur.</dd></div>
+				<div><dt>Extensible</dt>
+				<dd>Ajoutez vos propres règles, profils et normes sous forme de packs.</dd></div>
+				<div><dt>Localisé</dt>
+				<dd>Messages en anglais, français, allemand, espagnol et japonais.</dd></div>
 			</dl>
+			</Band>
 
+			<Band tone="sunken" className="home-philosophy">
 			<h2>Philosophie</h2>
-			<p className="motto">
+			<p className="home-motto">
 				Automatiser ce qui peut être déterminé objectivement. Ne jamais prétendre automatiser ce qui ne peut pas l’être.
 			</p>
 			<p>
@@ -246,10 +276,12 @@ export function OverviewContent() {
 				jugement humain ou la connaissance du contexte. Un score unique efface cette différence ;
 				surea11y la rapporte. C’est pour cela que <code>cantTell</code> existe.
 			</p>
+			</Band>
 
+			<Band>
 			<h2>Ce que surea11y ne détectera pas</h2>
-			<p>Par exemple, surea11y ne pourra pas :</p>
-			<ul>
+			<p className="home-intro">Par exemple, surea11y ne pourra pas :</p>
+			<ul className="home-limits">
 				<li>confirmer qu’un texte alternatif a du <em>sens</em>, seulement qu’il est présent (il pose bien une question sur un texte alternatif qui ressemble à un nom de fichier) ;</li>
 				<li>dire si un message d’erreur <em>explique</em> réellement le problème ;</li>
 				<li>détecter un piège au clavier, qui demande une véritable interaction dans le temps ;</li>
@@ -261,6 +293,7 @@ export function OverviewContent() {
 				couverts. Voir <a href="/help/known-limitations/">Limites connues</a> pour la liste
 				complète.
 			</p>
+			</Band>
 		</>
 	);
 }

@@ -1,0 +1,995 @@
+/* The homepage (layout="landing"): full-width bands, each with a centred
+   column. Imported by src/pages/[...lang]/index.astro only.
+
+   Most of this markup arrives from React components rendered through
+   BaseLayout's set:html, so nothing here can rely on Astro's scoped
+   styles. Generic typography uses :where() to stay at the specificity of
+   one class, so the component rules below (and stewardship.css) win
+   without !important. Only semantic tokens: every band works on either
+   surface, and data-surface="dark" bands stay dark in both themes. */
+
+.home {
+	--home-max: 72rem;
+	--home-gutter: var(--space-4);
+	--home-band-pad: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+	font-size: 1rem;
+	line-height: var(--leading-relaxed);
+	color: var(--text-body);
+}
+
+@media (min-width: 600px) {
+	.home {
+		--home-gutter: var(--space-8);
+	}
+}
+
+.home-wrap {
+	box-sizing: border-box;
+	max-width: calc(var(--home-max) + 2 * var(--home-gutter));
+	margin: 0 auto;
+	padding: 0 var(--home-gutter);
+}
+
+/* ---- Bands ------------------------------------------------------------- */
+.home-band {
+	padding: var(--home-band-pad) 0;
+	background: var(--surface);
+	color: var(--text-body);
+}
+
+.home-band--sunken {
+	background: var(--surface-sunken);
+	border-block: 1px solid var(--border);
+}
+
+/* A highlighted band (the ACT corpus): the hero's tint, in either theme. */
+.home-band--feature {
+	background: color-mix(in srgb, var(--accent-2) 5%, var(--surface));
+	border-block: 1px solid var(--border);
+}
+
+.home-band--sunken + .home-band--sunken,
+.home-band--sunken + .home-band--feature {
+	border-top: 0;
+}
+
+/* ---- Generic text inside bands ----------------------------------------- */
+.home :where(h2) {
+	margin: 0 0 var(--space-4);
+	max-width: 24ch;
+	font-family: var(--font-display);
+	font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-tight);
+	letter-spacing: var(--tracking-heading);
+	color: var(--text-strong);
+	text-wrap: balance;
+}
+
+.home :where(h3) {
+	font-family: var(--font-display);
+	color: var(--text-strong);
+}
+
+.home :where(p) {
+	max-width: 68ch;
+	margin: 0 0 var(--space-4);
+}
+
+.home :where(p:last-child) {
+	margin-bottom: 0;
+}
+
+.home :where(a) {
+	color: var(--link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+.home :where(a:hover) {
+	text-decoration-thickness: 2px;
+}
+
+.home :where(strong) {
+	color: var(--text-strong);
+	font-weight: 600;
+}
+
+.home :where(:not(pre) > code) {
+	padding: 0.1em 0.35em;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xs);
+	background: var(--surface-sunken);
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+	color: var(--text-strong);
+	overflow-wrap: anywhere;
+}
+
+.home-band--sunken :where(:not(pre) > code) {
+	background: var(--surface-raised);
+}
+
+.home :where(a code) {
+	color: inherit;
+}
+
+.home .home-intro {
+	margin-bottom: var(--space-10);
+	font-size: var(--text-md);
+	color: var(--text-body);
+}
+
+/* ---- Hero -------------------------------------------------------------- */
+/* Follows the theme. A solid, lightly ultraviolet-tinted surface (never
+   green, which means pass): a gradient behind text would leave its contrast
+   uncomputable for the engine (and for any reviewer). The depth comes from
+   the terminal's glow instead (below). */
+.home-hero {
+	position: relative;
+	padding: clamp(3rem, 2rem + 5vw, 6.5rem) 0 clamp(3.5rem, 2.5rem + 5vw, 7rem);
+	background: color-mix(in srgb, var(--accent-2) 5%, var(--surface));
+	color: var(--text-body);
+	border-bottom: 1px solid var(--border);
+}
+
+.home-hero-grid {
+	display: grid;
+	gap: var(--space-12);
+	align-items: center;
+}
+
+@media (min-width: 960px) {
+	.home-hero-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+		gap: var(--space-12);
+	}
+}
+
+.home-hero-text {
+	min-width: 0;
+	container-type: inline-size;
+}
+
+.home .home-hero-title {
+	max-width: 15ch;
+	margin: 0 0 var(--space-6);
+	font-family: var(--font-display);
+	font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+	font-weight: var(--weight-medium);
+	line-height: 1.04;
+	letter-spacing: var(--tracking-display);
+	color: var(--text-strong);
+	text-wrap: balance;
+	overflow-wrap: break-word;
+	hyphens: manual;
+}
+
+.home .home-hero-title:lang(de) {
+	max-width: 17ch;
+	hyphens: auto;
+}
+
+.home .home-hero-title:lang(ja) {
+	max-width: 13em;
+	/* The longest unbreakable phrase, アクセシビリティテスト。, is 12
+	   characters: keep it on one line at any column width. */
+	font-size: min(3rem, 7.6cqi);
+	line-height: 1.3;
+	letter-spacing: 0;
+	word-break: auto-phrase;
+}
+
+.home .home-hero-sub {
+	max-width: 46ch;
+	margin: 0 0 var(--space-8);
+	font-size: var(--text-md);
+	line-height: var(--leading-relaxed);
+	color: var(--text-body);
+}
+
+@media (min-width: 600px) {
+	.home .home-hero-sub {
+		font-size: var(--text-lg);
+		line-height: var(--leading-normal);
+	}
+}
+
+.home-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-bottom: var(--space-10);
+}
+
+/* Button's hover and press are React state, which never runs here (the
+   page is server-rendered), so they're drawn in CSS. Its colours are
+   inline styles, hence !important. */
+.home-cta {
+	white-space: normal !important;
+	text-align: center;
+}
+
+.home-cta--secondary:hover {
+	background: var(--accent-2-hover) !important;
+}
+
+.home-cta--secondary:active {
+	background: var(--accent-2-press) !important;
+}
+
+.home-cta--outline:hover {
+	background: var(--surface-hover) !important;
+	border-color: var(--text-body) !important;
+}
+
+.home-cta--outline:active {
+	background: var(--surface-press) !important;
+}
+
+.home-cta:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* Stats: a row of tiles, big mono figure over a short label. */
+.home-stats {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-3);
+	margin: 0 0 var(--space-5);
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 480px) {
+	.home-stats {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.home-stats > li {
+	display: flex;
+	margin: 0;
+}
+
+.home-stat {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	gap: var(--space-3);
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--space-4);
+	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+	color: var(--text-body);
+}
+
+.home .home-stat--link {
+	color: var(--text-body);
+	text-decoration: none;
+	transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+
+.home .home-stat--link:hover {
+	border-color: var(--link);
+	background: var(--surface-hover);
+}
+
+.home .home-stat--link:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+@media (min-width: 480px) {
+	.home-stat {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-1);
+	}
+}
+
+.home-stat-value {
+	flex: none;
+	font-family: var(--font-mono);
+	font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	color: var(--text-strong);
+	font-variant-numeric: tabular-nums;
+}
+
+.home-stat-label {
+	min-width: 0;
+	overflow-wrap: break-word;
+	hyphens: auto;
+	font-size: var(--text-sm);
+	line-height: var(--leading-snug);
+}
+
+/* A linked tile says so twice: an underlined label and an arrow. */
+.home-stat--link .home-stat-label {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+.home-stat--link .home-stat-value::after {
+	content: "↓" / "";
+	margin-left: var(--space-2);
+	font-size: 0.55em;
+	vertical-align: 0.35em;
+	color: var(--link);
+}
+
+.home-traits {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+.home-traits li + li::before {
+	content: "·" / "";
+	margin-right: var(--space-2);
+}
+
+/* Terminal */
+.home-terminal {
+	min-width: 0;
+	margin: 0;
+}
+
+/* The hero's depth: the terminal floats on a soft ultraviolet halo and a
+   long shadow. Cast outward from the panel, it sits behind no text's own
+   background, so every contrast stays measurable. */
+.home-terminal .code-block {
+	border-color: var(--border-strong) !important;
+	border-radius: var(--radius-lg) !important;
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--violet-on-dark) 18%, transparent),
+		0 24px 48px -12px rgba(11, 16, 15, 0.35),
+		0 0 90px -10px color-mix(in srgb, var(--violet-on-dark) 35%, transparent);
+	font-size: var(--text-xs) !important;
+	padding: var(--space-5) !important;
+}
+
+@media (min-width: 1200px) {
+	.home-terminal .code-block {
+		font-size: var(--text-sm) !important;
+		padding: var(--space-6) !important;
+	}
+}
+
+.home-terminal .code-block:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.home-terminal figcaption {
+	margin-top: var(--space-3);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+/* ---- Lead band --------------------------------------------------------- */
+.home-lead {
+	display: grid;
+	gap: var(--space-4) var(--space-16);
+}
+
+.home .home-lead p {
+	margin: 0;
+	font-size: var(--text-md);
+}
+
+@media (min-width: 900px) {
+	.home-lead {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+	}
+
+	.home-lead > p:nth-child(3) {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+	}
+}
+
+/* "Sure means…": the brand's line, set as the band's display text. */
+.home .home-lead > p:nth-child(3) {
+	padding-left: var(--space-5);
+	border-left: var(--stroke-accent-bar) solid var(--accent-2);
+	font-family: var(--font-display);
+	font-size: var(--text-xl);
+	line-height: var(--leading-snug);
+	letter-spacing: var(--tracking-heading);
+	color: var(--text-strong);
+	text-wrap: balance;
+}
+
+.home-lead > p:nth-child(3) em {
+	font-style: normal;
+	font-weight: var(--weight-bold);
+	color: var(--accent-2);
+}
+
+.home-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-3);
+	margin-top: var(--space-8);
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--border);
+	font-size: var(--text-sm);
+}
+
+.home-meta a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+	margin-left: var(--space-2);
+}
+
+/* ---- Four outcomes ----------------------------------------------------- */
+.home-outcomes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: var(--space-4);
+	margin: 0 0 var(--space-10);
+}
+
+.home-outcome {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-6) var(--space-5);
+	border: 1px solid var(--border);
+	border-top: var(--stroke-accent-bar) solid var(--outcome-tone);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+}
+
+.home-outcome--fail { --outcome-tone: var(--fail); }
+.home-outcome--pass { --outcome-tone: var(--pass); }
+.home-outcome--unknown { --outcome-tone: var(--unknown); }
+.home-outcome--na { --outcome-tone: var(--na); }
+
+.home-outcome dt {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+
+.home .home-outcome dt code {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: var(--text-md);
+	font-weight: 600;
+	color: var(--outcome-tone);
+}
+
+.home-outcome dd {
+	margin: 0;
+	font-size: var(--text-base);
+}
+
+.home .home-statement {
+	max-width: 40ch;
+	margin: 0 0 var(--space-6);
+	font-family: var(--font-display);
+	font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+	line-height: var(--leading-snug);
+	letter-spacing: var(--tracking-heading);
+	color: var(--text-strong);
+}
+
+.home .home-statement code {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: 0.9em;
+	color: var(--unknown);
+}
+
+.home .home-statement strong {
+	font-weight: var(--weight-bold);
+}
+
+.home .home-statement:lang(ja) {
+	max-width: 30em;
+	letter-spacing: 0;
+}
+
+/* ---- What a cantTell gives you ----------------------------------------- */
+.home-split {
+	display: grid;
+	gap: var(--space-12);
+	align-items: start;
+}
+
+@media (min-width: 1024px) {
+	.home-split {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--space-16);
+	}
+}
+
+.home-points {
+	margin: 0 0 var(--space-8);
+	counter-reset: point;
+}
+
+.home-points > div {
+	position: relative;
+	padding: 0 0 var(--space-6);
+	counter-increment: point;
+}
+
+/* Wide: the number in its own column. A grid, not absolute positioning,
+   so the number stays in flow and its contrast stays measurable. */
+@media (min-width: 600px) {
+	.home-points > div {
+		display: grid;
+		grid-template-columns: var(--space-12) minmax(0, 1fr);
+	}
+
+	.home-points > div::before {
+		grid-row: 1 / span 2;
+	}
+
+	.home-points dt,
+	.home-points dd {
+		grid-column: 2;
+	}
+}
+
+.home-points > div:last-child {
+	padding-bottom: 0;
+}
+
+.home-points > div + div {
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--border);
+}
+
+.home-points > div::before {
+	content: counter(point, decimal-leading-zero) / "";
+	display: block;
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+	line-height: 1.9;
+	color: var(--accent-2);
+}
+
+.home-points dt {
+	margin-bottom: var(--space-1);
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+	color: var(--text-strong);
+}
+
+.home-points dd {
+	margin: 0;
+}
+
+/* The example finding, in the HTML report's manner. */
+.home-finding {
+	margin: 0;
+	min-width: 0;
+	/* Opaque, so text on it doesn't depend on what scrolls under it. */
+	background: var(--surface);
+}
+
+@media (min-width: 1024px) {
+	.home-finding {
+		position: sticky;
+		top: var(--space-8);
+	}
+}
+
+.home-finding-card {
+	border: 1px solid var(--border-strong);
+	border-left: var(--stroke-accent-bar) solid var(--unknown);
+	border-radius: var(--radius-lg);
+	background: var(--surface-raised);
+	padding: var(--space-4);
+	font-size: var(--text-base);
+}
+
+@media (min-width: 600px) {
+	.home-finding-card {
+		padding: var(--space-6);
+	}
+}
+
+.home-finding-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-4);
+	margin-bottom: var(--space-4);
+}
+
+.home-finding-outcome {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.home .home-finding-outcome code {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-weight: 600;
+	color: var(--unknown);
+}
+
+.home .home-finding-rule {
+	font-size: var(--text-sm);
+}
+
+.home .home-finding-summary {
+	margin: 0 0 var(--space-3);
+	font-weight: 600;
+	color: var(--text-strong);
+}
+
+.home-finding-code {
+	margin: 0 0 var(--space-4);
+	padding: var(--space-3);
+	border-radius: var(--radius-sm);
+	background: var(--surface-sunken);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	line-height: var(--leading-normal);
+	color: var(--text-body);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.home .home-finding-lean {
+	margin: 0 0 var(--space-5);
+	padding: var(--space-3) var(--space-4);
+	border: 1px dashed var(--border-strong);
+	border-radius: var(--radius-sm);
+	font-size: var(--text-sm);
+}
+
+.home .home-finding-label {
+	margin: 0 0 var(--space-2);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.home-finding-steps {
+	margin: 0 0 var(--space-5);
+	padding-left: var(--space-6);
+	font-size: var(--text-sm);
+}
+
+.home-finding-steps li {
+	margin-bottom: var(--space-2);
+	padding-left: var(--space-1);
+}
+
+.home-finding-steps li::marker {
+	font-family: var(--font-mono);
+	color: var(--text-muted);
+}
+
+.home-finding-verdicts {
+	display: grid;
+	gap: var(--space-3);
+	margin: 0;
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--border);
+	font-size: var(--text-sm);
+}
+
+.home-finding-verdicts dt {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin-right: var(--space-2);
+	font-weight: 600;
+	color: var(--text-strong);
+}
+
+.home-finding-verdicts dd {
+	display: inline;
+	margin: 0;
+}
+
+.home-finding figcaption {
+	margin-top: var(--space-3);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+/* ---- Packages ---------------------------------------------------------- */
+.home-packages {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: var(--space-4);
+	margin: 0 0 var(--space-10);
+	padding: 0;
+	list-style: none;
+}
+
+.home-package {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-5);
+	margin: 0;
+	padding: var(--space-5);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+}
+
+.home .home-package-want {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-md);
+	line-height: var(--leading-snug);
+	color: var(--text-strong);
+}
+
+.home .home-package-install {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	margin: 0;
+	padding: var(--space-3);
+	border-radius: var(--radius-sm);
+	background: var(--surface-sunken);
+	font-size: var(--text-sm);
+}
+
+.home-package-label {
+	font-family: var(--font-mono);
+	font-size: var(--text-2xs);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.home .home-package-names code {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: var(--text-sm);
+}
+
+.home .home-package-names a code {
+	color: var(--link);
+}
+
+/* ---- What else sets it apart ------------------------------------------- */
+.home-features {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+	gap: var(--space-10) var(--space-10);
+	margin: var(--space-8) 0 0;
+}
+
+.home-features > div {
+	padding-top: var(--space-5);
+	border-top: 2px solid var(--accent-2);
+}
+
+.home-features dt,
+.home-principles dt {
+	margin-bottom: var(--space-2);
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+	color: var(--text-strong);
+}
+
+.home-features dd,
+.home-principles dd {
+	margin: 0;
+}
+
+/* ---- ACT corpus -------------------------------------------------------- */
+.home-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+	gap: var(--space-8) var(--space-16);
+	margin-top: var(--space-8);
+}
+
+.home .home-columns p {
+	margin: 0;
+	padding-top: var(--space-5);
+	border-top: 1px solid var(--border-strong);
+}
+
+/* ---- Principles -------------------------------------------------------- */
+.home-principles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	gap: var(--space-4);
+	margin: var(--space-8) 0 0;
+}
+
+.home-principles > div {
+	padding: var(--space-5);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+}
+
+.home-principles dd {
+	font-size: var(--text-base);
+}
+
+/* ---- Philosophy -------------------------------------------------------- */
+@media (min-width: 900px) {
+	.home-philosophy .home-wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		column-gap: var(--space-16);
+		align-items: end;
+	}
+
+	.home-philosophy h2 {
+		grid-column: 1 / -1;
+	}
+
+	.home .home-philosophy .home-motto {
+		margin-bottom: 0;
+	}
+
+	.home .home-philosophy .home-motto + p {
+		margin-bottom: var(--space-1);
+	}
+}
+
+.home .home-motto {
+	max-width: 30ch;
+	margin: var(--space-8) 0;
+	padding-left: var(--space-6);
+	border-left: var(--stroke-accent-bar) solid var(--accent-2);
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+	letter-spacing: var(--tracking-heading);
+	color: var(--text-strong);
+	text-wrap: balance;
+}
+
+.home .home-motto:lang(ja) {
+	max-width: 20em;
+	letter-spacing: 0;
+}
+
+/* ---- Won't catch ------------------------------------------------------- */
+.home-limits {
+	max-width: 68ch;
+	margin: 0 0 var(--space-8);
+	padding: 0;
+	list-style: none;
+}
+
+.home-limits li {
+	position: relative;
+	margin: 0;
+	padding: var(--space-3) 0 var(--space-3) var(--space-8);
+	border-bottom: 1px solid var(--border);
+}
+
+.home-limits li:first-child {
+	border-top: 1px solid var(--border);
+}
+
+.home-limits li::before {
+	content: "—" / "";
+	position: absolute;
+	left: 0;
+	color: var(--accent-2);
+	font-family: var(--font-mono);
+}
+
+/* ---- Explore other sections -------------------------------------------- */
+.home-sections {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: var(--space-4);
+	margin: var(--space-8) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.home-section-card {
+	position: relative;
+	margin: 0;
+	padding: var(--space-6) var(--space-5);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+	transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-section-card:hover {
+	border-color: var(--link);
+}
+
+.home .home-section-card h3 {
+	margin: 0 0 var(--space-2);
+	font-size: var(--text-lg);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+}
+
+.home .home-section-card h3 a {
+	color: var(--text-strong);
+	text-decoration: none;
+}
+
+/* The arrow says "this goes somewhere"; the colour alone wouldn't. */
+.home .home-section-card h3 a::before {
+	content: "→" / "";
+	float: right;
+	margin-left: var(--space-2);
+	color: var(--link);
+	font-family: var(--font-mono);
+}
+
+/* The title link covers the whole card, so the card stays one target. */
+.home .home-section-card h3 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius-md);
+}
+
+.home .home-section-card:hover h3 a {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+.home .home-section-card h3 a:focus-visible {
+	outline: none;
+}
+
+.home .home-section-card h3 a:focus-visible::after {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.home .home-section-card p {
+	margin: 0;
+	font-size: var(--text-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home *,
+	.home *::before,
+	.home *::after {
+		transition: none !important;
+	}
+}

@@ -67,11 +67,14 @@ function setupSearch() {
 	if (!open || !dialog || !mount || typeof dialog.showModal !== "function") return;
 	open.hidden = false;
 	let ready = false;
+	let returnTo: HTMLElement | null = null;
 
 	const focusInput = () => mount.querySelector<HTMLInputElement>("input")?.focus();
 
 	const show = async () => {
 		if (dialog.open) return;
+		const active = document.activeElement as HTMLElement | null;
+		returnTo = active && active !== document.body ? active : open;
 		dialog.showModal();
 		if (!ready) {
 			try {
@@ -98,9 +101,12 @@ function setupSearch() {
 	dialog.addEventListener("click", (event) => {
 		if (event.target === dialog) dialog.close();
 	});
-	// Focus returns to the button that opened it (the browser does this for
-	// showModal; kept explicit for the keyboard shortcut).
-	dialog.addEventListener("close", () => open.focus());
+	// Focus goes back to where the reader was: the element that had it when
+	// the dialog opened (the shortcut works from anywhere), else the button.
+	dialog.addEventListener("close", () => {
+		const target = returnTo ?? open;
+		requestAnimationFrame(() => target.focus());
+	});
 
 	document.addEventListener("keydown", (event) => {
 		const target = event.target as HTMLElement | null;
