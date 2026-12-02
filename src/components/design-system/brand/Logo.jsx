@@ -19,7 +19,7 @@ function Mark({ size, tile, check }) {
    stays the only filled shape, same rule as everywhere else in the system. */
 export function Logo({
   variant = "lockup",
-  surface = "light",
+  surface,
   mono = false,
   case: casing = "lower",
   size,
@@ -27,6 +27,9 @@ export function Logo({
   product,
   /* Version string, e.g. "1.4.0" — only shown alongside product, mono, muted, space-separated. */
   version,
+  /* A statement about SureA11y's use, not a product: "tested" renders "surea11y · tested".
+     The middot is the cue — product tags never carry one. */
+  statement,
   /* inline = a feature of the one tool; divided = sold separately, or a report. */
   productStyle = "inline",
   label,
@@ -34,27 +37,30 @@ export function Logo({
   ...rest
 }) {
   size = size ?? (variant === "tag" ? 26 : 32);
+  /* surface "dark" | "light" forces a surface; omitted, the logo inherits the
+     nearest data-surface through the semantic tokens (light is the default). */
   const dark = surface === "dark";
-  let tile = dark ? "var(--green-on-dark)" : "var(--green-on-light)";
-  let check = dark ? "var(--green-deep)" : "#FFFFFF";
+  const pick = (d, l, a) => (surface === "dark" ? d : surface === "light" ? l : a);
+  let tile = pick("var(--green-on-dark)", "var(--green-on-light)", "var(--accent)");
+  let check = pick("var(--green-deep)", "#FFFFFF", "var(--accent-contrast)");
   if (mono) {
-    tile = dark ? "#FFFFFF" : "var(--ink)";
-    check = dark ? "var(--ink)" : "#FFFFFF";
+    tile = pick("#FFFFFF", "var(--ink)", "var(--mono-ink)");
+    check = pick("var(--ink)", "#FFFFFF", "var(--mono-knock)");
   }
 
   const sureColor = mono
-    ? (dark ? "#F7F8F6" : "var(--ink)")
-    : (dark ? "#F7F8F6" : "var(--graphite)");
+    ? pick("#F7F8F6", "var(--ink)", "var(--mono-ink)")
+    : pick("#F7F8F6", "var(--graphite)", "var(--wordmark-sure)");
   const a11yColor = mono
-    ? (dark ? "#F7F8F6" : "var(--ink)")
-    : (dark ? "var(--green-on-dark)" : "var(--green-on-light)");
+    ? pick("#F7F8F6", "var(--ink)", "var(--mono-ink)")
+    : pick("var(--green-on-dark)", "var(--green-on-light)", "var(--accent)");
 
   const sure = casing === "camel" ? "Sure" : "sure";
   const a11y = casing === "camel" ? "A11y" : "a11y";
   const productColor = mono
-    ? (dark ? "#C7D2CB" : "var(--graphite)")
-    : (dark ? "var(--slate)" : "var(--slate-ink)");
-  const alt = label || (product ? "surea11y " + product : "SureA11y");
+    ? pick("#C7D2CB", "var(--graphite)", "var(--text-body)")
+    : pick("var(--slate)", "var(--slate-ink)", "var(--text-muted)");
+  const alt = label || (statement ? "SureA11y " + statement : product ? "surea11y " + product : "SureA11y");
 
   /* The tag's word compartment is much shorter than the tile it sits beside, so
      it needs its own, smaller type scale and gentler tracking — the lockup's
@@ -65,7 +71,6 @@ export function Logo({
 
   const word = (
     <span
-      aria-hidden="true"
       style={{
         fontFamily: "var(--font-display)",
         fontSize: wordFontSize,
@@ -76,30 +81,36 @@ export function Logo({
     >
       <span style={{ fontWeight: 400, color: sureColor }}>{sure}</span>
       <span style={{ fontWeight: 700, color: a11yColor }}>{a11y}</span>
-      {product && productStyle === "inline" ? (
+      {statement ? (
+        <>
+          <span aria-hidden="true" style={{ fontWeight: 400, color: productColor, margin: "0 0.28em" }}>{"\u00B7"}</span>
+          <span style={{ fontWeight: 400, color: productColor }}>{statement}</span>
+        </>
+      ) : null}
+      {!statement && product && productStyle === "inline" ? (
         <span style={{ fontWeight: 400, color: productColor, marginLeft: "0.3em" }}>
           {product}
           {version ? <span style={{ fontFamily: "var(--font-mono)", marginLeft: "0.4em" }}>{version}</span> : null}
         </span>
       ) : null}
-      {product && productStyle === "divided" ? (
+      {!statement && product && productStyle === "divided" ? (
         <>
           <span
             aria-hidden="true"
             style={{
               display: "inline-block", width: 1, height: size * 0.85,
               margin: "0 " + size * 0.3 + "px", verticalAlign: "middle",
-              background: dark ? "var(--hairline-dark-strong)" : "var(--hairline-light-strong)",
+              background: pick("var(--hairline-dark-strong)", "var(--hairline-light-strong)", "var(--border-strong)"),
             }}
           />
-          <span style={{ fontWeight: 400, color: mono ? (dark ? "#F7F8F6" : "var(--ink)") : (dark ? "#F7F8F6" : "var(--ink)") }}>{product}</span>
+          <span style={{ fontWeight: 400, color: pick("#F7F8F6", "var(--ink)", "var(--text-strong)") }}>{product}</span>
         </>
       ) : null}
     </span>
   );
 
   if (variant === "tag") {
-    const border = mono ? (dark ? "#FFFFFF" : "var(--ink)") : "var(--border-strong)";
+    const border = mono ? pick("#FFFFFF", "var(--ink)", "var(--mono-ink)") : pick("var(--hairline-dark-strong)", "var(--hairline-light-strong)", "var(--border-strong)");
     return (
       <span
         role="img"
@@ -108,7 +119,6 @@ export function Logo({
           display: "inline-flex",
           alignItems: "stretch",
           height: size,
-          border: "1px solid " + border,
           borderRadius: "var(--radius-sm)",
           overflow: "hidden",
           boxSizing: "border-box",
@@ -121,7 +131,13 @@ export function Logo({
             <path d="M17 33.5 L27.5 44 L48 18" fill="none" stroke={check} strokeWidth={size < 28 ? 10 : 9} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <span style={{ display: "flex", alignItems: "center", padding: "0 " + size * 0.35 + "px" }}>{word}</span>
+        <span style={{
+          display: "flex", alignItems: "center", padding: "0 " + size * 0.35 + "px",
+          /* The keyline wraps the word only and joins the tile flush, so the
+             compartment is exactly as tall as the tile. */
+          border: "1px solid " + border, borderLeft: "none",
+          borderRadius: "0 var(--radius-sm) var(--radius-sm) 0", boxSizing: "border-box",
+        }}>{word}</span>
       </span>
     );
   }

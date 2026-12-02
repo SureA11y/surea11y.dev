@@ -1,4 +1,7 @@
 ---
+import { Logo } from "./design-system/brand/Logo.jsx";
+import { siteTree } from "../data/siteTree";
+import { localize } from "../data/localize";
 import { t, type Locale } from "../i18n/t";
 import { localizePath } from "../i18n/paths";
 
@@ -8,59 +11,149 @@ interface Props {
 
 const { locale = "en" } = Astro.props;
 const year = new Date().getFullYear();
+const docs = siteTree.filter((section) => section.href !== "/");
+const core = "https://github.com/SureA11y/core";
 ---
 
 <footer class="site-footer">
-	<p>
-		{t("footer.copyright", locale, { year })}
-	</p>
-	<nav aria-label={t("footer.nav", locale)}>
-		<ul>
-			<li><a href={`${localizePath("/", locale)}#about-the-project`}>{t("footer.about", locale)}</a></li>
-			<li><a href="https://github.com/SureA11y/core/issues">{t("footer.reportIssue", locale)}</a></li>
-			<li><a href={localizePath("/accessibility-statement/", locale)}>{t("footer.a11yStatement", locale)}</a></li>
-		</ul>
-	</nav>
+	<div class="footer-inner">
+		<div class="footer-brand">
+			<a class="footer-logo" href={localizePath("/", locale)}>
+				<Logo variant="lockup" size={24} />
+			</a>
+			<p>{t("footer.blurb", locale)}</p>
+		</div>
+		<nav class="footer-nav" aria-label={t("footer.nav", locale)}>
+			<div class="footer-col">
+				<h2>{t("footer.docs", locale)}</h2>
+				<ul>
+					{docs.map((section) => (
+						<li><a href={localizePath(section.href, locale)}>{localize(section, locale).label}</a></li>
+					))}
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h2>{t("footer.resources", locale)}</h2>
+				<ul>
+					<li><a href={core}>GitHub</a></li>
+					<li><a href="https://www.npmjs.com/org/surea11y">npm</a></li>
+					<li><a href={`${core}/blob/main/CHANGELOG.md`}>{t("footer.changelog", locale)}</a></li>
+					<li><a href={`${core}/blob/main/CONTRIBUTING.md`}>{t("footer.contributing", locale)}</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h2>{t("footer.project", locale)}</h2>
+				<ul>
+					<li><a href={`${localizePath("/", locale)}#about-the-project`}>{t("footer.about", locale)}</a></li>
+					<li><a href={`${core}/issues`}>{t("footer.reportIssue", locale)}</a></li>
+					<li><a href={localizePath("/accessibility-statement/", locale)}>{t("footer.a11yStatement", locale)}</a></li>
+				</ul>
+			</div>
+		</nav>
+	</div>
+	<div class="footer-base">
+		<p>{t("footer.copyright", locale, { year })}</p>
+	</div>
 </footer>
 
 <style>
 	.site-footer {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-4);
-		padding: var(--space-6);
+		margin-top: auto;
 		border-top: 1px solid var(--border);
+		background: var(--surface-sunken);
 		font-family: var(--font-body);
 		font-size: var(--text-sm);
 		color: var(--text-muted);
 	}
 
-	.site-footer p {
-		margin: 0;
+	.footer-inner {
+		display: grid;
+		gap: var(--space-10);
+		max-width: 92rem;
+		margin: 0 auto;
+		box-sizing: border-box;
+		padding: var(--space-12) var(--space-5) var(--space-8);
 	}
 
-	.site-footer ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-5);
+	@media (min-width: 900px) {
+		.footer-inner {
+			grid-template-columns: minmax(14rem, 1fr) 2fr;
+			padding: var(--space-12) var(--space-8) var(--space-8);
+		}
 	}
 
-	.site-footer a {
+	.footer-brand p {
+		max-width: 32ch;
+		margin: var(--space-3) 0 0;
+		line-height: var(--leading-relaxed);
+	}
+
+	.footer-logo {
+		display: inline-flex;
+		border-radius: var(--radius-sm);
+	}
+
+	.footer-nav {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: var(--space-8);
+	}
+
+	.footer-col h2 {
+		margin: 0 0 var(--space-3);
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		color: var(--text-muted);
 	}
 
-	.site-footer a:hover {
+	.footer-col ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.footer-col li {
+		margin: 0;
+	}
+
+	.footer-col a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		color: var(--text-body);
+		text-decoration: none;
+	}
+
+	.footer-col a:hover {
 		color: var(--text-strong);
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
 	}
 
 	.site-footer a:focus-visible {
 		outline: 2px solid var(--focus-ring);
 		outline-offset: 2px;
 		border-radius: var(--radius-sm);
+	}
+
+	.footer-base {
+		max-width: 92rem;
+		margin: 0 auto;
+		box-sizing: border-box;
+		padding: var(--space-5);
+		border-top: 1px solid var(--border);
+	}
+
+	@media (min-width: 900px) {
+		.footer-base {
+			padding: var(--space-5) var(--space-8);
+		}
+	}
+
+	.footer-base p {
+		margin: 0;
 	}
 </style>

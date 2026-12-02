@@ -14,13 +14,11 @@ import * as React from "react";
  * one outline around the whole thing, the mark's tile filling the full pill
  * height flush at the left edge. No second filled ground behind the word —
  * the tile stays the only filled shape.
- *
- * @startingPoint section="Brand" subtitle="Mark, wordmark and lockups" viewport="700x220"
  */
 export interface LogoProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default "lockup" */
   variant?: "lockup" | "stacked" | "mark" | "wordmark" | "tag";
-  /** Which surface the logo sits on. @default "light" */
+  /** Force a surface. Omit to inherit the nearest data-surface (light by default). */
   surface?: "dark" | "light";
   /** Single-colour rendition for print, fax and laser. @default false */
   mono?: boolean;
@@ -30,7 +28,7 @@ export interface LogoProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: number;
   /**
    * Product name, always lowercase and one word where possible — renders
-   * "surea11y <product>". Same face and size as the wordmark, weight 400, muted.
+   * "surea11y scanner". Same face and size as the wordmark, weight 400, muted.
    */
   product?: string;
   /**
@@ -39,12 +37,18 @@ export interface LogoProps extends React.HTMLAttributes<HTMLSpanElement> {
    */
   version?: string;
   /**
+   * A statement about the use of SureA11y — not a product. `"tested"` renders
+   * `surea11y · tested`, the official badge. Overrides `product`/`version`.
+   * Use with `variant="tag"`.
+   */
+  statement?: "tested";
+  /**
    * How the product name attaches. "inline" (muted, same size) for a feature of
    * the one tool; "divided" (hairline rule, full-strength text) for something
    * sold separately, and for audit reports.
    */
   productStyle?: "inline" | "divided";
-  /** Accessible name. @default "SureA11y" (or "surea11y <product>" when product is set) */
+  /** Accessible name. @default "SureA11y" */
   label?: string;
 }
 

@@ -10,12 +10,11 @@ export type ResultState = "pass" | "fail" | "unknown" | "advisory" | "na";
  * the badge must survive greyscale and colour-blind rendering, and that is the
  * acceptance test for the whole brand.
  *
- * @startingPoint section="Results" subtitle="The five result states" viewport="700x160"
  */
 export interface ResultBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** @default "pass" */
   state?: ResultState;
-  /** @default "light" */
+  /** Force a surface. Omit to inherit the nearest data-surface (light by default). */
   surface?: "dark" | "light";
   /** @default "md" */
   size?: "sm" | "md";
@@ -23,6 +22,8 @@ export interface ResultBadgeProps extends React.HTMLAttributes<HTMLSpanElement> 
   count?: number;
   /** `text` is the default; `solid` fills the badge for high-density tables. @default "text" */
   variant?: "text" | "solid";
+  /** How the glyph is drawn. Ignored when `variant="solid"`. */
+  glyph?: "tile" | "round" | "outline" | "bare";
 }
 
 export function ResultBadge(props: ResultBadgeProps): React.ReactElement | null;

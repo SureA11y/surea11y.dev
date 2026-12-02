@@ -1,0 +1,106 @@
+---
+/* Previous and next page, in the order of the sidebar: each section's index,
+   then its subpages. Rule detail pages aren't in the tree and get none. */
+import { siteTree } from "../data/siteTree";
+import { localize } from "../data/localize";
+import { t, type Locale } from "../i18n/t";
+import { localizePath, splitLocale } from "../i18n/paths";
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const { path } = splitLocale(Astro.url.pathname);
+const order = siteTree
+	.filter((section) => section.href !== "/")
+	.flatMap((section) => [section, ...section.children]);
+const index = order.findIndex((entry) => entry.href === path);
+const prev = index > 0 ? order[index - 1] : undefined;
+const next = index >= 0 && index < order.length - 1 ? order[index + 1] : undefined;
+---
+
+{
+	(prev || next) && (
+		<nav class="page-nav" aria-label={t("pageNav.label", locale)}>
+			{prev && (
+				<a class="page-nav-link prev" href={localizePath(prev.href, locale)} rel="prev">
+					<span class="page-nav-dir">{t("pageNav.previous", locale)}</span>
+					<span class="page-nav-title">{localize(prev, locale).label}</span>
+				</a>
+			)}
+			{next && (
+				<a class="page-nav-link next" href={localizePath(next.href, locale)} rel="next">
+					<span class="page-nav-dir">{t("pageNav.next", locale)}</span>
+					<span class="page-nav-title">{localize(next, locale).label}</span>
+				</a>
+			)}
+		</nav>
+	)
+}
+
+<style>
+	.page-nav {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-3);
+		margin-top: var(--space-16);
+		padding-top: var(--space-8);
+		border-top: 1px solid var(--border);
+	}
+
+	@media (min-width: 640px) {
+		.page-nav {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.page-nav-link {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		padding: var(--space-4) var(--space-5);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		background: var(--surface-raised);
+		text-decoration: none;
+		transition: border-color var(--duration-fast) var(--ease-standard);
+	}
+
+	.page-nav-link:hover {
+		border-color: var(--border-strong);
+	}
+
+	.page-nav-link:focus-visible {
+		outline: 2px solid var(--focus-ring);
+		outline-offset: 2px;
+	}
+
+	.page-nav-link.next {
+		grid-column: -2;
+		text-align: right;
+	}
+
+	.page-nav-dir {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--text-muted);
+	}
+
+	.prev .page-nav-dir::before {
+		content: "← " / "";
+	}
+
+	.next .page-nav-dir::after {
+		content: " →" / "";
+	}
+
+	.page-nav-title {
+		font-family: var(--font-display);
+		font-size: var(--text-md);
+		font-weight: 700;
+		color: var(--link);
+	}
+</style>
