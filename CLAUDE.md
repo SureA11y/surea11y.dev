@@ -1573,8 +1573,8 @@ packages and needs no network. The brand repo still uses Google Fonts; its
 
 Pinned `@surea11y/core` 1.18.3 (bindings, CLI, test-matchers and packs
 unchanged). Generated from core's `v1.18.3` tag before npm had it, from an
-`npm pack` of `../core` copied into `node_modules`; `package-lock.json`
-follows once 1.18.3 is on npm. 1.18.3 fixes the top layer (a modal dialog or
+`npm pack` of `../core` copied into `node_modules`; the npm package, once
+out, gave the same data. 1.18.3 fixes the top layer (a modal dialog or
 open popover judged apart from its ancestors' opacity, filter, clip,
 transform…), overflow clipping (padding box, `overflow-clip-margin`,
 `overflow: clip`), two contrast cases and `link-in-text-block`'s focus-ring
