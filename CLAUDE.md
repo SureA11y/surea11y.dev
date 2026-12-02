@@ -1396,55 +1396,49 @@ counts, sample procedures and sample HTML reports unchanged. Every language:
 - Since the Astro update in c73c585, `astro build` needs Node >= 22.23.4; this
   machine has 22.14, so this update was built and link-checked only in CI.
 
-## In progress: writing and markup review (branch `homepage-rewrite`, 2026-12-01)
+## Writing and markup guide (2026-12-01)
 
-The user found the site's paragraphs too long and asked for a review of the
-writing (tone, paragraph structure) and of the markup (semantic and
-structural elements), starting with the homepage. Measured then: the English
-content pages average ~70 words per paragraph, about a third over 80; the
-homepage had one of 335. Cause: each core update appended paragraphs.
+The user found the site's paragraphs too long (the English pages averaged
+~70 words per paragraph, a third over 80, the homepage had one of 335:
+each core update appended paragraphs). Every new or edited page follows
+this, in every language:
 
-Done on the branch (pushed, no PR yet):
-- English homepage (`OverviewContent.jsx`) rewritten: ~2,240 → ~500 words
-  of paragraph text. Order: lead → Four outcomes → What a cantTell gives
-  you → One engine, several packages (package table) → What else sets it
-  apart → Checked against the ACT corpus (now `<h2>`, same id) → Key
-  principles → Philosophy → What surea11y won't catch (now `<h2>`).
-  Release news and reference detail (console helpers, hook internals,
-  `wcagLevel`, the newly covered criteria) dropped from the homepage; the
-  pages that already cover them keep them.
-- Markup: `<dl>` for term/description content (outcomes, cantTell
-  features, differentiators, principles; styles in `BaseLayout`), outcome
-  badges `aria-hidden` so AT reads the `code` value once, link text uses
-  the target page's heading ("See X."), hero stats a `<ul>` with CSS-only
-  middots (`homepage.stats` split into `homepage.stats.{rules,act,cases,
-  deterministic,uncertainty}` in all five locales, reused verbatim and
-  marked current), section cards with a visible `<h2 id="explore-sections">`
-  naming the nav and `<h3>` titles holding the only link (stretched over
-  the card with `::after`), motto as `<p class="motto">` not
-  `<blockquote>`, package-table rows spelled out instead of "…Puppeteer".
-- Spanish homepage (`OverviewContent.es.jsx`) translated from the new
-  English (uses «tendencia», tú, "(en GitHub, en inglés)").
-- Built with Node 24 (Homebrew `node@24`; Astro needs >= 22.23.4, use
-  `export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`): 926 pages,
-  `check:links`, `check:meta`, `check:typography` clean (English only at
-  that point).
+- One idea per paragraph, about 60 words at most. Short sentences; no
+  chains of commas and colons with parentheses inside them.
+- Enumerations go in lists, tables or `<dl>`, not inside a sentence.
+  A bold phrase leading a list item is a term: use `<dl>`/`<dt>`/`<dd>`
+  (styled in `BaseLayout`).
+- Concept pages never say "now", "new", "used to", "no longer". Release
+  news goes to the FAQ's dated "Results changed in 1.x" entry. A core
+  update touches the homepage only if it changes what the product is.
+- Reference detail lives on one page; others link to it instead of
+  repeating it.
+- Link text names the target, using its heading or nav label ("See
+  Leans."), never a bare trailing link or a "·"-separated pair.
+- `<blockquote>` only for real quotations; headings for real sections
+  (a topic that isn't a sub-point of the one above gets an `<h2>`);
+  a link whose name would be a whole card goes on the card's heading,
+  stretched over the card with `::after`.
+- Decorative separators are CSS (`content: "·" / ""`), not text.
 
-Next:
-1. Translate `OverviewContent.{fr,de,ja}.jsx` from the new English, same
-   structure as the `es` file (fr: U+00A0 before `: ; ? !` and inside « »;
-   ja: no spaces around Latin, one line per paragraph). Replace the "…X"
-   package rows with full text. Until then those homepages keep the old
-   text and lose the motto/outcome styling (the CSS now targets the new
-   markup).
-2. `npm run i18n:mark -- --locale=<l> content:components/OverviewContent`
-   for each locale, then build, `check:links`, `check:meta`,
-   `check:typography`, `i18n:check --strict`, and look at the page.
-3. Add a writing and markup guide to this file (one idea per paragraph,
-   ~60 words max; lists/tables/`<dl>` instead of enumerations in prose; no
-   "now/new/used to" on concept pages, release news goes to the FAQ; a core
-   update touches the homepage only if it changes what the product is;
-   link text names the target).
-4. Open the PR; then the section index pages (Configuration, Results &
-   Reports, Conformance, Help), Getting Started, and the long reference
-   pages, each language following its English page in the same PR.
+**Homepage done (branch `homepage-rewrite`)**: English ~2,240 → ~500 words
+of paragraph text, all five languages rewritten from it (`homepage.stats`
+split into five keys, reused verbatim). Order: lead → Four outcomes → What
+a cantTell gives you → One engine, several packages → What else sets it
+apart → Checked against the ACT corpus → Key principles → Philosophy →
+What surea11y won't catch → section cards ("Explore other sections",
+visible `<h2 id="explore-sections">`) → About. Outcome badges are
+`aria-hidden` beside the `code` value. Release news, console helpers, hook
+internals and `wcagLevel` left the homepage for the pages covering them.
+
+**Next**, one PR per group, each English page with its translations: the
+section index pages (Configuration, Results & Reports, Conformance, Help),
+Getting Started and its binding pages, then the long reference pages
+(Packs, Engine options, FAQ, Output schema, Standalone, Baseline, CLI,
+WCAG mapping…), where the work is mostly splitting paragraphs into lists,
+tables and `<dl>`. `scripts/` has no paragraph-length check; a quick count
+of words per `<p>` in each `*Content.jsx` finds the worst pages.
+
+Local builds need Node >= 22.23.4: Homebrew `node@24`, with
+`export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`. `check:a11y
+-- --pages=/,/es/` runs locally in Chromium.
