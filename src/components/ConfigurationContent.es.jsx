@@ -4,77 +4,74 @@ export function ConfigurationContent() {
 	return (
 		<>
 			<p>
-				Cada runner toma el mismo objeto <code>engineOptions</code> plano: sin archivo de
-				configuración que mantener, sin una superficie de flags separada solo para la CLI que
-				sincronizar. La CLI y cada integración (<code>binding</code>) simplemente construyen ese objeto por ti a partir de sus
-				propios flags o métodos constructores, así que lo que aprendas aquí se aplica en cualquier
-				sitio donde ejecutes un análisis. Vale la pena acertar pronto en cuatro cosas:
+				Cada runner toma el mismo objeto <code>engineOptions</code> plano. No hay archivo de
+				configuración que mantener ni un conjunto de flags propio de la CLI que sincronizar: la
+				CLI y cada integración construyen ese objeto a partir de sus propios flags o métodos. Lo
+				que aprendas aquí sirve en cualquier sitio donde ejecutes un análisis.
 			</p>
 
 			<h2>Opciones del motor</h2>
 			<p>
-				Limita un análisis exactamente a las reglas que quieres: nombrando una versión y un nivel de
-				WCAG (WCAG 2.2 AA en una sola opción, con las buenas prácticas encima si las quieres), por
-				ID, por etiqueta o nombrando un perfil de conformidad como WCAG 2.1 AA, para cualquier versión y nivel de WCAG, para
-				que una ejecución informe solo de lo que realmente eres responsable, ni más ni menos. Juzga
-				un análisis con varios perfiles a la vez, WCAG junto a WAI-ARIA o tu propia política, y mira
-				qué hace cada uno de cada hallazgo. Los perfiles EN 301 549 de core siguen funcionando, pero están obsoletos: esa norma viene ahora
-				como <a href="/configuration/packs/#en-301-549-pack">un pack</a>, y el perfil Section 508, que solo
-				es WCAG 2.0 AA con otro nombre, deja paso a <code>wcag20-aa</code>. Ejecuta solo unas pocas comprobaciones y
-				obtén igualmente los criterios de WCAG a los que pertenecen, en el nivel que se te exige, y
-				enumera lo que informará un análisis antes de ejecutarlo. Silencia widgets globalmente ruidosos conocidos
-				o para una sola regla sin perder cobertura en el resto, ajusta cuán agresivas son las
-				comprobaciones de contraste para un auditor humano frente a una puerta de CI desatendida, e
-				incorpora una regla propia de tu organización junto a las incorporadas cuando el catálogo no
-				cubre algo que te importa, y pasa a las reglas el CSS de una hoja de estilo de otro origen
-				que la página no puede leer. Mantén el análisis de una página pesada dentro de un límite de
-				tiempo de CI, o un defecto repetido en cada fila de una tabla larga en un resultado legible,
-				sin que ninguno de los dos se lea como un <code>pass</code> ni afloje una puerta. Ver{" "}
+				Limita un análisis a aquello de lo que respondes, ni más ni menos. Las opciones del motor
+				te permiten:
+			</p>
+			<ul>
+				<li>elegir las reglas por versión y nivel de WCAG, por un perfil como <code>wcag21-aa</code>, por id o por etiqueta;</li>
+				<li>juzgar un análisis con varios perfiles a la vez, como WCAG junto a WAI-ARIA o tu propia política;</li>
+				<li>ejecutar solo unas pocas comprobaciones y obtener igualmente los criterios de WCAG a los que pertenecen;</li>
+				<li>dejar fuera widgets ruidosos, para todas las reglas o para una;</li>
+				<li>ajustar las comprobaciones de contraste para una persona que revisa o para una puerta de CI desatendida;</li>
+				<li>mantener una página pesada dentro de un límite de tiempo de CI, y un defecto repetido en cada fila de una tabla en un resultado legible.</li>
+			</ul>
+			<p>
+				Los perfiles EN 301 549 de core siguen funcionando, pero están obsoletos: esa norma viene
+				ahora como <a href="/configuration/packs/#en-301-549-pack">un pack</a>. El perfil Section
+				508, que es WCAG 2.0 AA con otro nombre, deja paso a <code>wcag20-aa</code>. Consulta{" "}
 				<a href="/configuration/engine-options/">Opciones del motor</a> para la referencia completa.
 			</p>
 
 			<h2>Packs</h2>
 			<p>
 				Prueba contra más que WCAG sin bifurcar el motor. Un pack trae un estándar nacional, la
-				política de accesibilidad de tu organización o unas cuantas reglas propias desde un paquete
-				independiente, y el motor lo ejecuta igual que sus propias reglas: sus perfiles seleccionan
-				qué se ejecuta, sus elementos de lista de comprobación devuelven un resultado cada uno, y
-				todos los informes los muestran junto a los criterios de WCAG. El mismo pack funciona desde
-				Node, cada integración, los test matchers y la CLI, y{" "}
-				<code>npx surea11y-pack new</code> genera uno que pasa sus propias pruebas tal como sale.
-				Un estándar puede archivar los hallazgos de una regla en los requisitos a los que
-				pertenecen, y una regla de un pack puede explicar a una persona cómo responder lo que deja
-				sin decidir, y cómo evaluar a mano cada requisito. Hay dos estándares listos para instalar:
-				EN 301 549 y WAI-ARIA 1.2, que hace fallar lo que WAI-ARIA exige donde WCAG solo pregunta. Ver <a href="/configuration/packs/">Packs</a> para usar uno o escribir uno.
+				política de accesibilidad de tu organización o unas cuantas reglas propias, y el motor lo
+				ejecuta igual que sus propias reglas:
+			</p>
+			<ul>
+				<li>sus perfiles eligen qué se ejecuta, y sus elementos de lista de comprobación devuelven un resultado cada uno;</li>
+				<li>todos los informes los muestran junto a los criterios de WCAG;</li>
+				<li>el mismo pack funciona desde Node, cada integración, los test matchers y la CLI;</li>
+				<li><code>npx surea11y-pack new</code> genera uno que pasa sus propias pruebas tal cual.</li>
+			</ul>
+			<p>
+				Hay dos listos para instalar: EN 301 549, y WAI-ARIA 1.2, que falla lo que WAI-ARIA exige
+				donde WCAG solo pregunta. Consulta <a href="/configuration/packs/">Packs</a> para usar uno
+				o escribir el tuyo.
 			</p>
 
 			<h2>Integración con CI</h2>
 			<p>
-				Consigue una puerta de accesibilidad funcionando en tu pipeline de CI sin escribirla desde cero:
-				plantillas listas para pegar de <span lang="en">GitHub Actions</span> y <span lang="en">Bitbucket Pipelines</span> que condicionan una
-				compilación al propio código de salida de la CLI, establecen una línea base de las violaciones
-				preexistentes de un sitio ya existente para que solo falles en las genuinamente nuevas, y
-				suben resultados SARIF directamente a <span lang="en">GitHub Code Scanning</span> donde tu equipo ya mira. Las recetas para GitLab CI y Azure DevOps llevan los resultados a
-				sus propias vistas de pruebas como JUnit, escrito por la CLI en el mismo paso, y un informe
-				JUnit puede convertir en fallos los hallazgos sin decidir con tendencia a fallo, para que un
-				fallo probable no pase como prueba omitida. Ver{" "}
-				<a href="/configuration/ci-integration/">Integración con CI</a> para las plantillas
-				completas.
+				Lleva una puerta de accesibilidad a tu pipeline sin escribirla desde cero. Plantillas
+				listas para pegar que:
+			</p>
+			<ul>
+				<li>condicionan una compilación al código de salida de la CLI (GitHub Actions, Bitbucket Pipelines);</li>
+				<li>aceptan con una baseline los problemas que un sitio ya tiene, para que solo fallen los nuevos;</li>
+				<li>envían SARIF a GitHub Code Scanning, donde tu equipo ya mira;</li>
+				<li>ponen los resultados en las vistas de pruebas de GitLab y Azure DevOps como JUnit.</li>
+			</ul>
+			<p>
+				Consulta <a href="/configuration/ci-integration/">Integración con CI</a> para las
+				plantillas completas.
 			</p>
 
 			<h2>Locales</h2>
 			<p>
-				Entrega hallazgos que tu equipo realmente pueda accionar en el idioma que lea más rápido:
-				cada título de regla y el resumen y la pista de cada ocurrencia se resuelven desde un
-				diccionario basado en claves, con una alternativa elegante por cadena de texto al inglés en
-				lugar de un vacío o un error. Hoy se incluyen cinco configuraciones regionales (inglés,
-				francés, alemán, español, japonés), y un resultado siempre te dice exactamente qué configuración
-				regional usó, así que nada se degrada
-				en silencio sin que lo sepas. Los pasos para responder un hallazgo sin decidir («Cómo
-				comprobarlo»), y los procedimientos de prueba para evaluar a mano cada criterio, llegan en
-				los mismos cinco idiomas. Ver{" "}
-				<a href="/configuration/locales/">Locales</a> para la
-				cobertura y cómo aportar tu propio diccionario.
+				Da a tu equipo hallazgos en el idioma que lee más rápido. Los títulos de las reglas, los
+				mensajes, los pasos de «Cómo comprobarlo» y los procedimientos de prueba están en inglés,
+				francés, alemán, español y japonés. Una cadena que falta recurre al inglés, nunca queda en
+				blanco, y cada resultado indica qué locale usó. Consulta{" "}
+				<a href="/configuration/locales/">Locales</a> para ver la cobertura y cómo aportar tu propio
+				diccionario.
 			</p>
 		</>
 	);

@@ -13,11 +13,9 @@ export function ResultsReportsContent() {
 	return (
 		<>
 			<p>
-				Chaque analyse renvoie un unique objet JSON. Les quatre formats de rapport ci-dessous sont
-				générés à partir de ce même objet, chacun pensé pour un
-				lecteur différent : une personne qui parcourt un onglet de navigateur, un tableau de bord
-				d’analyse de code qui ne comprend que SARIF, une vue de tests de CI qui lit JUnit, ou le format de rapport d’implémentation du W3C lui-même.
-				Choisissez la forme adaptée à la personne qui va réellement le lire.
+				Chaque analyse renvoie un unique objet JSON. Les quatre formats de rapport sont générés à
+				partir de ce même objet, chacun pensé pour un lecteur différent. Choisissez celui qui
+				convient à la personne qui va le lire.
 			</p>
 			<DataTable
 				label="Formats de sortie"
@@ -32,74 +30,65 @@ export function ResultsReportsContent() {
 
 			<h2>Schéma de sortie</h2>
 			<p>
-				Le contrat exact que renvoie chaque runner, et celui dont dérive chaque autre format de
-				rapport : une enveloppe de résultat de premier niveau, une entrée par règle (y compris
-				chaque <code>pass</code> et <code>notApplicable</code>, jamais une simple liste de
-				violations), le détail de chaque occurrence jusqu’à l’élément signalé, des codes
-				d’incertitude explicites pour tout ce qu’une règle n’a pas pu trancher, et les agrégations
-				composites par critère de succès WCAG. Chaque constat non tranché d’une règle de core dit comment
-				une personne y répond, et certains indiquent de quel côté penchent les indices de la page (une{" "}
-				<em>tendance</em>), si bien qu’une revue commence par les échecs probables plutôt que
-				par une liste à plat. Une analyse de plusieurs profils garde
-				chaque constat une seule fois et dit ce que chaque profil en conclut, et une analyse que
-				son budget de temps a interrompue nomme les règles qu’elle n’a pas exécutées : elle ne se
-				lit donc jamais comme une analyse sans constat. À lire une fois si vous construisez quoi que ce soit
-				sur un résultat brut. Voir <a href="/results-reports/output-schema/">Schéma de sortie</a>{" "}
-				pour la structure complète.
+				Le contrat que renvoie chaque runner, et la source de tous les autres formats. À lire une
+				fois si vous construisez quoi que ce soit sur un résultat brut. Il contient :
+			</p>
+			<ul>
+				<li>une entrée par règle, y compris chaque <code>pass</code> et <code>notApplicable</code>, jamais une simple liste de violations ;</li>
+				<li>le détail jusqu’à l’élément, et un code de motif pour tout ce qu’une règle n’a pas pu trancher ;</li>
+				<li>pour chaque constat non tranché d’une règle de core, comment une personne y répond, et parfois de quel côté penchent les indices (une <em>tendance</em>) ;</li>
+				<li>le résultat par critère WCAG ;</li>
+				<li>les règles qu’une analyse n’a pas exécutées quand son budget de temps l’a interrompue, pour qu’elle ne passe jamais pour une analyse sans constat.</li>
+			</ul>
+			<p>
+				Voir <a href="/results-reports/output-schema/">Schéma de sortie</a> pour la structure
+				complète.
 			</p>
 
 			<h2>Rapport HTML</h2>
 			<p>
-				Un seul fichier HTML qui s’ouvre dans n’importe quel navigateur, sans serveur ni étape de
-				build. Un résumé en langage clair en haut, les échecs, puis les constats à vérifier,
-				répartis entre échecs probables, réussites probables et ceux que seule une personne peut
-				juger, avec, pour ceux des règles de core, les étapes pour les vérifier, une agrégation WCAG regroupée par niveau
-				de conformité, issue des résultats composites du moteur lui-même,
-				ce que l’analyse laisse à une personne, critère par critère, avec les étapes de chaque vérification,
-				et un tableau complet
-				consultable en dessous pour qui veut creuser. C’est le rapport à remettre à un relecteur qui
-				ne veut pas lire la sortie brute. Voir{" "}
-				<a href="/results-reports/html-report/">Rapport HTML</a>.
+				Le rapport à remettre à qui examine sans vouloir lire la sortie brute. Un seul fichier qui
+				s’ouvre dans n’importe quel navigateur, sans serveur ni build :
+			</p>
+			<ul>
+				<li>un résumé en langage clair, puis les échecs ;</li>
+				<li>les questions, classées en échecs probables, réussites probables et celles que seule une personne peut juger, chacune avec ses étapes de vérification ;</li>
+				<li>le résultat par critère WCAG, groupé par niveau, et ce qui reste à vérifier par une personne ;</li>
+				<li>en dessous, un tableau complet où chercher.</li>
+			</ul>
+			<p>
+				Voir <a href="/results-reports/html-report/">Rapport HTML</a>.
 			</p>
 
 			<h2>Rapport SARIF</h2>
 			<p>
-				Envoyez une analyse directement dans <span lang="en">GitHub Code Scanning</span> ou tout autre tableau de bord
-				compatible SARIF, sans écrire de convertisseur vous-même. Les violations deviennent des
-				résultats SARIF avec une empreinte stable, fondée sur le contenu, si bien qu’une{" "}
-				<a href="/conformance/baseline/">baseline / allowlist</a>{" "}
-				filtre toujours de façon fiable et qu’un tableau de bord peut suivre un constat d’un commit à
-				l’autre au lieu de le perdre dès qu’un numéro de ligne change. Un journal sans résultat
-				signifie que rien n’a échoué ni ne demande de revue parmi les vérifications exécutées ;
-				ce n’est pas une déclaration de conformité. Une option relève en erreurs les constats qui
-				échouent probablement, pour un build qui bloque sur eux sans bloquer sur chaque question.
-				Voir <a href="/results-reports/sarif-report/">Rapport SARIF</a>.
+				Envoyez une analyse vers GitHub Code Scanning, ou tout tableau de bord qui lit le SARIF,
+				sans écrire de convertisseur. Chaque constat a une empreinte stable fondée sur son contenu :
+				un tableau de bord le suit d’un commit à l’autre, et une{" "}
+				<a href="/conformance/baseline/">baseline</a> le filtre toujours. Un journal sans résultat
+				signifie que rien n’a échoué ni ne demande d’examen parmi les vérifications exécutées ; ce
+				n’est pas une déclaration de conformité. Voir{" "}
+				<a href="/results-reports/sarif-report/">Rapport SARIF</a>.
 			</p>
 
 			<h2>Rapport JUnit</h2>
 			<p>
-				Affichez les résultats d’accessibilité dans la vue de tests dont votre CI dispose déjà (le
-				widget de merge request de GitLab, l’onglet Tests d’Azure DevOps, Jenkins, CircleCI), à côté
-				de vos tests unitaires. Chaque critère WCAG est une suite et chaque règle un test : un défaut
-				répété sur une page est un seul test en échec, et les décomptes restent stables d’une
-				exécution à l’autre. <code>cantTell</code> arrive sous forme de test ignoré, visible sans
-				faire passer le build au rouge, sauf si vous choisissez de faire échouer le build sur ceux
-				qui échouent probablement. Les noms des suites sont les mêmes dans toutes les
-				langues : l’historique des tests ne repart pas de zéro quand la langue de l’analyse
-				change. Une suite verte signifie que les règles exécutées pour un critère n’ont rien
-				trouvé, pas que le critère est satisfait. Voir{" "}
+				Placez les résultats d’accessibilité dans la vue de tests que votre CI a déjà, à côté de
+				vos tests unitaires : GitLab, Azure DevOps, Jenkins, CircleCI. Chaque critère WCAG est une
+				suite et chaque règle un test, si bien qu’un défaut répété sur une page est un seul test en
+				échec. Un <code>cantTell</code> est un test ignoré, sauf si vous choisissez d’échouer sur
+				ceux qui penchent vers <code>fail</code>. Une suite au vert signifie que les règles
+				exécutées n’ont rien trouvé, pas que le critère est satisfait. Voir{" "}
 				<a href="/results-reports/junit-report/">Rapport JUnit</a>.
 			</p>
 
 			<h2>Rapport EARL</h2>
 			<p>
-				Un rapport d’implémentation W3C EARL/JSON-LD, lisible par machine, <strong>qui atteste le
-				résultat de chaque règle, pas seulement les échecs</strong>. C’est le format que le groupe
-				communautaire <span lang="en">ACT Rules</span> accepte comme rapport d’implémentation :
-				exécuté sur les cas de test ACT, il consigne le résultat obtenu pour chacun, ce qui permet
-				de vérifier comment le moteur applique chaque règle plutôt que de simplement l’affirmer. Il
-				ne s’agit ni d’une certification ni d’une preuve de conformité WCAG : figurer parmi les
-				implémentations ACT n’est pas une validation par le W3C. Voir <a href="/results-reports/earl-report/">Rapport EARL</a>.
+				Un rapport EARL du W3C en JSON-LD qui <strong>énonce le résultat de chaque règle, pas
+				seulement les échecs</strong>. C’est le format que le groupe communautaire ACT Rules accepte
+				pour les rapports d’implémentation : chacun peut donc examiner comment le moteur implémente
+				chaque règle. Ce n’est ni une certification ni une preuve de conformité WCAG. Voir{" "}
+				<a href="/results-reports/earl-report/">Rapport EARL</a>.
 			</p>
 		</>
 	);

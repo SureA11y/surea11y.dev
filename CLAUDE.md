@@ -1431,8 +1431,12 @@ visible `<h2 id="explore-sections">`) → About. Outcome badges are
 `aria-hidden` beside the `code` value. Release news, console helpers, hook
 internals and `wcagLevel` left the homepage for the pages covering them.
 
-**Next**, one PR per group, each English page with its translations: the
-section index pages (Configuration, Results & Reports, Conformance, Help),
+**Section index pages done** (same branch): Configuration, Results &
+Reports, Conformance and Help, every language. Each topic is a short "why
+you'd want it" paragraph, a list of what it covers, and a "See X." link;
+the FAQ index no longer names a core version.
+
+**Next**, one PR per group, each English page with its translations:
 Getting Started and its binding pages, then the long reference pages
 (Packs, Engine options, FAQ, Output schema, Standalone, Baseline, CLI,
 WCAG mapping…), where the work is mostly splitting paragraphs into lists,
