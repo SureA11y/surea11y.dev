@@ -1484,6 +1484,7 @@ only** — every page works without it; a control that needs it is rendered
   is `px`), and `CodeBlock.jsx` keeps the site's Shiki highlighting and
   focusable labelled region (upstream has neither); it also sets
   `data-surface="dark"` on itself and tags the `$` prompt `.code-prompt`.
+  A third deliberate difference: `fonts.css` self-hosts the fonts (below).
   Components are server-rendered only, so Button's React hover state never
   runs: hover/press styles are CSS.
 - **Dark theme**: `<html data-surface>` set before first paint by an inline
@@ -1550,4 +1551,20 @@ only** — every page works without it; a control that needs it is rendered
   hidden, every rule listed, no theme applied). A new interactive feature
   gets a test here. Verified to catch a broken feature (a visible no-JS
   control, a copied prompt).
+
+## Self-hosted fonts (2026-12-02)
+
+`src/styles/tokens/fonts.css` imports the three families from Fontsource
+(`@fontsource/space-grotesk` 400/500/700, `@fontsource/ibm-plex-mono`
+400/500/600, `@fontsource/public-sans` 400, 400 italic, 600 — the same set
+the brand's Google Fonts URL loads; change both together) instead of
+`fonts.googleapis.com`: no reader's IP goes to Google (a GDPR issue in the
+EU), no third-party connection before text renders, and the fonts load where
+Google is blocked. The build copies the woff2 files to `/_astro/` with
+hashed names; unicode-range subsets mean a page fetches only what its text
+uses (8–9 Latin files; Japanese pages use system fonts for kana and kanji).
+`BaseLayout` preloads Public Sans 400 and Space Grotesk 700 (Latin), via
+`?url` imports. `docs:og-image` embeds the four faces it uses from the same
+packages and needs no network. The brand repo still uses Google Fonts; its
+`fonts.css` comment already suggests self-hosting.
 

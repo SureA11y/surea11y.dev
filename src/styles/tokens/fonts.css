@@ -1,6 +1,21 @@
-/* SureA11y webfonts.
-   All three families are Google Fonts. No binaries are vendored in this project —
-   consumers load them from the Google CDN via the @import below.
-   If you need self-hosted files, drop the .woff2 binaries in assets/fonts/ and
-   replace this @import with real @font-face rules pointing at them. */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap");
+/* SureA11y webfonts, served by the site itself.
+   The brand's copy of this file loads them from the Google Fonts CDN; this
+   site self-hosts them instead (2026-12-02): no reader's IP address goes to a
+   third party, no extra connection before text can render, and the fonts
+   still load where Google is slow or blocked. The files come from Fontsource
+   (npm, SIL Open Font License); the build copies them next to the pages with
+   hashed names. Each weight's CSS splits the font by unicode-range, so a page
+   downloads only the subsets its text uses.
+
+   Same families, weights and styles as the brand's Google import: change
+   both together. Japanese pages use system fonts for kana and kanji
+   (global.css), so no CJK font is loaded. */
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/400-italic.css";
+@import "@fontsource/public-sans/600.css";

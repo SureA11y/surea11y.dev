@@ -8,6 +8,10 @@ import Footer from "../components/Footer.astro";
 import PageNav from "../components/PageNav.astro";
 import { Callout } from "../components/design-system/feedback/Callout.jsx";
 import { processHeadings } from "../utils/headings";
+// Preloaded so text appears in the right face sooner: body copy and headings,
+// Latin subset (the build gives them hashed names; see tokens/fonts.css).
+import bodyFont from "@fontsource/public-sans/files/public-sans-latin-400-normal.woff2?url";
+import displayFont from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
 import { localizeLinks } from "../utils/localizeLinks";
 import { markCodeNoTranslate } from "../utils/noTranslate";
 import { t } from "../i18n/t";
@@ -90,6 +94,8 @@ const html = markCodeNoTranslate(localizeLinks(landing ? headedHtml : anchored, 
 				d.classList.add("js");
 			})();
 		</script>
+		<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="alternate icon" href="/favicon.ico" />
 		<title>{pageTitle}</title>
