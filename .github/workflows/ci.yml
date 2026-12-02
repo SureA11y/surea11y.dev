@@ -68,6 +68,9 @@ jobs:
     name: Accessibility scan (WCAG 2.2 AA, ${{ matrix.width }} px, ${{ matrix.theme }}, ${{ matrix.shard }}/4)
     needs: check
     runs-on: ubuntu-latest
+    # A job normally takes 2 to 4 minutes; the cap stops a hang from
+    # holding a pull request for hours.
+    timeout-minutes: 25
     # Each width is split over four jobs, all in parallel: setup is about 40 s
     # a job, the scan about 3.5 s a page per tab. Every job always finishes,
     # so a failure in one doesn't hide the others' results.
@@ -99,8 +102,17 @@ jobs:
         run: npx playwright install --with-deps chromium
       # The Japanese pages name system fonts an Ubuntu runner lacks; without
       # them, layout rules would measure text in a font no reader sees.
+      # A hanging package mirror once held this step for over 15 minutes:
+      # each attempt is capped, the mirror retried, and three attempts made.
       - name: Install CJK fonts
-        run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+        timeout-minutes: 10
+        run: |
+          for attempt in 1 2 3; do
+            if timeout 180 sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 fonts-noto-cjk; then exit 0; fi
+            echo "apt-get attempt $attempt failed or timed out; retrying"
+            sudo apt-get update -o Acquire::Retries=3 || true
+          done
+          exit 1
       - name: Scan a quarter of the pages at ${{ matrix.width }} px, ${{ matrix.theme }} theme
         run: npm run check:a11y -- --widths=${{ matrix.width }} --theme=${{ matrix.theme }} --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v7
@@ -114,6 +126,7 @@ jobs:
     name: Interaction tests (search, theme, filter, copy, no-JS)
     needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
