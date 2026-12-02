@@ -4,33 +4,39 @@ export function HelpContent() {
 	return (
 		<>
 			<p>
-				Hier landen zwei Arten von Fragen, und es lohnt sich zu wissen, welche Sie haben, bevor Sie
-				anfangen zu suchen: „Warum hat die Engine das getan?“ wird unten beantwortet, und „Was wird
-				sie nie tun?“ ebenso direkt — vorab offen gesagt, statt dass Sie es erst mühsam in der
-				Produktion herausfinden.
+				Hier landen zwei Arten von Fragen. „Warum hat die Engine das getan?“ beantwortet die FAQ.
+				„Was wird sie nie tun?“ beantworten die Bekannten Einschränkungen genauso direkt, bevor Sie
+				es auf die harte Tour herausfinden.
 			</p>
 
 			<h2>FAQ</h2>
 			<p>
-				Die häufigsten Fragen, klar beantwortet: warum eine Auswahl aus Tags und Regel-IDs keine
-				Regel ausführen und trotzdem ohne Befunde aussehen kann, warum eine Web Component{" "}
-				<code>cantTell</code> ergibt, was sich nach dem Update auf core 1.18 in Ihren Ergebnissen
-				ändert, warum die Titel- und Sprachregeln in einem Frame <code>notApplicable</code> ergeben,
-				warum jedes WCAG-Kriterium <code>cantTell</code> ergibt, auch wenn alle Prüfungen{" "}
-				<code>pass</code> ergeben, warum eine geometrieabhängige Regel unter jsdom <code>notApplicable</code> meldet und was ein Scan ohne Befunde tatsächlich
-				bedeutet und was nicht. Eine Viertelstunde hier erspart den Großteil der Fehlersuche, die die
-				meisten ohnehin irgendwann betreiben. Siehe <a href="/help/faq/">FAQ</a>.
+				Die häufigsten Fragen, klar beantwortet. Eine Viertelstunde hier erspart den Großteil der
+				Fehlersuche, die man sonst ohnehin macht. Darunter:
+			</p>
+			<ul>
+				<li>warum eine Auswahl von Tags und Regel-IDs keine Regel ausführen und trotzdem ohne Befunde aussehen kann;</li>
+				<li>warum jedes WCAG-Kriterium <code>cantTell</code> lautet, auch wenn jede Prüfung <code>pass</code> ergab;</li>
+				<li>warum eine Web Component <code>cantTell</code> zurückgibt;</li>
+				<li>warum manche Regeln unter jsdom oder in einem Frame <code>notApplicable</code> sind;</li>
+				<li>was sich nach einem Upgrade an Ihren Ergebnissen ändert.</li>
+			</ul>
+			<p>
+				Siehe <a href="/help/faq/">FAQ</a>.
 			</p>
 
 			<h2>Bekannte Einschränkungen</h2>
 			<p>
-				Die bekannten Grenzen dieser Engine, ausdrücklich benannt, statt überraschend entdeckt: was ein Scan
-				eines einzigen Seitenzustands nicht sehen kann, was davon abhängt, wo Sie ihn ausführen
-				(jsdom, ein Browser, die eigenen Skripte der Seite), und wo sie bewusst nicht rät, weil eine
-				falsche Vermutung schlimmer wäre als ein ehrliches <code>cantTell</code>, jeweils mit dem, was
-				dagegen zu tun ist. Wer diese Grenzen vorher kennt,
-				kann den übrigen Ergebnissen vertrauen. Siehe{" "}
-				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
+				Die bekannten Grenzen der Engine, vorab benannt. Sie zu kennen, ist das, was Ihnen erlaubt,
+				den übrigen Ergebnissen zu vertrauen. Zu jeder steht, was Sie tun können:
+			</p>
+			<ul>
+				<li>was ein Scan eines einzigen Seitenzustands nicht sehen kann;</li>
+				<li>was davon abhängt, wo Sie ihn ausführen: jsdom, ein Browser, die eigenen Skripte der Seite;</li>
+				<li>was sie nicht errät, weil eine falsche Vermutung schlimmer wäre als ein ehrliches <code>cantTell</code>.</li>
+			</ul>
+			<p>
+				Siehe <a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
 			</p>
 		</>
 	);

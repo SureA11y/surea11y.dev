@@ -13,12 +13,9 @@ export function ResultsReportsContent() {
 	return (
 		<>
 			<p>
-				Jeder Scan liefert ein einziges, einfaches JSON-Objekt. Die vier Berichtsformate unten
-				werden aus genau diesem Objekt erzeugt, und jedes ist für ein anderes Publikum gemacht: einen Menschen, der einen Browser-Tab
-				durchsieht, ein Codeanalyse-Dashboard, das nur SARIF versteht, eine CI-Testansicht, die JUnit
-				liest, oder das eigene Format des W3C für
-				Implementierungsberichte. Wählen Sie die Form, die zu denen passt, die das Ergebnis
-				tatsächlich ansehen werden.
+				Jeder Scan liefert ein einfaches JSON-Objekt. Die vier Berichtsformate werden aus genau
+				diesem Objekt erzeugt, jedes für eine andere Leserschaft. Wählen Sie das, das zu den
+				Personen passt, die es lesen werden.
 			</p>
 			<DataTable
 				label="Ausgabeformate"
@@ -33,75 +30,65 @@ export function ResultsReportsContent() {
 
 			<h2>Ausgabeschema</h2>
 			<p>
-				Der genaue Vertrag, den jeder Runner zurückgibt und aus dem jedes andere Berichtsformat
-				abgeleitet wird: eine Ergebnishülle auf oberster Ebene, ein Eintrag pro Regel
-				(einschließlich jedes <code>pass</code> und <code>notApplicable</code> — nie eine Liste nur
-				mit Verstößen), Details pro Vorkommen bis hinunter zum gemeldeten Element, explizite
-				Unsicherheitscodes für alles, was eine Regel nicht entscheiden konnte, und
-				zusammengesetzte Zusammenfassungen pro WCAG-Erfolgskriterium. Jeder offene Befund einer
-				core-Regel sagt, wie eine Person ihn beantwortet, und manche sagen, in welche Richtung die Anhaltspunkte der
-				Seite weisen (eine <em>Tendenz</em>), sodass eine Prüfung mit den wahrscheinlichen Fehlern
-				beginnt statt mit einer flachen Liste. Ein Scan mehrerer Profile führt
-				jeden Befund nur einmal und sagt, was jedes Profil daraus macht, und ein Scan, den sein
-				Zeitbudget abgebrochen hat, nennt die Regeln, die er nicht ausgeführt hat, sodass er nie
-				als Scan ohne Befunde gilt. Es lohnt sich, das einmal zu
-				lesen, wenn Sie irgendetwas auf einem rohen Ergebnis aufbauen. Die vollständige Form finden
-				Sie unter <a href="/results-reports/output-schema/">Ausgabeschema</a>.
+				Der Vertrag, den jeder Runner liefert, und die Quelle aller anderen Formate. Einmal lesen
+				lohnt sich, wenn Sie etwas auf einem Rohergebnis aufbauen. Es enthält:
+			</p>
+			<ul>
+				<li>einen Eintrag pro Regel, einschließlich jedes <code>pass</code> und <code>notApplicable</code>, nie nur eine Liste von Verstößen;</li>
+				<li>Details bis zum Element und einen Reason Code für alles, was eine Regel nicht entscheiden konnte;</li>
+				<li>für jeden offenen Befund einer core-Regel, wie eine Person ihn beantwortet, und manchmal, wohin die Anhaltspunkte zeigen (eine <em>Tendenz</em>);</li>
+				<li>das Ergebnis je WCAG-Kriterium;</li>
+				<li>die Regeln, die ein Scan nicht ausgeführt hat, wenn sein Zeitbudget ihn abgebrochen hat, damit er nie als ohne Befunde gelesen wird.</li>
+			</ul>
+			<p>
+				Die vollständige Struktur steht unter{" "}
+				<a href="/results-reports/output-schema/">Ausgabeschema</a>.
 			</p>
 
 			<h2>HTML-Bericht</h2>
 			<p>
-				Eine HTML-Datei, die sich in jedem Browser öffnet, ohne Server oder Build-Schritt. Oben eine Zusammenfassung in einfacher Sprache, dann die
-				Fehlschläge, danach die Befunde, die eine Prüfung brauchen, sortiert in wahrscheinlich
-				nicht erfüllt, wahrscheinlich erfüllt und solche, die nur eine Person beurteilen kann,
-				bei core-Regeln jeweils mit den Schritten zur Prüfung, darunter eine WCAG-Zusammenfassung nach
-				Konformitätsstufe, die aus den zusammengesetzten Ergebnissen
-				der Engine selbst stammt, was der Scan Kriterium für Kriterium einer Person überlässt, mit
-				den Schritten für jede Prüfung, und ganz unten eine vollständige, durchsuchbare Tabelle für
-				alle, die tiefer einsteigen wollen. Das ist der Bericht für Prüfende, die keine rohe
-				Ausgabe lesen möchten. Siehe <a href="/results-reports/html-report/">HTML-Bericht</a>.
+				Der Bericht für Personen, die prüfen, aber keine Rohausgabe lesen wollen. Eine Datei, die
+				sich in jedem Browser öffnet, ohne Server oder Build:
+			</p>
+			<ul>
+				<li>eine Zusammenfassung in einfacher Sprache, dann die Verstöße;</li>
+				<li>die Fragen, sortiert in wahrscheinlich nicht erfüllt, wahrscheinlich erfüllt und solche, die nur eine Person beurteilen kann, jeweils mit den Schritten zur Prüfung;</li>
+				<li>das Ergebnis je WCAG-Kriterium, nach Stufe gruppiert, und was ein Mensch noch prüfen muss;</li>
+				<li>darunter eine vollständige, durchsuchbare Tabelle.</li>
+			</ul>
+			<p>
+				Siehe <a href="/results-reports/html-report/">HTML-Bericht</a>.
 			</p>
 
 			<h2>SARIF-Bericht</h2>
 			<p>
-				Speisen Sie einen Scan direkt in <span lang="en">GitHub Code Scanning</span> oder jedes andere Dashboard ein,
-				das SARIF verarbeitet, ohne selbst einen Konverter zu schreiben. Verstöße werden auf
-				SARIF-Ergebnisse mit einem stabilen, inhaltsbasierten Fingerprint abgebildet. So filtert
-				eine <a href="/conformance/baseline/">Baseline / Allowlist</a> weiterhin zuverlässig, und ein
-				Dashboard kann einen Befund über Commits hinweg verfolgen, statt ihn jedes Mal zu
-				verlieren, wenn sich eine Zeilennummer verschiebt. Ein Log ohne Ergebnisse bedeutet, dass
-				unter den gelaufenen Prüfungen nichts <code>fail</code> ergab oder eine Prüfung braucht;
-				es ist keine Konformitätsaussage. Eine Option hebt die Befunde, die wahrscheinlich nicht
-				erfüllt sind, zu Fehlern an, für einen Build, der an ihnen scheitern soll, ohne an jeder
-				offenen Frage zu scheitern. Siehe{" "}
+				Senden Sie einen Scan an GitHub Code Scanning oder jedes andere Dashboard, das SARIF liest,
+				ohne selbst einen Konverter zu schreiben. Jeder Befund hat einen stabilen, inhaltsbasierten
+				Fingerprint, sodass ein Dashboard ihn über Commits hinweg verfolgt und eine{" "}
+				<a href="/conformance/baseline/">Baseline</a> ihn weiter filtert. Ein Log ohne Ergebnisse
+				heißt, dass unter den ausgeführten Prüfungen nichts gescheitert ist oder geprüft werden
+				muss; es ist keine Konformitätsaussage. Siehe{" "}
 				<a href="/results-reports/sarif-report/">SARIF-Bericht</a>.
 			</p>
 
 			<h2>JUnit-Bericht</h2>
 			<p>
-				Bringen Sie Barrierefreiheitsergebnisse in die Testansicht, die Ihre CI ohnehin hat — das
-				Merge-Request-Widget von GitLab, den Tests-Tab von Azure DevOps, Jenkins, CircleCI —, neben
-				Ihre Unit-Tests. Jedes WCAG-Kriterium ist eine Suite und jede Regel ein Test, sodass ein auf
-				einer Seite wiederholter Fehler ein einziger fehlgeschlagener Test ist und die Zahlen
-				zwischen Läufen stabil bleiben. <code>cantTell</code> erscheint als übersprungener Test,
-				sichtbar, ohne den Build rot zu färben, es sei denn, Sie lassen den Build bei denen
-				scheitern, die wahrscheinlich nicht erfüllt sind. Die Namen der Suites sind in jeder Locale gleich,
-				daher beginnt die Testhistorie nicht von vorn, wenn sich die Sprache des Scans ändert.
-				Eine grüne Suite bedeutet, dass die für ein Kriterium gelaufenen Regeln nichts gefunden
-				haben, nicht, dass das Kriterium erfüllt ist. Siehe{" "}
-				<a href="/results-reports/junit-report/">JUnit-Bericht</a>.
+				Bringen Sie Barrierefreiheitsergebnisse in die Testansicht, die Ihre CI schon hat, neben
+				Ihre Unit-Tests: GitLab, Azure DevOps, Jenkins, CircleCI. Jedes WCAG-Kriterium ist eine
+				Suite und jede Regel ein Test, sodass ein Fehler, der sich auf einer Seite wiederholt, ein
+				einziger fehlgeschlagener Test ist. Ein <code>cantTell</code> ist ein übersprungener Test,
+				außer Sie lassen Befunde mit Tendenz zu <code>fail</code> scheitern. Eine grüne Suite heißt,
+				dass die ausgeführten Regeln nichts gefunden haben, nicht dass das Kriterium erfüllt ist.
+				Siehe <a href="/results-reports/junit-report/">JUnit-Bericht</a>.
 			</p>
 
 			<h2>EARL-Bericht</h2>
 			<p>
-				Ein W3C-Implementierungsbericht in EARL/JSON-LD, der <strong>das Ergebnis jeder Regel
-				festhält, nicht nur die Verstöße</strong> — das Format, das die <span lang="en">ACT Rules</span> Community
-				Group für Implementierungsberichte akzeptiert. Auf den ACT-Testfällen ausgeführt, hält er
-				das Ergebnis für jeden einzelnen fest, sodass sich prüfen lässt, wie die Engine jede Regel
-				umsetzt, statt es ungeprüft zu glauben. Er ist weder eine Zertifizierung noch ein Nachweis
-				der WCAG-Konformität: Als ACT-Implementierung gelistet zu sein, ist keine Billigung durch
-				das W3C. Siehe{" "}
-				<a href="/results-reports/earl-report/">EARL-Bericht</a>.
+				Ein W3C-EARL-Bericht in JSON-LD, der <strong>das Ergebnis jeder Regel angibt, nicht nur
+				die Verstöße</strong>. Es ist das Format, das die ACT Rules Community Group für
+				Implementierungsberichte akzeptiert, sodass jede Person nachprüfen kann, wie die Engine jede
+				Regel umsetzt. Er ist weder eine Zertifizierung noch ein Nachweis der WCAG-Konformität.
+				Siehe <a href="/results-reports/earl-report/">EARL-Bericht</a>.
 			</p>
 		</>
 	);

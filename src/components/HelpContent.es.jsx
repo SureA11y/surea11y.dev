@@ -4,32 +4,39 @@ export function HelpContent() {
 	return (
 		<>
 			<p>
-				Antes de investigar un problema, conviene distinguir entre dos tipos de preguntas: por qué
-				el motor ha producido un resultado concreto y qué tareas no puede realizar.
+				Aquí llegan dos tipos de pregunta. «¿Por qué ha hecho eso el motor?» se responde en las
+				preguntas frecuentes. «¿Qué no hará nunca?» se responde igual de directo en Limitaciones
+				conocidas, antes de que lo descubras por las malas.
 			</p>
 
 			<h2>Preguntas frecuentes</h2>
 			<p>
-				Las preguntas que surgen más a menudo, respondidas sin rodeos: por qué una selección de
-				etiquetas e ids de regla puede no ejecutar ninguna regla y aun así parecer limpia, por qué
-				un componente web devuelve <code>cantTell</code>, qué cambia en tus resultados al
-				actualizar a core 1.18, por qué las reglas de título e idioma son{" "}
-				<code>notApplicable</code> en un frame, por qué cada criterio de WCAG queda en <code>cantTell</code> aunque
-				todas las comprobaciones se cumplan, por qué una regla dependiente de geometría indica <code>notApplicable</code> bajo jsdom, y qué significa
-				realmente un análisis limpio y qué no. Revisar primero estas preguntas frecuentes evita
-				buena parte de la depuración innecesaria. Ver{" "}
-				<a href="/help/faq/">Preguntas frecuentes</a>.
+				Las preguntas que surgen más a menudo, respondidas sin rodeos. Quince minutos aquí te
+				ahorran buena parte de la depuración que se acaba haciendo de todos modos. Entre ellas:
+			</p>
+			<ul>
+				<li>por qué una selección de etiquetas e ids de regla puede no ejecutar ninguna regla y aun así parecer limpia;</li>
+				<li>por qué cada criterio de WCAG queda en <code>cantTell</code> aunque todas las comprobaciones se cumplan;</li>
+				<li>por qué un componente web devuelve <code>cantTell</code>;</li>
+				<li>por qué algunas reglas son <code>notApplicable</code> bajo jsdom o en un frame;</li>
+				<li>qué cambia en tus resultados tras una actualización.</li>
+			</ul>
+			<p>
+				Consulta <a href="/help/faq/">Preguntas frecuentes</a>.
 			</p>
 
 			<h2>Limitaciones conocidas</h2>
 			<p>
-				Los límites conocidos de este motor están documentados de forma explícita para que no los descubras
-				inesperadamente en producción: qué no puede ver un análisis de un único estado de la
-				página, qué depende de dónde lo ejecutes (jsdom, un navegador, los propios scripts de la
-				página), y qué se niega deliberadamente a adivinar porque una suposición incorrecta sería
-				peor que un honesto <code>cantTell</code>, cada uno con qué hacer al respecto.
-				Conocer esto de antemano es lo que te permite confiar en el resto de los resultados. Ver{" "}
-				<a href="/help/known-limitations/">Limitaciones conocidas</a>.
+				Los límites conocidos del motor, nombrados de antemano. Conocerlos es lo que te permite
+				confiar en el resto de los resultados. Cada uno viene con qué hacer al respecto:
+			</p>
+			<ul>
+				<li>qué no puede ver un análisis de un único estado de la página;</li>
+				<li>qué depende de dónde lo ejecutes: jsdom, un navegador, los propios scripts de la página;</li>
+				<li>qué no intenta adivinar, porque una suposición errónea sería peor que un honesto <code>cantTell</code>.</li>
+			</ul>
+			<p>
+				Consulta <a href="/help/known-limitations/">Limitaciones conocidas</a>.
 			</p>
 		</>
 	);
