@@ -273,6 +273,58 @@ export function FaqContent() {
 						</a>{" "}
 						en lugar de dar lugar a una pregunta.
 					</dd>
+
+					<dt>La 1.18.3 juzga la capa superior como la dibujan los navegadores</dt>
+					<dd>
+						Un diálogo modal o un popover abierto se dibuja aparte de sus ancestros. Su opacidad,
+						filtro, máscara, modo de fusión, clip, clip-path y transformación ya no le afectan; solo{" "}
+						<code>display: none</code> lo sigue ocultando. Así, un diálogo modal dentro de un
+						contenedor atenuado, filtrado o recortado se comprueba, y su contenido puede fallar.
+					</dd>
+
+					<dt>La 1.18.3 recorta donde recortan los navegadores</dt>
+					<dd>
+						<ul>
+							<li>Una caja recorta en su caja de relleno, no en su caja de borde.</li>
+							<li>
+								<code>overflow-clip-margin</code> muestra contenido solo con{" "}
+								<code>overflow: clip</code> en los dos ejes, o con contención de pintado.
+							</li>
+							<li>
+								Una caja con <code>overflow: clip</code> nunca se desplaza, así que lo que recorta se
+								juzga donde está. Un objetivo que recorta se mide por la parte visible, y algunos
+								fallan{" "}
+								<a href="/rules/target-size-minimum/">
+									<code>target-size-minimum</code>
+								</a>
+								.
+							</li>
+						</ul>
+					</dd>
+
+					<dt>La 1.18.3 corrige dos casos de contraste y una señal de enlace</dt>
+					<dd>
+						<ul>
+							<li>
+								El texto blanco sobre blanco dentro de un contenedor semitransparente se deja fuera
+								por invisible, en lugar de fallar con 1:1.
+							</li>
+							<li>
+								El texto que entra en el borde de una caja queda sobre dos colores.{" "}
+								<a href="/rules/contrast-computable/">
+									<code>contrast-computable</code>
+								</a>{" "}
+								pregunta por él (<code>BACKGROUND_OVERLAP</code>).
+							</li>
+							<li>
+								<a href="/rules/link-in-text-block/">
+									<code>link-in-text-block</code>
+								</a>{" "}
+								ya no toma por señal de un enlace un anillo de foco presente durante el análisis,
+								como el del primer foco de un diálogo modal.
+							</li>
+						</ul>
+					</dd>
 				</dl>
 				<p>Nuevo, y sin cambiar nada salvo que lo uses:</p>
 				<ul>

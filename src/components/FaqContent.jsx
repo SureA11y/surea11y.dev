@@ -265,6 +265,57 @@ export function FaqContent() {
 							</li>
 						</ul>
 					</dd>
+
+					<dt>1.18.3 judges the top layer as browsers draw it</dt>
+					<dd>
+						A modal dialog or an open popover is drawn apart from its ancestors. Their opacity,
+						filter, mask, blend mode, clip, clip-path and transform no longer apply to it; only{" "}
+						<code>display: none</code> still hides it. So a modal dialog inside a faded, filtered or
+						clipped wrapper is checked, and its content can fail.
+					</dd>
+
+					<dt>1.18.3 clips where browsers clip</dt>
+					<dd>
+						<ul>
+							<li>A box clips at its padding box, not its border box.</li>
+							<li>
+								<code>overflow-clip-margin</code> shows content only with{" "}
+								<code>overflow: clip</code> on both axes, or with paint containment.
+							</li>
+							<li>
+								A box with <code>overflow: clip</code> never scrolls, so what it cuts is judged where
+								it is. A target it cuts is measured as the part that shows, and some fail{" "}
+								<a href="/rules/target-size-minimum/">
+									<code>target-size-minimum</code>
+								</a>
+								.
+							</li>
+						</ul>
+					</dd>
+
+					<dt>1.18.3 fixes two contrast cases and a link cue</dt>
+					<dd>
+						<ul>
+							<li>
+								White text on white inside a semi-transparent wrapper is left out as invisible,
+								instead of failing at 1:1.
+							</li>
+							<li>
+								Text that reaches into a box's border lies over two colors.{" "}
+								<a href="/rules/contrast-computable/">
+									<code>contrast-computable</code>
+								</a>{" "}
+								asks about it (<code>BACKGROUND_OVERLAP</code>).
+							</li>
+							<li>
+								<a href="/rules/link-in-text-block/">
+									<code>link-in-text-block</code>
+								</a>{" "}
+								no longer takes a focus ring held at scan time, as on a modal dialog's first focus,
+								for a link's cue.
+							</li>
+						</ul>
+					</dd>
 				</dl>
 				<p>New, and changing nothing unless you use it:</p>
 				<ul>

@@ -1568,3 +1568,25 @@ uses (8–9 Latin files; Japanese pages use system fonts for kana and kanji).
 packages and needs no network. The brand repo still uses Google Fonts; its
 `fonts.css` comment already suggests self-hosting.
 
+
+## Core 1.18.3 update (2026-12-02)
+
+Pinned `@surea11y/core` 1.18.3 (bindings, CLI, test-matchers and packs
+unchanged). Generated from core's `v1.18.3` tag before npm had it, from an
+`npm pack` of `../core` copied into `node_modules`; `package-lock.json`
+follows once 1.18.3 is on npm. 1.18.3 fixes the top layer (a modal dialog or
+open popover judged apart from its ancestors' opacity, filter, clip,
+transform…), overflow clipping (padding box, `overflow-clip-margin`,
+`overflow: clip`), two contrast cases and `link-in-text-block`'s focus-ring
+cue. No rule text, review step, locale count or sample procedure changed;
+sample HTML reports byte-identical. The only doc change the site adapts,
+OUTPUT_SCHEMA.md's `shadowHostSelectors` wording, the Output schema page
+already had. Every language:
+
+- FAQ: three 1.18.3 entries in `#results-changed-1-18` (top layer, clipping,
+  contrast and link cue).
+- Samples re-run with CLI 1.7.0 on core 1.18.3 (quickstart, both CLI
+  samples): same output, version line only; test-matchers, Output schema,
+  Packs (`^1.18.3`) and the homepage terminal follow.
+- `docs:sample-report` on Node 24 writes "TU" for "UTC" in the French report
+  (an ICU difference, not core); keep the committed "UTC".

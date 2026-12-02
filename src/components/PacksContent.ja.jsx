@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "ルールに対するコアのlintルールです。" },
 	{ id: "standard", file: <><code>requirements.js</code>、<code>rule-map.js</code></>, what: "規格の場合のみ：要件と、それぞれを検査するルールです。" },
 	{ id: "procedures", file: <><code>procedures.js</code>、<code>tests/procedures.test.js</code></>, what: "規格の場合のみ：人が各要件を手作業でどう評価するかと、すべての要件がその各ファセットについて手順を持つことを確かめるテストです。" },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>で、<code>@surea11y/core</code>を、それを書き出したバージョン（<code>^1.18.2</code>。派生パックでは<code>~1.18.0</code>）でpeer依存関係に、eslint、jsdom、Playwrightを開発用の依存関係に持ちます。</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>で、<code>@surea11y/core</code>を、それを書き出したバージョン（<code>^1.18.3</code>。派生パックでは<code>~1.18.0</code>）でpeer依存関係に、eslint、jsdom、Playwrightを開発用の依存関係に持ちます。</> },
 	{ id: "derived", file: <><code>standard-data.js</code>、<code>tests/standard.test.js</code></>, what: <>派生パックだけのファイルで、<code>index.js</code>、<code>README.md</code>、<code>package.json</code>、<code>eslint.config.js</code>、<code>.gitignore</code>のほかにはこれだけです。基のデータから派生した規格（変更するまでは基そのもの）と、そのテストです（<a href="#a-pack-built-on-another-pack">別のパックを基にしたパック</a>）。</> },
 	{ id: "readme", file: <><code>README.md</code>、<code>.gitignore</code></>, what: "これらのファイルについてのパック自身のガイドと、gitが対象外にするものです。" },
 ];
@@ -674,7 +674,7 @@ export function PacksContent() {
 					パックが動作するコアのバージョンの範囲（<code>'^1.11.1'</code>）で、npmと同じように範囲として読まれます。範囲外のコアでのスキャンはパックをスキップし、理由を<code>skippedPacks</code>に示します。新しいパックは1.11.1から始めてください。1.11.0のパッケージには、Nodeでパックに必要なファイルが含まれていませんでした。
 				</dd>
 				<dd>
-					<code>surea11y-pack new</code>は、パックを生成したバージョン（<code>^1.18.2</code>）を書き出します。1.14で追加されたもの（<code>meta.review</code>、<code>reasonCodes</code>や<code>findings</code>の行、<code>meta.contributions</code>、<code>applicability</code>、<code>partial</code>、<code>keepsParsing</code>）をパックが使う場合は、1.14から始まる範囲のままにしてください。<code>outcome: 'fail'</code>を使う場合は1.15から始まる範囲にしてください。
+					<code>surea11y-pack new</code>は、パックを生成したバージョン（<code>^1.18.3</code>）を書き出します。1.14で追加されたもの（<code>meta.review</code>、<code>reasonCodes</code>や<code>findings</code>の行、<code>meta.contributions</code>、<code>applicability</code>、<code>partial</code>、<code>keepsParsing</code>）をパックが使う場合は、1.14から始まる範囲のままにしてください。<code>outcome: 'fail'</code>を使う場合は1.15から始まる範囲にしてください。
 				</dd>
 				<dd>
 					1.15が読むそのほかのもの（規格のテスト手順、グループ、翻訳、独自の確認手順）は、古いコアでは無視されます。

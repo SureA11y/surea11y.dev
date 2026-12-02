@@ -274,6 +274,59 @@ export function FaqContent() {
 							</li>
 						</ul>
 					</dd>
+
+					<dt>1.18.3 beurteilt den Top Layer so, wie Browser ihn zeichnen</dt>
+					<dd>
+						Ein modaler Dialog oder ein offenes Popover wird getrennt von seinen Vorfahren
+						gezeichnet. Deren Deckkraft, Filter, Maske, Mischmodus, Clip, clip-path und
+						Transformation gelten nicht mehr für ihn; nur <code>display: none</code> verbirgt ihn
+						noch. Ein modaler Dialog in einem abgeblendeten, gefilterten oder abgeschnittenen
+						Container wird also geprüft, und sein Inhalt kann scheitern.
+					</dd>
+
+					<dt>1.18.3 schneidet ab, wo Browser abschneiden</dt>
+					<dd>
+						<ul>
+							<li>Eine Box schneidet an ihrer Padding-Box ab, nicht an ihrer Border-Box.</li>
+							<li>
+								<code>overflow-clip-margin</code> zeigt Inhalt nur mit{" "}
+								<code>overflow: clip</code> auf beiden Achsen oder mit Paint Containment.
+							</li>
+							<li>
+								Eine Box mit <code>overflow: clip</code> scrollt nie, also wird beurteilt, was sie
+								abschneidet, wo es ist. Ein Ziel, das sie abschneidet, wird als der sichtbare Teil
+								gemessen, und manche scheitern bei{" "}
+								<a href="/rules/target-size-minimum/">
+									<code>target-size-minimum</code>
+								</a>
+								.
+							</li>
+						</ul>
+					</dd>
+
+					<dt>1.18.3 behebt zwei Kontrastfälle und einen Link-Hinweis</dt>
+					<dd>
+						<ul>
+							<li>
+								Weißer Text auf Weiß in einem halbtransparenten Container wird als unsichtbar
+								ausgelassen, statt mit 1:1 zu scheitern.
+							</li>
+							<li>
+								Text, der in den Rahmen einer Box hineinreicht, liegt über zwei Farben.{" "}
+								<a href="/rules/contrast-computable/">
+									<code>contrast-computable</code>
+								</a>{" "}
+								fragt danach (<code>BACKGROUND_OVERLAP</code>).
+							</li>
+							<li>
+								<a href="/rules/link-in-text-block/">
+									<code>link-in-text-block</code>
+								</a>{" "}
+								hält einen Fokusring, der beim Scan sichtbar ist, wie beim ersten Fokus eines
+								modalen Dialogs, nicht mehr für den Hinweis eines Links.
+							</li>
+						</ul>
+					</dd>
 				</dl>
 				<p>Neu, und ohne Änderung, solange Sie es nicht nutzen:</p>
 				<ul>
