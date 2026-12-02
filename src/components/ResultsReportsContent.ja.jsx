@@ -64,6 +64,8 @@ export function ResultsReportsContent() {
 			<h2>JUnitレポート</h2>
 			<p>
 				アクセシビリティの結果を、CIにすでにあるテストビューに、ユニットテストと並べて表示できます（GitLab、Azure DevOps、Jenkins、CircleCI）。WCAGの達成基準ごとにスイート、ルールごとにテストになるので、ページ内で繰り返される不具合も1つの失敗したテストになります。
+			</p>
+			<p>
 				<code>cantTell</code>
 				はスキップされたテストになります。ただし、
 				<code>fail</code>
