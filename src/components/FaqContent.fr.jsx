@@ -278,6 +278,59 @@ export function FaqContent() {
 							</li>
 						</ul>
 					</dd>
+
+					<dt>La 1.18.3 juge la couche supérieure comme les navigateurs la dessinent</dt>
+					<dd>
+						Une boîte de dialogue modale ou un popover ouvert est dessiné à part de ses ancêtres.
+						Leur opacité, filtre, masque, mode de fusion, clip, clip-path et transformation ne
+						s’appliquent plus à lui ; seul <code>display: none</code> le masque encore. Une boîte de
+						dialogue modale dans un conteneur estompé, filtré ou rogné est donc vérifiée, et son
+						contenu peut échouer.
+					</dd>
+
+					<dt>La 1.18.3 rogne là où rognent les navigateurs</dt>
+					<dd>
+						<ul>
+							<li>Une boîte rogne à sa boîte de remplissage, pas à sa boîte de bordure.</li>
+							<li>
+								<code>overflow-clip-margin</code> n’affiche du contenu qu’avec{" "}
+								<code>overflow: clip</code> sur les deux axes, ou avec un confinement de peinture.
+							</li>
+							<li>
+								Une boîte en <code>overflow: clip</code> ne défile jamais : ce qu’elle coupe est
+								jugé là où il se trouve. Une cible qu’elle coupe est mesurée par sa partie visible,
+								et certaines échouent à{" "}
+								<a href="/rules/target-size-minimum/">
+									<code>target-size-minimum</code>
+								</a>
+								.
+							</li>
+						</ul>
+					</dd>
+
+					<dt>La 1.18.3 corrige deux cas de contraste et un indice de lien</dt>
+					<dd>
+						<ul>
+							<li>
+								Un texte blanc sur blanc dans un conteneur semi-transparent est écarté comme
+								invisible, au lieu d’échouer à 1:1.
+							</li>
+							<li>
+								Un texte qui entre dans la bordure d’une boîte se trouve sur deux couleurs.{" "}
+								<a href="/rules/contrast-computable/">
+									<code>contrast-computable</code>
+								</a>{" "}
+								pose une question (<code>BACKGROUND_OVERLAP</code>).
+							</li>
+							<li>
+								<a href="/rules/link-in-text-block/">
+									<code>link-in-text-block</code>
+								</a>{" "}
+								ne prend plus pour indice d’un lien un anneau de focus présent pendant l’analyse,
+								comme au premier focus d’une boîte de dialogue modale.
+							</li>
+						</ul>
+					</dd>
 				</dl>
 				<p>Nouveau, et sans rien changer tant que vous ne l’utilisez pas :</p>
 				<ul>

@@ -160,6 +160,37 @@ export function FaqContent() {
 					<dd>
 						縦にだけスクロールするボックス内の段落は、確認を求められる代わりに<a href="/rules/avoid-inline-spacing/"><code>avoid-inline-spacing</code></a>で不合格になります。
 					</dd>
+
+					<dt>1.18.3では、最上位レイヤーをブラウザーが描くとおりに判定します</dt>
+					<dd>
+						モーダルダイアログや開いたポップオーバーは、祖先とは別に描かれます。祖先の不透明度、フィルター、マスク、ブレンドモード、clip、clip-path、変形はもう適用されず、隠すのは<code>display: none</code>だけです。そのため、薄くされたり、フィルターをかけられたり、切り取られたりしたラッパー内のモーダルダイアログもチェックされ、その内容が不合格になることがあります。
+					</dd>
+
+					<dt>1.18.3では、ブラウザーと同じ位置で切り取ります</dt>
+					<dd>
+						<ul>
+							<li>ボックスはボーダーボックスではなく、パディングボックスで切り取ります。</li>
+							<li>
+								<code>overflow-clip-margin</code>が内容を表示するのは、両方の軸が<code>overflow: clip</code>のとき、またはペイント封じ込めがあるときだけです。
+							</li>
+							<li>
+								<code>overflow: clip</code>のボックスはスクロールしないので、切り取られたものはその位置で判定します。切り取られたターゲットは見えている部分で測られ、一部は<a href="/rules/target-size-minimum/"><code>target-size-minimum</code></a>で不合格になります。
+							</li>
+						</ul>
+					</dd>
+
+					<dt>1.18.3では、コントラストの2つのケースとリンクの手がかりを修正しました</dt>
+					<dd>
+						<ul>
+							<li>半透明のラッパー内の白地に白のテキストは、1:1で不合格にせず、見えないものとして除外します。</li>
+							<li>
+								ボックスのボーダーにかかるテキストは2つの色の上にあります。<a href="/rules/contrast-computable/"><code>contrast-computable</code></a>はこれについて確認を求めます（<code>BACKGROUND_OVERLAP</code>）。
+							</li>
+							<li>
+								<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>は、モーダルダイアログの最初のフォーカスのようにスキャン時に保たれているフォーカスリングを、リンクの手がかりとみなさなくなりました。
+							</li>
+						</ul>
+					</dd>
 				</dl>
 				<p>新しく追加され、使わない限り何も変えないもの：</p>
 				<ul>
