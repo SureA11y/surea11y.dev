@@ -51,57 +51,86 @@ export function ProceduresContent() {
 			<p>
 				Une analyse tranche ce que les règles peuvent trancher. Le reste d’une évaluation revient à
 				une personne : les questions qu’une analyse laisse ouvertes (<code>cantTell</code>), et les
-				parties d’un critère qu’aucune règle ne teste. Depuis <code>@surea11y/core</code> 1.15.0,
-				core indique aussi comment faire cette partie : une <strong>procédure de test</strong> pour
-				chaque facette de chaque critère WCAG qu’évaluent ses règles, et des bonnes pratiques, avec
-				les étapes, les outils nécessaires, et ce qui réussit et ce qui échoue, en anglais,
-				français, allemand, espagnol et japonais. C’est le même texte que celui d’où vient le{" "}
-				<a href="/results-reports/output-schema/#how-to-check">« Comment vérifier »</a> d’un
-				constat : les vérifications manuelles d’une équipe et ses analyses disent donc la même chose.
+				parties d’un critère qu’aucune règle ne teste.
 			</p>
 			<p>
-				Utilisez-les sans aucune analyse, pour un audit manuel ; à côté d’une analyse, pour ce
-				qu’elle laisse à une personne ; ou pour expliquer un critère dont les règles n’ont rien
-				trouvé mais ne couvrent pas tout. Comme les étapes d’un constat, les procédures sont une
-				aide, pas une partie de l’identité d’un constat : leur formulation peut s’améliorer dans
-				n’importe quelle version.
+				Core indique aussi comment faire cette partie, depuis <code>@surea11y/core</code> 1.15.0. Il
+				fournit une <strong>procédure de test</strong> pour chaque facette de chaque critère WCAG
+				qu’évaluent ses règles, et des bonnes pratiques. Chacune donne les étapes, les outils
+				nécessaires, et ce qui réussit et ce qui échoue, en anglais, français, allemand, espagnol et
+				japonais.
+			</p>
+			<p>
+				C’est le même texte que celui d’où vient le{" "}
+				<a href="/results-reports/output-schema/#how-to-check">Comment vérifier</a> d’un constat :
+				les vérifications manuelles d’une équipe et ses analyses disent donc la même chose.
+			</p>
+			<p>Utilisez les procédures :</p>
+			<ul>
+				<li>sans aucune analyse, pour un audit manuel ;</li>
+				<li>à côté d’une analyse, pour ce qu’elle laisse à une personne ;</li>
+				<li>pour expliquer un critère dont les règles n’ont rien trouvé mais ne couvrent pas tout.</li>
+			</ul>
+			<p>
+				Comme les étapes d’un constat, les procédures sont une aide, pas une partie de l’identité
+				d’un constat : leur formulation peut s’améliorer dans n’importe quelle version.
 			</p>
 
 			<h2 id="see-them">Les voir</h2>
 			<p>
-				Ces deux pages sont la sortie de core lui-même pour WCAG 2.2 niveaux A et AA, régénérée à
-				chaque version que suit ce site, et s’ouvrent depuis le disque sans rien charger d’ailleurs :
+				Ces deux pages sont la sortie de core lui-même pour WCAG 2.2 niveaux A et AA. Elles sont
+				régénérées à chaque version que suit ce site, et s’ouvrent depuis le disque sans rien
+				charger d’ailleurs.
 			</p>
-			<ul>
-				<li>
-					<a href="/procedures/wcag-22-aa.html">La référence</a> : comment évaluer chaque critère,
-					facette par facette, sous les principes et les règles des WCAG.
-				</li>
-				<li>
-					<a href="/procedures/wcag-22-aa-checklist.html">La liste de travail</a> : chaque
-					vérification une seule fois, avec un résultat (<em>Non vérifié</em>, <em>Conforme</em>,{" "}
-					<em>Non conforme</em>, <em>Non applicable</em>) et des remarques à noter, conservés dans
-					votre navigateur et téléchargeables en JSON ou en CSV.
-				</li>
-			</ul>
+			<dl>
+				<dt><a href="/procedures/wcag-22-aa.html">La référence</a></dt>
+				<dd>
+					Comment évaluer chaque critère, facette par facette, sous les principes et les règles des
+					WCAG.
+				</dd>
+				<dt><a href="/procedures/wcag-22-aa-checklist.html">La liste de travail</a></dt>
+				<dd>
+					Chaque vérification une seule fois, avec un résultat (<em>Non vérifié</em>,{" "}
+					<em>Conforme</em>, <em>Non conforme</em>, <em>Non applicable</em>) et des remarques à
+					noter. Ils sont conservés dans votre navigateur et téléchargeables en JSON ou en CSV.
+				</dd>
+			</dl>
 			<p>
 				Les deux pages sont soumises aux propres règles de core, dans jsdom et dans Chromium, en
-				mode clair et sombre, avec le profil WCAG 2.2 AA : un lien d’évitement, un niveau de titre à
-				la fois, des régions nommées, de vraies listes et de vrais fieldsets, un focus visible, rien
-				qui ne repose sur la seule couleur, un thème à couleurs forcées respecté, la largeur d’un
-				téléphone, et une mise en page imprimable.
+				mode clair et sombre, avec le profil WCAG 2.2 AA. Elles ont :
 			</p>
+			<ul>
+				<li>un lien d’évitement ;</li>
+				<li>un niveau de titre à la fois ;</li>
+				<li>des régions nommées ;</li>
+				<li>de vraies listes et de vrais fieldsets ;</li>
+				<li>un focus visible ;</li>
+				<li>rien qui ne repose sur la seule couleur ;</li>
+				<li>un thème à couleurs forcées respecté ;</li>
+				<li>une mise en page qui tient à la largeur d’un téléphone, et à l’impression.</li>
+			</ul>
 
 			<h2 id="what-a-procedure-is">Ce qu’est une procédure</h2>
 			<p>
-				Un critère a des <strong>facettes</strong>, les objectifs de test qu’une personne vérifie
-				pour l’évaluer. Une facette qu’une règle tranche est <code>full</code>, une dont les règles
-				tranchent une partie est <code>partial</code>, et une que seule une personne peut juger est{" "}
-				<code>manual</code>. Une facette a une <strong>procédure générale</strong> : les étapes
-				qu’une personne suit sur une page entière, dans un navigateur avec ses outils de
-				développement, un clavier et, quand c’est important, un lecteur d’écran ; puis ce qu’elle
-				constate si cela réussit et si cela échoue, en nommant le critère non respecté ; et les{" "}
-				<strong>outils</strong> nécessaires en plus d’un navigateur :
+				Un critère a des <strong>facettes</strong> : les objectifs de test qu’une personne vérifie
+				pour l’évaluer. La part d’une facette que tranchent les règles est son automatisation :
+			</p>
+			<dl>
+				<dt><code>full</code></dt>
+				<dd>Une règle la tranche.</dd>
+				<dt><code>partial</code></dt>
+				<dd>Les règles en tranchent une partie.</dd>
+				<dt><code>manual</code></dt>
+				<dd>Seule une personne peut la juger.</dd>
+			</dl>
+			<p>
+				Une facette a une <strong>procédure générale</strong>. Elle donne les étapes qu’une personne
+				suit sur une page entière, dans un navigateur avec ses outils de développement, un clavier
+				et, quand c’est important, un lecteur d’écran. Puis elle dit ce que la personne constate si
+				cela réussit et si cela échoue, en nommant le critère non respecté.
+			</p>
+			<p>
+				Elle liste aussi les <strong>outils</strong> nécessaires en plus d’un navigateur :
 			</p>
 			<DataTable
 				label="Outils dont une procédure peut avoir besoin"
@@ -112,41 +141,65 @@ export function ProceduresContent() {
 				]}
 				rows={toolRows}
 			/>
-			<ul>
-				<li>
-					Une <strong>facette de technologie</strong> est un test qu’une règle fait sur un type
-					d’élément (un <code>&lt;img&gt;</code> a un attribut <code>alt</code>). Elle n’a pas de
-					procédure propre : <code>coveredBy</code> nomme la facette plus large dont la procédure
-					l’évalue, pour qu’une liste de contrôle indique ce que fait une personne, une seule fois.
-				</li>
-				<li>
-					Une <strong>variante</strong> est la question plus étroite qu’une règle pose sur un
-					élément : les étapes que son constat non tranché affiche dans <code>howToCheck</code>. Un
-					constat affiche toujours sa variante, jamais le texte général, et les deux ne se
-					contredisent jamais. Chaque code de raison qu’une règle de core peut rapporter en{" "}
-					<code>cantTell</code> se trouve sous exactement une facette.
-				</li>
-				<li>
-					Ce qu’aucun critère n’exige est tenu à part, sous <code>best-practice</code>, pour que les
-					procédures d’un critère ne présentent jamais un conseil comme un échec.
-				</li>
-			</ul>
+			<dl>
+				<dt>Facette de technologie</dt>
+				<dd>
+					Un test qu’une règle fait sur un type d’élément (un <code>&lt;img&gt;</code> a un
+					attribut <code>alt</code>). Elle n’a pas de procédure propre. <code>coveredBy</code> nomme
+					la facette plus large dont la procédure l’évalue, pour qu’une liste de contrôle indique ce
+					que fait une personne, une seule fois.
+				</dd>
+				<dt>Variante</dt>
+				<dd>
+					La question plus étroite qu’une règle pose sur un élément : les étapes que son constat non
+					tranché affiche dans <code>howToCheck</code>. Un constat affiche toujours sa variante,
+					jamais le texte général, et les deux ne se contredisent jamais. Chaque code de raison
+					qu’une règle de core peut rapporter en <code>cantTell</code> se trouve sous exactement une
+					facette.
+				</dd>
+				<dt><code>best-practice</code></dt>
+				<dd>
+					Ce qu’aucun critère n’exige est tenu à part, sous <code>best-practice</code>. Les
+					procédures d’un critère ne présentent ainsi jamais un conseil comme un échec.
+				</dd>
+			</dl>
 
 			<h2 id="which-criteria-have-procedures">Quels critères ont des procédures</h2>
 			<p>
 				Chaque critère qu’une règle de core évalue, entièrement, en partie ou en{" "}
-				<code>cantTell</code>, a une procédure pour chaque facette, y compris les facettes qu’aucune
-				règle ne vérifie, puisqu’une personne en a besoin pour terminer ce que l’analyse a
-				commencé : 42 des 87 critères des WCAG 2.2 aux niveaux A, AA et AAA et 4.1.1 (retiré en 2.2),
-				avec 186 facettes, 63 procédures propres et 123 facettes de technologie couvertes par l’une
-				d’elles. Un tel critère est <code>complete</code>. Les 45 autres critères, qu’aucune règle
-				n’évalue (1.2.3 Audiodescription ou version de remplacement pour un média temporel, par
-				exemple), sont listés avec leurs facettes et sans procédure : comment les évaluer à la main
-				sort du champ de core. Les bonnes pratiques en ont une pour chacune de leurs 14 facettes :
-				landmarks, zones de la page en landmarks, contenu dans les landmarks, titres, balisage des tableaux, rôles ARIA, ordre du
-				focus, touches d’accès rapide, liens d’évitement, noms et libellés, zoom, noms répétés,
-				nouvelles fenêtres et téléchargements, et réduction des animations.
+				<code>cantTell</code>, a une procédure pour chaque facette. Cela inclut les facettes
+				qu’aucune règle ne vérifie, puisqu’une personne en a besoin pour terminer ce que l’analyse a
+				commencé. Un tel critère est <code>complete</code>.
 			</p>
+			<p>Pour les WCAG 2.2 aux niveaux A, AA et AAA, plus 4.1.1 (retiré en 2.2), cela fait :</p>
+			<ul>
+				<li>42 des 87 critères ;</li>
+				<li>186 facettes ;</li>
+				<li>63 procédures propres ;</li>
+				<li>123 facettes de technologie couvertes par l’une d’elles.</li>
+			</ul>
+			<p>
+				Les 45 autres critères, qu’aucune règle n’évalue (1.2.3 Audiodescription ou version de
+				remplacement pour un média temporel, par exemple), sont listés avec leurs facettes et sans
+				procédure. Comment les évaluer à la main sort du champ de core.
+			</p>
+			<p>Les bonnes pratiques ont une procédure pour chacune de leurs 14 facettes :</p>
+			<ul>
+				<li>landmarks ;</li>
+				<li>zones de la page en landmarks ;</li>
+				<li>contenu dans les landmarks ;</li>
+				<li>titres ;</li>
+				<li>balisage des tableaux ;</li>
+				<li>rôles ARIA ;</li>
+				<li>ordre du focus ;</li>
+				<li>touches d’accès rapide ;</li>
+				<li>liens d’évitement ;</li>
+				<li>noms et libellés ;</li>
+				<li>zoom ;</li>
+				<li>noms répétés ;</li>
+				<li>nouvelles fenêtres et téléchargements ;</li>
+				<li>réduction des animations.</li>
+			</ul>
 
 			<h2 id="reading-them">Les lire</h2>
 			<DataTable
@@ -160,12 +213,15 @@ export function ProceduresContent() {
 			/>
 			<p>
 				Dans Node, elles viennent de <code>@surea11y/core</code>, qui lit les dictionnaires sur le
-				disque. Du code qui s’exécute dans un navigateur importe les mêmes depuis{" "}
-				<code>@surea11y/core/procedures</code>, avec un suffixe <code>From</code> (
+				disque.
+			</p>
+			<p>
+				Du code qui s’exécute dans un navigateur importe les mêmes depuis{" "}
+				<code>@surea11y/core/procedures</code>, avec un suffixe <code>From</code> :{" "}
 				<code>proceduresFrom</code>, <code>listProceduresFrom</code>,{" "}
 				<code>procedureChecklistFrom</code>, <code>renderProceduresFrom</code>,{" "}
-				<code>procedureLanguagesFrom</code>), et passe les dictionnaires qu’il importe depuis{" "}
-				<code>{"@surea11y/core/procedures/<locale>"}</code> : il n’a besoin d’aucun système de
+				<code>procedureLanguagesFrom</code>. Il passe les dictionnaires qu’il importe depuis{" "}
+				<code>{"@surea11y/core/procedures/<locale>"}</code>. Il n’a besoin d’aucun système de
 				fichiers et n’atteint aucune des règles.
 			</p>
 			<CodeBlock
@@ -188,18 +244,31 @@ export function ProceduresContent() {
 					"proceduresFrom({ en, fr }, '1.4.12', { locale: 'fr' });",
 				]}
 			/>
+			<p>Chaque facette porte :</p>
+			<dl>
+				<dt><code>label</code></dt>
+				<dd>Ce que vérifie la facette.</dd>
+				<dt><code>automation</code></dt>
+				<dd>La part qu’en tranchent les règles.</dd>
+				<dt><code>rules</code></dt>
+				<dd>Les règles qui la revendiquent.</dd>
+				<dt><code>tools</code></dt>
+				<dd>Les outils dont sa procédure a besoin.</dd>
+				<dt><code>procedure</code></dt>
+				<dd>
+					<code>{"{ steps, passWhen, failWhen }"}</code>, ou <code>null</code> pour une facette de
+					technologie, avec <code>coveredBy</code>.
+				</dd>
+				<dt><code>variants</code></dt>
+				<dd>Chacune exactement le <code>howToCheck</code> du constat de cette règle pour ce code.</dd>
+			</dl>
 			<p>
-				Chaque facette porte son <code>label</code>, son <code>automation</code>, les{" "}
-				<code>rules</code> qui la revendiquent, ses <code>tools</code>, sa <code>procedure</code> (
-				<code>{"{ steps, passWhen, failWhen }"}</code>, ou <code>null</code> pour une facette de
-				technologie, avec <code>coveredBy</code>) et ses <code>variants</code>, chacune exactement
-				le <code>howToCheck</code> du constat de cette règle pour ce code. Un texte dans une autre
-				langue que celle lue (le titre propre d’une version antérieure des WCAG, comme
-				« <span lang="en">Parsing</span> » de la 2.1 pour 4.1.1, ou un texte absent d’une langue)
-				indique laquelle, pour qu’un outil puisse le marquer avec <code>lang</code>, comme le
-				demande le critère WCAG 3.1.2. Le fichier{" "}
-				<a href={`${core}/docs/PROCEDURES.md#the-shape`}><code>PROCEDURES.md</code></a> de core sur
-				GitHub décrit la structure complète.
+				Un texte dans une autre langue que celle lue indique laquelle, pour qu’un outil puisse le
+				marquer avec <code>lang</code>, comme le demande le critère WCAG 3.1.2. C’est le titre
+				propre d’une version antérieure des WCAG, comme « <span lang="en">Parsing</span> » de la 2.1
+				pour 4.1.1, ou un texte absent d’une langue. Le fichier{" "}
+				<a href={`${core}/docs/PROCEDURES.md#the-shape`}><code>PROCEDURES.md</code></a> de core (sur
+				GitHub) décrit la structure complète.
 			</p>
 
 			<h2 id="listing-them">Les lister</h2>
@@ -223,22 +292,29 @@ export function ProceduresContent() {
 				]}
 				rows={listOptionRows}
 			/>
-			<p>
-				Les critères des WCAG sont ceux que contient la version, à ses niveaux : les versions 2.0
-				et 2.1 listent 4.1.1 comme critère de niveau A intitulé « Analyse syntaxique », la 2.2 non.
-				Un outil autre que ceux du tableau ci-dessus, ou un niveau d’automatisation autre que{" "}
-				<code>full</code>, <code>partial</code> et <code>manual</code>, lève une erreur, comme un
-				niveau inconnu : il ne listerait rien (core 1.18.0 et ultérieur). Avec plusieurs filtres,
-				une facette doit correspondre à chacun ; le <code>complete</code> d’une exigence reste le
-				sien.
-			</p>
+			<ul>
+				<li>
+					Les critères des WCAG sont ceux que contient la version, à ses niveaux. Les versions 2.0 et
+					2.1 listent 4.1.1 comme critère de niveau A intitulé « Analyse syntaxique » ; la 2.2 non.
+				</li>
+				<li>
+					Un outil, un niveau ou une valeur d’automatisation inconnus lèvent une erreur, puisqu’ils
+					ne listeraient rien (core 1.18.0 et ultérieur). Les outils sont ceux du tableau
+					ci-dessus ; les valeurs d’automatisation sont <code>full</code>, <code>partial</code> et{" "}
+					<code>manual</code>.
+				</li>
+				<li>
+					Avec plusieurs filtres, une facette doit correspondre à chacun. Le <code>complete</code>{" "}
+					d’une exigence reste le sien.
+				</li>
+			</ul>
 
 			<h2 id="a-checklist">Une liste de contrôle</h2>
 			<p>
 				<code>procedureChecklist</code> prend les mêmes options et donne ce qu’une personne fait
-				pour évaluer la norme, une seule fois chaque chose : un élément par procédure générale,
-				avec dans <code>covers</code> les facettes de technologie qu’il évalue aussi, et dans{" "}
-				<code>rules</code> les règles qui l’appuient.
+				pour évaluer la norme, une seule fois chaque chose. Il y a un élément par procédure
+				générale, avec dans <code>covers</code> les facettes de technologie qu’il évalue aussi, et
+				dans <code>rules</code> les règles qui l’appuient.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -264,9 +340,9 @@ export function ProceduresContent() {
 			<p>
 				<code>renderProcedures</code> transforme ce que donnent <code>listProcedures</code>,{" "}
 				<code>procedureChecklist</code> ou <code>proceduresFor</code> en un document qu’une personne
-				lit ou parcourt pas à pas : une page HTML autonome, qui s’ouvre depuis le disque sans
-				serveur, réseau, police ni script venus d’ailleurs, ou du Markdown. Les mêmes données et
-				options donnent toujours la même page.
+				lit ou parcourt pas à pas. C’est une page HTML autonome, ou du Markdown. La page s’ouvre
+				depuis le disque sans serveur, réseau, police ni script venus d’ailleurs. Les mêmes données
+				et options donnent toujours la même page.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -293,23 +369,47 @@ export function ProceduresContent() {
 				]}
 				rows={renderOptionRows}
 			/>
+
+			<h3 id="a-lists-page">La page d’une liste</h3>
+			<p>La page d’une liste est une référence pour la norme. Elle contient :</p>
+			<ul>
+				<li>son titre et sa portée ;</li>
+				<li>
+					ce que signifient ses résultats (les bonnes pratiques ne comptent pour aucune conformité,
+					le niveau AAA est indicatif) ;
+				</li>
+				<li>« Avant de commencer » ;</li>
+				<li>une table des matières ;</li>
+				<li>
+					chaque exigence avec ses facettes : ce que chacune vérifie, quelle part en tranchent les
+					règles, les outils, les étapes, ce qui réussit et ce qui échoue, et les règles qui la
+					testent.
+				</li>
+			</ul>
+
+			<h3 id="a-checklists-page">La page d’une liste de contrôle</h3>
 			<p>
-				<strong>La page d’une liste</strong> est une référence pour la norme : son titre et sa
-				portée, ce que signifient ses résultats (les bonnes pratiques ne comptent pour aucune
-				conformité, le niveau AAA est indicatif), « Avant de commencer », une table des matières, et
-				chaque exigence avec ses facettes : ce que chacune vérifie, quelle part en tranchent les
-				règles, les outils, les étapes, ce qui réussit et ce qui échoue, et les règles qui la testent.
+				La page d’une liste de contrôle est une liste de travail. Sous chaque élément, une personne
+				note un résultat et des remarques. La page :
 			</p>
-			<p>
-				<strong>La page d’une liste de contrôle</strong> est une liste de travail. Sous chaque
-				élément, une personne note un résultat et des remarques ; la page compte les résultats
-				dans un message d’état qu’annonce un lecteur d’écran, les conserve dans le navigateur (
-				<code>localStorage</code>, avec pour clé la norme, la version et le titre), et les télécharge
-				en JSON, avec le résultat de chaque exigence agrégé à partir de ses éléments, ou en CSV,
-				qu’un tableur ouvre avec ses accents. Une exigence échoue quand l’un de ses éléments
-				échoue, est <code>open</code> quand l’un n’est pas encore vérifié, est{" "}
-				<code>notApplicable</code> quand aucun ne s’applique, et réussit sinon.
-			</p>
+			<ul>
+				<li>compte les résultats dans un message d’état qu’annonce un lecteur d’écran ;</li>
+				<li>
+					les conserve dans le navigateur (<code>localStorage</code>, avec pour clé la norme, la
+					version et le titre) ;
+				</li>
+				<li>
+					les télécharge en JSON, avec le résultat de chaque exigence agrégé à partir de ses
+					éléments, ou en CSV, qu’un tableur ouvre avec ses accents.
+				</li>
+			</ul>
+			<p>Le résultat d’une exigence s’agrège à partir de ses éléments :</p>
+			<ul>
+				<li>elle échoue quand l’un de ses éléments échoue ;</li>
+				<li>elle est <code>open</code> quand l’un n’est pas encore vérifié ;</li>
+				<li>elle est <code>notApplicable</code> quand aucun ne s’applique ;</li>
+				<li>elle réussit sinon.</li>
+			</ul>
 			<CodeBlock
 				lang="json"
 				lines={[
@@ -329,14 +429,21 @@ export function ProceduresContent() {
 					"}",
 				]}
 			/>
+
+			<h3 id="languages-and-fragments">Langues et fragments</h3>
 			<p>
-				Les mots propres à une page existent dans chaque langue que fournit core, tout comme les
-				procédures, les libellés des facettes et les principes, règles et critères des WCAG, avec
-				les noms que leur donne la traduction publiée des WCAG dans chaque langue. Ce qui est dans
-				une autre langue que celle de la page est marqué comme tel, pour qu’un lecteur d’écran lise
-				chaque partie dans sa langue. <code>fragment: true</code> donne le contenu seul, dans une{" "}
+				Les mots propres à une page existent dans chaque langue que fournit core. Il en va de même
+				des procédures, des libellés des facettes et des principes, règles et critères des WCAG,
+				avec les noms que leur donne la traduction publiée des WCAG dans chaque langue.
+			</p>
+			<p>
+				Ce qui est dans une autre langue que celle de la page est marqué comme tel, pour qu’un
+				lecteur d’écran lise chaque partie dans sa langue.
+			</p>
+			<p>
+				<code>fragment: true</code> donne le contenu seul, dans une{" "}
 				<code>{'<div class="surea11y-procedures">'}</code> avec ses titres à partir de{" "}
-				<code>h1</code>, pour un site de documentation qui apporte ses propres styles.
+				<code>h1</code>. C’est pour un site de documentation qui apporte ses propres styles.
 			</p>
 
 			<h2 id="from-the-cli">Depuis la CLI</h2>
@@ -360,18 +467,21 @@ export function ProceduresContent() {
 			<h2 id="in-the-html-report">Dans le rapport HTML</h2>
 			<p>
 				Le <a href="/results-reports/html-report/">rapport HTML</a> a une section « Ce qui reste à
-				vérifier par une personne » : chaque exigence de la norme analysée qui a une vérification
-				qu’aucune règle ne tranche entièrement, avec à côté son résultat dans l’analyse et, repliées
-				en dessous, ces vérifications avec leurs étapes. Une exigence dont toutes les règles
-				réussissent n’est satisfaite que si ses vérifications réussissent aussi, et le rapport le
-				dit. <code>{"renderHtmlReport(result, { manualChecks: false })"}</code> retire la section.
+				vérifier par une personne ». Elle liste chaque exigence de la norme analysée qui a une
+				vérification qu’aucune règle ne tranche entièrement, avec à côté son résultat dans
+				l’analyse. Repliées en dessous figurent ces vérifications avec leurs étapes.
+			</p>
+			<p>
+				Une exigence dont toutes les règles réussissent n’est satisfaite que si ses vérifications
+				réussissent aussi, et le rapport le dit.{" "}
+				<code>{"renderHtmlReport(result, { manualChecks: false })"}</code> retire la section.
 			</p>
 
 			<h2 id="uses">Usages</h2>
+			<h3 id="a-manual-audit">Un audit manuel, sans analyse</h3>
 			<p>
-				<strong>Un audit manuel, sans analyse.</strong> Une personne chargée de l’audit parcourt la
-				liste de travail de la norme visée, note chaque résultat et chaque remarque, et
-				télécharge le JSON pour le rapport :
+				Une personne chargée de l’audit parcourt la liste de travail de la norme visée, note chaque
+				résultat et chaque remarque, et télécharge le JSON pour le rapport :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -380,10 +490,10 @@ export function ProceduresContent() {
 					"fs.writeFileSync('audit-worksheet.html', renderProcedures(checklist, { title: 'Accessibility audit: example.com' }));",
 				]}
 			/>
+			<h3 id="a-test-runs-attachment">Une pièce jointe d’une exécution de tests</h3>
 			<p>
-				<strong>Une pièce jointe d’une exécution de tests.</strong> Un test Playwright qui analyse
-				une page peut joindre les vérifications que ses règles ne tranchent pas, pour qu’elles
-				figurent à côté de l’analyse dans le rapport de tests :
+				Un test Playwright qui analyse une page peut joindre les vérifications que ses règles ne
+				tranchent pas, pour qu’elles figurent à côté de l’analyse dans le rapport de tests :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -398,10 +508,10 @@ export function ProceduresContent() {
 					"});",
 				]}
 			/>
+			<h3 id="a-session-with-a-screen-reader-user">Une séance avec une personne qui utilise un lecteur d’écran</h3>
 			<p>
-				<strong>Une séance avec une personne qui utilise un lecteur d’écran.</strong> Uniquement ce
-				qui demande un lecteur d’écran, pour une séance avec quelqu’un qui en utilise un tous les
-				jours :
+				Uniquement ce qui demande un lecteur d’écran, pour une séance avec quelqu’un qui en utilise
+				un tous les jours :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -410,25 +520,34 @@ export function ProceduresContent() {
 					"fs.writeFileSync('screen-reader-session.html', renderProcedures(sr, { title: 'Screen reader session' }));",
 				]}
 			/>
+			<h3 id="documentation">Documentation</h3>
 			<p>
-				<strong>Documentation.</strong> Un fichier Markdown par norme dans un site de documentation
-				ou un dépôt, régénéré à chaque mise à jour de core, pour qu’une équipe lise les mêmes
-				procédures que celles qu’utilisent ses outils. <strong>Un critère, là où il le faut :</strong>{" "}
-				un outil qui affiche un constat peut montrer comment évaluer tout son critère, avec{" "}
+				Un fichier Markdown par norme dans un site de documentation ou un dépôt, régénéré à chaque
+				mise à jour de core. Une équipe lit ainsi les mêmes procédures que celles qu’utilisent ses
+				outils.
+			</p>
+			<h3 id="one-criterion-where-it-is-needed">Un critère, là où il le faut</h3>
+			<p>
+				Un outil qui affiche un constat peut montrer comment évaluer tout son critère, avec{" "}
 				<code>{"renderProcedures(proceduresFor('1.4.12', { locale: 'de' }), { fragment: true })"}</code>.
 			</p>
 
 			<h2 id="a-packs-standard">La norme d’un pack</h2>
 			<p>
 				La norme d’un <a href="/configuration/packs/#procedures">pack</a> peut indiquer comment une
-				personne évalue ses propres exigences, et chaque fonction ci-dessus la lit quand on lui
-				donne les packs : avec ses propres numéros et groupes, dans sa propre langue quand elle en
-				déclare une. Une exigence qui reprend un critère WCAG prend les procédures de ce critère,
-				lues comme celles de l’exigence (« ce qui ne respecte pas EN 301 549 9.1.4.3 »). Depuis
-				core 1.16.0, une facette liste aussi les règles de core que la correspondance de la norme
-				envoie vers ce qu’elle évalue (<code>mappedRules</code>, et le <code>mappedRules</code>{" "}
-				d’un point de la liste de contrôle), si bien qu’une exigence ou un test que seules les
-				règles de core vérifient ne paraît pas non vérifié.
+				personne évalue ses propres exigences. Chaque fonction ci-dessus la lit quand on lui donne
+				les packs : avec ses propres numéros et groupes, dans sa propre langue quand elle en déclare
+				une.
+			</p>
+			<p>
+				Une exigence qui reprend un critère WCAG prend les procédures de ce critère, lues comme
+				celles de l’exigence (« ce qui ne respecte pas EN 301 549 9.1.4.3 »).
+			</p>
+			<p>
+				Une facette liste aussi les règles de core que la correspondance de la norme envoie vers ce
+				qu’elle évalue (<code>mappedRules</code>, et le <code>mappedRules</code> d’un point de la
+				liste de contrôle ; core 1.16.0 et ultérieur). Ainsi, une exigence ou un test que seules
+				les règles de core vérifient ne paraît pas non vérifié.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -443,14 +562,22 @@ export function ProceduresContent() {
 					"fs.writeFileSync('en-301-549.html', renderProcedures(procedureChecklist(options), { packs: [en301549] }));",
 				]}
 			/>
-			<p>
-				Le <a href="/configuration/packs/#en-301-549-pack">pack EN 301 549</a> fournit, depuis sa 1.2.0, des
-				procédures pour chaque clause du chapitre 9 dont une règle de core évalue le critère, en
-				cinq langues, et le <a href="/configuration/packs/#wai-aria-pack">pack WAI-ARIA</a> fournit
-				une liste de contrôle pour chacune de ses exigences, avec la liste complète des rôles, états
-				et valeurs valides. Un pack qui ne fournit pas de procédures ne change rien : celles des
-				WCAG sont les mêmes avec lui que sans lui.
-			</p>
+			<ul>
+				<li>
+					Le <a href="/configuration/packs/#en-301-549-pack">pack EN 301 549</a> (1.2.0 et
+					ultérieur) fournit des procédures pour chaque clause du chapitre 9 dont une règle de core
+					évalue le critère, en cinq langues.
+				</li>
+				<li>
+					Le <a href="/configuration/packs/#wai-aria-pack">pack WAI-ARIA</a> fournit une liste de
+					contrôle pour chacune de ses exigences, avec la liste complète des rôles, états et valeurs
+					valides.
+				</li>
+				<li>
+					Un pack qui ne fournit pas de procédures ne change rien : celles des WCAG sont les mêmes
+					avec lui que sans lui.
+				</li>
+			</ul>
 		</>
 	);
 }

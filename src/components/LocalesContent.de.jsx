@@ -109,7 +109,7 @@ export function LocalesContent() {
 		<>
 			<p>
 				Titel und Beschreibung jeder Regel sowie Zusammenfassung und Hinweis jedes Vorkommens
-				werden über ein schlüsselbasiertes Wörterbuch lokalisiert, nicht pro Sprache fest
+				stammen aus einem schlüsselbasierten Wörterbuch. Nichts ist pro Sprache fest
 				einprogrammiert.
 			</p>
 
@@ -133,20 +133,33 @@ export function LocalesContent() {
 				}))}
 			/>
 			<p>
-				„Unübersetzt“ zählt Werte, die Zeichen für Zeichen dem englischen Text entsprechen,
-				außer Wörtern, die in einer Sprache zu Recht gleich sind: französisch{" "}
-				<em lang="fr">Orientation</em>, <em lang="fr">Interruptions</em> und{" "}
-				<em lang="fr">Occurrences</em>, deutsch <em>Frame</em>, <em>Frames</em>,{" "}
-				<em>Element</em> und <em>Scan</em>, spanisch{" "}
-				<em lang="es">Selector</em>. Diese sind als solche aufgeführt, jeweils mit dem englischen
-				Text, gegen den sie geprüft wurden, und zählen als übersetzt. Ändert sich das Englische,
-				gilt der Eintrag nicht mehr, und der String zählt als unübersetzt, bis ihn jemand erneut
-				prüft. Ein englisches Wort in einem sonst übersetzten Satz sieht die Zählung nicht; das
-				findet man beim Lesen des Textes, und in den Locales oben ist keines mehr übrig. Ebenso
-				wenig misst sie, ob eine Übersetzung korrekt ist oder die in einer Sprache üblichen
-				Begriffe der Barrierefreiheit verwendet; das kann nur jemand beurteilen, der die Sprache
-				liest.
+				„Unübersetzt“ zählt Werte, die Zeichen für Zeichen dem englischen Text entsprechen. Wörter,
+				die in einer Sprache zu Recht gleich sind, zählen nicht:
 			</p>
+			<ul>
+				<li>
+					französisch <em lang="fr">Orientation</em>, <em lang="fr">Interruptions</em> und{" "}
+					<em lang="fr">Occurrences</em>;
+				</li>
+				<li>deutsch <em>Frame</em>, <em>Frames</em>, <em>Element</em> und <em>Scan</em>;</li>
+				<li>spanisch <em lang="es">Selector</em>.</li>
+			</ul>
+			<p>
+				Jedes davon ist mit dem englischen Text aufgeführt, gegen den es geprüft wurde, und zählt
+				als übersetzt. Ändert sich das Englische, gilt der Eintrag nicht mehr. Der String zählt
+				dann als unübersetzt, bis ihn jemand erneut prüft.
+			</p>
+			<p>Zwei Dinge sieht die Zählung nicht:</p>
+			<ul>
+				<li>
+					ein englisches Wort in einem sonst übersetzten Satz. Das findet man beim Lesen des
+					Textes, und in den Locales oben ist keines mehr übrig;
+				</li>
+				<li>
+					ob eine Übersetzung korrekt ist oder die in einer Sprache üblichen Begriffe der
+					Barrierefreiheit verwendet. Das kann nur jemand beurteilen, der die Sprache liest.
+				</li>
+			</ul>
 
 			<h3 id="reading-coverage-from-the-package">Abdeckung aus dem Paket lesen</h3>
 			<p>
@@ -155,21 +168,37 @@ export function LocalesContent() {
 				Repository auszuchecken:
 			</p>
 			<CodeBlock lang="js" lines={coverageSampleLines} />
+			<p>Pro Locale:</p>
+			<dl>
+				<dt><code>total</code></dt>
+				<dd>Die Zahl der englischen Schlüssel, an der sie gemessen wird.</dd>
+				<dt><code>translated</code></dt>
+				<dd>
+					Wie viele ihrer Werte sich vom Englischen unterscheiden oder als zu Recht gleich
+					aufgeführt sind.
+				</dd>
+				<dt><code>missing</code></dt>
+				<dd>Wie viele Schlüssel ihr fehlen. Sie erscheinen auf Englisch.</dd>
+				<dt><code>orphaned</code></dt>
+				<dd>Die Schlüssel, die sie hat, das Englische aber nicht.</dd>
+			</dl>
 			<p>
-				Pro Locale ist <code>total</code> die Zahl der englischen Schlüssel, an der sie gemessen
-				wird, <code>translated</code>, wie viele ihrer Werte sich vom Englischen unterscheiden oder
-				als zu Recht gleich aufgeführt sind, <code>missing</code>, wie viele Schlüssel ihr fehlen
-				(sie erscheinen auf Englisch), und <code>orphaned</code> die Schlüssel, die sie hat, das
-				Englische aber nicht. <code>total - translated</code> ist die Spalte „Unübersetzt“ oben,
-				fehlende Schlüssel eingeschlossen. Schlüssel, die ein Profil bewusst aus einer Locale
-				weglässt, werden nicht gezählt. Der Abdeckungsbericht des Repositorys und diese Funktion
-				teilen sich eine Implementierung und stimmen daher immer überein; der Bericht zählt die
-				Wörterbücher von core und die jedes Profils getrennt, diese Funktion das
-				zusammengeführte Wörterbuch, das ein Scan verwendet. Sie ist ein unterstützter Export (
+				<code>total - translated</code> ist die Spalte „Unübersetzt“ oben, fehlende Schlüssel
+				eingeschlossen. Schlüssel, die ein Profil bewusst aus einer Locale weglässt, werden nicht
+				gezählt.
+			</p>
+			<p>
+				Der Abdeckungsbericht des Repositorys und diese Funktion teilen sich eine Implementierung
+				und stimmen daher immer überein. Der Bericht zählt die Wörterbücher von core und die jedes
+				Profils getrennt. Diese Funktion zählt das zusammengeführte Wörterbuch, das ein Scan
+				verwendet.
+			</p>
+			<p>
+				<code>getLocaleCoverage()</code> ist ein unterstützter Export. Siehe{" "}
 				<a href={`${core}/docs/API_STABILITY.md#extension-points`}>
 					<code>API_STABILITY.md</code>, Erweiterungspunkte
-				</a>
-				).
+				</a>{" "}
+				(auf GitHub, auf Englisch).
 			</p>
 			<p>
 				Locale-Dateien sind einfaches JSON: eine flache Zuordnung von Schlüssel zu übersetztem
@@ -178,16 +207,25 @@ export function LocalesContent() {
 			</p>
 			<p>
 				Jede Locale enthält jeden Schlüssel, den <code>en.json</code> hat. Dafür sorgt{" "}
-				<code>npm run i18n:sync</code>: Nach jeder Änderung an <code>en.json</code> ausgeführt,
-				schreibt es jede nicht-englische Locale-Datei passend um. Es ergänzt neue Schlüssel,
-				entfernt Schlüssel, die <code>en.json</code> nicht mehr hat, und lässt vorhandene
-				Übersetzungen unverändert. Ein neu ergänzter Schlüssel wird mit dem englischen Text
-				vorbelegt und gilt als unübersetzt, bis ihn jemand ersetzt.
+				<code>npm run i18n:sync</code>. Nach jeder Änderung an <code>en.json</code> ausgeführt,
+				schreibt es jede nicht-englische Locale-Datei passend um:
+			</p>
+			<ul>
+				<li>es ergänzt neue Schlüssel;</li>
+				<li>es entfernt Schlüssel, die <code>en.json</code> nicht mehr hat;</li>
+				<li>es lässt vorhandene Übersetzungen unverändert.</li>
+			</ul>
+			<p>
+				Ein neu ergänzter Schlüssel wird mit dem englischen Text vorbelegt und gilt als unübersetzt,
+				bis ihn jemand ersetzt.
 			</p>
 
 			<h2>Eine Locale auswählen</h2>
 			<CodeBlock lang="js" lines={["runDomRulesInPage(url, null, { locale: 'fr' }, null);"]} />
-			<p>Ohne Angabe ist der Standard <code>'en'</code>. Jeder String wird akzeptiert; <strong>eine unbekannte Locale ist nie ein Fehler</strong>.</p>
+			<p>
+				Ohne Angabe ist der Standard <code>'en'</code>. Jeder String wird akzeptiert:{" "}
+				<strong>eine unbekannte Locale ist nie ein Fehler</strong>.
+			</p>
 
 			<h2>Wie eine Locale gewählt wird</h2>
 			<p>
@@ -231,13 +269,13 @@ export function LocalesContent() {
 				<li>
 					Fehlt der Schlüssel dann immer noch, den englischen nehmen: zuerst aus Ihren eigenen{" "}
 					<code>engineOptions.messages.en</code>, dann aus denen der Engine. Ein Schlüssel, den Sie
-					nur auf Englisch angeben, erscheint also unter jeder Locale auf Englisch, und eine
-					englische Überschreibung gilt auch, wenn die Locale auf Englisch zurückgefallen ist.
+					nur auf Englisch angeben, erscheint also unter jeder Locale auf Englisch. Eine englische
+					Überschreibung gilt auch, wenn die Locale auf Englisch zurückgefallen ist.
 				</li>
 				<li>
-					Fehlt er auch im Englischen (was bei einem eingebauten Schlüssel nicht vorkommen sollte,
-					bei einem selbst angelegten aber schon), den wörtlichen Text verwenden, den die Regel
-					selbst mitbringt.
+					Fehlt er auch im Englischen, den wörtlichen Text verwenden, den die Regel selbst
+					mitbringt. Bei einem eingebauten Schlüssel sollte das nicht vorkommen, bei einem selbst
+					angelegten aber schon.
 				</li>
 			</ol>
 			<p>
@@ -263,12 +301,17 @@ export function LocalesContent() {
 					"}",
 				]}
 			/>
-			<p>
-				<code>requested</code> ist das, was Sie angefordert haben (nach dem Trimmen;{" "}
-				<code>en</code>, wenn Sie nichts oder keinen String übergeben haben),{" "}
-				<code>resolved</code> ist das verwendete Wörterbuch, und <code>reason</code> ist einer
-				dieser Werte:
-			</p>
+			<dl>
+				<dt><code>requested</code></dt>
+				<dd>
+					Das, was Sie angefordert haben, nach dem Trimmen. Es ist <code>en</code>, wenn Sie
+					nichts oder keinen String übergeben haben.
+				</dd>
+				<dt><code>resolved</code></dt>
+				<dd>Das verwendete Wörterbuch.</dd>
+				<dt><code>reason</code></dt>
+				<dd>Einer der Werte unten.</dd>
+			</dl>
 			<DataTable
 				label="Werte von locale.reason"
 				rowKey="id"
@@ -280,18 +323,20 @@ export function LocalesContent() {
 			/>
 			<p>
 				Behandeln Sie die Liste als offen: Ein späteres Release kann einen Wert hinzufügen. Prüfen
-				Sie also auf die Werte, die Sie interessieren, und lassen Sie den Rest in einen
-				Standardfall laufen.
+				Sie auf die Werte, die Sie interessieren, und lassen Sie den Rest in einen Standardfall
+				laufen.
 			</p>
 			<p>
 				Wenn Sie eine bestimmte Sprache brauchen, ist <code>requested !== resolved</code> die
-				Bedingung, die Sie in der CI prüfen. Beachten Sie, dass sie auch im harmlosen Fall{" "}
-				<code>primary-subtag</code> zutrifft; prüfen Sie also auf{" "}
-				<code>reason === 'unknown-locale' || reason === 'dictionary-not-loaded'</code>, wenn
-				Ihnen ein Treffer auf die Basissprache genügt. Siehe{" "}
-				<a href="/results-reports/output-schema/">das Ausgabeschema</a> für die Stelle des Felds im Ergebnis und{" "}
-				<a href={`${core}/docs/API_STABILITY.md`}><code>API_STABILITY.md</code></a> dafür, was
-				dazu garantiert ist.
+				Bedingung, die Sie in der CI prüfen. Sie trifft auch im harmlosen Fall{" "}
+				<code>primary-subtag</code> zu. Genügt Ihnen ein Treffer auf die Basissprache, prüfen Sie
+				stattdessen auf{" "}
+				<code>reason === 'unknown-locale' || reason === 'dictionary-not-loaded'</code>.
+			</p>
+			<p>
+				Siehe <a href="/results-reports/output-schema/">Ausgabeschema</a> für die Stelle des Felds
+				im Ergebnis und <a href={`${core}/docs/API_STABILITY.md`}><code>API_STABILITY.md</code></a>{" "}
+				(auf GitHub, auf Englisch) dafür, was dazu garantiert ist.
 			</p>
 
 			<h2>Wo die Wörterbücher liegen</h2>
@@ -308,11 +353,13 @@ export function LocalesContent() {
 			<p>
 				Das Bundle ist aufgeteilt, weil es über das Netzwerk an jede Seite geht, die es nutzt, und
 				keine Seite alle Sprachen braucht. Englisch inline und den Rest optional zu halten, hält
-				die anderen Sprachen aus dem Download heraus und verhindert, dass er mit jeder neuen
-				Sprache wächst. Jede Zusatzdatei, <code>surea11y.i18n.&lt;locale&gt;.js</code>, ist etwa so
-				groß wie der englische Text, den sie ersetzt(derzeit 310 bis 390 KB), und eine Seite lädt
-				nur die, die sie nutzt. Sonst ändert sich nichts: Das Node-Paket und die Bindings sind nicht
-				betroffen.
+				die anderen Sprachen aus dem Download heraus. Es verhindert auch, dass das Bundle mit jeder
+				neuen Sprache wächst.
+			</p>
+			<p>
+				Jede Zusatzdatei, <code>surea11y.i18n.&lt;locale&gt;.js</code>, ist etwa so groß wie der
+				englische Text, den sie ersetzt (derzeit 310 bis 390 KB). Eine Seite lädt nur die, die sie
+				nutzt. Sonst ändert sich nichts: Das Node-Paket und die Bindings sind nicht betroffen.
 			</p>
 			<CodeBlock
 				lang="html"
@@ -331,25 +378,28 @@ export function LocalesContent() {
 				überhaupt keine solche Übersetzung hat.
 			</p>
 			<p>
-				In Node ist dieselbe Zusatzdatei ein Modul: <code>require('@surea11y/core/i18n/de')</code>{" "}
-				gibt <code>{"{ locale, messages }"}</code> zurück (<code>locale</code> ist <code>'de'</code>,{" "}
-				<code>messages</code> die flache Zuordnung von Schlüssel zu Text), ohne dass das Bundle
-				nötig ist.
+				In Node ist dieselbe Zusatzdatei ein Modul, ohne dass das Bundle nötig ist.{" "}
+				<code>require('@surea11y/core/i18n/de')</code> gibt <code>{"{ locale, messages }"}</code>{" "}
+				zurück: <code>locale</code> ist <code>'de'</code>, <code>messages</code> die flache
+				Zuordnung von Schlüssel zu Text.
 			</p>
 			<p>
-				Die Meldungen eines <a href="/configuration/packs/">Packs</a> stehen in dessen eigenen
-				Wörterbüchern, die das Pack pro Locale auflistet; in einer Locale, für die das Pack kein
-				Wörterbuch hat, erscheinen seine Meldungen auf Englisch.
+				Die Meldungen eines Packs stehen in dessen eigenen Wörterbüchern, die das Pack pro Locale
+				auflistet. In einer Locale, für die das Pack kein Wörterbuch hat, erscheinen seine
+				Meldungen auf Englisch. Siehe <a href="/configuration/packs/">Packs</a>.
 			</p>
 
 			<h3 id="review-dictionaries">Die Prüf-Wörterbücher</h3>
 			<p>
 				Die Schritte, die einer Person sagen, wie sie einen offenen Befund beantwortet (
-				<code>howToCheck</code>, siehe <a href="/results-reports/output-schema/#how-to-check">das
-				Ausgabeschema</a>), stehen in eigenen Wörterbüchern, in denselben fünf Locales. Sie sind
-				von den Wörterbüchern der Engine getrennt, damit die Schritte nie ins Bundle oder in eine
-				Seite gelangen: Sie werden nach dem Scan hinzugefügt, in Node oder durch Code, der sie
-				importiert. Ab core 1.14.0.
+				<code>howToCheck</code>), stehen in eigenen Wörterbüchern, in denselben fünf Locales. Siehe{" "}
+				<a href="/results-reports/output-schema/#how-to-check">So prüfen Sie es</a> im
+				Ausgabeschema.
+			</p>
+			<p>
+				Sie sind von den Wörterbüchern der Engine getrennt, damit die Schritte nie ins Bundle oder
+				in eine Seite gelangen. Sie werden nach dem Scan hinzugefügt, in Node oder durch Code, der
+				sie importiert. Sie brauchen core 1.14.0 oder neuer.
 			</p>
 			<DataTable
 				label="Wer die Prüf-Wörterbücher liest"
@@ -361,12 +411,15 @@ export function LocalesContent() {
 				rows={reviewDictionaryRows}
 			/>
 			<p>
-				Ein Schritt, der einer Locale fehlt, erscheint auf Englisch, wie eine Meldung. Die{" "}
-				<a href="/configuration/packs/#review-steps">eigenen Schritte einer Pack-Regel</a> sind
-				englisch, außer die Wörterbücher ihres Packs übersetzen sie (ab core 1.15.0).{" "}
-				<code>getLocaleCoverage()</code> zählt diese Wörterbücher nicht. Die
-				Schritte tragen keine Schlüssel; um sie in einer anderen Locale zu zeigen, fügen Sie sie
-				erneut hinzu:
+				Ein Schritt, der einer Locale fehlt, erscheint auf Englisch, wie eine Meldung. Die eigenen
+				Schritte einer Pack-Regel sind englisch, außer die Wörterbücher ihres Packs übersetzen sie
+				(ab core 1.15.0). Siehe{" "}
+				<a href="/configuration/packs/#review-steps">Wie eine Person ein <code>cantTell</code> prüft</a>{" "}
+				auf der Seite Packs.
+			</p>
+			<p>
+				<code>getLocaleCoverage()</code> zählt diese Wörterbücher nicht. Die Schritte tragen keine
+				Schlüssel; um sie in einer anderen Locale zu zeigen, fügen Sie sie erneut hinzu:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -379,23 +432,34 @@ export function LocalesContent() {
 
 			<h3 id="procedure-dictionaries">Die Wörterbücher der Prüfverfahren</h3>
 			<p>
-				Seit core 1.15.0 werden die Prüfschritte mit den{" "}
-				<a href="/conformance/procedures/">Prüfverfahren</a> von core geschrieben, also damit, wie
-				eine Person jedes Kriterium von Hand bewertet, und die Prüf-Wörterbücher werden aus ihnen
-				erzeugt. Die Wörterbücher der Prüfverfahren, <code>{"@surea11y/core/procedures/<locale>"}</code>,
-				enthalten die allgemeinen Prüfverfahren, die Namen der Werkzeuge, die Wörter einer daraus
-				erzeugten Seite und die Namen der Prinzipien, Richtlinien und Kriterien von WCAG und jeder
-				Facette, jeweils in der veröffentlichten Übersetzung von WCAG in dieser Sprache. Alle fünf
-				Locales haben jeden Text, sodass eine Seite mit Prüfverfahren durchgehend in einer Sprache
-				ist; <code>procedureLanguages()</code> sagt das für jede Locale und für den Standard eines
-				Packs, der in weniger Sprachen lesbar sein kann.
+				Die Prüfschritte werden aus den Prüfverfahren von core geschrieben: wie eine Person jedes
+				Kriterium von Hand bewertet. Die Prüf-Wörterbücher werden aus ihnen erzeugt, ab core
+				1.15.0. Siehe <a href="/conformance/procedures/">Prüfverfahren</a>.
+			</p>
+			<p>
+				Die Wörterbücher der Prüfverfahren, <code>{"@surea11y/core/procedures/<locale>"}</code>,
+				enthalten:
+			</p>
+			<ul>
+				<li>die allgemeinen Prüfverfahren;</li>
+				<li>die Namen der Werkzeuge;</li>
+				<li>die Wörter einer daraus erzeugten Seite;</li>
+				<li>
+					die Namen der Prinzipien, Richtlinien und Kriterien von WCAG und jeder Facette, jeweils in
+					der veröffentlichten Übersetzung von WCAG in dieser Sprache.
+				</li>
+			</ul>
+			<p>
+				Alle fünf Locales haben jeden Text, sodass eine Seite mit Prüfverfahren durchgehend in
+				einer Sprache ist. <code>procedureLanguages()</code> sagt das für jede Locale und für den
+				Standard eines Packs, der in weniger Sprachen lesbar sein kann.
 			</p>
 
 			<h3>Ein eigenes Wörterbuch übergeben</h3>
 			<p>
-				<code>engineOptions.messages</code> akzeptiert <code>{"{ [locale]: { key: value } }"}</code>{" "}
-				und hat Vorrang vor allem, was eingebaut ist oder aus einer separaten Datei geladen wird.
-				Nützlich, um eine Handvoll Strings zu überschreiben, oder für eine Sprache, die Sie
+				<code>engineOptions.messages</code> akzeptiert <code>{"{ [locale]: { key: value } }"}</code>.
+				Es hat Vorrang vor allem, was eingebaut ist oder aus einer separaten Datei geladen wird.
+				Nutzen Sie es, um eine Handvoll Strings zu überschreiben, oder für eine Sprache, die Sie
 				intern pflegen:
 			</p>
 			<CodeBlock
@@ -409,47 +473,84 @@ export function LocalesContent() {
 			/>
 			<p>
 				Schlüssel, die Sie nicht übergeben, fallen normal zurück; eine teilweise Überschreibung ist
-				also kein Problem. Das gilt auch für einen regionalen Code:{" "}
-				<code>{"messages: { 'de-AT': { … } }"}</code> mit <code>locale: 'de-AT'</code>{" "}
-				überschreibt diese Strings, und der Rest kommt aus dem Deutschen (zuerst aus Ihren{" "}
-				<code>messages.de</code>, dann aus dem eingebauten Deutsch oder dem der Zusatzdatei), bevor
-				Englisch an die Reihe kommt; <code>engine.locale</code> meldet <code>ok</code>, wenn das
-				Deutsche jeden Schlüssel abdeckt. Auch die Groß- und Kleinschreibung des Locale-Schlüssels
-				spielt hier keine Rolle: <code>{"messages: { DE: … }"}</code> überschreibt das Deutsch, das
-				ein Scan mit <code>locale: 'de'</code> zeigt, und das eingebaute Deutsch bleibt darunter.
+				also kein Problem.
+			</p>
+			<p>
+				Das gilt auch für einen regionalen Code. Mit <code>locale: 'de-AT'</code> überschreibt{" "}
+				<code>{"messages: { 'de-AT': { … } }"}</code> diese Strings. Der Rest kommt aus dem
+				Deutschen (zuerst aus Ihren <code>messages.de</code>, dann aus dem eingebauten Deutsch oder
+				dem der Zusatzdatei), danach aus dem Englischen. <code>engine.locale</code> meldet{" "}
+				<code>ok</code>, wenn das Deutsche jeden Schlüssel abdeckt.
+			</p>
+			<p>
+				Auch die Groß- und Kleinschreibung des Locale-Schlüssels spielt hier keine Rolle.{" "}
+				<code>{"messages: { DE: … }"}</code> überschreibt das Deutsch, das ein Scan mit{" "}
+				<code>locale: 'de'</code> zeigt, und das eingebaute Deutsch bleibt darunter.
 			</p>
 
 			<h2 id="language-specific-matching">Sprachspezifischer Abgleich</h2>
 			<p>
 				Fünf Regeln beurteilen Text anhand bekannter Formulierungen und bringen daher neben
-				Meldungen auch Wortlisten mit: <code>link-name-quality</code> („<span lang="en">click here</span>“,
-				„<span lang="ja">こちら</span>“), <code>heading-quality</code> („<span lang="en">Untitled</span>“,
-				„<span lang="ja">見出し</span>“), <code>form-control-label-quality</code>{" "}
-				(„<span lang="en">Label</span>“, „<span lang="ja">入力欄</span>“),{" "}
-				<code>page-title-patterns</code> („<span lang="en">Home</span>“,
-				„<span lang="ja">トップページ</span>“) und <code>media-alternative-transcript-evidence</code>{" "}
-				(„<span lang="en">transcript</span>“, „<span lang="ja">文字起こし</span>“). Jede Liste deckt{" "}
-				<code>en</code>, <code>de</code>, <code>es</code>, <code>fr</code> und <code>ja</code> ab.
-				Die Regel <code>skip-link</code> erkennt Skip-Link-Formulierungen in denselben fünf
-				Sprachen.
+				Meldungen auch Wortlisten mit:
+			</p>
+			<ul>
+				<li>
+					<code>link-name-quality</code> („<span lang="en">click here</span>“,
+					„<span lang="ja">こちら</span>“);
+				</li>
+				<li>
+					<code>heading-quality</code> („<span lang="en">Untitled</span>“,
+					„<span lang="ja">見出し</span>“);
+				</li>
+				<li>
+					<code>form-control-label-quality</code> („<span lang="en">Label</span>“,
+					„<span lang="ja">入力欄</span>“);
+				</li>
+				<li>
+					<code>page-title-patterns</code> („<span lang="en">Home</span>“,
+					„<span lang="ja">トップページ</span>“);
+				</li>
+				<li>
+					<code>media-alternative-transcript-evidence</code> („<span lang="en">transcript</span>“,
+					„<span lang="ja">文字起こし</span>“).
+				</li>
+			</ul>
+			<p>
+				Jede Liste deckt <code>en</code>, <code>de</code>, <code>es</code>, <code>fr</code> und{" "}
+				<code>ja</code> ab. Die Regel <code>skip-link</code> erkennt Skip-Link-Formulierungen in
+				denselben fünf Sprachen.
 			</p>
 			<p>
-				Englisch wird immer geprüft. Die Liste der eigenen Sprache des Elements, aus dem nächsten{" "}
-				<code>lang</code>-Attribut (bei einem Seitentitel dem des <code>&lt;html&gt;</code>-Elements),
-				kommt hinzu. <code>link-name-quality</code> prüft die Listen aller Sprachen, wo im Baum
-				über dem Link nirgends ein <code>lang</code> angegeben ist, da der Link in jeder davon sein
-				kann. Alle Listen überall zu prüfen, würde Wörter melden, die in einer Sprache
-				generisch und in einer anderen ein echter Name sind, etwa „<span lang="fr">Suite</span>“ oder
-				„Plus“ auf einer englischen Seite. Transkript-Wörter sind die Ausnahme: Sie sind in jeder
-				Sprache eindeutig, und eine Seite kann ein Transkript in einer anderen Sprache verlinken,
-				daher werden sie immer alle geprüft. Ebenso die Standardtitel, die ein Editor, eine
-				Startvorlage oder ein CMS einer Seite gibt, der niemand einen Namen gegeben hat
-				(„<span lang="en">Untitled</span>“, „<span lang="es">Sin título</span>“, „Ohne Titel“,
-				„<span lang="fr">Sans titre</span>“, „<span lang="ja">無題</span>“, „<span lang="en">Document</span>“, „
-				<span lang="en">Just another WordPress site</span>“): <code>page-title-patterns</code>{" "}
-				liest sie unabhängig von der Sprache der Seite als generisch. Text wird zuerst nach NFKC
-				normalisiert, sodass auch
-				Formen voller Breite wie „<span lang="ja">見出し２</span>“ erkannt werden.
+				Englisch wird immer geprüft. Die Liste der eigenen Sprache des Elements kommt hinzu. Diese
+				Sprache stammt aus dem nächsten <code>lang</code>-Attribut (bei einem Seitentitel dem des{" "}
+				<code>&lt;html&gt;</code>-Elements).
+			</p>
+			<p>
+				Alle Listen überall zu prüfen, würde Wörter melden, die in einer Sprache generisch und in
+				einer anderen ein echter Name sind, etwa „<span lang="fr">Suite</span>“ oder „Plus“ auf
+				einer englischen Seite. Alle Listen werden nur in diesen Fällen geprüft:
+			</p>
+			<ul>
+				<li>
+					<code>link-name-quality</code>, wo im Baum über dem Link nirgends ein <code>lang</code>{" "}
+					angegeben ist, da der Link in jeder der Sprachen sein kann;
+				</li>
+				<li>
+					Transkript-Wörter, immer: Sie sind in jeder Sprache eindeutig, und eine Seite kann ein
+					Transkript in einer anderen Sprache verlinken;
+				</li>
+				<li>
+					die Standardtitel, die ein Editor, eine Startvorlage oder ein CMS einer Seite gibt, der
+					niemand einen Namen gegeben hat („<span lang="en">Untitled</span>“,
+					„<span lang="es">Sin título</span>“, „Ohne Titel“, „<span lang="fr">Sans titre</span>“,
+					„<span lang="ja">無題</span>“, „<span lang="en">Document</span>“,
+					„<span lang="en">Just another WordPress site</span>“). <code>page-title-patterns</code>{" "}
+					liest sie unabhängig von der Sprache der Seite als generisch.
+				</li>
+			</ul>
+			<p>
+				Text wird zuerst nach NFKC normalisiert, sodass auch Formen voller Breite wie
+				„<span lang="ja">見出し２</span>“ erkannt werden.
 			</p>
 			<p>
 				<code>page-title-patterns</code> zählt außerdem jedes chinesische, japanische oder
@@ -459,58 +560,76 @@ export function LocalesContent() {
 
 			<h2>Wo Schlüssel verwendet werden</h2>
 			<p>Mehrere Schlüssel-Namensräume, alle auf dieselbe Weise aufgelöst:</p>
-			<ul>
-				<li>
-					<strong>Regelebene</strong>: <code>meta.i18n.titleKey</code> / <code>meta.i18n.descriptionKey</code>{" "}
-					lösen <code>title</code>/<code>description</code> einer Regel in jedem Eintrag von{" "}
+			<dl>
+				<dt>Regelebene</dt>
+				<dd>
+					<code>meta.i18n.titleKey</code> / <code>meta.i18n.descriptionKey</code> lösen{" "}
+					<code>title</code>/<code>description</code> einer Regel in jedem Eintrag von{" "}
 					<code>checksResults[]</code> auf.
-				</li>
-				<li>
-					<strong>HTML-Bericht</strong>: Die <code>report_*</code>-Schlüssel beschriften die Seite,
-					die <code>@surea11y/core/report</code> erzeugt — Überschriften, Tabellenspalten, Namen von
+				</dd>
+				<dt>HTML-Bericht</dt>
+				<dd>
+					Die <code>report_*</code>-Schlüssel beschriften die Seite, die{" "}
+					<code>@surea11y/core/report</code> erzeugt: Überschriften, Tabellenspalten, Namen von
 					Ergebnissen und Schweregraden, die Kopfzeile, die Seitennavigation. Der Bericht liest sie
 					in der Locale, auf die der Scan aufgelöst wurde; ein Wörterbuch übersetzt also auch den
 					Bericht.
-				</li>
-				<li>
-					<strong>Auf Ebene der zusammengesetzten Regeln</strong>: <code>title</code>/
-					<code>description</code> jeder Zusammenfassung in <code>rulesResults[]</code>, mit dem
-					veröffentlichten Namen des Erfolgskriteriums in jeder Sprache.
-				</li>
-				<li>
-					<strong>Vorkommensebene</strong>: <code>i18n.summaryKey</code> / <code>i18n.hintKey</code>,
-					mit <code>i18n.params</code> für die Interpolation von <code>{"{{placeholder}}"}</code>,
-					lösen <code>summary</code>/<code>hint</code> eines Vorkommens auf. Ein Parameter, der
-					nach einem Messwert benannt ist (ein Name, der auf <code>ratio</code>,{" "}
-					<code>threshold</code> oder <code>Px</code> endet, etwa <code>ratio</code>,{" "}
-					<code>bestRatio</code>, <code>fontSizePx</code>) und dessen Wert eine Dezimalzahl ist, wird
-					mit dem Dezimaltrennzeichen der Sprache geschrieben, in der die Meldung geschrieben ist,
-					nicht dem ihrer Region: „2,85:1“ auf Französisch, Deutsch und Spanisch, „2.85:1“ auf
-					Englisch und Japanisch, also schreibt <code>en-ZA</code> „2.85:1“ und{" "}
-					<code>fr-CA</code> und <code>de-AT</code> „2,85:1“. <code>data.details</code> und{" "}
-					<code>metrics</code> behalten Zahlen, und <code>i18n.params</code> behält jeden Wert
-					unformatiert, mit Punkt (<code>ratio: "2.85"</code>, ein String). Eine Dezimalzahl in
-					einem String eines Wörterbuchs („4,5:1“) folgt derselben Regel. Ab core 1.18.0.{" "}
-					<code>i18n.whyKey</code> / <code>i18n.cautionKey</code> einer Tendenz lösen deren{" "}
-					<code>why</code> und <code>caution</code> auf dieselbe Weise auf. Siehe{" "}
-					<a href="/results-reports/output-schema/">das Ausgabeschema</a>.
-				</li>
-				<li>
-					<strong>Prüfung</strong>: <code>{"<prefix>_review_<CODE>_step<n>"}</code>,{" "}
-					<code>_pass</code> und <code>_fail</code>, in{" "}
-					<a href="#review-dictionaries">den Prüf-Wörterbüchern</a>: das{" "}
+				</dd>
+				<dt>Auf Ebene der zusammengesetzten Regeln</dt>
+				<dd>
+					<code>title</code>/<code>description</code> jeder Zusammenfassung in{" "}
+					<code>rulesResults[]</code>, mit dem veröffentlichten Namen des Erfolgskriteriums in jeder
+					Sprache.
+				</dd>
+				<dt>Vorkommensebene</dt>
+				<dd>
+					<code>i18n.summaryKey</code> / <code>i18n.hintKey</code>, mit <code>i18n.params</code>{" "}
+					für die Interpolation von <code>{"{{placeholder}}"}</code>, lösen{" "}
+					<code>summary</code>/<code>hint</code> eines Vorkommens auf. <code>i18n.whyKey</code> /{" "}
+					<code>i18n.cautionKey</code> einer Tendenz lösen deren <code>why</code> und{" "}
+					<code>caution</code> auf dieselbe Weise auf. Siehe{" "}
+					<a href="/results-reports/output-schema/">Ausgabeschema</a> und{" "}
+					<a href="#decimals-in-messages">Dezimalzahlen in Meldungen</a> weiter unten.
+				</dd>
+				<dt>Prüfung</dt>
+				<dd>
+					<code>{"<prefix>_review_<CODE>_step<n>"}</code>, <code>_pass</code> und{" "}
+					<code>_fail</code>, in <a href="#review-dictionaries">Die Prüf-Wörterbücher</a>: das{" "}
 					<code>howToCheck</code> eines offenen Vorkommens.
-				</li>
-				<li>
-					<strong>Prüfverfahren</strong>: <code>{"wcag_<criterion>_<facet>_step<n>"}</code>,{" "}
-					<code>_pass</code> und <code>_fail</code>, <code>{"tool_<id>"}</code> und{" "}
-					<code>render_*</code>, in <a href="#procedure-dictionaries">den Wörterbüchern der
-					Prüfverfahren</a>.
-				</li>
+				</dd>
+				<dt>Prüfverfahren</dt>
+				<dd>
+					<code>{"wcag_<criterion>_<facet>_step<n>"}</code>, <code>_pass</code> und{" "}
+					<code>_fail</code>, <code>{"tool_<id>"}</code> und <code>render_*</code>, in{" "}
+					<a href="#procedure-dictionaries">Die Wörterbücher der Prüfverfahren</a>.
+				</dd>
+			</dl>
+			<p>
+				Die Schlüssel von Regel, Composite und Vorkommen stehen im Ergebnis neben dem bereits
+				aufgelösten Text. So können Sie ein gespeichertes Ergebnis in einer anderen Locale neu
+				darstellen, ohne erneut zu scannen.
+			</p>
+
+			<h3 id="decimals-in-messages">Dezimalzahlen in Meldungen</h3>
+			<p>
+				Manche Parameter sind nach einem Messwert benannt: Ihr Name endet auf <code>ratio</code>,{" "}
+				<code>threshold</code> oder <code>Px</code>, etwa <code>ratio</code>,{" "}
+				<code>bestRatio</code>, <code>fontSizePx</code>. Ist der Wert eine Dezimalzahl, schreibt
+				die Meldung ihn mit dem Dezimaltrennzeichen ihrer Sprache, nicht dem ihrer Region:
+			</p>
+			<ul>
+				<li>„2,85:1“ auf Französisch, Deutsch und Spanisch;</li>
+				<li>„2.85:1“ auf Englisch und Japanisch.</li>
 			</ul>
 			<p>
-				Die Schlüssel von Regel, Composite und Vorkommen stehen im Ergebnis neben dem bereits aufgelösten Text, sodass Sie ein gespeichertes
-				Ergebnis in einer anderen Locale neu darstellen können, ohne erneut zu scannen.
+				Also schreibt <code>en-ZA</code> „2.85:1“ und <code>fr-CA</code> und <code>de-AT</code>{" "}
+				„2,85:1“. Eine Dezimalzahl in einem String eines Wörterbuchs („4,5:1“) folgt derselben
+				Regel.
+			</p>
+			<p>
+				<code>data.details</code> und <code>metrics</code> behalten Zahlen.{" "}
+				<code>i18n.params</code> behält jeden Wert unformatiert, mit Punkt (
+				<code>ratio: "2.85"</code>, ein String). Das braucht core 1.18.0 oder neuer.
 			</p>
 
 			<h2 id="help-with-translations">Bei Übersetzungen helfen</h2>
@@ -520,46 +639,56 @@ export function LocalesContent() {
 				Sprache übersetzt. Übersetzen erfordert keinen Code: Die Meldungen der Engine sind Dateien
 				mit Texten, und jede Seite dieser Website hat eine Datei pro Sprache.
 			</p>
-			<ul>
-				<li>
-					<strong>Melden Sie einen falschen oder unklaren Text</strong> in einer Sprache, die Sie
-					lesen: eine Meldung der Engine mit einem{" "}
-					<a href="https://github.com/SureA11y/core/issues/new?template=translation.md">Übersetzungs-Issue zur Engine</a>, eine Seite dieser Website mit{" "}
-					<a href="https://github.com/SureA11y/surea11y.dev/issues/new?template=translation.md">einem Issue zur Website</a>.
-				</li>
-				<li>
-					<strong>Prüfen Sie eine Sprache</strong>, wenn sie Ihre Muttersprache ist und Sie im
-					Bereich Barrierefreiheit arbeiten: Tragen Sie sich in die{" "}
-					<a href={`${core}/docs/I18N.md#translation-reviewers`}>Liste der Übersetzungsprüfenden</a> ein. Sie werden angefragt, wenn
-					eine Übersetzung der Engine oder dieser Website eine Prüfung braucht.
-				</li>
-				<li>
-					<strong>Fragen Sie nach einer Sprache</strong>, die Sie brauchen, auch wenn Sie sie nicht
-					selbst übersetzen können, mit einem{" "}
+			<dl>
+				<dt>Melden Sie einen falschen oder unklaren Text</dt>
+				<dd>
+					In einer Sprache, die Sie lesen. Für eine Meldung der Engine öffnen Sie ein{" "}
 					<a href="https://github.com/SureA11y/core/issues/new?template=translation.md">Übersetzungs-Issue zur Engine</a>.
-				</li>
-				<li>
-					<strong>Übersetzen Sie</strong>:{" "}
+					Für eine Seite dieser Website öffnen Sie{" "}
+					<a href="https://github.com/SureA11y/surea11y.dev/issues/new?template=translation.md">ein Issue zur Website</a>.
+				</dd>
+				<dt>Prüfen Sie eine Sprache</dt>
+				<dd>
+					Wenn sie Ihre Muttersprache ist und Sie im Bereich Barrierefreiheit arbeiten, tragen Sie
+					sich in die{" "}
+					<a href={`${core}/docs/I18N.md#translation-reviewers`}>Liste der Übersetzungsprüfenden</a>{" "}
+					ein. Sie werden angefragt, wenn eine Übersetzung der Engine oder dieser Website eine
+					Prüfung braucht.
+				</dd>
+				<dt>Fragen Sie nach einer Sprache</dt>
+				<dd>
+					Fragen Sie nach einer, die Sie brauchen, auch wenn Sie sie nicht selbst übersetzen können,
+					mit einem{" "}
+					<a href="https://github.com/SureA11y/core/issues/new?template=translation.md">Übersetzungs-Issue zur Engine</a>.
+				</dd>
+				<dt>Übersetzen Sie</dt>
+				<dd>
 					<a href={`${core}/docs/I18N.md#adding-your-language`}>
 						<span lang="en">Adding your language</span>
 					</a>{" "}
 					(auf Englisch) beschreibt die Schritte für die Meldungen der Engine,{" "}
-					<a href="https://github.com/SureA11y/surea11y.dev#adding-a-language">die README der Website</a> die für ihre Seiten.
-				</li>
-			</ul>
+					<a href="https://github.com/SureA11y/surea11y.dev#adding-a-language">die README der Website</a>{" "}
+					die für ihre Seiten.
+				</dd>
+			</dl>
 			<p>
 				Eine neue Sprache, in der Engine oder auf dieser Website, wird aufgenommen, sobald eine
 				Person sie geprüft hat, deren Muttersprache sie ist und die im Bereich Barrierefreiheit
-				arbeitet: nicht nur auf die Grammatik, sondern darauf, dass jeder Text sagt, was der
-				englische sagt, in den Worten, die Menschen verwenden, die in dieser Sprache Seiten prüfen
-				oder korrigieren. Ein Entwurf aus maschineller Übersetzung ist ein guter Ausgangspunkt,
-				sofern eine Person danach jeden String mit dem Englischen vergleicht. Eine Korrektur
-				einiger weniger Strings braucht keine solche Prüfung. Prüfende sind ebenso willkommen wie
-				Übersetzende (siehe{" "}
+				arbeitet. Die Prüfung geht über die Grammatik hinaus: Sie stellt sicher, dass jeder Text
+				sagt, was der englische sagt, in den Worten, die Menschen verwenden, die in dieser Sprache Seiten prüfen
+				oder korrigieren.
+			</p>
+			<p>
+				Ein Entwurf aus maschineller Übersetzung ist ein guter Ausgangspunkt, sofern eine Person
+				danach jeden String mit dem Englischen vergleicht. Eine Korrektur einiger weniger Strings
+				braucht keine solche Prüfung.
+			</p>
+			<p>
+				Prüfende sind ebenso willkommen wie Übersetzende. Siehe{" "}
 				<a href={`${core}/docs/I18N.md#review-by-a-native-speaker`}>
 					<span lang="en">Review by a native speaker</span>
-				</a>
-				, auf GitHub, auf Englisch).
+				</a>{" "}
+				(auf GitHub, auf Englisch).
 			</p>
 		</>
 	);

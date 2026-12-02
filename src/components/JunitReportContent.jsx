@@ -90,145 +90,6 @@ const outcomeRows = [
 	},
 ];
 
-const optionRows = [
-	{
-		id: "cantTellAs",
-		option: <code>cantTellAs</code>,
-		default: <code>'skipped'</code>,
-		effect: (
-			<>
-				<code>'failure'</code> reports <code>cantTell</code> rules as{" "}
-				<code>&lt;failure type="cantTell"&gt;</code>, for a pipeline that must not pass while
-				anything is undecided. Read in any case; another value throws a <code>TypeError</code>,
-				as a misspelt one would quietly not gate.
-			</>
-		),
-	},
-	{
-		id: "leanFailAs",
-		option: <code>leanFailAs</code>,
-		default: <code>'skipped'</code>,
-		effect: (
-			<>
-				<code>'failure'</code> reports a rule whose undecided findings include one that leans to
-				fail (its <a href="/results-reports/output-schema/#leans"><code>lean</code></a>) as{" "}
-				<code>&lt;failure type="leanFail"&gt;</code>, listing those findings, each with why it
-				likely fails (<code>likely fails:</code>), the lean's caution where it has one, and how a
-				person confirms it (<code>how to check:</code>, the finding's{" "}
-				<a href="/results-reports/output-schema/#how-to-check"><code>howToCheck</code></a> steps,
-				then <code>fails when:</code>), which the report adds in Node to a result that comes
-				without them; its other undecided findings stay as <code>cantTellAs</code> says. For a
-				pipeline that gates on likely failures without gating on every question. A best-practice
-				rule's too: such a rule, mapped to no WCAG criterion, never fails, and the facts it states
-				lean fail without condition, so a skipped heading level (<code>heading-order</code>, an{" "}
-				<code>&lt;h1&gt;</code> then an <code>&lt;h3&gt;</code>) is a{" "}
-				<code>&lt;failure type="leanFail"&gt;</code> in <code>Other checks</code>. A rule whose
-				every criterion is outside the scan's target does not gate, as for a failure. Read in any
-				case; another value throws a <code>TypeError</code>.{" "}
-				<code>leaningFailures(result, {"{ wcagOnly }"})</code>, from <code>@surea11y/core</code>,
-				lists the findings it gates on, before the baseline.
-			</>
-		),
-	},
-	{
-		id: "leanFailWcagOnly",
-		option: <code>leanFailWcagOnly</code>,
-		default: <code>false</code>,
-		effect: (
-			<>
-				With <code>leanFailAs: 'failure'</code>, <code>true</code> gates only on the findings of
-				rules mapped to a WCAG criterion in the scan's target, leaving out the best-practice rules'
-				leans. Given as a command line or an environment variable spells it (<code>'true'</code>,{" "}
-				<code>'false'</code>, <code>'1'</code>, <code>'0'</code>, <code>1</code>, <code>0</code>),
-				it is read as that, with a warning; another string or number is ignored with a warning; a
-				value that can't be read (a <code>BigInt</code>, an object) throws a{" "}
-				<code>TypeError</code>, as does anything but <code>true</code> or <code>false</code> under{" "}
-				<code>strictOptions</code>.
-			</>
-		),
-	},
-	{
-		id: "includeNotApplicable",
-		option: <code>includeNotApplicable</code>,
-		default: <code>false</code>,
-		effect: <>Include <code>notApplicable</code> rules as skipped tests. Read as <code>leanFailWcagOnly</code> is.</>,
-	},
-	{
-		id: "baselineEntries",
-		option: <code>baselineEntries</code>,
-		default: "none",
-		effect: (
-			<>
-				Entries from <a href="/conformance/baseline/">the baseline</a>'s{" "}
-				<code>buildBaselineEntries()</code>. Fail occurrences recorded there are dropped, exactly
-				as in SARIF. It takes the baseline file as saved (<code>JSON.parse</code> of it) or its{" "}
-				<code>entries</code> list. A rule whose every failure is already known is{" "}
-				<code>&lt;skipped message="N known failures recorded in the baseline"&gt;</code>, not
-				passing: it did not pass. An entry written by the minor release before, under a reason code
-				that has changed since, still{" "}
-				<a href="/conformance/baseline/#upgrading">matches the finding under its new one</a>. Under <code>leanFailAs: 'failure'</code>, a
-				finding that leans fail and has an entry marked <code>lean: 'fail'</code> (
-				<code>{"buildBaselineEntries(result, { leanFail: true })"}</code>) does not gate either, and
-				the <code>&lt;skipped&gt;</code> message counts it among the{" "}
-				<code>known likely failures recorded in the baseline</code>.
-			</>
-		),
-	},
-	{
-		id: "packs",
-		option: <code>packs</code>,
-		default: "none",
-		effect: (
-			<>
-				The packs the scan ran (<code>engineOptions.packs</code>): with{" "}
-				<code>leanFailAs: 'failure'</code>, a pack rule's likely failures give the steps of its own{" "}
-				<code>meta.review</code>, as in the <a href="/results-reports/html-report/">HTML report</a>.
-			</>
-		),
-	},
-	{
-		id: "allowProfilesNotRun",
-		option: <code>allowProfilesNotRun</code>,
-		default: <code>false</code>,
-		effect: (
-			<>
-				A scan of <a href="/configuration/engine-options/#several-profiles">several profiles</a>{" "}
-				that ran fewer than it asked for (<code>engine.profilesNotRun</code>) counted less than it
-				was asked to: each profile not run is an <code>&lt;error&gt;</code> in a{" "}
-				<code>Profiles</code> suite. <code>true</code> makes them skips. Read as{" "}
-				<code>leanFailWcagOnly</code> is. Core 1.15.0 and later.
-			</>
-		),
-	},
-	{
-		id: "name",
-		option: <code>name</code>,
-		default: <code>'surea11y'</code>,
-		effect: (
-			<>
-				The <code>name</code> of the root <code>&lt;testsuites&gt;</code>, for telling several
-				pages' reports apart in one dashboard.
-			</>
-		),
-	},
-	{
-		id: "strictOptions",
-		option: <code>strictOptions</code>,
-		default: <code>false</code>,
-		effect: (
-			<>
-				<code>true</code> (or <code>'true'</code>, <code>'1'</code>, <code>1</code>) makes a switch
-				given as anything but <code>true</code> or <code>false</code> throw a{" "}
-				<code>TypeError</code>, as{" "}
-				<a href="/configuration/engine-options/#catching-mistakes-in-the-options-strictoptions">
-					<code>engineOptions.strictOptions</code>
-				</a>{" "}
-				does for a scan. Core 1.18.0 and later.
-			</>
-		),
-	},
-];
-
 export function JunitReportContent() {
 	return (
 		<>
@@ -254,11 +115,14 @@ export function JunitReportContent() {
 				<a href="https://github.com/SureA11y/cli#readme">
 					<code>@surea11y/cli</code>
 				</a>
-				. From the command line there is no need to call it:{" "}
-				<code>surea11y scan &lt;target&gt; --junit a11y.junit.xml</code> (CLI 1.1.0 or later)
-				writes the report itself, with the default options plus the <code>baselineEntries</code>{" "}
-				of its <code>--baseline</code> file. See{" "}
-				<a href="/configuration/ci-integration/#junit-test-reports">CI integration</a> for GitLab
+				.
+			</p>
+			<p>
+				From the command line there is no need to call it:{" "}
+				<code>surea11y scan &lt;target&gt; --junit a11y.junit.xml</code> (CLI 1.1.0 or later) writes
+				the report itself, with the default options plus the <code>baselineEntries</code> of its{" "}
+				<code>--baseline</code> file. See{" "}
+				<a href="/configuration/ci-integration/#junit-test-reports">JUnit test reports</a> for GitLab
 				and Azure DevOps recipes.
 			</p>
 
@@ -313,109 +177,35 @@ export function JunitReportContent() {
 				<li>
 					<strong>A green suite named for a criterion</strong> means the rules that ran for it
 					reported no failure. It doesn't mean the criterion was fully checked, or met: most
-					criteria have parts no rule covers (see{" "}
-					<a href="/conformance/wcag-mapping/">WCAG mapping</a>). Its{" "}
-					<code>criterionOutcome</code> property says so: <code>cantTell</code> where the rules
-					passed but check only part of the criterion, which today is every criterion.
+					criteria have parts no rule covers (see <a href="/conformance/wcag-mapping/">WCAG mapping</a>
+					). Its <code>criterionOutcome</code> property says so: <code>cantTell</code> where the rules
+					passed but check only part of the criterion, which is every criterion today.
 				</li>
 				<li>
 					<strong>Suites follow the criterion</strong>, because that is what people track, and{" "}
-					<strong>testcases follow the rule</strong> rather than the occurrence, so a defect
+					<strong>testcases follow the rule</strong> rather than the occurrence. So a defect
 					repeated forty times on a page is one failing test whose body lists all forty, and test
 					counts stay stable between runs.
 				</li>
-				<li id="names-in-every-locale">
-					<strong>Names are the same in every locale.</strong> A suite is named{" "}
-					<code>WCAG &lt;criterion&gt;</code> (<code>WCAG 1.4.3</code>), the suite of rules mapped to
-					no criterion <code>Other checks</code>, a testcase by its rule id, and its{" "}
-					<code>classname</code> is <code>wcag-&lt;criterion&gt;</code> or <code>other</code>,
-					whatever <code>engineOptions.locale</code> the scan ran in. CI test history (GitLab,
-					Jenkins, GitHub test reporters) is keyed on these names, so a scan read in French gives the
-					same tests as one read in English. The criterion's title, which is translated, is the
-					suite's <code>title</code> property (<code>Contrast: minimum</code>,{" "}
-					<code>Contraste (minimum)</code>). The findings' own text (each occurrence's message and
-					hint) is in the scan's locale; the words the report adds around it are English in every
-					locale: the count that starts a <code>message</code> (
-					<code>1 failing occurrence: Cet élément &lt;img&gt; n’a pas d’attribut alt.</code>), the{" "}
-					<code>selector:</code>, <code>html:</code> and <code>help:</code> labels, and the{" "}
-					<code>&lt;skipped&gt;</code> messages.{" "}
-					<strong>Before core 1.12, a suite's name carried the criterion's title</strong> (
-					<code>WCAG 1.1.1 Non-text content: text alternatives</code>), so the first report after
-					upgrading shows every test once as new in a dashboard that tracked the old names, and
-					their history starts again from there.
-				</li>
 				<li>
 					Suites come from each rule's own WCAG mappings, not from the composites, so every rule
-					that ran is reported even when composites were excluded. The composite, when it ran,
-					supplies the suite's <code>title</code> property and the <code>criterionOutcome</code>{" "}
-					property, which counts the
-					custom rules mapped to the criterion as it counts the built-in ones. A criterion checked
-					by several composites (4.1.2: its accessible name and its ARIA validity) takes the worst
-					of their outcomes, since one part failing fails the criterion, and the title their titles
-					share (<code>Name, role, value</code>).
-					A rule mapped
-					to two criteria appears in both suites. A rule mapped to no criterion goes into a final{" "}
+					that ran is reported even when composites were excluded. A rule mapped to two criteria
+					appears in both suites. A rule mapped to no criterion goes into a final{" "}
 					<code>Other checks</code> suite with <code>classname="other"</code>.
 				</li>
 				<li>
-					<strong>Suites follow the scan's WCAG level and version.</strong> A criterion the scan
-					left out of <code>rulesResults</code> because of them gets no suite: an AAA criterion
-					under <code>engineOptions.wcagLevel: 'AA'</code> (<code>engine.wcagLevel</code>), or 4.1.1
-					Parsing when <code>{"includeRuleIds: ['duplicate-id']"}</code> ran under WCAG 2.2 (
-					<code>engine.wcagVersion</code>), which removed it. A criterion the scan does report is
-					kept, such as a rollup named by id above the level, a{" "}
-					<a href="/results-reports/output-schema/#partly-checked">partly checked</a> one, or 4.1.1
-					in a 2.2 scan that selected it. A rule mapped only to criteria left out goes into{" "}
-					<code>Other checks</code>, and its failures are{" "}
-					<code>
-						&lt;skipped message="Not counted: WCAG 1.4.6 is outside the scan's target, WCAG 2.2
-						AA; 1 failing occurrence"&gt;
-					</code>
-					, with the occurrences in <code>&lt;system-out&gt;</code>: the rule ran and failed, which
-					the report shows, but an AA build does not fail on an AAA criterion. A rule that did not
-					complete is still an <code>&lt;error&gt;</code>. A level the selection gives (
-					<code>runOnly.wcag.level</code>, or level tags) is recorded as{" "}
-					<code>engine.wcagLevel</code> too, and gates the suites the same way. A result that
-					records neither <code>engine.wcagLevel</code> nor <code>engine.wcagVersion</code>, as an
-					older engine's, keeps every criterion.
+					The composite, when it ran, supplies the suite's <code>title</code> property and its{" "}
+					<code>criterionOutcome</code> property. <code>criterionOutcome</code> counts the custom
+					rules mapped to the criterion as it counts the built-in ones.
 				</li>
 				<li>
-					The run's <code>engine</code>, <code>schemaVersion</code>, <code>wcagVersion</code>,{" "}
-					<code>profile</code> (the first profile, for a scan of several), <code>profiles</code> (a
-					scan of several profiles only: every profile it ran, comma-separated),{" "}
-					<code>optInRules</code>, <code>packs</code> (the packs the scan ran with as{" "}
-					<code>name@version</code>, joined with commas:{" "}
-					<code>@surea11y/pack-en301549@1.5.0,pack-two@0.3.0</code>; core 1.18.0 and later), the
-					rendering conditions from{" "}
-					<a href="/results-reports/output-schema/">
-						<code>engine.environment</code>
-					</a>{" "}
-					(<code>layout</code>, and in a browser <code>viewport</code> as <code>1280x720</code>,{" "}
-					<code>devicePixelRatio</code>, <code>colorScheme</code>, <code>forcedColors</code> and{" "}
-					<code>fonts</code>),{" "}
-					<code>locale</code> and <code>url</code> are repeated as properties on every suite, each
-					only when the result has it. A failure that comes and goes with the viewport width can be
-					traced to the width the run used. The example above is a jsdom scan, which has no layout.
-				</li>
-				<li>
-					A page scanned at several viewport widths gives the same suite and test names at each
-					width, and a CI test view may merge them. Write one file per width, and name or group the
-					files by width in the CI's report settings; the <code>viewport</code> property records
-					which width a file describes.
+					A criterion checked by several composites (4.1.2: its accessible name and its ARIA
+					validity) takes the worst of their outcomes, since one part failing fails the criterion.
+					Its title is the one their titles share (<code>Name, role, value</code>).
 				</li>
 				<li>
 					Suites are ordered by criterion, numerically (1.4.3 before 1.4.10), and testcases by rule
 					id.
-				</li>
-				<li>
-					<code>en301549</code> properties name the EN 301 549 clause that restates the criterion,
-					where there is one and the scan asked for EN 301 549 clauses (see{" "}
-					<a href="/conformance/wcag-mapping/#en-301-549">EN 301 549</a>). Each other standard
-					listed in the result's <code>standards</code> adds properties named by its key, one per
-					requirement of it that the suite's rules map to: a{" "}
-					<a href="/configuration/packs/">pack</a>'s checklist item that groups the rule is listed
-					by its id, <code>&lt;property name="acme" value="acme-images"/&gt;</code>. A standard
-					that only a custom rule names adds no property.
 				</li>
 			</ul>
 			<p>
@@ -423,18 +213,145 @@ export function JunitReportContent() {
 				result it stands for, so it is reported the same.
 			</p>
 
+			<h3 id="suite-names">Suite and test names</h3>
+			<ul>
+				<li id="names-in-every-locale">
+					<strong>Names are the same in every locale.</strong> A suite is named{" "}
+					<code>WCAG &lt;criterion&gt;</code> (<code>WCAG 1.4.3</code>), and the suite of rules
+					mapped to no criterion <code>Other checks</code>. A testcase is named by its rule id, and
+					its <code>classname</code> is <code>wcag-&lt;criterion&gt;</code> or <code>other</code>,
+					whatever <code>engineOptions.locale</code> the scan ran in.
+				</li>
+				<li>
+					CI test history (GitLab, Jenkins, GitHub test reporters) is keyed on these names, so a scan
+					read in French gives the same tests as one read in English. The criterion's title, which
+					is translated, is the suite's <code>title</code> property (<code>Contrast: minimum</code>,{" "}
+					<code>Contraste (minimum)</code>).
+				</li>
+				<li>
+					The findings' own text, each occurrence's message and hint, is in the scan's locale. The
+					words the report adds around it are English in every locale: the count that starts a{" "}
+					<code>message</code> (
+					<code>1 failing occurrence: Cet élément &lt;img&gt; n’a pas d’attribut alt.</code>), the{" "}
+					<code>selector:</code>, <code>html:</code> and <code>help:</code> labels, and the{" "}
+					<code>&lt;skipped&gt;</code> messages.
+				</li>
+				<li>
+					<strong>Before core 1.12, a suite's name carried the criterion's title</strong> (
+					<code>WCAG 1.1.1 Non-text content: text alternatives</code>). The first report after
+					upgrading from it shows every test once as new in a dashboard that tracked the old names,
+					and their history starts again from there.
+				</li>
+			</ul>
+
+			<h3 id="level-and-version">The scan's WCAG level and version</h3>
+			<p>
+				Suites follow the scan's WCAG level and version. A criterion the scan left out of{" "}
+				<code>rulesResults</code> because of them gets no suite:
+			</p>
+			<ul>
+				<li>
+					an AAA criterion under <code>engineOptions.wcagLevel: 'AA'</code> (
+					<code>engine.wcagLevel</code>);
+				</li>
+				<li>
+					4.1.1 Parsing when <code>{"includeRuleIds: ['duplicate-id']"}</code> ran under WCAG 2.2 (
+					<code>engine.wcagVersion</code>), which removed it.
+				</li>
+			</ul>
+			<p>
+				A criterion the scan does report is kept, such as a rollup named by id above the level, a{" "}
+				<a href="/results-reports/output-schema/#partly-checked">partly checked</a> one, or 4.1.1 in
+				a 2.2 scan that selected it. A level the selection gives (<code>runOnly.wcag.level</code>, or
+				level tags) is recorded as <code>engine.wcagLevel</code> too, and gates the suites the same
+				way.
+			</p>
+			<p>
+				A rule mapped only to criteria left out goes into <code>Other checks</code>, and its
+				failures are{" "}
+				<code>
+					&lt;skipped message="Not counted: WCAG 1.4.6 is outside the scan's target, WCAG 2.2
+					AA; 1 failing occurrence"&gt;
+				</code>
+				, with the occurrences in <code>&lt;system-out&gt;</code>. The rule ran and failed, which
+				the report shows, but an AA build does not fail on an AAA criterion.
+			</p>
+			<p>
+				A rule that did not complete is still an <code>&lt;error&gt;</code>. A result that records
+				neither <code>engine.wcagLevel</code> nor <code>engine.wcagVersion</code>, as an older
+				engine's, keeps every criterion.
+			</p>
+
+			<h3 id="suite-properties">Suite properties</h3>
+			<p>
+				Every suite repeats the run's properties, each only when the result has it:
+			</p>
+			<ul>
+				<li>
+					<code>engine</code>, <code>schemaVersion</code> and <code>wcagVersion</code>;
+				</li>
+				<li>
+					<code>profile</code> (the first profile, for a scan of several) and <code>profiles</code>{" "}
+					(a scan of several profiles only: every profile it ran, comma-separated);
+				</li>
+				<li>
+					<code>optInRules</code>;
+				</li>
+				<li>
+					<code>packs</code>: the packs the scan ran with, as <code>name@version</code>, joined with
+					commas (<code>@surea11y/pack-en301549@1.5.0,pack-two@0.3.0</code>; core 1.18.0 and later);
+				</li>
+				<li>
+					the rendering conditions from <code>engine.environment</code> (see{" "}
+					<a href="/results-reports/output-schema/#rendering-conditions">Rendering conditions</a>):{" "}
+					<code>layout</code>, and in a browser <code>viewport</code> as <code>1280x720</code>,{" "}
+					<code>devicePixelRatio</code>, <code>colorScheme</code>, <code>forcedColors</code> and{" "}
+					<code>fonts</code>;
+				</li>
+				<li>
+					<code>locale</code> and <code>url</code>.
+				</li>
+			</ul>
+			<p>
+				A failure that comes and goes with the viewport width can be traced to the width the run
+				used. The example above is a jsdom scan, which has no layout.
+			</p>
+			<p>
+				A page scanned at several viewport widths gives the same suite and test names at each width,
+				and a CI test view may merge them. Write one file per width, and name or group the files by
+				width in the CI's report settings. The <code>viewport</code> property records which width a
+				file describes.
+			</p>
+			<p>
+				<code>en301549</code> properties name the EN 301 549 clause that restates the criterion,
+				where there is one and the scan asked for EN 301 549 clauses (see{" "}
+				<a href="/conformance/wcag-mapping/#en-301-549">EN 301 549</a>).
+			</p>
+			<p>
+				Each other standard listed in the result's <code>standards</code> adds properties named by
+				its key, one per requirement of it that the suite's rules map to. A{" "}
+				<a href="/configuration/packs/">pack</a>'s checklist item that groups the rule is listed by
+				its id: <code>&lt;property name="acme" value="acme-images"/&gt;</code>. A standard that only
+				a custom rule names adds no property.
+			</p>
+
 			<h2 id="cross-frame-results">Cross-frame results</h2>
 			<p>
 				A cross-frame result (see{" "}
 				<a href="/results-reports/output-schema/#cross-frame-result">Output schema</a>) gives the
-				page's suites first, then each frame's, named for the frame's path (
-				<code>Frame #checkout: WCAG 1.1.1</code>, the same in every locale) and with a{" "}
-				<code>frame</code> property holding it, and their testcases' <code>classname</code> starts
-				with it (<code>frame #checkout wcag-1.1.1</code>), so a failure in a frame is not merged
-				with the page's, by a CI that keys tests on suite names or on <code>classname</code> and{" "}
-				<code>name</code>. A frame that did not answer is a suite <code>Frame &lt;path&gt;</code> with one
-				skipped testcase, <code>Not scanned: &lt;error&gt;</code>: the frame was not checked, which
-				is not a pass. The totals on <code>&lt;testsuites&gt;</code> count every frame.
+				page's suites first, then each frame's. A frame's suites are named for the frame's path (
+				<code>Frame #checkout: WCAG 1.1.1</code>, the same in every locale), with a{" "}
+				<code>frame</code> property holding it. Their testcases' <code>classname</code> starts with
+				it too (<code>frame #checkout wcag-1.1.1</code>).
+			</p>
+			<p>
+				So a failure in a frame is not merged with the page's, by a CI that keys tests on suite
+				names or on <code>classname</code> and <code>name</code>.
+			</p>
+			<p>
+				A frame that did not answer is a suite <code>Frame &lt;path&gt;</code> with one skipped
+				testcase, <code>Not scanned: &lt;error&gt;</code>: the frame was not checked, which is not a
+				pass. The totals on <code>&lt;testsuites&gt;</code> count every frame.
 			</p>
 
 			<h2 id="outcomes">Outcomes</h2>
@@ -463,16 +380,143 @@ export function JunitReportContent() {
 			</p>
 
 			<h2 id="options">Options</h2>
-			<DataTable
-				label="JUnit report options"
-				rowKey="id"
-				columns={[
-					{ key: "option", label: "Option", width: "22%" },
-					{ key: "default", label: "Default", width: "14%" },
-					{ key: "effect", label: "Effect", wrap: true },
-				]}
-				rows={optionRows}
-			/>
+			<dl>
+				<dt>
+					<code>cantTellAs</code> (default <code>'skipped'</code>)
+				</dt>
+				<dd>
+					<code>'failure'</code> reports <code>cantTell</code> rules as{" "}
+					<code>&lt;failure type="cantTell"&gt;</code>, for a pipeline that must not pass while
+					anything is undecided. Read in any case; another value throws a <code>TypeError</code>,
+					as a misspelt one would quietly not gate.
+				</dd>
+
+				<dt>
+					<code>leanFailAs</code> (default <code>'skipped'</code>)
+				</dt>
+				<dd>
+					<code>'failure'</code> reports a rule whose undecided findings include one that leans to
+					fail (its <a href="/results-reports/output-schema/#leans"><code>lean</code></a>) as{" "}
+					<code>&lt;failure type="leanFail"&gt;</code>. Its other undecided findings stay as{" "}
+					<code>cantTellAs</code> says. For a pipeline that gates on likely failures without gating
+					on every question.
+				</dd>
+				<dd>
+					The failure lists those findings, each with:
+					<ul>
+						<li>why it likely fails (<code>likely fails:</code>);</li>
+						<li>the lean's caution, where it has one;</li>
+						<li>
+							how a person confirms it (<code>how to check:</code>, the finding's{" "}
+							<a href="/results-reports/output-schema/#how-to-check"><code>howToCheck</code></a>{" "}
+							steps, then <code>fails when:</code>). The report adds the steps in Node to a result
+							that comes without them.
+						</li>
+					</ul>
+				</dd>
+				<dd>
+					A best-practice rule's likely failures gate too. Such a rule, mapped to no WCAG criterion,
+					never fails, and the facts it states lean fail without condition. So a skipped heading
+					level (<code>heading-order</code>, an <code>&lt;h1&gt;</code> then an{" "}
+					<code>&lt;h3&gt;</code>) is a <code>&lt;failure type="leanFail"&gt;</code> in{" "}
+					<code>Other checks</code>.
+				</dd>
+				<dd>
+					A rule whose every criterion is outside the scan's target does not gate, as for a failure.
+					Read in any case; another value throws a <code>TypeError</code>.{" "}
+					<code>leaningFailures(result, {"{ wcagOnly }"})</code>, from <code>@surea11y/core</code>,
+					lists the findings it gates on, before the baseline.
+				</dd>
+
+				<dt>
+					<code>leanFailWcagOnly</code> (default <code>false</code>)
+				</dt>
+				<dd>
+					With <code>leanFailAs: 'failure'</code>, <code>true</code> gates only on the findings of
+					rules mapped to a WCAG criterion in the scan's target, leaving out the best-practice rules'
+					leans.
+				</dd>
+				<dd>
+					Given as a command line or an environment variable spells it (<code>'true'</code>,{" "}
+					<code>'false'</code>, <code>'1'</code>, <code>'0'</code>, <code>1</code>, <code>0</code>),
+					it is read as that, with a warning. Another string or number is ignored with a warning. A
+					value that can't be read (a <code>BigInt</code>, an object) throws a{" "}
+					<code>TypeError</code>, as does anything but <code>true</code> or <code>false</code> under{" "}
+					<code>strictOptions</code>.
+				</dd>
+
+				<dt>
+					<code>includeNotApplicable</code> (default <code>false</code>)
+				</dt>
+				<dd>
+					Include <code>notApplicable</code> rules as skipped tests. Read as{" "}
+					<code>leanFailWcagOnly</code> is.
+				</dd>
+
+				<dt>
+					<code>baselineEntries</code> (default none)
+				</dt>
+				<dd>
+					Entries from <code>buildBaselineEntries()</code> (see{" "}
+					<a href="/conformance/baseline/">Baseline</a>). Fail occurrences recorded there are
+					dropped, exactly as in SARIF. It takes the baseline file as saved (<code>JSON.parse</code>{" "}
+					of it) or its <code>entries</code> list.
+				</dd>
+				<dd>
+					A rule whose every failure is already known is{" "}
+					<code>&lt;skipped message="N known failures recorded in the baseline"&gt;</code>, not
+					passing: it did not pass. An entry written by the minor release before, under a reason code
+					that has changed since, still matches the finding under its new one (see{" "}
+					<a href="/conformance/baseline/#upgrading">Upgrading</a>).
+				</dd>
+				<dd>
+					Under <code>leanFailAs: 'failure'</code>, a finding that leans fail and has an entry marked{" "}
+					<code>lean: 'fail'</code> (<code>{"buildBaselineEntries(result, { leanFail: true })"}</code>
+					) does not gate either. The <code>&lt;skipped&gt;</code> message counts it among the{" "}
+					<code>known likely failures recorded in the baseline</code>.
+				</dd>
+
+				<dt>
+					<code>packs</code> (default none)
+				</dt>
+				<dd>
+					The packs the scan ran (<code>engineOptions.packs</code>). With{" "}
+					<code>leanFailAs: 'failure'</code>, a pack rule's likely failures give the steps of its own{" "}
+					<code>meta.review</code>, as in the <a href="/results-reports/html-report/">HTML report</a>.
+				</dd>
+
+				<dt>
+					<code>allowProfilesNotRun</code> (default <code>false</code>)
+				</dt>
+				<dd>
+					A scan of <a href="/configuration/engine-options/#several-profiles">several profiles</a>{" "}
+					that ran fewer than it asked for (<code>engine.profilesNotRun</code>) counted less than it
+					was asked to. Each profile not run is an <code>&lt;error&gt;</code> in a{" "}
+					<code>Profiles</code> suite; <code>true</code> makes them skips. Read as{" "}
+					<code>leanFailWcagOnly</code> is. Core 1.15.0 and later.
+				</dd>
+
+				<dt>
+					<code>name</code> (default <code>'surea11y'</code>)
+				</dt>
+				<dd>
+					The <code>name</code> of the root <code>&lt;testsuites&gt;</code>, for telling several
+					pages' reports apart in one dashboard.
+				</dd>
+
+				<dt>
+					<code>strictOptions</code> (default <code>false</code>)
+				</dt>
+				<dd>
+					<code>true</code> (or <code>'true'</code>, <code>'1'</code>, <code>1</code>) makes a switch
+					given as anything but <code>true</code> or <code>false</code> throw a{" "}
+					<code>TypeError</code>, as{" "}
+					<a href="/configuration/engine-options/#catching-mistakes-in-the-options-strictoptions">
+						<code>engineOptions.strictOptions</code>
+					</a>{" "}
+					does for a scan. Core 1.18.0 and later.
+				</dd>
+			</dl>
 			<p>
 				<code>null</code> options are no options. A key the report doesn't read that looks like a
 				misspelling of one it does (<code>cantTelAs</code>, or <code>baseline</code> for{" "}

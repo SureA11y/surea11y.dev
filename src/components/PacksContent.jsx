@@ -125,13 +125,18 @@ export function PacksContent() {
 		<>
 			<p>
 				A <strong>pack</strong> brings rules, variants of core's rules, a standard or a checklist,
-				and their profiles and messages, to <code>@surea11y/core</code> from a package of its own,
-				without a fork or a build of core. A national standard such as RGAA can be a pack, and so
-				can your organisation's accessibility policy. A scan takes packs in{" "}
-				<code>engineOptions.packs</code>, and runs them as it runs core's own rules and standards:
-				in Node and in a browser, from the CLI, the bindings and the test matchers, with results,
-				rollups and report entries in the same format as core's. Packs need <code>@surea11y/core</code>{" "}
-				1.11.1 or later. Two standard packs of the SureA11y family are ready to install:{" "}
+				with their profiles and messages, to <code>@surea11y/core</code>. It comes as a package of
+				its own, without a fork or a build of core. A national standard such as RGAA can be a pack,
+				and so can your organisation's accessibility policy.
+			</p>
+			<p>
+				A scan takes packs in <code>engineOptions.packs</code> and runs them as it runs core's own
+				rules and standards. That works in Node and in a browser, from the CLI, the bindings and the
+				test matchers. Results, rollups and report entries have the same format as core's. Packs
+				need <code>@surea11y/core</code> 1.11.1 or later.
+			</p>
+			<p>
+				Two standard packs of the SureA11y family are ready to install:{" "}
 				<a href="#en-301-549-pack">EN 301 549</a> and <a href="#wai-aria-pack">WAI-ARIA 1.2</a>.
 			</p>
 
@@ -158,51 +163,54 @@ export function PacksContent() {
 			<h2 id="en-301-549-pack">The EN 301 549 pack</h2>
 			<p>
 				<a href={pack}><code>@surea11y/pack-en301549</code></a> is a standard pack of the
-				SureA11y family, ready to install: EN 301 549 chapter 9 (Web), in V3.2.1 and V4.1.1. It has
-				a profile per version, <code>en301549-v4.1.1</code> and <code>en301549-v3.2.1</code>, that
-				reports one result per clause, and <code>mappings: ['en301549']</code> to name the clauses
-				on the results of any scan, a WCAG one included. Its latest release, 1.5.0, needs{" "}
-				<code>@surea11y/core</code> 1.18 or later (<code>^1.18.0</code>): its standard is built from{" "}
-				<a href="#standards-as-data">standard data</a>, stable in core since 1.18.0, so it takes
-				later minors again and uses no experimental API. For core 1.17, use its 1.4 releases, for
-				core 1.16 its 1.3 releases, and for core 1.13 to 1.15 its 1.2 releases.
+				SureA11y family, ready to install. It covers EN 301 549 chapter 9 (Web), in V3.2.1 and
+				V4.1.1.
+			</p>
+			<dl>
+				<dt>A profile per version</dt>
+				<dd>
+					<code>en301549-v4.1.1</code> and <code>en301549-v3.2.1</code> each report one result per
+					clause.
+				</dd>
+				<dt>Clauses on any scan</dt>
+				<dd>
+					<code>mappings: ['en301549']</code> names the clauses on the results of any scan, a WCAG
+					one included.
+				</dd>
+				<dt>Procedures</dt>
+				<dd>
+					It says how a person checks each clause by hand. Where a core rule evaluates a clause,
+					these are the <a href="/conformance/procedures/">procedures</a> of the WCAG criterion it
+					restates, read as the clause ("which fails EN 301 549 9.1.4.3").
+				</dd>
+				<dt>The standard's order and languages</dt>
+				<dd>
+					It lists the clauses in the standard's own order, under chapter 9's principles and
+					guidelines. The standard is translated into French, German, Spanish and Japanese. A list
+					or a worksheet of its procedures, and a scan's clause titles, read in those languages
+					throughout.
+				</dd>
+				<dt>Standard data</dt>
+				<dd>
+					It builds the standard from data (<code>standard-data.js</code>, core's format{" "}
+					<code>surea11y-standard/1</code>) and exports that data. A standard built on EN 301 549,
+					splitting its clauses into steps or adding requirements of its own, starts from it with{" "}
+					<code>deriveStandard</code> rather than copying the pack's tables. See{" "}
+					<a href="#standards-as-data">A standard as data, or built on others</a>.
+				</dd>
+			</dl>
+			<p>
+				Chapter 9 is all the pack covers. The standard's other requirements have no rule, result or
+				procedure in it: chapter 4's functional performance statements, chapter 12, and the
+				chapters for what is not a web page.
 			</p>
 			<p>
-				Its 1.1.0 release, built on core 1.14.0, judges each clause as core judges the WCAG
-				criterion it restates. So no clause passes yet: where all its rules pass, a clause is{" "}
-				<code>cantTell</code>, for a person to check the rest, as its criterion is (see{" "}
-				<a href="/conformance/wcag-mapping/">WCAG conformance mapping</a>). The{" "}
-				<code>en301549-v3.2.1</code> profile keeps 4.1.1 Parsing, so a duplicate id still fails
-				9.4.1.1 there, and 9.1.4.5, 9.3.3.1 and 9.4.1.3 have their first rules (
-				<code>image-of-text</code>, <code>invalid-field-error-message</code>,{" "}
-				<code>live-region-announcements</code>). With core 1.13 it behaves as its 1.0 releases do.
-			</p>
-			<p>
-				Its 1.2.0 release, with core 1.15.0 or later, also says how a person checks each clause by
-				hand: the <a href="/conformance/procedures/">procedures</a> of the WCAG criterion it
-				restates, where a core rule evaluates it, read as the clause ("which fails EN 301 549
-				9.1.4.3"). It lists the clauses in the standard's own order, under chapter 9's principles
-				and guidelines, and the standard is translated into French, German, Spanish and Japanese,
-				so a list or a worksheet of its procedures, and a scan's clause titles, read in those
-				languages throughout. Chapter 9 is all the pack covers: the standard's other requirements
-				(chapter 4's functional performance statements, chapter 12, the chapters for what is not
-				a web page) have no rule, result or procedure in it.
-			</p>
-			<p>
-				Its 1.3.0 release builds the standard from data (<code>standard-data.js</code>, core's
-				format <code>surea11y-standard/1</code>), with the same results, and exports that data, so a
-				standard built on EN 301 549, splitting its clauses into steps or adding requirements of
-				its own, starts from it with <code>deriveStandard</code> rather than copying the pack's
-				tables (see <a href="#standards-as-data">A standard as data</a>). Its 1.4.0 release, for
-				core 1.17, evaluates two more clauses with core's rules: 9.1.4.11 Non-text contrast, in
-				both versions, by <code>css-focus-indicator-suppressed</code>, and V4.1.1's 9.2.4.11 Focus
-				not obscured (minimum), by core's new <code>focus-not-obscured-minimum</code>. Its 1.5.0
-				release, for core 1.18, evaluates 9.1.4.10 Reflow, in both versions, by core's new{" "}
-				<code>reflow-horizontal-scroll</code>, a manual rule that measures reflow and asks a person
-				about what it finds; it never fails. Core 1.18's other new manual rules add questions, not
-				failures, to clauses other rules already check: <code>form-group-name-present</code> to
-				9.1.3.1, <code>symbol-graphic-contrast</code> to 9.1.4.11 and{" "}
-				<code>resize-text-content-loss</code> to 9.1.4.4.
+				Each clause is judged as core judges the WCAG criterion it restates. So no clause passes:
+				where all its rules pass, a clause is <code>cantTell</code>, for a person to check the
+				rest, as its criterion is. See{" "}
+				<a href="/conformance/wcag-mapping/">WCAG conformance mapping</a>. The{" "}
+				<code>en301549-v3.2.1</code> profile keeps 4.1.1 Parsing, so a duplicate id fails 9.4.1.1
+				there.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -216,21 +224,73 @@ export function PacksContent() {
 			/>
 			<p>
 				It is also a worked example of a standard of your own. It has no rules: chapter 9 restates
-				WCAG, so each clause is checked by core's rules for its criterion. Its profiles choose
-				those rules (<code>tags</code>, <code>mappedRules: true</code>), name the WCAG version
-				each version of the standard is judged by (<code>wcagVersion</code>) and, for V3.2.1, keep
-				4.1.1 Parsing (<code>keepsParsing</code>). Its clauses restate WCAG criteria one for one (
-				<code>applicability: 'wcag'</code>), and its rule map is
-				derived from the installed core's catalog, so a rule core adds is covered with no change to
-				the pack: that is how 1.4.0 and 1.5.0 gained their clauses. A standard with requirements WCAG doesn't have uses the same shape and adds its
-				own rules. Its source is short and worth reading beside{" "}
-				<a href="#writing-a-pack">Writing a pack</a> below.
+				WCAG, so core's rules for each criterion check its clause.
+			</p>
+			<ul>
+				<li>
+					Its profiles choose those rules (<code>tags</code>, <code>mappedRules: true</code>).
+				</li>
+				<li>
+					They name the WCAG version each version of the standard is judged by (
+					<code>wcagVersion</code>) and, for V3.2.1, keep 4.1.1 Parsing (<code>keepsParsing</code>).
+				</li>
+				<li>
+					Its clauses restate WCAG criteria one for one (<code>applicability: 'wcag'</code>).
+				</li>
+				<li>
+					Its rule map is derived from the installed core's catalog, so a rule core adds is covered
+					with no change to the pack. That is how 1.4.0 and 1.5.0 gained their clauses.
+				</li>
+			</ul>
+			<p>
+				A standard with requirements WCAG doesn't have uses the same shape and adds its own rules.
+				The pack's source is short and worth reading beside{" "}
+				<a href="#writing-a-pack">Writing a pack</a>.
 			</p>
 			<p>
-				Core had EN 301 549 built in until 1.13.0, which deprecates it in favour of this pack (see{" "}
-				<a href="/conformance/wcag-mapping/#en-301-549">WCAG mapping</a>). Like any profile, the
-				pack's profiles choose what runs: a conformance claim still needs a person to check every clause.
+				Core had EN 301 549 built in until 1.13.0, which deprecates it in favour of this pack. See{" "}
+				<a href="/conformance/wcag-mapping/#en-301-549">WCAG mapping</a>. Like any profile, the
+				pack's profiles choose what runs: a conformance claim still needs a person to check every
+				clause.
 			</p>
+
+			<h3 id="en-301-549-releases">Which release for which core</h3>
+			<dl>
+				<dt>1.5.0, the latest: core 1.18 or later</dt>
+				<dd>
+					It declares <code>^1.18.0</code>. Its standard is built from{" "}
+					<a href="#standards-as-data">standard data</a>, stable in core from 1.18.0, so it takes
+					later minors and uses no experimental API.
+				</dd>
+				<dd>
+					It evaluates 9.1.4.10 Reflow, in both versions, by <code>reflow-horizontal-scroll</code>.
+					That is a manual rule: it measures reflow and asks a person about what it finds, and never
+					fails.
+				</dd>
+				<dd>
+					Core 1.18's other manual rules add questions, not failures, to clauses other rules
+					already check: <code>form-group-name-present</code> to 9.1.3.1,{" "}
+					<code>symbol-graphic-contrast</code> to 9.1.4.11 and{" "}
+					<code>resize-text-content-loss</code> to 9.1.4.4.
+				</dd>
+				<dt>1.4 releases: core 1.17</dt>
+				<dd>
+					They evaluate two more clauses with core's rules: 9.1.4.11 Non-text contrast, in both
+					versions, by <code>css-focus-indicator-suppressed</code>, and V4.1.1's 9.2.4.11 Focus not
+					obscured (minimum), by <code>focus-not-obscured-minimum</code>.
+				</dd>
+				<dt>1.3 releases: core 1.16</dt>
+				<dd>The first built from standard data, with the same results as before.</dd>
+				<dt>1.2 releases: core 1.13 to 1.15</dt>
+				<dd>The procedures, clause order and translations, with core 1.15.0 or later.</dd>
+				<dt>1.1.0: built on core 1.14.0</dt>
+				<dd>
+					The first to judge each clause as core judges its WCAG criterion. 9.1.4.5, 9.3.3.1 and
+					9.4.1.3 got their first rules (<code>image-of-text</code>,{" "}
+					<code>invalid-field-error-message</code>, <code>live-region-announcements</code>). With
+					core 1.13 it behaves as its 1.0 releases do.
+				</dd>
+			</dl>
 
 			<h2 id="wai-aria-pack">The WAI-ARIA pack</h2>
 			<p>
@@ -249,14 +309,17 @@ export function PacksContent() {
 					"runDomRulesInPage(url, null, { packs: [waiAria], profile: 'wai-aria-1.2' });",
 				]}
 			/>
+			<h3>Why a standard of its own</h3>
 			<p>
-				<strong>Why a standard of its own.</strong> Core's ARIA rules are WCAG rules, and a WCAG
-				scan reports every WAI-ARIA violation they find, as a WCAG failure or as a question for a
-				person. The two can differ: an unnamed <code>role="grid"</code> breaks WAI-ARIA's
-				"Accessible Name Required" for certain, but whether it fails WCAG 4.1.2 depends on what the
-				page shows, so WCAG asks. Since core 1.15.0 a WCAG scan fails only where WCAG fails (
-				<a href="/help/faq/#results-changed-1-15">what changed</a>); this pack reads the same
-				findings by WAI-ARIA, where the grid fails.
+				Core's ARIA rules are WCAG rules. A WCAG scan reports every WAI-ARIA violation they find, as
+				a WCAG failure or as a question for a person.
+			</p>
+			<p>
+				The two can differ. An unnamed <code>role="grid"</code> breaks WAI-ARIA's "Accessible Name
+				Required" for certain. Whether it fails WCAG 4.1.2 depends on what the page shows, so WCAG
+				asks. With core 1.15.0 and later, a WCAG scan fails only where WCAG fails; see{" "}
+				<a href="/help/faq/#results-changed-1-15">My results changed after upgrading to core 1.15</a>.
+				This pack reads the same findings by WAI-ARIA, where the grid fails.
 			</p>
 			<DataTable
 				label="WAI-ARIA 1.2 requirements in the pack"
@@ -268,25 +331,46 @@ export function PacksContent() {
 				rows={ariaRequirementRows}
 			/>
 			<p>
-				Each is a result, <code>{"wai-aria-1.2-<requirement>"}</code>: <code>fail</code> where a
-				rule found what WAI-ARIA says an author MUST or MUST NOT do, and <code>cantTell</code>{" "}
-				otherwise, for a finding WAI-ARIA only recommends against (SHOULD, "not recommended") or no
-				finding at all, since the rules check what the markup states, not everything a requirement
-				covers (what script changes, what a browser computes). A requirement never passes on the
-				rules alone. Besides core's rules, the pack has eleven of its own for requirements no core
-				rule checks, because they have no plausible WCAG impact: a scrollbar's{" "}
-				<code>aria-controls</code>, a feed's articles, a caption's context, a combobox's popup, a
-				spinbutton's owned elements, table indexes, <code>aria-setsize</code>,{" "}
-				<code>aria-keyshortcuts</code>, toolbar names, presentational elements, and{" "}
-				<code>wai-aria-role-name-present</code>, a variant of core's{" "}
-				<code>aria-role-name-present</code> that covers every role WAI-ARIA requires a name for
-				(application, marquee, table, tabpanel and treegrid besides core's). The pack's own text
-				is in English.
+				Each requirement is a result, <code>{"wai-aria-1.2-<requirement>"}</code>:
 			</p>
+			<dl>
+				<dt><code>fail</code></dt>
+				<dd>A rule found what WAI-ARIA says an author MUST or MUST NOT do.</dd>
+				<dt><code>cantTell</code></dt>
+				<dd>
+					Otherwise: a finding WAI-ARIA only recommends against (SHOULD, "not recommended"), or no
+					finding at all. The rules check what the markup states, not everything a requirement
+					covers, such as what script changes or what a browser computes.
+				</dd>
+			</dl>
+			<p>A requirement never passes on the rules alone.</p>
 			<p>
-				<strong>With WCAG, or another standard.</strong> A scan can judge the page by WAI-ARIA and
-				WCAG at once (<a href="#with-other-profiles">below</a>), or by EN 301 549 and WAI-ARIA with
-				both packs:
+				Besides core's rules, the pack has eleven of its own. They check requirements no core rule
+				checks, because those have no plausible WCAG impact:
+			</p>
+			<ul>
+				<li>a scrollbar's <code>aria-controls</code></li>
+				<li>a feed's articles</li>
+				<li>a caption's context</li>
+				<li>a combobox's popup</li>
+				<li>a spinbutton's owned elements</li>
+				<li>table indexes</li>
+				<li><code>aria-setsize</code></li>
+				<li><code>aria-keyshortcuts</code></li>
+				<li>toolbar names</li>
+				<li>presentational elements</li>
+				<li>
+					<code>wai-aria-role-name-present</code>, a variant of core's{" "}
+					<code>aria-role-name-present</code> that covers every role WAI-ARIA requires a name for
+					(application, marquee, table, tabpanel and treegrid besides core's)
+				</li>
+			</ul>
+			<p>The pack's own text is in English.</p>
+			<h3>With WCAG, or another standard</h3>
+			<p>
+				A scan can judge the page by WAI-ARIA and WCAG at once (see{" "}
+				<a href="#with-other-profiles">Beside other profiles</a>), or by EN 301 549 and WAI-ARIA
+				with both packs:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -308,27 +392,38 @@ export function PacksContent() {
 			/>
 			<p>
 				A rule both profiles run is one check with a verdict from each. Names are the exception:
-				under <code>wai-aria-1.2</code> they are checked by the pack's variant, so an unnamed{" "}
-				<code>role="grid"</code> is two checks, core's <code>aria-role-name-present</code> (
+				under <code>wai-aria-1.2</code> the pack's variant checks them. So an unnamed{" "}
+				<code>role="grid"</code> is two checks: core's <code>aria-role-name-present</code> (
 				<code>{"{ 'wcag22-aa': 'cantTell' }"}</code>) and the variant (
-				<code>{"{ 'wai-aria-1.2': 'fail' }"}</code>). With core 1.18, a scan of the{" "}
-				<code>wai-aria-1.2</code> profile alone gives the same: the variant's check fails, as the{" "}
-				<code>name-required</code> requirement does, where with core 1.17 the check was{" "}
-				<code>cantTell</code> and only the requirement failed (
-				<a href="#sending-findings-to-requirements">below</a>).
+				<code>{"{ 'wai-aria-1.2': 'fail' }"}</code>).
 			</p>
 			<p>
-				<strong>How a person answers a question.</strong> Under <code>wai-aria-1.2</code>, the steps
-				of the core questions this standard asks are in WAI-ARIA's words and name what the finding
-				found ("When the page was scanned, the element it controls had role dialog"); a scan that
-				also runs a WCAG profile keeps core's steps, which name the WCAG criterion.{" "}
+				With core 1.18, a scan of the <code>wai-aria-1.2</code> profile alone gives the same: the
+				variant's check fails, as the <code>name-required</code> requirement does. With core 1.17
+				the check was <code>cantTell</code> and only the requirement failed. See{" "}
+				<a href="#sending-findings-to-requirements">Sending findings to requirements</a>.
+			</p>
+			<h3>How a person answers a question</h3>
+			<p>
+				Under <code>wai-aria-1.2</code>, the steps of the core questions this standard asks are in
+				WAI-ARIA's words. They name what the finding found ("When the page was scanned, the element
+				it controls had role dialog"). A scan that also runs a WCAG profile keeps core's steps,
+				which name the WCAG criterion.
+			</p>
+			<p>
 				<code>{"proceduresFor('name-required', { packs: [waiAria], standard: 'wai-aria' })"}</code>{" "}
-				gives each requirement's checklist, with the roles, states and values that are valid listed
-				in full, from the Recommendation's tables. The pack's <code>docs/COVERAGE.md</code> lists
-				every WAI-ARIA 1.2 author requirement a rule can check from the markup, one case per role,
-				state or property, and what the profile makes of each. Since 1.1.0, its rules' messages
-				name what causes a finding, and the near-right value where one is close (a misspelt role or
-				attribute, the size most of a set gives).
+				gives each requirement's checklist. It lists in full the roles, states and values that are
+				valid, from the Recommendation's tables.
+			</p>
+			<p>
+				The pack's <code>docs/COVERAGE.md</code> lists every WAI-ARIA 1.2 author requirement a rule
+				can check from the markup, one case per role, state or property, and what the profile makes
+				of each.
+			</p>
+			<p>
+				From the pack's 1.1.0, its rules' messages name what causes a finding. Where a value is
+				close to right, they give the near-right one: a misspelt role or attribute, or the size
+				most of a set gives.
 			</p>
 			<p>
 				It is also the worked example of a standard that is certain where WCAG asks:{" "}
@@ -352,18 +447,29 @@ export function PacksContent() {
 				]}
 			/>
 			<p>
-				The pack is prepared once and kept for the next scan with the same pack object, so a crawl
-				that passes the same packs to every page prepares them once. <code>definePack</code> freezes
-				the pack object: treat it as immutable, and reuse the same object between scans. Since core
-				1.18.0 a pack passed as a plain object, without <code>definePack</code>, isn't frozen: the
-				scan uses a frozen copy of its data, with its functions kept as they are, so the pack and
-				any object of yours it reaches stay as they were, and a later change to the pack is seen by
-				the next scan. Passing a
-				pack registers it for the scan; it doesn't select its rules. A pack rule tagged with the
-				pack's namespace is opt-in: without one of the pack's profiles, it runs only when selected
-				by id or by that tag (see <a href="#names">Names</a>). A pack rule without the tag is selected as core's rules are,
-				so a default scan with the pack runs it. Add{" "}
-				<code>{"runOnly: { bestPractices: true }"}</code> beside the profile to run the best
+				The pack is prepared once and kept for the next scan with the same pack object. A crawl that
+				passes the same packs to every page prepares them once.
+			</p>
+			<p>
+				<code>definePack</code> freezes the pack object: treat it as immutable, and reuse the same
+				object between scans. With core 1.18.0 and later, a pack passed as a plain object, without{" "}
+				<code>definePack</code>, isn't frozen. The scan uses a frozen copy of its data, with its
+				functions kept as they are. The pack and any object of yours it reaches stay as they were,
+				and the next scan sees a later change to the pack.
+			</p>
+			<p>Passing a pack registers it for the scan; it doesn't select its rules.</p>
+			<ul>
+				<li>
+					A pack rule tagged with the pack's namespace is opt-in. Without one of the pack's
+					profiles, it runs only when selected by id or by that tag. See <a href="#names">Names</a>.
+				</li>
+				<li>
+					A pack rule without the tag is selected as core's rules are, so a default scan with the
+					pack runs it.
+				</li>
+			</ul>
+			<p>
+				Add <code>{"runOnly: { bestPractices: true }"}</code> beside the profile to run the best
 				practices too.
 			</p>
 
@@ -485,10 +591,13 @@ export function PacksContent() {
 			<p>
 				For a browser extension or a <code>page.evaluate</code> of your own, inject{" "}
 				<code>packScript([acmePolicy])</code> from <code>@surea11y/core/pack</code> after core's
-				browser bundle, or ship one file built with{" "}
-				<code>buildBrowserBundle({"{ packs: [acmePolicy] }"})</code>, and name the pack as{" "}
+				browser bundle. Or ship one file built with{" "}
+				<code>buildBrowserBundle({"{ packs: [acmePolicy] }"})</code>. Name the pack as{" "}
 				<code>name@version</code>. See{" "}
-				<a href="/getting-started/standalone/#packs-in-a-page">Standalone</a>. A page that loads its scripts as files is best served by the one file from{" "}
+				<a href="/getting-started/standalone/#packs-in-a-page">Standalone</a>.
+			</p>
+			<p>
+				A page that loads its scripts as files is best served by the one file from{" "}
 				<code>buildBrowserBundle</code>: the pack's script runs only with the core that wrote it.
 			</p>
 			<p>
@@ -498,9 +607,10 @@ export function PacksContent() {
 
 			<h3 id="with-other-profiles">Beside other profiles</h3>
 			<p>
-				A pack's profile can run beside WCAG's, or beside another pack's, in one scan: since core
-				1.15.0, <code>profile</code> takes a list, and each profile judges the page as it would
-				alone (see <a href="/configuration/engine-options/#several-profiles">Engine options</a>):
+				A pack's profile can run beside WCAG's, or beside another pack's, in one scan. With core
+				1.15.0 and later, <code>profile</code> takes a list, and each profile judges the page as it
+				would alone. See{" "}
+				<a href="/configuration/engine-options/#several-profiles">Engine options</a>.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -515,37 +625,53 @@ export function PacksContent() {
 			/>
 			<p>
 				A finding a standard is certain of where WCAG asks (<code>outcome: 'fail'</code> in its rule
-				map) fails the scan, and its <code>verdicts</code> say what each profile makes of it. A
-				scan's <code>policy</code> holds every verdict: where it doesn't allow <code>fail</code>, a
-				check a standard fails is <code>cantTell</code>, with <code>policyOutcome: 'fail'</code>, and
-				a profile whose standard counts none of a rule's findings gives the check the rule's own
-				outcome, as a scan of that profile alone does, not <code>pass</code>. A
-				profile whose pack is skipped is listed in <code>engine.profilesNotRun</code>, and the
-				others still run. The bindings take the list in <code>.options({"{ profile }"})</code>, the
-				test matchers in their options and the CLI as a repeated <code>--profile</code>.
+				map) fails the scan. Its <code>verdicts</code> say what each profile makes of it.
+			</p>
+			<ul>
+				<li>
+					A scan's <code>policy</code> holds every verdict. Where it doesn't allow{" "}
+					<code>fail</code>, a check a standard fails is <code>cantTell</code>, with{" "}
+					<code>policyOutcome: 'fail'</code>.
+				</li>
+				<li>
+					A profile whose standard counts none of a rule's findings gives the check the rule's own
+					outcome, not <code>pass</code>, as a scan of that profile alone does.
+				</li>
+				<li>
+					A profile whose pack is skipped is listed in <code>engine.profilesNotRun</code>, and the
+					others still run.
+				</li>
+			</ul>
+			<p>
+				The bindings take the list in <code>.options({"{ profile }"})</code>, the test matchers in
+				their options and the CLI as a repeated <code>--profile</code>.
 			</p>
 
 			<h2 id="what-a-scan-reports">What a scan reports</h2>
 			<ul>
 				<li>
 					<code>engine.packs</code> names each pack that ran, as <code>name@version</code>, and{" "}
-					<code>engine.profile</code> the profile that applied. Since core 1.18.0 the reports name
-					them too: the HTML report beside the engine, SARIF in <code>tool.extensions</code> and{" "}
-					<code>runs[0].properties.packs</code>, JUnit as a <code>packs</code> property, and EARL
-					as <code>dct:hasPart</code> of the assertor.
+					<code>engine.profile</code> the profile that applied. With core 1.18.0 and later, the
+					reports name them too: the HTML report beside the engine, SARIF in{" "}
+					<code>tool.extensions</code> and <code>runs[0].properties.packs</code>, JUnit as a{" "}
+					<code>packs</code> property, and EARL as <code>dct:hasPart</code> of the assertor.
 				</li>
 				<li>
 					A pack's rules appear in <code>checksResults</code> like core's, with ids that start with
-					its namespace (<code>acme-no-autoplay</code>). A pack rule that maps to a WCAG criterion
-					counts toward that criterion's rollup, unless it carries the pack's opt-in namespace tag:
-					those rules check what WCAG doesn't require, so they count only in the pack's own rollups.
-					Their <code>wcagSc</code> still names the WCAG criteria they check, for the reporters, and
-					no other standard (EN 301 549, which maps every rule by its WCAG criteria) claims them.
-					An override counts in place of the core rule it replaces, where its own mapping puts it.
+					its namespace (<code>acme-no-autoplay</code>). An override counts in place of the core rule
+					it replaces, where its own mapping puts it.
 				</li>
 				<li>
-					Since core 1.18.0, the engine holds a pack's rules to <code>excludeSelectors</code> as it
-					holds core's: an occurrence on an excluded element is dropped and counted in{" "}
+					A pack rule that maps to a WCAG criterion counts toward that criterion's rollup, unless it
+					carries the pack's opt-in namespace tag. Those rules check what WCAG doesn't require, so
+					they count only in the pack's own rollups. Their <code>wcagSc</code> still names the WCAG
+					criteria they check, for the reporters. No other standard claims them, not even EN 301
+					549, which maps every rule by its WCAG criteria.
+				</li>
+				<li>
+					With core 1.18.0 and later, the engine holds a pack's rules to{" "}
+					<code>excludeSelectors</code> as it holds core's: an occurrence on an excluded element is
+					dropped and counted in{" "}
 					<code>excludedOccurrences</code>, and a result left with no occurrence is{" "}
 					<code>notApplicable</code>.
 				</li>
@@ -578,25 +704,48 @@ export function PacksContent() {
 
 			<h2 id="when-a-pack-doesnt-run">When a pack doesn't run</h2>
 			<p>
-				A pack whose <code>core</code> range leaves out the installed core, that isn't valid, or
-				that doesn't fit with core (a rule id outside its namespace, a dictionary key core has, a
-				variant of a rule that isn't there) is skipped: the scan runs without it, warns, and lists
-				it in <code>skippedPacks</code> as <code>{"{ name, reason }"}</code>. Under{" "}
-				<code>strictOptions</code> it throws, with <code>code: 'INVALID_ENGINE_OPTIONS'</code>, as
-				every error in <code>engineOptions.packs</code> has. Two packs that clash with each other (a dictionary
-				key both define, two standards with one key) throw, since any way of choosing between them
-				would depend on the order they were passed in. In a page, a pack named in{" "}
-				<code>engineOptions.packs</code> that no <code>packScript</code> call registered, or that
-				was registered with another core version, is listed the same way. So a scan can finish
-				without the checks you added the pack for: a tool that depends on a pack should check{" "}
-				<code>skippedPacks</code> before treating the scan as complete. Since core 1.17.0, a pack
-				built on another (<a href="#a-pack-built-on-another-pack">below</a>) is skipped too when
-				the packs it uses aren't in the scan at the version it was made with, and so are the packs
-				that use it. Since core 1.18.0, a pack that throws while it is read (a getter or Proxy trap
-				on its <code>name</code>, <code>version</code>, <code>standard</code> or anything else) is
-				skipped the same way, where the scan threw, and a pack whose range is <code>~1.16</code> or{" "}
-				<code>~1.17</code> is skipped by 1.18 until it widens it (see{" "}
-				<a href="#experimental">Experimental APIs</a>).
+				A scan skips a pack it can't run. It runs without it, warns, and lists it in{" "}
+				<code>skippedPacks</code> as <code>{"{ name, reason }"}</code>. A pack is skipped when:
+			</p>
+			<ul>
+				<li>
+					Its <code>core</code> range leaves out the installed core.
+				</li>
+				<li>It isn't valid.</li>
+				<li>
+					It doesn't fit with core: a rule id outside its namespace, a dictionary key core has, a
+					variant of a rule that isn't there.
+				</li>
+				<li>
+					In a page, it is named in <code>engineOptions.packs</code> but no{" "}
+					<code>packScript</code> call registered it, or it was registered with another core
+					version.
+				</li>
+				<li>
+					It is built on another pack, and the packs it uses aren't in the scan at the version it
+					was made with. The packs that use it are skipped too. Core 1.17.0 and later; see{" "}
+					<a href="#a-pack-built-on-another-pack">A pack built on another pack</a>.
+				</li>
+				<li>
+					It throws while it is read: a getter or Proxy trap on its <code>name</code>,{" "}
+					<code>version</code>, <code>standard</code> or anything else. Core 1.18.0 and later; an
+					older core threw.
+				</li>
+				<li>
+					Its range is <code>~1.16</code> or <code>~1.17</code>, under core 1.18, until it widens it.
+					See <a href="#experimental">Experimental APIs</a>.
+				</li>
+			</ul>
+			<p>
+				Under <code>strictOptions</code> a skipped pack throws instead, with{" "}
+				<code>code: 'INVALID_ENGINE_OPTIONS'</code>, as every error in{" "}
+				<code>engineOptions.packs</code> does. Two packs that clash with each other (a dictionary
+				key both define, two standards with one key) always throw. Any way of choosing between them
+				would depend on the order they were passed in.
+			</p>
+			<p>
+				So a scan can finish without the checks you added the pack for. A tool that depends on a
+				pack should check <code>skippedPacks</code> before treating the scan as complete.
 			</p>
 			<p>Each tool turns a skipped pack into a failure you can see:</p>
 			<ul>
@@ -655,15 +804,19 @@ export function PacksContent() {
 			/>
 			<p>
 				The pack works as generated: its tests pass, its rules lint clean, its examples agree with
-				its rules. <code>surea11y-pack new</code> checks the pack as a scan would before writing anything, and
-				refuses a name, namespace or title that would make it invalid (a title of <code>WCAG</code>{" "}
-				names its standard as one of core's), saying why. Change it step by step from there,
-				running <code>npm test</code> as you go. A derived pack (<code>--kind derived</code>, core
-				1.17.0 and later, <a href="#experimental">experimental</a>) is the base as it is, with no
-				rules of its own, until you change it: see{" "}
-				<a href="#a-pack-built-on-another-pack">A pack built on another pack</a>. Its README walks
-				through each file:
+				its rules. Change it step by step from there, running <code>npm test</code> as you go.
 			</p>
+			<p>
+				<code>surea11y-pack new</code> checks the pack as a scan would before writing anything. It
+				refuses a name, namespace or title that would make it invalid, and says why. A title of{" "}
+				<code>WCAG</code>, for one, names its standard as one of core's.
+			</p>
+			<p>
+				A derived pack (<code>--kind derived</code>, core 1.17.0 and later,{" "}
+				<a href="#experimental">experimental</a>) is the base as it is, with no rules of its own,
+				until you change it. See <a href="#a-pack-built-on-another-pack">A pack built on another pack</a>.
+			</p>
+			<p>The generated README walks through each file:</p>
 			<DataTable
 				label="Files of a generated pack"
 				rowKey="id"
@@ -675,45 +828,69 @@ export function PacksContent() {
 			/>
 
 			<h3 id="names">Names</h3>
-			<ul>
-				<li>
-					<strong>The package name and version</strong> are an npm package name and a whole
-					version (<code>1.0.0</code>). A scan reports them in <code>engine.packs</code>.
-				</li>
-				<li>
-					<strong>The namespace</strong> (<code>namespace: 'acme'</code>) keeps the pack's ids apart
-					from core's and other packs': every rule, rollup and profile id starts with it and{" "}
-					<code>-</code>. It can't be a prefix of core's rule ids (<code>img</code>,{" "}
-					<code>aria</code> or <code>link</code> would be, as in <code>img-alt-present</code>), nor
-					start with <code>wcag</code>, and two packs in one scan can't share one. It is also the tag that
-					makes the pack's own rules opt-in: a rule tagged with it runs only under one of the
-					pack's profiles, by its id, or by the tag (<code>optInRules: ['acme']</code>). By default, then,
-					a scan that targets WCAG doesn't run it. Unlocking the tag with <code>optInRules</code>{" "}
-					doesn't remove the scan's profile or filters: under a WCAG profile, an unlocked rule runs
-					only when its tags also match that profile. Leave the tag off a rule
-					that should run in every scan with the pack: it is then selected as core's rules are, and a
-					scan that targets WCAG can run it and report its failures when its tags match.
-				</li>
-				<li>
-					<strong><code>core</code></strong> is the range of core versions the pack works with (
-					<code>'^1.11.1'</code>), read as npm reads ranges. Start new packs at 1.11.1: the 1.11.0
-					package left out a file packs need in Node. A scan with a core outside it skips the
-					pack, with the reason in <code>skippedPacks</code>. <code>surea11y-pack new</code> writes
-					the version that generated the pack (<code>^1.18.2</code>); keep a range that starts at
-					1.14 if the pack uses what 1.14 added: <code>meta.review</code>, <code>reasonCodes</code>{" "}
-					and <code>findings</code> rows, <code>meta.contributions</code>, <code>applicability</code>,{" "}
-					<code>partial</code> or <code>keepsParsing</code>; and one that starts at 1.15 if it uses{" "}
-					<code>outcome: 'fail'</code>. What else 1.15 reads (a standard's procedures, groups and
-					translations, its own review steps) an older core ignores. A pack that uses an API core
-					marks experimental declares a range that takes no later minor (<code>'~1.18.0'</code>);
-					see <a href="#experimental">Experimental APIs</a>.
-				</li>
-				<li>
-					<strong><code>title</code></strong> is what results and reports call a checklist, and{" "}
-					<strong><code>description</code></strong> a sentence on what the pack checks, for tools
-					that let their users choose packs (<code>describePacks</code> returns it).
-				</li>
-			</ul>
+			<dl>
+				<dt>The package name and version</dt>
+				<dd>
+					An npm package name and a whole version (<code>1.0.0</code>). A scan reports them in{" "}
+					<code>engine.packs</code>.
+				</dd>
+				<dt>The namespace</dt>
+				<dd>
+					<code>namespace: 'acme'</code> keeps the pack's ids apart from core's and other packs'.
+					Every rule, rollup and profile id starts with it and <code>-</code>.
+				</dd>
+				<dd>
+					It can't be a prefix of core's rule ids: <code>img</code>, <code>aria</code> or{" "}
+					<code>link</code> would be, as in <code>img-alt-present</code>. It can't start with{" "}
+					<code>wcag</code>, and two packs in one scan can't share one.
+				</dd>
+				<dd>
+					It is also the tag that makes the pack's own rules opt-in. A rule tagged with it runs only
+					under one of the pack's profiles, by its id, or by the tag (
+					<code>optInRules: ['acme']</code>). By default, then, a scan that targets WCAG doesn't run
+					it.
+				</dd>
+				<dd>
+					Unlocking the tag with <code>optInRules</code> doesn't remove the scan's profile or
+					filters. Under a WCAG profile, an unlocked rule runs only when its tags also match that
+					profile.
+				</dd>
+				<dd>
+					Leave the tag off a rule that should run in every scan with the pack. It is then selected
+					as core's rules are: a scan that targets WCAG can run it, and report its failures when its
+					tags match.
+				</dd>
+				<dt><code>core</code></dt>
+				<dd>
+					The range of core versions the pack works with (<code>'^1.11.1'</code>), read as npm reads
+					ranges. A scan with a core outside it skips the pack, with the reason in{" "}
+					<code>skippedPacks</code>. Start new packs at 1.11.1: the 1.11.0 package left out a file
+					packs need in Node.
+				</dd>
+				<dd>
+					<code>surea11y-pack new</code> writes the version that generated the pack (
+					<code>^1.18.2</code>). Keep a range that starts at 1.14 if the pack uses what 1.14 added:{" "}
+					<code>meta.review</code>, <code>reasonCodes</code> and <code>findings</code> rows,{" "}
+					<code>meta.contributions</code>, <code>applicability</code>, <code>partial</code> or{" "}
+					<code>keepsParsing</code>. Start it at 1.15 if the pack uses{" "}
+					<code>outcome: 'fail'</code>.
+				</dd>
+				<dd>
+					An older core ignores what else 1.15 reads: a standard's procedures, groups and
+					translations, and its own review steps.
+				</dd>
+				<dd>
+					A pack that uses an API core marks experimental declares a range that takes no later minor
+					(<code>'~1.18.0'</code>). See <a href="#experimental">Experimental APIs</a>.
+				</dd>
+				<dt><code>title</code></dt>
+				<dd>What results and reports call a checklist.</dd>
+				<dt><code>description</code></dt>
+				<dd>
+					A sentence on what the pack checks, for tools that let their users choose packs (
+					<code>describePacks</code> returns it).
+				</dd>
+			</dl>
 
 			<h3 id="profiles">Profiles</h3>
 			<p>
@@ -751,15 +928,19 @@ export function PacksContent() {
 			<p>
 				<strong>A profile that runs only what its standard asks for.</strong> A standard's profile
 				with <code>{"tags: [<ns>]"}</code> and <code>mappedRules: true</code> runs the pack's own
-				rules and the core rules its map links to a requirement, and nothing else: no rule checks
-				what the standard doesn't, and results hold no WCAG criteria. With no WCAG tag, though,
-				nothing says which WCAG version the standard is built on, and the run is judged by 2.2.
-				For a standard built on 2.1 that is wrong: the run reports 2.2's criteria, such as 2.5.8,
-				which the standard doesn't have. Give the version, and <code>keepsParsing: true</code> if
-				the standard still requires 4.1.1 Parsing. The generated{" "}
-				<code>index.js</code> reads it from <code>requirements.js</code>, where each version of
-				the standard names the WCAG version it is built on (
-				<code>{"{ version: '1.0', wcagVersion: '2.2' }"}</code>):
+				rules and the core rules its map links to a requirement. Nothing else runs: no rule checks
+				what the standard doesn't, and results hold no WCAG criteria.
+			</p>
+			<p>
+				With no WCAG tag, though, nothing says which WCAG version the standard is built on, and the
+				run is judged by 2.2. For a standard built on 2.1 that is wrong: the run reports 2.2's
+				criteria, such as 2.5.8, which the standard doesn't have.
+			</p>
+			<p>
+				Give the version, and <code>keepsParsing: true</code> if the standard still requires 4.1.1
+				Parsing. The generated <code>index.js</code> reads the version from{" "}
+				<code>requirements.js</code>, where each version of the standard names the WCAG version it
+				is built on (<code>{"{ version: '1.0', wcagVersion: '2.2' }"}</code>):
 			</p>
 			<CodeBlock
 				lang="js"
@@ -797,13 +978,23 @@ export function PacksContent() {
 			<h3 id="sending-findings-to-requirements">Sending findings to requirements</h3>
 			<p>
 				A rule's row in <code>rule-map.js</code> can send its findings of one reason code
-				elsewhere, with <code>{"reasonCodes: { [code]: { requirements, outcome } }"}</code>:{" "}
-				<code>requirements</code> (by default the row's) are the ones those findings count toward,{" "}
-				<code>[]</code> for none; <code>outcome: 'cantTell'</code> makes a failing one a question
-				there, and <code>outcome: 'fail'</code> (core 1.15.0 and later) makes a question a failure
-				there. A requirement's rollup then judges the rule by the findings that count toward it, so
-				a standard can ask about one cause where WCAG fails it, be certain of one where WCAG asks,
-				or file two causes under two tests:
+				elsewhere, with <code>{"reasonCodes: { [code]: { requirements, outcome } }"}</code>:
+			</p>
+			<dl>
+				<dt><code>requirements</code></dt>
+				<dd>
+					The requirements those findings count toward: by default the row's, <code>[]</code> for
+					none.
+				</dd>
+				<dt><code>outcome: 'cantTell'</code></dt>
+				<dd>Makes a failing finding a question there.</dd>
+				<dt><code>outcome: 'fail'</code></dt>
+				<dd>Makes a question a failure there. Core 1.15.0 and later.</dd>
+			</dl>
+			<p>
+				A requirement's rollup then judges the rule by the findings that count toward it. So a
+				standard can ask about one cause where WCAG fails it, be certain of one where WCAG asks, or
+				file two causes under two tests:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -830,17 +1021,30 @@ export function PacksContent() {
 				]}
 			/>
 			<p>
-				It fails the standard's requirement, and, since core 1.18.0, in a scan of the standard's
-				profile the finding fails too, and so does its check, as in a scan of several profiles:
-				SARIF, JUnit and baselines gate on it. Every WCAG rollup stays as it was, and the check
-				keeps the rule's own outcome in <code>checkOutcome</code>, which EARL asserts the rule's
-				WCAG criteria by. List only the codes the standard states for certain; a code left out is
-				judged by the rule's own outcome. Since core 1.18.0, <code>checkPack</code> reports an
-				entry for a code its rule never gives, which no finding can match: a core rule's codes are
-				those core's rule catalog lists, a pack rule's those of its <code>meta.reasonCodes</code>,
-				and a pack rule that declares none isn't checked. It only reports it: the pack still
-				loads. A standard that writes its own rollups uses
-				the act <code>'fail'</code> in <code>meta.contributions</code> the same way.
+				It fails the standard's requirement. With core 1.18.0 and later, in a scan of the
+				standard's profile the finding fails too, and so does its check, as in a scan of several
+				profiles: SARIF, JUnit and baselines gate on it.
+			</p>
+			<p>
+				Every WCAG rollup stays as it was. The check keeps the rule's own outcome in{" "}
+				<code>checkOutcome</code>, which EARL asserts the rule's WCAG criteria by.
+			</p>
+			<p>
+				List only the codes the standard states for certain; a code left out is judged by the
+				rule's own outcome. With core 1.18.0 and later, <code>checkPack</code> reports an entry for
+				a code its rule never gives, which no finding can match. It only reports it: the pack still
+				loads.
+			</p>
+			<ul>
+				<li>A core rule's codes are those core's rule catalog lists.</li>
+				<li>
+					A pack rule's codes are those of its <code>meta.reasonCodes</code>. A pack rule that
+					declares none isn't checked.
+				</li>
+			</ul>
+			<p>
+				A standard that writes its own rollups uses the act <code>'fail'</code> in{" "}
+				<code>meta.contributions</code> the same way.
 			</p>
 			<p>
 				A row can also send findings by what they record, with{" "}
@@ -863,50 +1067,86 @@ export function PacksContent() {
 				]}
 			/>
 			<p>
-				Match only fields a rule keeps stable: <code>reasonCode</code> on every rule, and the
-				others core's <a href={`${core}/docs/API_STABILITY.md`}>API stability policy</a> on GitHub
-				names: <code>contrast-minimum</code>'s ratio, threshold and typography,{" "}
-				<code>contrast-computable</code>'s typography, the list rules' <code>element</code> and{" "}
-				<code>parentElement</code>, <code>aria-role-name-present</code>'s <code>role</code>, the
-				link rules' <code>linkKind</code>, <code>live-region-announcements</code>'{" "}
-				<code>messageKind</code>, and <code>skip-link</code>'s <code>lean</code>, the direction
-				of its lean, which follows the lean and so may change in a minor{" "}
-				(see the <a href="/results-reports/output-schema/#occurrence">output schema</a>). The typography of
-				<code>contrast-computable</code>, <code>linkKind</code>, <code>messageKind</code> and{" "}
-				<code>lean</code> are new in core 1.16.0, for a standard that files findings under tests of its own
-				(an image link apart from a text link, a status message apart from an alert).{" "}
+				Match only fields a rule keeps stable. Core's{" "}
+				<a href={`${core}/docs/API_STABILITY.md`}>API stability policy</a> on GitHub names them:
+			</p>
+			<ul>
+				<li><code>reasonCode</code>, on every rule</li>
+				<li><code>contrast-minimum</code>'s ratio, threshold and typography</li>
+				<li><code>contrast-computable</code>'s typography</li>
+				<li>
+					the list rules' <code>element</code> and <code>parentElement</code>
+				</li>
+				<li>
+					<code>aria-role-name-present</code>'s <code>role</code>
+				</li>
+				<li>
+					the link rules' <code>linkKind</code>
+				</li>
+				<li>
+					<code>live-region-announcements</code>' <code>messageKind</code>
+				</li>
+				<li>
+					<code>skip-link</code>'s <code>lean</code>, the direction of its lean. It follows the
+					lean, so it may change in a minor. See{" "}
+					<a href="/results-reports/output-schema/#occurrence">Output schema</a>.
+				</li>
+			</ul>
+			<p>
+				The typography of <code>contrast-computable</code>, <code>linkKind</code>,{" "}
+				<code>messageKind</code> and <code>lean</code> need core 1.16.0 or later. They serve a
+				standard that files findings under tests of its own: an image link apart from a text link,
+				a status message apart from an alert.
+			</p>
+			<p>
 				<code>linkKind</code> and <code>messageKind</code> may gain values in a minor: name the
 				ones you route, and the others go by their code or the row. A field that changes or
-				disappears matches nothing, and the finding goes by its code or the row. Each rule's reason codes are listed under "What a finding reports" in core's{" "}
+				disappears matches nothing, and the finding goes by its code or the row.
+			</p>
+			<p>
+				Each rule's reason codes are listed under "What a finding reports" in core's{" "}
 				<a href={`${core}/docs/RULE_CATALOG.md`}>rule catalog</a> on GitHub.
 			</p>
+			<p>Two more fields change how a requirement is judged:</p>
+			<dl>
+				<dt><code>applicability: 'wcag'</code></dt>
+				<dd>
+					For a standard whose requirements restate WCAG criteria one for one, as EN 301 549's
+					chapter 9 does. Pass it to <code>ruleMappedStandard</code>. A requirement's rollup is then{" "}
+					<code>notApplicable</code> or <code>pass</code> only where the WCAG rollup of its criteria
+					would be, so the two agree in one report.
+				</dd>
+				<dt><code>partial: true</code></dt>
+				<dd>
+					In the requirements table, for a requirement that core's rules don't check in full,
+					though it doesn't restate a criterion. Its rollup is then <code>cantTell</code> where its
+					rules all pass or all find nothing, since they checked only part of it.
+				</dd>
+			</dl>
 			<p>
-				Two more fields change how a requirement is judged. A standard whose requirements restate
-				WCAG criteria one for one, as EN 301 549's chapter 9 does, passes{" "}
-				<code>applicability: 'wcag'</code> to <code>ruleMappedStandard</code>: a requirement's
-				rollup is then <code>notApplicable</code> or <code>pass</code> only where the WCAG rollup
-				of its criteria would be, so the two agree in one report. A requirement that core's rules
-				don't check in full, though it doesn't restate a criterion, says <code>partial: true</code>{" "}
-				in the requirements table: its rollup is then <code>cantTell</code> where its rules all
-				pass or all find nothing, since they checked only part of it. A standard that writes its
-				own rollups says both in each rollup's <code>meta</code>, and routes findings in{" "}
-				<code>meta.contributions</code>; <code>StandardRollup</code> in <code>pack.d.ts</code>{" "}
-				gives the shape, and core's <a href={`${core}/docs/PACKS.md`}>pack guide</a> on GitHub
-				walks through it. All of these need core 1.14.0.
+				A standard that writes its own rollups says both in each rollup's <code>meta</code>, and
+				routes findings in <code>meta.contributions</code>. <code>StandardRollup</code> in{" "}
+				<code>pack.d.ts</code> gives the shape, and core's{" "}
+				<a href={`${core}/docs/PACKS.md`}>pack guide</a> on GitHub walks through it. All of these
+				need core 1.14.0.
+			</p>
+			<h3>Tests under requirements</h3>
+			<p>
+				A standard can judge tests under its requirements, as RGAA judges tests under each
+				criterion. It gives <code>ruleMappedStandard</code> a third table, <code>tests</code>, per
+				version: each test's <code>title</code> and the <code>requirements</code> it belongs to.
+				Core 1.16.0 and later; stable from 1.18.0.
 			</p>
 			<p>
-				<strong>Tests under requirements</strong> (core 1.16.0, stable since 1.18.0). A standard that judges tests under its
-				requirements, as RGAA judges tests under each criterion, gives{" "}
-				<code>ruleMappedStandard</code> a third table, <code>tests</code>, per version: each test's{" "}
-				<code>title</code> and the <code>requirements</code> it belongs to. A rule-map row then
-				names tests, and may say where its findings are only questions, with <code>asks</code>.
-				There is still one rollup per requirement, grouping the rules of its tests; each finding
-				counts toward the test it fails, and the results name each test with the requirement it
-				belongs to: an entry for a test has the test's id in <code>requirement</code> and its
-				requirement in <code>criterion</code> (
-				<code>{"{ requirement: '4.2.1', criterion: '4.2' }"}</code>). <code>asks</code> is read only
-				with tests: <code>definePack</code> refuses it on a standard without, where it would do
-				nothing.
+				A rule-map row then names tests, and may say where its findings are only questions, with{" "}
+				<code>asks</code>. <code>asks</code> is read only with tests: <code>definePack</code>{" "}
+				refuses it on a standard without, where it would do nothing.
+			</p>
+			<p>
+				There is still one rollup per requirement, grouping the rules of its tests. Each finding
+				counts toward the test it fails. The results name each test with the requirement it belongs
+				to: an entry for a test has the test's id in <code>requirement</code> and its requirement
+				in <code>criterion</code> (<code>{"{ requirement: '4.2.1', criterion: '4.2' }"}</code>).
 			</p>
 			<CodeBlock
 				lang="js"
@@ -925,16 +1165,25 @@ export function PacksContent() {
 
 			<h3 id="standards-as-data">A standard as data, or built on others</h3>
 			<p>
-				Since core 1.16.0, stable since 1.18.0, the same tables, with the
-				standard's versions, groups, profiles and texts, can be one JSON object in the format{" "}
-				<code>surea11y-standard/1</code>, which <code>@surea11y/core/schemas/standard.schema.json</code>{" "}
-				describes, so any tool can read the standard without running the pack.{" "}
-				<code>checkStandardData(data)</code> lists what is wrong with it, rule-map rows included,{" "}
-				<code>standardFromData(data, extras)</code> makes the pack's <code>standard</code> from it
-				(<code>extras</code> adds what the data doesn't give, and can't replace what it does), and{" "}
-				<code>standardDataOf(standard)</code> gives it back. The{" "}
-				<a href="#en-301-549-pack">EN 301 549 pack</a> has been built this way since its 1.3.0
-				release, and its data is what a standard built on EN 301 549 starts from.
+				The same tables, with the standard's versions, groups, profiles and texts, can be one JSON
+				object in the format <code>surea11y-standard/1</code>.{" "}
+				<code>@surea11y/core/schemas/standard.schema.json</code> describes it, so any tool can read
+				the standard without running the pack. Core 1.16.0 and later; stable from 1.18.0.
+			</p>
+			<dl>
+				<dt><code>checkStandardData(data)</code></dt>
+				<dd>Lists what is wrong with the data, rule-map rows included.</dd>
+				<dt><code>standardFromData(data, extras)</code></dt>
+				<dd>
+					Makes the pack's <code>standard</code> from it. <code>extras</code> adds what the data
+					doesn't give, and can't replace what it does.
+				</dd>
+				<dt><code>standardDataOf(standard)</code></dt>
+				<dd>Gives the data back.</dd>
+			</dl>
+			<p>
+				The <a href="#en-301-549-pack">EN 301 549 pack</a> is built this way from its 1.3.0
+				release. Its data is what a standard built on EN 301 549 starts from.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -947,24 +1196,36 @@ export function PacksContent() {
 				]}
 			/>
 			<p>
-				A standard built on one or more others, the way some national standards build on EN 301
-				549 or split its clauses into steps, declares only what it keeps and changes:{" "}
-				<code>deriveStandard(bases, own)</code> completes it from the bases' data. Each of its
-				versions, requirements and tests says what it is <code>basedOn</code>; it takes the fields,
-				tests and rule-map rows of what it is based on, its own rows replace or drop inherited
-				ones, and a <code>basedOn</code> the bases can't answer throws, so when a base changes the
-				derived pack's tests fail rather than its results. Each entry in a result carries the{" "}
-				<code>basedOn</code> of its requirement or test, so a step's result names the clause it
-				comes from. Core's <a href={`${core}/docs/PACKS.md`}>pack guide</a> on GitHub has the format
-				and every rule of the derivation.
+				Some national standards build on EN 301 549 or split its clauses into steps. A standard
+				built on one or more others declares only what it keeps and changes.{" "}
+				<code>deriveStandard(bases, own)</code> completes it from the bases' data.
+			</p>
+			<ul>
+				<li>
+					Each of its versions, requirements and tests says what it is <code>basedOn</code>. It
+					takes the fields, tests and rule-map rows of what it is based on.
+				</li>
+				<li>Its own rows replace or drop inherited ones.</li>
+				<li>
+					A <code>basedOn</code> the bases can't answer throws. So when a base changes, the derived
+					pack's tests fail rather than its results.
+				</li>
+				<li>
+					Each entry in a result carries the <code>basedOn</code> of its requirement or test, so a
+					step's result names the clause it comes from.
+				</li>
+			</ul>
+			<p>
+				Core's <a href={`${core}/docs/PACKS.md`}>pack guide</a> on GitHub has the format and every
+				rule of the derivation.
 			</p>
 
 			<h3 id="a-pack-built-on-another-pack">A pack built on another pack</h3>
 			<p>
-				Since core 1.17.0 (<a href="#experimental">experimental</a> until 1.19.0), when the base's pack has
-				rules of its own, a pack whose standard is derived from it uses them rather than copying
-				them: it names the packs it builds on in <code>uses</code>, and its standard maps their
-				rules by id as it maps core's.
+				When the base's pack has rules of its own, a pack whose standard is derived from it uses
+				them rather than copying them. It names the packs it builds on in <code>uses</code>, and its
+				standard maps their rules by id as it maps core's. Core 1.17.0 and later;{" "}
+				<a href="#experimental">experimental</a> until 1.19.0.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -978,79 +1239,120 @@ export function PacksContent() {
 					"});",
 				]}
 			/>
+			<dl>
+				<dt>The rules stay where they are</dt>
+				<dd>
+					A pack uses another's rules as it uses core's: it says which of its requirements each
+					checks, and its profiles run them. It can't change them. Where it judges differently, it
+					maps their findings its own way or writes a rule of its own.
+				</dd>
+				<dt>A scan runs it only with them</dt>
+				<dd>
+					The packs it uses go in the same scan, at the version it was made with (
+					<code>packs: [base, derived]</code>; in a page, one <code>packScript</code> call).
+					Otherwise the scan skips it, says why in <code>skippedPacks</code>, and skips the packs
+					that use it too. <code>packScript</code> throws.
+				</dd>
+				<dt>A chain works</dt>
+				<dd>
+					A pack may use one that uses others. <code>checkPack</code> refuses a circle, two versions
+					of one pack along the chain, and an entry that isn't a valid pack.{" "}
+					<code>describePacks</code> lists what each pack uses.
+				</dd>
+				<dt>Without <code>uses</code></dt>
+				<dd>
+					A standard maps only core's rules and its own: a rule two unrelated standards need belongs
+					in core.
+				</dd>
+			</dl>
+			<p>
+				<code>surea11y-pack new &lt;folder&gt; --kind derived --from &lt;base&gt;</code> writes a
+				pack that is the base as it is. Run it with the base installed where you run it, and its
+				standard in the data format. It writes:
+			</p>
 			<ul>
 				<li>
-					<strong>The rules stay where they are.</strong> A pack uses another's rules as it uses
-					core's: it says which of its requirements each checks, and its profiles run them. It
-					can't change them; where it judges differently, it maps their findings its own way or
-					writes a rule of its own.
+					<code>standard-data.js</code>, which derives every requirement of the base's latest
+					version, with its tests and rule map. It has an empty table of changes with an example of
+					each kind.
 				</li>
 				<li>
-					<strong>A scan runs it only with them.</strong> The packs it uses go in the same scan (
-					<code>packs: [base, derived]</code>; in a page, one <code>packScript</code> call), at the
-					version it was made with. Otherwise the scan skips it, says why in{" "}
-					<code>skippedPacks</code>, and skips the packs that use it too;{" "}
-					<code>packScript</code> throws.
+					<code>index.js</code>, which uses the base.
 				</li>
 				<li>
-					<strong>A chain works.</strong> A pack may use one that uses others;{" "}
-					<code>checkPack</code> refuses a circle, two versions of one pack along the chain, and an
-					entry that isn't a valid pack. <code>describePacks</code> lists what each pack uses.
+					A <code>~</code> range for core (<code>~1.18.0</code>), since <code>uses</code> is
+					experimental, and the base as a dependency at the version installed.
 				</li>
 				<li>
-					<strong>Without <code>uses</code></strong>, a standard maps only core's rules and its own:
-					a rule two unrelated standards need belongs in core.
+					Tests that check the data is valid, that every row it doesn't change is the base's, and
+					that its profile runs with the base and is skipped without it.
 				</li>
 			</ul>
 			<p>
-				<code>surea11y-pack new &lt;folder&gt; --kind derived --from &lt;base&gt;</code>, with the
-				base installed where you run it and its standard in the data format, writes a pack that is
-				the base as it is: <code>standard-data.js</code> derives every requirement of the base's
-				latest version, with its tests and rule map, and has an empty table of changes with an
-				example of each kind; <code>index.js</code> uses the base; core's range is{" "}
-				<code>~</code> (<code>~1.18.0</code>), since <code>uses</code> is experimental, and the base is a dependency at the version installed. Its tests check that
-				the data is valid, that every row it doesn't change is the base's, and that its profile
-				runs with the base and is skipped without it.
+				Test each difference on a page. Where the derived standard drops a link, makes a failure a
+				question, or sends a reason code or a finding elsewhere, give it a page the base's row would
+				get wrong, and the result the derived standard gives.
 			</p>
 			<p>
-				Test each difference on a page: where the derived standard drops a link, makes a failure a
-				question, or sends a reason code or a finding elsewhere, give it a page the base's row would
-				get wrong, and the result the derived standard gives. A route by a field of the base pack's
-				findings needs that most: the field is the base pack's own, not one core keeps stable, and
-				if it changes, the route matches nothing and the finding goes back to the row without a
-				word. The page test fails instead.
+				A route by a field of the base pack's findings needs that most. The field is the base
+				pack's own, not one core keeps stable. If it changes, the route matches nothing and the
+				finding goes back to the row without a word. The page test fails instead.
 			</p>
 
 			<h3 id="rules">Rules</h3>
 			<p>
 				A rule has the shape of core's rule modules: <code>{"{ id, meta, runInPage }"}</code>, and{" "}
-				<code>applicability</code> when it applies only sometimes, with the same <code>ctx</code>.{" "}
-				<code>runInPage(ctx)</code> runs in the page, so it uses only <code>ctx</code>, never a
-				variable or module from outside it, and it only reads: a pack's rules run after core's, and
-				the helpers and options they are given are read-only. Read-only is a rule, not a sandbox:
-				nothing stops a rule's code from doing more, so load only packs you trust (see core's{" "}
-				<a href={`${core}/SECURITY.md`}>security policy</a> on GitHub). Three shortcuts need little or no
-				code: <strong>a variant</strong> runs a core rule at other settings (
-				<code>{"{ id, from: 'contrast-minimum', config: { normalTextRatio: 7 }, meta }"}</code>;
-				a threshold takes a finite number above 0, a choice one of its listed values, and{" "}
-				<code>definePack</code> refuses anything else),{" "}
-				<strong>an override</strong> replaces a core rule (listed in <code>overrides</code>, and
-				in results' <code>overriddenBuiltinIds</code>), and <strong>a core rule as it is</strong>{" "}
-				needs only its id in a profile or a rollup. Writing a rule is in core's{" "}
+				<code>applicability</code> when it applies only sometimes, with the same <code>ctx</code>.
+			</p>
+			<p>
+				<code>runInPage(ctx)</code> runs in the page. So it uses only <code>ctx</code>, never a
+				variable or module from outside it. It only reads: a pack's rules run after core's, and the
+				helpers and options they are given are read-only.
+			</p>
+			<p>
+				Read-only is a rule, not a sandbox: nothing stops a rule's code from doing more. Load only
+				packs you trust. See core's <a href={`${core}/SECURITY.md`}>security policy</a> on GitHub.
+			</p>
+			<p>Three shortcuts need little or no code:</p>
+			<dl>
+				<dt>A variant</dt>
+				<dd>
+					Runs a core rule at other settings (
+					<code>{"{ id, from: 'contrast-minimum', config: { normalTextRatio: 7 }, meta }"}</code>). A
+					threshold takes a finite number above 0, and a choice one of its listed values.{" "}
+					<code>definePack</code> refuses anything else.
+				</dd>
+				<dt>An override</dt>
+				<dd>
+					Replaces a core rule. It is listed in <code>overrides</code>, and in results'{" "}
+					<code>overriddenBuiltinIds</code>.
+				</dd>
+				<dt>A core rule as it is</dt>
+				<dd>Needs only its id in a profile or a rollup.</dd>
+			</dl>
+			<p>
+				Writing a rule is in core's{" "}
 				<a href={`${core}/docs/RULE_AUTHORING.md`}>rule-authoring guide</a> on GitHub.
 			</p>
 			<p>
 				Core's <a href={`${core}/docs/RULE_SETTINGS.md`}>rule settings list</a> on GitHub gives
 				every setting core's rules offer a variant, with its default, the values it takes and what
-				it changes; <code>getChecksCatalog()</code> gives the same as each rule's{" "}
+				it changes. <code>getChecksCatalog()</code> gives the same as each rule's{" "}
 				<code>variantSettings</code>. That is how another standard's version of a requirement, or a
-				choice WCAG leaves to the evaluator, runs on core's code. Since core 1.14,{" "}
-				<code>contrast-minimum</code> offers choices for text that looks like a logo (
-				<code>logoText</code>), a page with a higher-contrast switch (<code>contrastSwitch</code>)
-				and semi-bold text (<code>semiBold</code>), and <code>valid-lang</code> offers{" "}
-				<code>codes: 'iso639'</code> for a standard, such as RGAA, that accepts any ISO 639
-				language code.
+				choice WCAG leaves to the evaluator, runs on core's code. For example, with core 1.14 and
+				later:
 			</p>
+			<ul>
+				<li>
+					<code>contrast-minimum</code> offers choices for text that looks like a logo (
+					<code>logoText</code>), a page with a higher-contrast switch (<code>contrastSwitch</code>)
+					and semi-bold text (<code>semiBold</code>).
+				</li>
+				<li>
+					<code>valid-lang</code> offers <code>codes: 'iso639'</code> for a standard, such as RGAA,
+					that accepts any ISO 639 language code.
+				</li>
+			</ul>
 
 			<h3 id="review-steps">How a person checks a <code>cantTell</code></h3>
 			<p>
@@ -1074,24 +1376,33 @@ export function PacksContent() {
 			/>
 			<p>
 				<code>definePack</code> checks the shape: 1 to 6 steps and a non-empty{" "}
-				<code>passWhen</code> and <code>failWhen</code> per reason code. A rule that declares its
-				reason codes in <code>meta.reasonCodes</code> (<code>['GENERIC_LINK_NAME']</code>) gives
-				steps only for a code it declares there or names in its <code>runInPage</code>, so a
-				mistyped code is refused: declaring them is worth it for that check. The steps are
-				written in English (a pack's dictionaries may translate them, see below), and stay out
-				of the page:{" "}
-				<code>runDomRulesInPage</code> with <code>engineOptions.packs</code> adds them to the
-				result, and for a result from a page <code>{"addHowToCheck(result, { packs })"}</code>{" "}
-				does. A variant has its core rule's steps, translated, so it needs none; an override,
-				like a custom rule, has none. Core 1.14.0 and later.
+				<code>passWhen</code> and <code>failWhen</code> per reason code. Core 1.14.0 and later.
 			</p>
 			<p>
-				Since core 1.15.0, a pack's dictionaries can translate its steps (
-				<a href="#messages">below</a>), and a step can name what the finding found:{" "}
+				A rule can declare its reason codes in <code>meta.reasonCodes</code> (
+				<code>['GENERIC_LINK_NAME']</code>). It then gives steps only for a code it declares there
+				or names in its <code>runInPage</code>, so a mistyped code is refused. Declaring them is
+				worth it for that check.
+			</p>
+			<p>
+				The steps are written in English. With core 1.15.0 and later, a pack's dictionaries may
+				translate them; see <a href="#messages">Messages and languages</a>.
+			</p>
+			<p>
+				The steps stay out of the page. <code>runDomRulesInPage</code> with{" "}
+				<code>engineOptions.packs</code> adds them to the result. For a result from a page,{" "}
+				<code>{"addHowToCheck(result, { packs })"}</code> does.
+			</p>
+			<p>
+				A variant has its core rule's steps, translated, so it needs none. An override, like a
+				custom rule, has none.
+			</p>
+			<p>
+				With core 1.15.0 and later, a step can name what the finding found.{" "}
 				<code>{"{{role|none}}"}</code> reads as the finding's <code>role</code>, from its{" "}
-				<code>i18n.params</code> or <code>data.details</code>, and as <code>none</code> where there
-				is no finding, on a procedures page. <code>definePack</code> refuses a placeholder without
-				its text.
+				<code>i18n.params</code> or <code>data.details</code>. Where there is no finding, on a
+				procedures page, it reads as <code>none</code>. <code>definePack</code> refuses a
+				placeholder without its text.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -1107,22 +1418,28 @@ export function PacksContent() {
 			/>
 			<p>
 				A rule says which facets of a criterion it tests in <code>meta.coverage.facetsBySc</code>{" "}
-				(<code>{"{ '2.4.4': ['link-text-descriptive-evidence'] }"}</code>), and its steps then join
-				that criterion's <a href="/conformance/procedures/">procedures</a> as core's do. A standard
-				that judges core's rules by reason code can also give its own steps for a core rule's code,
-				in <code>standard.review</code>: a finding only its profiles ask about reads them in place
-				of core's, which name WCAG. Since core 1.16.0,{" "}
+				(<code>{"{ '2.4.4': ['link-text-descriptive-evidence'] }"}</code>). Its steps then join
+				that criterion's <a href="/conformance/procedures/">procedures</a> as core's do.
+			</p>
+			<p>
+				A standard that judges core's rules by reason code can also give its own steps for a core
+				rule's code, in <code>standard.review</code>. A finding only its profiles ask about reads
+				them in place of core's, which name WCAG.
+			</p>
+			<p>
+				With core 1.16.0 and later,{" "}
 				<code>{"howToCheckFor(ruleId, code, locale, { packs, profile })"}</code> reads them the same
-				way without a finding, and <code>reviewByVersion</code> gives each version of the standard
+				way without a finding. <code>reviewByVersion</code> gives each version of the standard
 				steps of its own, so steps that name a requirement can follow the version's numbering.
 			</p>
 
 			<h3 id="procedures">How a person assesses it: procedures</h3>
 			<p>
 				Core says how a person assesses every WCAG criterion its rules evaluate by hand, facet by
-				facet (see <a href="/conformance/procedures/">Test procedures</a>). Since core 1.15.0 a
-				standard pack gives the same for its own requirements, in <code>standard.procedures</code>,
-				by version and requirement, each with its <code>title</code>, in one of four forms:
+				facet (see <a href="/conformance/procedures/">Test procedures</a>). With core 1.15.0 and
+				later, a standard pack gives the same for its own requirements, in{" "}
+				<code>standard.procedures</code>. They go by version and requirement, each with its{" "}
+				<code>title</code>, in one of four forms:
 			</p>
 			<DataTable
 				label="Forms of a requirement's procedures"
@@ -1159,31 +1476,53 @@ export function PacksContent() {
 				]}
 			/>
 			<p>
-				Write a procedure for the whole page and for someone without accessibility training: one
-				to eight short steps in a browser, with its developer tools, a keyboard and, where it
-				matters, a screen reader, then what they see if it passes and if it fails.{" "}
+				Write a procedure for the whole page and for someone without accessibility training. Give
+				one to eight short steps in a browser, with its developer tools, a keyboard and, where it
+				matters, a screen reader. Then say what they see if it passes and if it fails.
+			</p>
+			<p>
 				<code>{"{{requirement}}"}</code> is filled in with the standard's name and the requirement
-				it is read as ("City Standard 7.1"). <code>surea11y-pack new --kind standard</code> writes{" "}
-				<code>procedures.js</code> with an example of each form, and a test that every requirement
-				of every version has a procedure for each of its facets; a standard that restates WCAG one
-				for one gets the first form for every requirement from <code>ruleMappedStandard</code>.
+				it is read as ("City Standard 7.1").
 			</p>
 			<p>
-				Since core 1.16.0, a facet also lists the core rules the standard's mapping sends to what
-				it assesses, in its <code>rules</code> and its <code>mappedRules</code>, so a test only
-				core's rules check no longer looks unchecked. A standard whose map links rules to
-				something finer than its procedures' requirements, a criterion's tests say, names in each
-				facet the ids its mapping uses, in <code>mappedRequirements</code>.
+				<code>surea11y-pack new --kind standard</code> writes <code>procedures.js</code> with an
+				example of each form. It also writes a test that every requirement of every version has a
+				procedure for each of its facets. A standard that restates WCAG one for one gets the first
+				form for every requirement from <code>ruleMappedStandard</code>.
 			</p>
 			<p>
-				A standard can also give <code>groups</code> (its themes or chapters, by version),{" "}
-				<code>relatesTo</code> on a requirement of its own (the WCAG criteria it relates to without
-				restating), and <code>notes</code> (what a reader should know before using a version's
-				procedures). Its own text is written in one language, <code>lang</code>, English by
-				default, and <code>translations</code> gives it in others, keyed by the text it translates,
-				so a translation never outlives the text it was made from. A standard that declares its
-				languages is read in one of them throughout, core's procedures included, so a page never
-				mixes two; <code>packTranslationCoverage(pack)</code> says how far each translation goes.
+				With core 1.16.0 and later, a facet also lists the core rules the standard's mapping sends
+				to what it assesses, in its <code>rules</code> and its <code>mappedRules</code>. So a test
+				only core's rules check doesn't look unchecked.
+			</p>
+			<p>
+				A standard's map may link rules to something finer than its procedures' requirements, such
+				as a criterion's tests. It then names in each facet the ids its mapping uses, in{" "}
+				<code>mappedRequirements</code>.
+			</p>
+			<p>A standard can also give:</p>
+			<dl>
+				<dt><code>groups</code></dt>
+				<dd>Its themes or chapters, by version.</dd>
+				<dt><code>relatesTo</code></dt>
+				<dd>
+					On a requirement of its own: the WCAG criteria it relates to without restating.
+				</dd>
+				<dt><code>notes</code></dt>
+				<dd>What a reader should know before using a version's procedures.</dd>
+				<dt><code>lang</code>, <code>translations</code></dt>
+				<dd>
+					Its own text is written in one language, <code>lang</code>, English by default.{" "}
+					<code>translations</code> gives it in others, keyed by the text it translates, so a
+					translation never outlives the text it was made from.
+				</dd>
+			</dl>
+			<p>
+				A standard that declares its languages is read in one of them throughout, core's procedures
+				included, so a page never mixes two. <code>packTranslationCoverage(pack)</code> says how far
+				each translation goes.
+			</p>
+			<p>
 				Core's <a href={`${core}/docs/PACKS.md#how-a-person-assesses-it-procedures`}>pack guide</a>{" "}
 				on GitHub has every field and what <code>definePack</code> checks.
 			</p>
@@ -1197,8 +1536,8 @@ export function PacksContent() {
 				pack can't change a core message in a locale core ships.
 			</p>
 			<p>
-				Since core 1.15.0 a rule's steps are translated the same way, under the keys core's steps
-				use: the rule's prefix (its <code>titleKey</code> without <code>_title</code>),{" "}
+				With core 1.15.0 and later, a rule's steps are translated the same way, under the keys
+				core's steps use: the rule's prefix (its <code>titleKey</code> without <code>_title</code>),{" "}
 				<code>_review_</code>, the reason code, then <code>{"step<n>"}</code>, <code>pass</code> or{" "}
 				<code>fail</code>:
 			</p>
@@ -1214,47 +1553,63 @@ export function PacksContent() {
 			/>
 			<p>
 				A finding's <code>howToCheck</code> and the procedures show them in that locale, and in
-				English each text the locale lacks. Since core 1.16.0, <code>checkPack</code> reports a
-				dictionary that translates only part of an entry (some of its steps and not the others),
-				which would have a person read its steps in two languages. For a locale core doesn't
-				ship (<code>pt</code>), a pack's dictionary may also give core's keys, which translates
-				core's rules, and its procedures, there.
+				English each text the locale lacks.
+			</p>
+			<p>
+				With core 1.16.0 and later, <code>checkPack</code> reports a dictionary that translates
+				only part of an entry: some of its steps and not the others. That would have a person read
+				its steps in two languages.
+			</p>
+			<p>
+				For a locale core doesn't ship (<code>pt</code>), a pack's dictionary may also give core's
+				keys. That translates core's rules, and its procedures, there.
 			</p>
 			<p>
 				A standard's own steps for core's codes (<code>standard.review</code>) are translated
 				under keys made of the standard's <code>key</code>, <code>_standardReview_</code>, the core
 				rule's id and the reason code, then <code>{"step<n>"}</code>, <code>pass</code> or{" "}
-				<code>fail</code> (<code>acme_standardReview_aria-valid-attr-value_ARIA_HASPOPUP_ROLE_MISMATCH_step1</code>);
-				a finding reads them only where the dictionary translates the whole entry, and the English
-				otherwise. The keys name no version of the standard: they translate{" "}
-				<code>standard.review</code>, and a version whose own steps replace an entry (
-				<code>reviewByVersion</code>) is read in English there, never in another version's words,
-				unless it is translated by id (<code>{"review.<rule>.<CODE>.*"}</code> in{" "}
-				<code>standard.texts</code>); <code>checkPack</code> reports a key whose entry a version
-				replaces. Stable since core 1.18.0.
+				<code>fail</code> (<code>acme_standardReview_aria-valid-attr-value_ARIA_HASPOPUP_ROLE_MISMATCH_step1</code>).
+				A finding reads them only where the dictionary translates the whole entry, and the English
+				otherwise. Stable from core 1.18.0.
 			</p>
 			<p>
-				<strong>Translations by id</strong> (core 1.16.0, stable since 1.18.0). <code>standard.texts</code> translates a standard
-				per version by what each text is rather than by its wording (
-				<code>requirements.4.2.title</code>, <code>groups.4.title</code>,{" "}
-				<code>review.&lt;rule&gt;.&lt;CODE&gt;.steps</code>), so two texts worded alike can be
-				translated apart and a version can word an id its own way. A text with its key in{" "}
-				<code>texts</code> is read from there; one without, from <code>translations</code>, so a
-				standard can move from one to the other text by text. Keys join ids with dots, so{" "}
-				<code>definePack</code> refuses a standard with <code>texts</code> where two ids would give
-				the same keys (an id with a <code>facets</code> or <code>replace</code> segment).
+				The keys name no version of the standard: they translate <code>standard.review</code>. A
+				version whose own steps replace an entry (<code>reviewByVersion</code>) is read in English
+				there, never in another version's words. The exception is a text translated by id (
+				<code>{"review.<rule>.<CODE>.*"}</code> in <code>standard.texts</code>).{" "}
+				<code>checkPack</code> reports a key whose entry a version replaces.
+			</p>
+			<h3>Translations by id</h3>
+			<p>
+				<code>standard.texts</code> translates a standard per version by what each text is rather
+				than by its wording (<code>requirements.4.2.title</code>, <code>groups.4.title</code>,{" "}
+				<code>review.&lt;rule&gt;.&lt;CODE&gt;.steps</code>). So two texts worded alike can be
+				translated apart, and a version can word an id its own way. Core 1.16.0 and later; stable
+				from 1.18.0.
+			</p>
+			<p>
+				A text with its key in <code>texts</code> is read from there; one without, from{" "}
+				<code>translations</code>. So a standard can move from one to the other text by text.
+			</p>
+			<p>
+				Keys join ids with dots. So <code>definePack</code> refuses a standard with{" "}
+				<code>texts</code> where two ids would give the same keys: an id with a{" "}
+				<code>facets</code> or <code>replace</code> segment.
 			</p>
 
 			<h3 id="laws">The law a profile is used for</h3>
 			<p>
-				Since core 1.16.0, stable since 1.18.0, a profile can name the law it
-				is used for (<code>law</code>), one of its standard's <code>standard.laws</code>, so results
-				and the report say which law a scan was run for. Core tests a standard's requirements; it
-				identifies the law and doesn't document it. A law has its <code>name</code> and{" "}
-				<code>jurisdiction</code>, both required, and <code>sources</code>, links to its official
-				text (https only), nothing more: core 1.17.0 removed <code>appliesTo</code>,{" "}
-				<code>exemptions</code>, <code>since</code> and <code>enforcement</code>, and refuses them.{" "}
-				<code>standard.lawTexts</code> translates a law's name by id.
+				A profile can name the law it is used for (<code>law</code>), one of its standard's{" "}
+				<code>standard.laws</code>. Results and the report then say which law a scan was run for.
+				Core 1.16.0 and later; stable from 1.18.0.
+			</p>
+			<p>
+				Core tests a standard's requirements; it identifies the law and doesn't document it. A law
+				has its <code>name</code> and <code>jurisdiction</code>, both required, and{" "}
+				<code>sources</code>, links to its official text (https only). Nothing more: core 1.17.0
+				removed <code>appliesTo</code>, <code>exemptions</code>, <code>since</code> and{" "}
+				<code>enforcement</code>, and refuses them. <code>standard.lawTexts</code> translates a
+				law's name by id.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -1270,97 +1625,170 @@ export function PacksContent() {
 				]}
 			/>
 			<p>
-				<strong>Core never decides whom a law applies to.</strong> Results name the profile's law (<code>engine.law</code>, in a scan of several profiles only
-				when they all serve the same law; see the{" "}
-				<a href="/results-reports/output-schema/">output schema</a>), the{" "}
-				<a href="/results-reports/html-report/">HTML report</a> shows it beside the profile,{" "}
-				<code>{"listProcedures({ profile })"}</code> lists only the requirements that law asks for,
-				and <code>describePacks</code> lists each standard's laws with the
-				profiles that use them. <code>lawOf(standard, id, locale)</code> from{" "}
-				<code>@surea11y/core/pack</code> gives a law with its name in a language. A standard derived from another names its own laws; it doesn't inherit them.
+				<strong>Core never decides whom a law applies to.</strong> It names the law:
+			</p>
+			<ul>
+				<li>
+					Results name the profile's law in <code>engine.law</code>. In a scan of several profiles,
+					they name it only when all the profiles serve the same law. See{" "}
+					<a href="/results-reports/output-schema/">Output schema</a>.
+				</li>
+				<li>
+					The <a href="/results-reports/html-report/">HTML report</a> shows it beside the profile.
+				</li>
+				<li>
+					<code>{"listProcedures({ profile })"}</code> lists only the requirements that law asks for.
+				</li>
+				<li>
+					<code>describePacks</code> lists each standard's laws with the profiles that use them.
+				</li>
+				<li>
+					<code>lawOf(standard, id, locale)</code> from <code>@surea11y/core/pack</code> gives a law
+					with its name in a language.
+				</li>
+			</ul>
+			<p>A standard derived from another names its own laws; it doesn't inherit them.</p>
+			<p>
+				A standard may serve several laws, and a requirement may be asked for by only some of them.
+				The requirement then lists them, in <code>laws</code> in its{" "}
+				<code>standard.procedures</code> entry (<a href="#experimental">experimental</a> until
+				1.20.0). One without <code>laws</code> is asked for by all.
 			</p>
 			<p>
-				Where a standard serves several laws and a requirement is asked for by only some of them,
-				the requirement lists them, <code>laws</code> in its <code>standard.procedures</code>{" "}
-				entry (<a href="#experimental">experimental</a> until 1.20.0). One without{" "}
-				<code>laws</code> is asked for by all. Since core 1.18.0, under a profile whose law isn't
-				among them, or that serves none, the requirement is neither listed nor judged: the scan
-				leaves its rollup out and names it in <code>engine.profileExcludes.requirements</code>.
+				With core 1.18.0 and later, a requirement is neither listed nor judged under a profile whose
+				law isn't among its <code>laws</code>, or that serves none. The scan leaves its rollup out
+				and names it in <code>engine.profileExcludes.requirements</code>.
 			</p>
 
 			<h3 id="experimental">Experimental APIs</h3>
 			<p>
-				Core marks some APIs experimental: they may change in a minor release, never in a patch,
-				and become stable or are removed within two minors. Core 1.18.0 made stable those
-				experimental since 1.16.0: standards as data, tests under requirements, standards built
-				on others (<code>deriveStandard</code> and <code>basedOn</code>), translations by id and{" "}
-				<code>reviewByVersion</code>, laws, the <code>_standardReview_</code> dictionary keys and{" "}
-				<code>skip-link</code>'s <code>data.details.lean</code>. Two remain: a requirement's{" "}
-				<code>laws</code>, until 1.20.0, since the scan only began honouring them in 1.18.0, and a
-				pack's <code>uses</code> and <code>surea11y-pack new --kind derived</code>, from 1.17.0
-				until 1.19.0. Laws showed what experimental means: 1.17.0 removed four of their fields.
+				Core marks some APIs experimental. They may change in a minor release, never in a patch,
+				and become stable or are removed within two minors. Two are experimental:
 			</p>
+			<ul>
+				<li>
+					A requirement's <code>laws</code>, until 1.20.0, since the scan began honouring them in
+					1.18.0.
+				</li>
+				<li>
+					A pack's <code>uses</code> and <code>surea11y-pack new --kind derived</code>, from 1.17.0
+					until 1.19.0.
+				</li>
+			</ul>
+			<p>Core 1.18.0 made stable the APIs that were experimental from 1.16.0:</p>
+			<ul>
+				<li>standards as data</li>
+				<li>tests under requirements</li>
+				<li>
+					standards built on others (<code>deriveStandard</code> and <code>basedOn</code>)
+				</li>
+				<li>
+					translations by id and <code>reviewByVersion</code>
+				</li>
+				<li>laws</li>
+				<li>
+					the <code>_standardReview_</code> dictionary keys
+				</li>
+				<li>
+					<code>skip-link</code>'s <code>data.details.lean</code>
+				</li>
+			</ul>
+			<p>Laws showed what experimental means: 1.17.0 removed four of their fields.</p>
 			<p>
 				A pack that uses an experimental API declares a <code>core</code> range that takes no later
-				minor (<code>'~1.18.0'</code>), since the next minor may change it:{" "}
-				<code>checkPack</code> reports a wider one, a range that also takes the next major (
-				<code>{"'~1.18.0 || ^2.0.0'"}</code>) included, and <code>describePacks</code> lists what
-				each pack uses. A pack that declared <code>~1.16</code> or <code>~1.17</code> for the APIs
-				now stable is skipped by core 1.18.0, with the reason in <code>skippedPacks</code>, until
-				it widens its range to <code>'^1.18.0'</code>, as the{" "}
-				<a href="#en-301-549-pack">EN 301 549 pack</a>'s 1.5.0 did. Everything else on this page
-				is stable across 1.x. Core's{" "}
+				minor (<code>'~1.18.0'</code>), since the next minor may change it. <code>checkPack</code>{" "}
+				reports a wider one, including a range that also takes the next major (
+				<code>{"'~1.18.0 || ^2.0.0'"}</code>). <code>describePacks</code> lists what each pack
+				uses.
+			</p>
+			<p>
+				A pack that declared <code>~1.16</code> or <code>~1.17</code> for the APIs 1.18.0 made
+				stable is skipped by core 1.18.0, with the reason in <code>skippedPacks</code>. It runs
+				again once it widens its range to <code>'^1.18.0'</code>, as the{" "}
+				<a href="#en-301-549-pack">EN 301 549 pack</a>'s 1.5.0 did.
+			</p>
+			<p>
+				Everything else on this page is stable across 1.x. Core's{" "}
 				<a href={`${core}/docs/API_STABILITY.md#experimental-may-change-in-a-minor`}>API stability policy</a>{" "}
 				on GitHub keeps the list.
 			</p>
 
 			<h3 id="test-lint-document">Test, lint and document it</h3>
+			<dl>
+				<dt>Tests</dt>
+				<dd>
+					They use <code>@surea11y/core/testing</code>, what core's own rule tests use.{" "}
+					<code>runa11yCoreOnHtml(html, {"{ engineOptions }"})</code> scans HTML in jsdom, and{" "}
+					<code>assertRule(result, ruleId, outcome)</code> checks a rule. It needs jsdom as a dev
+					dependency.
+				</dd>
+				<dd>
+					With packs, the scan runs them both from the pack objects and as a page has them. So a
+					rule that reads a variable from outside its function fails its test.
+				</dd>
+				<dt>Checks</dt>
+				<dd>
+					<code>definePack</code> throws, naming each problem, so the pack's own tests fail.{" "}
+					<code>checkPack(pack)</code> returns the same list without throwing, with the installed
+					core's version checked too.
+				</dd>
+				<dd>
+					Both run a standard's own checks of its tables (<code>validate</code>) against core's
+					rules and the pack's, as a scan does. A version without its <code>wcagVersion</code>, or a
+					finding sent to a requirement the table lacks, is refused there rather than making every
+					scan skip the pack. Core 1.14.0 and later.
+				</dd>
+				<dd>
+					With core 1.18.0 and later, both also prepare the pack as a scan does, with the packs it
+					uses. They refuse what a scan would skip it for, listed below.
+				</dd>
+			</dl>
 			<ul>
 				<li>
-					<strong>Tests</strong> use <code>@surea11y/core/testing</code>, what core's own rule
-					tests use: <code>runa11yCoreOnHtml(html, {"{ engineOptions }"})</code> scans HTML in jsdom,
-					and <code>assertRule(result, ruleId, outcome)</code> checks a rule. With packs, the scan
-					runs them both from the pack objects and as a page has them, so a rule that reads a
-					variable from outside its function fails its test. It needs jsdom as a dev dependency.
+					A variant whose <code>from</code> names no rule, or names a rule that declares no
+					settings.
 				</li>
 				<li>
-					<strong>Checks</strong>: <code>definePack</code> throws, naming each problem, so the
-					pack's own tests fail; <code>checkPack(pack)</code> returns the same list without
-					throwing, with the installed core's version checked too. Both run a standard's own
-					checks of its tables (<code>validate</code>) against core's rules and the pack's, as a
-					scan does, so a version without its <code>wcagVersion</code>, or a finding sent to a
-					requirement the table lacks, is refused there rather than making every scan skip the
-					pack. Core 1.14.0 and later. Since core 1.18.0 both also prepare the pack as a scan does,
-					with the packs it uses, and refuse what a scan would skip it for: a variant whose{" "}
-					<code>from</code> names no rule, or names a rule that declares no settings; a profile's{" "}
-					<code>rules</code>, <code>severity</code> or <code>exclude.rules</code> naming no rule,
-					or a <code>severity</code> that is no level; a rollup's <code>checksIds</code> naming no
-					rule; a standard named as one of core's. <code>checkPack</code> also reports a profile
-					field no profile has (<code>rule</code> for <code>rules</code>) and a tag in a profile's{" "}
-					<code>tags</code> that no rule or rollup carries, which selects nothing; the pack still
-					loads.
+					A profile's <code>rules</code>, <code>severity</code> or <code>exclude.rules</code> naming
+					no rule, or a <code>severity</code> that is no level.
 				</li>
 				<li>
-					<strong>Lint</strong> (<code>npm run lint</code>, <code>@surea11y/core/eslint-plugin</code>)
-					holds the pack's rules to the lint rules core's are held to.
+					A rollup's <code>checksIds</code> naming no rule.
 				</li>
-				<li>
-					<strong>Docs</strong> (<code>npm run docs</code>, <code>surea11y-pack docs</code>) write
-					the pack's <code>docs/RULE_CATALOG.md</code> and run every example of its{" "}
-					<code>docs/RULE_EXAMPLES.md</code> in Chromium (<code>CHROMIUM_EXECUTABLE_PATH</code>{" "}
-					names another Chromium build); <code>--check</code> fails when either is stale, for the
-					pack's CI.
-				</li>
+				<li>A standard named as one of core's.</li>
 			</ul>
+			<p>
+				<code>checkPack</code> also reports a profile field no profile has (<code>rule</code> for{" "}
+				<code>rules</code>). It reports a tag in a profile's <code>tags</code> that no rule or
+				rollup carries, which selects nothing. The pack still loads.
+			</p>
+			<dl>
+				<dt>Lint</dt>
+				<dd>
+					<code>npm run lint</code> (<code>@surea11y/core/eslint-plugin</code>) holds the pack's
+					rules to the lint rules core's are held to.
+				</dd>
+				<dt>Docs</dt>
+				<dd>
+					<code>npm run docs</code> (<code>surea11y-pack docs</code>) writes the pack's{" "}
+					<code>docs/RULE_CATALOG.md</code>. It runs every example of its{" "}
+					<code>docs/RULE_EXAMPLES.md</code> in Chromium; <code>CHROMIUM_EXECUTABLE_PATH</code>{" "}
+					names another Chromium build. <code>--check</code> fails when either is stale, for the
+					pack's CI.
+				</dd>
+			</dl>
 
 			<h3 id="publish">Publish it</h3>
 			<p>
 				The generated package is <code>private</code>. Choose its licence, set{" "}
 				<code>license</code> and remove <code>private</code> in <code>package.json</code>, and{" "}
 				<code>npm publish</code>. Keep <code>@surea11y/core</code> a peer dependency, with the range
-				in <code>core</code>. Semver covers what a pack builds on: a pack written for core 1.11
-				keeps working with later 1.x versions. For your own users, a rule's id and its reason codes
-				are what their baselines hold: rename or remove one only in a major version of the pack.
+				in <code>core</code>.
+			</p>
+			<p>
+				Semver covers what a pack builds on: a pack written for core 1.11 keeps working with later
+				1.x versions. For your own users, a rule's id and its reason codes are what their baselines
+				hold: rename or remove one only in a major version of the pack.
 			</p>
 			<p>
 				The full guide, from an empty folder to a published pack, is core's{" "}

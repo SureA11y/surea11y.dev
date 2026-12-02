@@ -15,34 +15,47 @@ export function AccessibilityStatementContent() {
 			<p>
 				Este sitio aspira a cumplir con <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> en
 				Nivel AA. Sigue los mismos criterios de accesibilidad en todas las interfaces de SureA11y:
-				el color nunca es la única señal (los indicadores de estado y de estado activo
-				siempre combinan el color con una segunda señal: un subrayado, un glifo, una palabra),
-				todo control interactivo tiene un contorno de foco visible y un objetivo mínimo de 44px, y
-				todo icono que no sea puramente decorativo lleva una alternativa textual.
 			</p>
+			<ul>
+				<li>
+					El color nunca es la única señal. Los indicadores de estado y de estado activo siempre
+					combinan el color con una segunda señal: un subrayado, un glifo, una palabra.
+				</li>
+				<li>Todo control interactivo tiene un contorno de foco visible y un objetivo mínimo de 44px.</li>
+				<li>Todo icono que no sea puramente decorativo lleva una alternativa textual.</li>
+			</ul>
 
 			<h2>Cómo se prueba este sitio</h2>
 			<p>
 				Este sitio lo construye el mismo equipo que construye <code>@surea11y/core</code>, así que
-				por coherencia, el sitio también se evalúa con nuestro propio motor. Cada cambio se analiza
-				con <code>@surea11y/core</code> mismo, en un navegador real (Chromium, mediante{" "}
-				<code>@surea11y/playwright</code>), frente a WCAG 2.2 AA a 375 y 1280 px de ancho, y no
-				se despliega nada mientras ese análisis informe de un <code>fail</code>. Todo hallazgo real
-				se corrige, no se justifica. Ese análisis tiene límites honestos propios (ver{" "}
-				<a href="/help/known-limitations/">Limitaciones conocidas</a>): ve un solo estado de cada
-				página, en esos dos anchos, y lo que no puede decidir lo informa como{" "}
-				<code>cantTell</code> para que lo compruebe una persona.
+				por coherencia, el sitio también se evalúa con nuestro propio motor.
+			</p>
+			<p>
+				Cada cambio se analiza con <code>@surea11y/core</code> mismo, en un navegador real
+				(Chromium, mediante <code>@surea11y/playwright</code>), frente a WCAG 2.2 AA a 375 y
+				1280 px de ancho. No se despliega nada mientras ese análisis informe de un{" "}
+				<code>fail</code>. Todo hallazgo real se corrige, no se justifica.
+			</p>
+			<p>
+				Ese análisis tiene límites honestos propios. Ve un solo estado de cada página, en esos dos
+				anchos. Lo que no puede decidir lo informa como <code>cantTell</code> para que lo compruebe
+				una persona. Consulta <a href="/help/known-limitations/">Limitaciones conocidas</a>.
 			</p>
 			<p>
 				<strong>El análisis automatizado establece un punto de partida, no un límite</strong>, así que no es la
-				única comprobación que recibe este sitio. Los cambios también están sujetos a pruebas
-				manuales de accesibilidad: navegación solo con teclado, una pasada con lector de pantalla y
-				una revisión de las cosas que ninguna herramienta automatizada puede juzgar (si un encabezado
-				realmente describe lo que sigue, si el orden del foco coincide con el orden visual, si el
-				contenido que solo aparece tras una interacción sigue siendo alcanzable), la misma postura
-				de "las herramientas automatizadas no pueden decírtelo todo" sobre la que se construye todo
-				este proyecto.
+				única comprobación que recibe este sitio. Es la postura sobre la que se construye todo este
+				proyecto: las herramientas automatizadas no pueden decírtelo todo. Los cambios también
+				están sujetos a pruebas manuales de accesibilidad:
 			</p>
+			<ul>
+				<li>navegación solo con teclado;</li>
+				<li>una pasada con lector de pantalla;</li>
+				<li>
+					una revisión de las cosas que ninguna herramienta automatizada puede juzgar: si un
+					encabezado realmente describe lo que sigue, si el orden del foco coincide con el orden
+					visual, si el contenido que solo aparece tras una interacción sigue siendo alcanzable.
+				</li>
+			</ul>
 
 			<h2>Carencias conocidas</h2>
 			<ul>

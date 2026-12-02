@@ -1454,12 +1454,17 @@ Reports, Conformance and Help, every language. Each topic is a short "why
 you'd want it" paragraph, a list of what it covers, and a "See X." link;
 the FAQ index no longer names a core version.
 
-**Next**, one PR per group, each English page with its translations:
-Getting Started and its binding pages, then the long reference pages
-(Packs, Engine options, FAQ, Output schema, Standalone, Baseline, CLI,
-WCAG mapping…), where the work is mostly splitting paragraphs into lists,
-tables and `<dl>`. `scripts/` has no paragraph-length check; a quick count
-of words per `<p>` in each `*Content.jsx` finds the worst pages.
+**Every other content page done** (same branch, 2026-12-02): Getting
+Started (index, binding pages, CLI, Standalone, test-matchers),
+Configuration, Results & Reports and Conformance subpages, FAQ, Known
+limitations, How rules are organized, the Rules intro and the
+accessibility statement, every language. Long blocks went from 1,806 to 0,
+so `scripts/prose-baseline.json` is empty: any long block now fails CI.
+Facts were kept; narrative release history ("since 1.x", "used to") was
+dropped or turned into a requirement ("core 1.x or later"), except where
+it explains an upgrade (FAQ's dated entries, SARIF fingerprint history).
+Several `<li id>`s became headings or `<dt>`s with the same id; new
+`<h3>`s carry explicit ids, the same in every language.
 
 Local builds need Node >= 22.23.4: Homebrew `node@24`, with
 `export PATH="/opt/homebrew/opt/node@24/bin:$PATH"`. `check:a11y

@@ -41,9 +41,9 @@ export function GettingStartedContent() {
 		<>
 			<h2>Instalación</h2>
 			<p>
-				No existe un único comando de instalación. surea11y combina un motor central con varias
-				integraciones publicadas por separado, por lo que el paquete que debes instalar depende de
-				cómo ejecutes actualmente tus pruebas o scripts. Elige la opción que corresponda a tu entorno:
+				No existe un único comando de instalación. surea11y combina un motor central con una familia
+				de integraciones, cada una publicada por separado. Los paquetes que instales dependen de cómo
+				ejecutes ya tus pruebas o scripts.
 			</p>
 			<Callout tone="note" title="¿No sabes por dónde empezar?">
 				<p>
@@ -62,6 +62,30 @@ export function GettingStartedContent() {
 				]}
 				rows={choiceRows}
 			/>
+			<p>O elige según tu entorno:</p>
+			<dl>
+				<dt>Tests end-to-end, manejando un navegador real o headless</dt>
+				<dd>
+					<a href="/getting-started/cypress/">Cypress</a>,{" "}
+					<a href="/getting-started/playwright/">Playwright</a>,{" "}
+					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
+					<a href="/getting-started/selenium/">Selenium</a> o{" "}
+					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
+				</dd>
+				<dt>Tests unitarios y de componentes, contra jsdom</dt>
+				<dd>
+					<a href="/getting-started/test-matchers/">test-matchers</a>, para Jest o Vitest.
+				</dd>
+				<dt>Páginas desde una terminal o un pipeline de CI, como HTML estático o en un navegador</dt>
+				<dd>
+					La <a href="/getting-started/cli/">CLI</a>.
+				</dd>
+				<dt>Sin framework de pruebas ni paso de compilación</dt>
+				<dd>
+					<a href="/getting-started/standalone/">Uso independiente</a>: instala{" "}
+					<code>@surea11y/core</code> directamente o incorpora el bundle de navegador.
+				</dd>
+			</dl>
 
 			<h2>Un ejemplo de cinco minutos</h2>
 			<p>
@@ -148,64 +172,61 @@ export function GettingStartedContent() {
 					"  it, not that the page conforms.",
 				]}
 			/>
+			<h3>Cómo leer el resultado</h3>
+			<dl>
+				<dt><code>fail</code></dt>
+				<dd>
+					Dos problemas de los que el motor está seguro: el texto de bajo contraste, que falla tanto
+					en la relación AA como en la AAA, y el <code>&lt;title&gt;</code> que falta.
+				</dd>
+				<dt><code>cantTell</code></dt>
+				<dd>
+					Dos preguntas para una persona: ¿es "<span lang="en">Click here</span>" un buen nombre de
+					enlace?, ¿hay algo aquí que necesite una revisión manual? La línea{" "}
+					<code>needs review</code> indica que ninguna de las dos tiene tendencia hacia un lado, así
+					que ambas necesitan a una persona.
+				</dd>
+				<dt><code>notApplicable</code></dt>
+				<dd>
+					135 reglas sin nada que comprobar. Una es <code>target-size-minimum</code>: necesita un
+					layout CSS real, y un análisis de HTML estático no lo tiene. <code>--browser</code> se lo
+					da.
+				</dd>
+			</dl>
 			<p>
-				Dos problemas de los que el motor está seguro, así que dan <code>fail</code>: el texto de bajo
-				contraste, que falla tanto en la relación AA como en la AAA, y el{" "}
-				<code>&lt;title&gt;</code> que falta. Después, una lista de <code>cantTell</code> para que
-				revise una persona (¿es "<span lang="en">Click here</span>" un buen nombre de enlace?, ¿hay
-				algo aquí que necesite una revisión manual?); la línea <code>needs review</code> indica que
-				ninguna de las dos preguntas tiene tendencia hacia un lado, así que ambas necesitan a una
-				persona. Entre los 135 resultados <code>notApplicable</code> está{" "}
-				<code>target-size-minimum</code>: no puede ejecutarse sin un layout CSS real, y un análisis
-				de HTML estático no lo tiene (<code>--browser</code> se lo da).
+				El último bloque presenta el mismo resultado por criterio de WCAG 2.2. 1.4.3, 1.4.6 y 2.4.2
+				dan <code>fail</code>. Todos los demás criterios que comprueba el análisis son{" "}
+				<code>cantTell</code> y quedan para una persona. Los 2 sin nada que juzgar solo se cuentan.
 			</p>
 			<p>
-				El último bloque presenta el mismo resultado por criterio de WCAG 2.2: 1.4.3, 1.4.6 y 2.4.2
-				dan <code>fail</code>; todos los demás criterios que comprueba el análisis son{" "}
-				<code>cantTell</code> y quedan para una persona; y los 2 sin nada que juzgar solo se
-				cuentan. Ninguno figura como <code>pass</code>: desde <code>@surea11y/core</code> 1.14, un
-				criterio solo pasa cuando sus reglas comprueban todo lo que pide, y todavía no lo hace
-				ninguno, así que, cuando todas pasan, el resto sigue en manos de una persona. Consulta{" "}
+				Ningún criterio figura como <code>pass</code>. Un criterio solo pasa cuando sus reglas
+				comprueban todo lo que pide, y todavía no lo hace ninguno. Así que, cuando todas sus reglas
+				pasan, el resto sigue en manos de una persona. Consulta{" "}
 				<a href="/results-reports/output-schema/">Resultados e informes</a> para ver qué significa
 				cada campo de un resultado completo.
 			</p>
-			<ul>
-				<li>
-					<strong>Tests end-to-end, manejando un navegador real o headless:</strong>{" "}
-					<a href="/getting-started/cypress/">Cypress</a>,{" "}
-					<a href="/getting-started/playwright/">Playwright</a>,{" "}
-					<a href="/getting-started/puppeteer/">Puppeteer</a>,{" "}
-					<a href="/getting-started/selenium/">Selenium</a> o{" "}
-					<a href="/getting-started/webdriverio/">WebdriverIO</a>.
-				</li>
-				<li>
-					<strong>Tests unitarios y de componentes, contra jsdom:</strong>{" "}
-					<a href="/getting-started/test-matchers/">test-matchers</a>, para Jest o Vitest.
-				</li>
-				<li>
-					<strong>Páginas desde una terminal o un pipeline de CI, como HTML estático o en un navegador:</strong> la{" "}
-					<a href="/getting-started/cli/">CLI</a>.
-				</li>
-				<li>
-					<strong>Sin framework de pruebas ni paso de compilación:</strong>{" "}
-					<a href="/getting-started/standalone/">standalone</a>: instala{" "}
-					<code>@surea11y/core</code> directamente o incorpora el bundle de navegador.
-				</li>
-			</ul>
 
 			<h2>Uso</h2>
 			<p>
-				Ya sea con jsdom, un navegador real, cualquier integración (<code>binding</code>) o la CLI, un
-				análisis devuelve un resultado con la misma estructura
-				nativa: <code>checksResults</code>{" "}
-				(una entrada por regla, incluyendo cada <code>pass</code>/<code>notApplicable</code>, no
-				una lista de "solo violaciones") y <code>rulesResults</code> (resultados agregados por SC de
-				WCAG). Esta{" "}
-				<strong>no</strong> es la estructura{" "}
+				Lo ejecutes como lo ejecutes, un análisis devuelve un resultado con la misma estructura
+				nativa: en jsdom o en un navegador real, desde cualquier integración o desde la CLI. Tiene dos
+				partes:
+			</p>
+			<dl>
+				<dt><code>checksResults</code></dt>
+				<dd>
+					Una entrada por regla, incluidos todos los <code>pass</code> y <code>notApplicable</code>.
+					No es una lista de "solo violaciones".
+				</dd>
+				<dt><code>rulesResults</code></dt>
+				<dd>Resultados agregados por criterio de éxito de WCAG.</dd>
+			</dl>
+			<p>
+				Esta <strong>no</strong> es la estructura{" "}
 				<code>violations</code>/<code>passes</code>/<code>incomplete</code>/<code>inapplicable</code>{" "}
-				que usan otras herramientas populares de pruebas de accesibilidad. Los métodos de cada
-				integración siguen convenciones habituales del ecosistema para facilitar la migración, pero
-				el esquema de resultado más rico se mantiene tal cual. Ver{" "}
+				de otras herramientas populares de pruebas de accesibilidad. Los nombres de los métodos de
+				cada integración siguen convenciones habituales del ecosistema, así que migrar resulta
+				familiar, pero el esquema de resultado más rico se mantiene tal cual. Consulta{" "}
 				<a href="/results-reports/output-schema/">Resultados e informes</a> para el esquema
 				completo.
 			</p>

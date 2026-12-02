@@ -41,9 +41,7 @@ export function GettingStartedContent() {
 	return (
 		<>
 			<h2>インストール</h2>
-			<p>
-				インストールのコマンドは1つではありません。surea11yはコアエンジンと、個別に公開されているバインディング群で構成されているため、どのパッケージをインストールするかは、テストやスクリプトを現在どう実行しているかによって決まります。使っている環境に合わせて選んでください。
-			</p>
+			<p>インストールのコマンドは1つではありません。surea11yはコアエンジンと、個別に公開されているバインディング群で構成されています。どのパッケージをインストールするかは、テストやスクリプトを現在どう実行しているかによって決まります。</p>
 			<Callout tone="note" title="どこから始めればよいかわからない場合">
 				<p>
 					実際のWebアプリケーションをスキャンするなら
@@ -63,6 +61,40 @@ export function GettingStartedContent() {
 				]}
 				rows={choiceRows}
 			/>
+			<p>または、使っている環境から選んでください。</p>
+			<dl>
+				<dt>実際のブラウザーまたはヘッドレスブラウザーを操作するE2Eテスト</dt>
+				<dd>
+					<a href="/getting-started/cypress/">Cypress</a>
+					、
+					<a href="/getting-started/playwright/">Playwright</a>
+					、
+					<a href="/getting-started/puppeteer/">Puppeteer</a>
+					、
+					<a href="/getting-started/selenium/">Selenium</a>
+					、
+					<a href="/getting-started/webdriverio/">WebdriverIO</a>
+					。
+				</dd>
+				<dt>jsdomを対象にしたユニットテスト、コンポーネントテスト</dt>
+				<dd>
+					Jest/Vitest向けの
+					<a href="/getting-started/test-matchers/">test-matchers</a>
+					。
+				</dd>
+				<dt>ターミナルやCIパイプラインから、静的なHTMLとして、またはブラウザーでチェックするページ</dt>
+				<dd>
+					<a href="/getting-started/cli/">CLI</a>
+					。
+				</dd>
+				<dt>テストフレームワークもビルド手順もない場合</dt>
+				<dd>
+					<a href="/getting-started/standalone/">スタンドアロン</a>
+					。
+					<code>@surea11y/core</code>
+					を直接インストールするか、ブラウザー用バンドルを読み込みます。
+				</dd>
+			</dl>
 
 			<h2>5分でわかる例</h2>
 			<p>
@@ -148,81 +180,59 @@ export function GettingStartedContent() {
 					"  it, not that the page conforms.",
 				]}
 			/>
-			<p>
-				エンジンが確信を持っている問題が2つあり、
-				<code>fail</code>
-				になっています。AAとAAAの両方の比率で不合格になった低コントラストのテキストと、欠けている
-				<code>&lt;title&gt;</code>
-				です。次に、人がレビューするための
-				<code>cantTell</code>
-				の一覧（「<span lang="en">Click here</span>」はリンク名として適切か、手動で確認すべきものがないか）があります。
-				<code>needs review</code>
-				の行は、どちらの問いもどちらにも傾いておらず、どちらも人の確認が必要なことを示しています。135件の
-				<code>notApplicable</code>
-				の中には
-				<code>target-size-minimum</code>
-				があります。このルールは実際のCSSレイアウトがないと実行できず、静的なHTMLのスキャンにはそれがないためです（
-				<code>--browser</code>
-				を付ければレイアウトがあります）。
-			</p>
+			<h3>結果の読み方</h3>
+			<dl>
+				<dt><code>fail</code></dt>
+				<dd>
+					エンジンが確信を持っている問題が2つあります。AAとAAAの両方の比率で不合格になった低コントラストのテキストと、欠けている
+					<code>&lt;title&gt;</code>
+					です。
+				</dd>
+				<dt><code>cantTell</code></dt>
+				<dd>
+					人に向けた問いが2つあります。「<span lang="en">Click here</span>」はリンク名として適切か、手動で確認すべきものがないか、です。
+					<code>needs review</code>
+					の行は、どちらの問いもどちらにも傾いておらず、どちらも人の確認が必要なことを示しています。
+				</dd>
+				<dt><code>notApplicable</code></dt>
+				<dd>
+					チェックする対象のなかったルールが135件あります。その1つが
+					<code>target-size-minimum</code>
+					です。このルールには実際のCSSレイアウトが必要で、静的なHTMLのスキャンにはそれがありません。
+					<code>--browser</code>
+					を付ければレイアウトがあります。
+				</dd>
+			</dl>
 			<p>
 				最後のブロックは、同じ結果をWCAG 2.2の達成基準ごとに示しています。1.4.3、1.4.6、2.4.2は
 				<code>fail</code>
-				、スキャンがチェックするほかの達成基準はすべて人が判断する
+				です。スキャンがチェックするほかの達成基準はすべて
 				<code>cantTell</code>
-				で、判断する対象のなかった2つの達成基準は件数だけが示されます。
+				で、人の判断に残されています。判断する対象のなかった2つの達成基準は件数だけが示されます。
+			</p>
+			<p>
 				<code>pass</code>
-				として示される達成基準はありません。
-				<code>@surea11y/core</code>
-				1.14から、達成基準が合格になるのは、そのルールが基準の求めることをすべてチェックする場合だけで、まだそうした基準はないため、ルールがすべて合格しても残りは人が確認します。完全な結果の各フィールドの意味は
+				として示される達成基準はありません。達成基準が合格になるのは、そのルールが基準の求めることをすべてチェックする場合だけで、まだそうした基準はありません。そのため、ルールがすべて合格しても、残りは人が確認します。完全な結果の各フィールドの意味は
 				<a href="/results-reports/output-schema/">結果とレポート</a>
 				を参照してください。
 			</p>
-			<ul>
-				<li>
-					<strong>実際のブラウザーまたはヘッドレスブラウザーを操作するE2Eテスト：</strong>
-					<a href="/getting-started/cypress/">Cypress</a>
-					、
-					<a href="/getting-started/playwright/">Playwright</a>
-					、
-					<a href="/getting-started/puppeteer/">Puppeteer</a>
-					、
-					<a href="/getting-started/selenium/">Selenium</a>
-					、
-					<a href="/getting-started/webdriverio/">WebdriverIO</a>
-					。
-				</li>
-				<li>
-					<strong>jsdomを対象にしたユニットテスト、コンポーネントテスト：</strong>
-					Jest/Vitest向けの
-					<a href="/getting-started/test-matchers/">test-matchers</a>
-					。
-				</li>
-				<li>
-					<strong>ターミナルやCIパイプラインから、静的なHTMLとして、またはブラウザーでページをチェックする：</strong>
-					<a href="/getting-started/cli/">CLI</a>
-					。
-				</li>
-				<li>
-					<strong>テストフレームワークもビルド手順もない場合：</strong>
-					<a href="/getting-started/standalone/">スタンドアロン</a>
-					。
-					<code>@surea11y/core</code>
-					を直接インストールするか、ブラウザー用バンドルを読み込みます。
-				</li>
-			</ul>
 
 			<h2>使い方</h2>
+			<p>jsdom、実際のブラウザー、どのバインディング、CLIと、スキャンをどう実行しても、返ってくるのは同じネイティブの結果の形です。2つの部分からなります。</p>
+			<dl>
+				<dt><code>checksResults</code></dt>
+				<dd>
+					ルールごとに1件のエントリーで、
+					<code>pass</code>
+					と
+					<code>notApplicable</code>
+					もすべて含みます。「違反だけ」のリストではありません。
+				</dd>
+				<dt><code>rulesResults</code></dt>
+				<dd>WCAG達成基準ごとの集約です。</dd>
+			</dl>
 			<p>
-				jsdom、実際のブラウザー、どのバインディング、CLIと、スキャンをどう実行しても、返ってくるのは同じネイティブの結果の形です。
-				<code>checksResults</code>
-				（ルールごとに1件のエントリー。
-				<code>pass</code>
-				／
-				<code>notApplicable</code>
-				もすべて含み、「違反だけ」のリストではありません）と
-				<code>rulesResults</code>
-				（WCAG達成基準の集約）です。これはほかの広く使われているアクセシビリティテストツールの
+				これはほかの広く使われているアクセシビリティテストツールの
 				<code>violations</code>
 				／
 				<code>passes</code>

@@ -10,27 +10,38 @@ export function CiIntegrationContent() {
 				Vorlagen zum direkten Einfügen, die die{" "}
 				<a href="https://github.com/SureA11y/cli#readme">CLI</a> (
 				<code>npx @surea11y/cli scan ...</code>) in <span lang="en">GitHub Actions</span>, <span lang="en">Bitbucket Pipelines</span>, <span lang="en">GitLab CI</span> und <span lang="en">Azure DevOps</span>{" "}
-				einbinden. Wenn Sie die Bibliothek statt über die CLI direkt aus Ihrem eigenen
-				Node-Skript aufrufen, lesen Sie stattdessen{" "}
+				ausführen. Diese Seite behandelt die CLI als Pipeline-Schritt.
+			</p>
+			<p>
+				Sie rufen die Bibliothek aus Ihrem eigenen Node-Skript auf? Wie Sie einen Build vom
+				Ergebnis abhängig machen, steht in{" "}
 				<a href={`${core}/docs/INTEGRATION.md#ci-gating-a-build-on-the-result`}>
 					<code>INTEGRATION.md</code>
 				</a>{" "}
-				— diese Seite behandelt speziell die CLI als Pipeline-Schritt.
+				(auf GitHub).
 			</p>
 			<p>
 				Die CLI scannt statisches HTML: Sie führt das JavaScript der Seite nicht aus. Das passt zu
-				gebauten oder serverseitig gerenderten Seiten; für eine clientseitig gerenderte App oder
+				gebauten oder serverseitig gerenderten Seiten. Für eine clientseitig gerenderte App oder
 				Regeln, die ein Layout brauchen, scannen Sie stattdessen im Browser mit einem der{" "}
 				<a href="/getting-started/">Browser-Bindings</a>.
 			</p>
 			<p>
-				Alle Vorlagen nutzen die Exit-Codes der CLI (<code>0</code> bestanden, <code>1</code>{" "}
-				mindestens ein — bzw. mit <code>--baseline</code> mindestens ein <em>neues</em> —{" "}
-				<code>fail</code>-Ergebnis, <code>2</code> ein Aufruf- oder Scan-Fehler), um die
-				Pipeline zu steuern; für ein einfaches Bestanden/Nicht-bestanden-Gating ist kein
-				zusätzliches Skript nötig. Eine grüne Pipeline bedeutet, dass keine Prüfung
-				fehlgeschlagen ist, bzw. keine neue. Sie ist keine Konformitätsaussage, und{" "}
-				<code>cantTell</code>-Befunde lassen sie nicht scheitern.
+				Jede Vorlage steuert die Pipeline über die Exit-Codes der CLI selbst, ohne zusätzliches
+				Skript:
+			</p>
+			<dl>
+				<dt><code>0</code></dt>
+				<dd>Bestanden: kein <code>fail</code>-Ergebnis.</dd>
+				<dt><code>1</code></dt>
+				<dd>Mindestens ein <code>fail</code>-Ergebnis, mit <code>--baseline</code> mindestens ein <em>neues</em>.</dd>
+				<dt><code>2</code></dt>
+				<dd>Ein Aufruf- oder Scan-Fehler.</dd>
+			</dl>
+			<p>
+				Eine grüne Pipeline bedeutet, dass keine Prüfung fehlgeschlagen ist, bzw. keine neue. Sie
+				ist keine Konformitätsaussage, und <code>cantTell</code>-Befunde lassen sie nicht
+				scheitern.
 			</p>
 
 			<h2><span lang="en">GitHub Actions</span></h2>
@@ -55,8 +66,8 @@ export function CiIntegrationContent() {
 			/>
 			<p>
 				Damit schlägt der Job fehl, sobald irgendein <code>fail</code>-Ergebnis gefunden wird.
-				Für eine bestehende Website mit bereits vorhandenen Verstößen verwenden Sie die
-				Baseline-Variante unten, statt den Schritt zu deaktivieren.
+				Eine bestehende Website mit bereits vorhandenen Verstößen muss den Schritt nicht
+				deaktivieren: Verwenden Sie die Baseline-Variante unten.
 			</p>
 
 			<h3>Mit Baseline (bestehende Website, Gating nur bei neuen Verstößen)</h3>
@@ -85,21 +96,23 @@ export function CiIntegrationContent() {
 			<h3>SARIF zu <span lang="en">GitHub Code Scanning</span> hochladen</h3>
 			<p>
 				<code>upload-sarif</code> benötigt die Berechtigung <code>security-events: write</code>{" "}
-				und <strong>lässt den Job selbst nicht fehlschlagen</strong> — kombinieren Sie es mit
-				einem separaten Gating-Schritt (oder <code>continue-on-error</code> plus eigener
-				Prüfung), wenn der Build bei neuen Verstößen auch fehlschlagen soll.
+				und <strong>lässt den Job selbst nicht fehlschlagen</strong>. Soll der Build bei neuen
+				Verstößen auch fehlschlagen, kombinieren Sie es mit einem separaten Gating-Schritt oder mit{" "}
+				<code>continue-on-error</code> plus eigener Prüfung.
 			</p>
 			<p>
 				Befunde, die zu <code>fail</code> tendieren, sind standardmäßig{" "}
-				<code>warning</code>-Alerts. Mit{" "}
+				<code>warning</code>-Alerts. Erzeugen Sie den Bericht mit{" "}
 				<code>{"renderSarifReport(result, { leanFailAs: 'error' })"}</code> aus{" "}
-				<code>@surea11y/core/sarif</code> erzeugt, sind sie <code>error</code>s, sodass ein
-				Gating auf Fehler auch bei wahrscheinlichen Fehlschlägen stoppt (
-				<a href="/results-reports/sarif-report/#options">SARIF-Optionen</a>); eine mit{" "}
-				<code>{"buildBaselineEntries(result, { leanFail: true })"}</code> geschriebene Baseline
-				akzeptiert die, die eine Seite schon hat (
+				<code>@surea11y/core/sarif</code>, dann sind sie <code>error</code>s, sodass ein Gating auf
+				Fehler auch bei wahrscheinlichen Fehlschlägen stoppt. Siehe{" "}
+				<a href="/results-reports/sarif-report/#options">Optionen</a> im SARIF-Bericht.
+			</p>
+			<p>
+				Eine mit <code>{"buildBaselineEntries(result, { leanFail: true })"}</code> geschriebene
+				Baseline akzeptiert die, die eine Seite schon hat. Siehe{" "}
 				<a href="/conformance/baseline/#findings-that-lean-fail">Befunde mit Tendenz zu{" "}
-				<code>fail</code></a>).
+				<code>fail</code></a>.
 			</p>
 			<CodeBlock
 				lang="yaml"
@@ -134,19 +147,26 @@ export function CiIntegrationContent() {
 				]}
 			/>
 			<p>
-				Siehe <a href="/results-reports/sarif-report/">das SARIF-Berichtsformat</a> und eine
-				bekannte Einschränkung: Der Scan einer <strong>lokalen Datei</strong> in Ihrem Checkout
-				erhält Inline-Annotationen in der Code-Scanning-Oberfläche; der Scan einer{" "}
-				<strong>Live-URL</strong> nicht (SARIF/<span lang="en">Code Scanning</span> kann einen Befund nur einer
-				tatsächlichen Datei im Repository zuordnen).
+				Eine bekannte Einschränkung: Der Scan einer <strong>lokalen Datei</strong> in Ihrem
+				Checkout erhält Inline-Annotationen in der Code-Scanning-Oberfläche, der Scan einer{" "}
+				<strong>Live-URL</strong> nicht. SARIF und <span lang="en">Code Scanning</span> können einen
+				Befund nur einer tatsächlichen Datei im Repository zuordnen. Siehe{" "}
+				<a href="/results-reports/sarif-report/">SARIF-Bericht</a>.
 			</p>
 
 			<h3 id="manual-checks-artifact">Veröffentlichen, was der Scan einer Person überlässt</h3>
 			<p>
 				Ein Gate entscheidet, was Regeln entscheiden können. Um den Rest mit jedem Lauf an eine
-				Person zu übergeben, schreiben Sie den HTML-Bericht und ein Arbeitsblatt der Prüfungen, die
-				keine Regel vollständig entscheidet (<code>--manual-checks</code>, ab{" "}
-				<code>@surea11y/cli</code> 1.5.0 und core 1.15.0), und laden Sie beide als Artefakt hoch.
+				Person zu übergeben, schreiben Sie zwei Dateien und laden beide als Artefakt hoch:
+			</p>
+			<ul>
+				<li>den HTML-Bericht;</li>
+				<li>
+					ein Arbeitsblatt der Prüfungen, die keine Regel vollständig entscheidet (
+					<code>--manual-checks</code>, ab <code>@surea11y/cli</code> 1.5.0 und core 1.15.0).
+				</li>
+			</ul>
+			<p>
 				Keines von beiden ändert den Exit-Code. Siehe{" "}
 				<a href="/conformance/procedures/">Prüfverfahren</a>.
 			</p>
@@ -164,10 +184,10 @@ export function CiIntegrationContent() {
 
 			<h2><span lang="en">Bitbucket Pipelines</span></h2>
 			<p>
-				<span lang="en">Bitbucket Pipelines</span> hat kein eingebautes Dashboard für SARIF, das mit <span lang="en">GitHub Code
-				Scanning</span> vergleichbar wäre. Der praktische Integrationspunkt ist daher der Exit-Code der
-				CLI (optional ergänzt um <code>--html</code> als herunterladbares Pipeline-Artefakt),
-				nicht <code>--sarif</code>.
+				<span lang="en">Bitbucket Pipelines</span> hat kein eingebautes Dashboard, das SARIF liest,
+				wie <span lang="en">GitHub Code Scanning</span>. Der praktische Integrationspunkt ist daher
+				der Exit-Code der CLI, nicht <code>--sarif</code>. Optional ergänzen Sie{" "}
+				<code>--html</code> als herunterladbares Pipeline-Artefakt.
 			</p>
 			<CodeBlock
 				lang="yaml"
@@ -187,21 +207,22 @@ export function CiIntegrationContent() {
 				]}
 			/>
 			<p>
-				Der Schritt lässt die Pipeline über den Exit-Code der CLI fehlschlagen, genau wie jeder
-				andere <code>script</code>-Eintrag; <code>a11y-report.html</code> (siehe{" "}
-				<a href="/results-reports/html-report/">den HTML-Bericht</a>) wird als herunterladbares
+				Der Schritt lässt die Pipeline über den Exit-Code der CLI fehlschlagen, wie jeder andere{" "}
+				<code>script</code>-Eintrag. <code>a11y-report.html</code> wird als herunterladbares
 				Build-Artefakt angehängt, sodass jemand im Review ihn öffnen kann, ohne den Scan lokal
-				erneut auszuführen.
+				erneut auszuführen. Siehe <a href="/results-reports/html-report/">HTML-Bericht</a>.
 			</p>
 
 			<h2 id="junit-test-reports">JUnit-Testberichte</h2>
 			<p>
-				GitLab, Azure DevOps, Jenkins und CircleCI zeigen JUnit-XML in ihren eigenen Testansichten:
-				Jedes WCAG-Kriterium wird zu einer Suite und jede Regel zu einem Test (siehe{" "}
-				<a href="/results-reports/junit-report/">JUnit-Bericht</a>). Die CLI schreibt ihn mit{" "}
-				<code>--junit &lt;path&gt;</code> (<code>@surea11y/cli</code> 1.1.0 oder neuer) aus
-				demselben Scan wie ihre anderen Ausgaben, und der Bericht ändert nie ihren Exit-Code, sodass
-				der Schritt den Build weiterhin steuert.
+				GitLab, Azure DevOps, Jenkins und CircleCI zeigen JUnit-XML in ihren eigenen
+				Testansichten. Jedes WCAG-Kriterium wird zu einer Suite und jede Regel zu einem Test. Siehe{" "}
+				<a href="/results-reports/junit-report/">JUnit-Bericht</a>.
+			</p>
+			<p>
+				Die CLI schreibt ihn mit <code>--junit &lt;path&gt;</code> (<code>@surea11y/cli</code>{" "}
+				1.1.0 oder neuer) aus demselben Scan wie ihre anderen Ausgaben. Der Bericht ändert nie den
+				Exit-Code, sodass der Schritt den Build weiterhin steuert.
 			</p>
 			<h3><span lang="en">GitLab CI</span></h3>
 			<CodeBlock
@@ -244,31 +265,44 @@ export function CiIntegrationContent() {
 			<p>
 				<code>cantTell</code>-Regeln erscheinen als übersprungene Tests, nie als Fehlschläge. Mit{" "}
 				<code>--baseline</code> sind auch Fehlschläge, die schon in der Baseline stehen,
-				übersprungene Tests. Für <code>cantTell</code>-Regeln als Fehlschläge hat die CLI kein
-				Flag: Speichern Sie den Scan mit <code>--json</code> und erzeugen Sie den Bericht mit{" "}
-				<code>{"renderJunitReport(result, { cantTellAs: 'failure' })"}</code> aus{" "}
-				<code>@surea11y/core/junit</code> (siehe{" "}
-				<a href="/results-reports/junit-report/">JUnit-Bericht</a>); dafür braucht das Projekt{" "}
-				<code>@surea11y/core</code> in seinen eigenen <code>devDependencies</code>.{" "}
-				<code>{"{ leanFailAs: 'failure' }"}</code> ist die engere Wahl: Nur die{" "}
-				<code>cantTell</code>-Befunde, die{" "}
-				<a href="/results-reports/output-schema/#leans">zu fail tendieren</a>, werden zu
-				Fehlschlägen, jeweils mit Begründung und den Schritten, um sie zu bestätigen. Beides ändert den
-				Bericht, nicht den Exit-Code der CLI.
+				übersprungene Tests.
+			</p>
+			<p>
+				Für <code>cantTell</code>-Regeln als Fehlschläge hat die CLI kein Flag. Speichern Sie den
+				Scan mit <code>--json</code> und erzeugen Sie den Bericht mit{" "}
+				<code>@surea11y/core/junit</code>; dafür braucht das Projekt <code>@surea11y/core</code> in
+				seinen eigenen <code>devDependencies</code>. Beide Optionen ändern den Bericht, nicht den
+				Exit-Code der CLI:
+			</p>
+			<dl>
+				<dt><code>{"renderJunitReport(result, { cantTellAs: 'failure' })"}</code></dt>
+				<dd>Jede <code>cantTell</code>-Regel wird zu einem Fehlschlag.</dd>
+				<dt><code>{"{ leanFailAs: 'failure' }"}</code></dt>
+				<dd>
+					Die engere Wahl: Nur die <code>cantTell</code>-Befunde, die zu <code>fail</code>{" "}
+					tendieren, werden zu Fehlschlägen, jeweils mit Begründung und den Schritten, um sie zu
+					bestätigen. Siehe <a href="/results-reports/output-schema/#leans">Tendenzen</a>.
+				</dd>
+			</dl>
+			<p>
+				Beide Optionen beschreibt der{" "}
+				<a href="/results-reports/junit-report/">JUnit-Bericht</a>.
 			</p>
 
 			<h2>Minutenlimits bei Free-Tier und privaten Repositories</h2>
 			<p>
-				Wenn das Free-Tier Ihres Pipeline-Anbieters minutenbegrenzt ist (das Free-Tier von{" "}
-				<span lang="en">Bitbucket Pipelines</span> umfasst zum Beispiel 50 Build-Minuten pro Monat für private
-				Workspaces), ist ein <code>jsdom</code>-basierter Scan von statischem oder
-				serverseitig gerendertem HTML (das, was die CLI macht) deutlich günstiger, als einen
-				echten Browser zu steuern — in{" "}
+				Manche Anbieter begrenzen die Minuten ihres Free-Tiers: Das von{" "}
+				<span lang="en">Bitbucket Pipelines</span> umfasst zum Beispiel 50 Build-Minuten pro Monat
+				für private Workspaces. Dort ist der <code>jsdom</code>-basierte Scan der CLI, von
+				statischem oder serverseitig gerendertem HTML, deutlich günstiger, als einen echten Browser
+				zu steuern.
+			</p>
+			<p>
+				Dafür verzichten Sie auf clientseitig gerenderten Inhalt und echtes CSS-Layout. Siehe{" "}
 				<a href="https://github.com/SureA11y/cli/blob/main/docs/CLI.md#what-it-can-and-cant-scan">
-					der CLI-Dokumentation
+					<span lang="en">What it can and can't scan</span>
 				</a>{" "}
-				steht, worauf Sie dabei verzichten (kein clientseitig gerenderter Inhalt, kein echtes
-				CSS-Layout).
+				in der CLI-Dokumentation (auf GitHub).
 			</p>
 		</>
 	);

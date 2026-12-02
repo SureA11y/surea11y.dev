@@ -51,59 +51,89 @@ export function ProceduresContent() {
 			<p>
 				Ein Scan entscheidet, was Regeln entscheiden können. Der Rest einer Bewertung ist Sache
 				einer Person: die Fragen, die ein Scan offen lässt (<code>cantTell</code>), und die Teile
-				eines Kriteriums, die gar keine Regel testet. Seit <code>@surea11y/core</code> 1.15.0 sagt
-				core auch, wie dieser Teil geht: ein <strong>Prüfverfahren</strong> für jede Facette jedes
-				WCAG-Kriteriums, das seine Regeln bewerten, und der Best Practices, mit den Schritten, den
-				benötigten Werkzeugen und dem, was als bestanden und was als nicht bestanden gilt, auf
-				Englisch, Französisch, Deutsch, Spanisch und Japanisch. Es ist derselbe Text, aus dem{" "}
-				<a href="/results-reports/output-schema/#how-to-check">„So prüfen Sie es“</a> eines Befunds
-				stammt, sodass die manuellen Prüfungen eines Teams und seine Scans gleich lauten.
+				eines Kriteriums, die gar keine Regel testet.
 			</p>
 			<p>
-				Nutzen Sie sie ganz ohne Scan, für ein manuelles Audit; neben einem Scan, für das, was er
-				einer Person überlässt; oder um ein Kriterium zu erklären, dessen Regeln nichts gefunden
-				haben, es aber nicht vollständig abdecken. Wie die Schritte eines Befunds sind Prüfverfahren
-				eine Anleitung, nicht Teil der Identität eines Befunds: Ihr Wortlaut kann sich in jedem
-				Release verbessern.
+				Core sagt auch, wie dieser Teil geht, seit <code>@surea11y/core</code> 1.15.0. Es liefert
+				ein <strong>Prüfverfahren</strong> für jede Facette jedes WCAG-Kriteriums, das seine Regeln
+				bewerten, und der Best Practices. Jedes nennt die Schritte, die benötigten Werkzeuge und
+				was als bestanden und was als nicht bestanden gilt, auf Englisch, Französisch, Deutsch,
+				Spanisch und Japanisch.
+			</p>
+			<p>
+				Es ist derselbe Text, aus dem{" "}
+				<a href="/results-reports/output-schema/#how-to-check">So prüfen Sie es</a> eines Befunds
+				stammt, sodass die manuellen Prüfungen eines Teams und seine Scans gleich lauten.
+			</p>
+			<p>Nutzen Sie die Prüfverfahren:</p>
+			<ul>
+				<li>ganz ohne Scan, für ein manuelles Audit;</li>
+				<li>neben einem Scan, für das, was er einer Person überlässt;</li>
+				<li>
+					um ein Kriterium zu erklären, dessen Regeln nichts gefunden haben, es aber nicht
+					vollständig abdecken.
+				</li>
+			</ul>
+			<p>
+				Wie die Schritte eines Befunds sind Prüfverfahren eine Anleitung, nicht Teil der Identität
+				eines Befunds: Ihr Wortlaut kann sich in jedem Release verbessern.
 			</p>
 
 			<h2 id="see-them">Ansehen</h2>
 			<p>
-				Diese beiden Seiten sind die eigene Ausgabe von core für WCAG 2.2 Stufe A und AA, mit jedem
-				Release, dem diese Website folgt, neu erzeugt, und öffnen sich von der Festplatte, ohne
-				etwas von anderswo zu laden:
+				Diese beiden Seiten sind die eigene Ausgabe von core für WCAG 2.2 Stufe A und AA. Sie werden
+				mit jedem Release, dem diese Website folgt, neu erzeugt und öffnen sich von der Festplatte,
+				ohne etwas von anderswo zu laden.
 			</p>
-			<ul>
-				<li>
-					<a href="/procedures/wcag-22-aa.html">Die Referenz</a>: wie jedes Kriterium zu bewerten
-					ist, Facette für Facette, unter den Prinzipien und Richtlinien von WCAG.
-				</li>
-				<li>
-					<a href="/procedures/wcag-22-aa-checklist.html">Das Arbeitsblatt</a>: jede Prüfung
-					einmal, mit einem Ergebnis (<em>Nicht geprüft</em>, <em>Bestanden</em>,{" "}
-					<em>Nicht bestanden</em>, <em>Nicht anwendbar</em>) und Notizen zum Festhalten, in Ihrem
-					Browser gespeichert und als JSON oder CSV herunterladbar.
-				</li>
-			</ul>
+			<dl>
+				<dt><a href="/procedures/wcag-22-aa.html">Die Referenz</a></dt>
+				<dd>
+					Wie jedes Kriterium zu bewerten ist, Facette für Facette, unter den Prinzipien und
+					Richtlinien von WCAG.
+				</dd>
+				<dt><a href="/procedures/wcag-22-aa-checklist.html">Das Arbeitsblatt</a></dt>
+				<dd>
+					Jede Prüfung einmal, mit einem Ergebnis (<em>Nicht geprüft</em>, <em>Bestanden</em>,{" "}
+					<em>Nicht bestanden</em>, <em>Nicht anwendbar</em>) und Notizen zum Festhalten. Sie werden
+					in Ihrem Browser gespeichert und sind als JSON oder CSV herunterladbar.
+				</dd>
+			</dl>
 			<p>
 				Beide Seiten werden an den eigenen Regeln von core gemessen, in jsdom und in Chromium, im
-				hellen und im dunklen Modus, mit dem Profil WCAG 2.2 AA: ein Skip-Link, jeweils eine
-				Überschriftenebene, beschriftete Bereiche, echte Listen und Fieldsets, sichtbarer Fokus,
-				nichts allein über Farbe, ein befolgtes Design mit erzwungenen Farben, die Breite eines
-				Smartphones und ein druckbares Layout.
+				hellen und im dunklen Modus, mit dem Profil WCAG 2.2 AA. Sie haben:
 			</p>
+			<ul>
+				<li>einen Skip-Link;</li>
+				<li>jeweils eine Überschriftenebene;</li>
+				<li>beschriftete Bereiche;</li>
+				<li>echte Listen und Fieldsets;</li>
+				<li>sichtbaren Fokus;</li>
+				<li>nichts allein über Farbe;</li>
+				<li>ein befolgtes Design mit erzwungenen Farben;</li>
+				<li>ein Layout, das in der Breite eines Smartphones und im Druck funktioniert.</li>
+			</ul>
 
 			<h2 id="what-a-procedure-is">Was ein Prüfverfahren ist</h2>
 			<p>
-				Ein Kriterium hat <strong>Facetten</strong>, die Prüfziele, die eine Person prüft, um es zu
-				bewerten. Eine Facette, die eine Regel entscheidet, ist <code>full</code>, eine, von der
-				Regeln einen Teil entscheiden, <code>partial</code>, und eine, die nur eine Person
-				beurteilen kann, <code>manual</code>. Eine Facette hat ein{" "}
-				<strong>allgemeines Prüfverfahren</strong>: Schritte, denen eine Person auf einer ganzen
-				Seite folgt, in einem Browser mit seinen Entwicklertools, einer Tastatur und, wo es darauf
-				ankommt, einem Screenreader; dann was sie sieht, wenn es bestanden ist und wenn nicht, mit
-				dem Kriterium, das dann nicht erfüllt ist; und die <strong>Werkzeuge</strong>, die es
-				außer einem Browser braucht:
+				Ein Kriterium hat <strong>Facetten</strong>: die Prüfziele, die eine Person prüft, um es zu
+				bewerten. Wie viel einer Facette Regeln entscheiden, ist ihre Automatisierung:
+			</p>
+			<dl>
+				<dt><code>full</code></dt>
+				<dd>Eine Regel entscheidet sie.</dd>
+				<dt><code>partial</code></dt>
+				<dd>Regeln entscheiden einen Teil davon.</dd>
+				<dt><code>manual</code></dt>
+				<dd>Nur eine Person kann sie beurteilen.</dd>
+			</dl>
+			<p>
+				Eine Facette hat ein <strong>allgemeines Prüfverfahren</strong>. Es nennt die Schritte, denen
+				eine Person auf einer ganzen Seite folgt, in einem Browser mit seinen Entwicklertools, einer
+				Tastatur und, wo es darauf ankommt, einem Screenreader. Dann sagt es, was sie sieht, wenn es
+				bestanden ist und wenn nicht, mit dem Kriterium, das dann nicht erfüllt ist.
+			</p>
+			<p>
+				Es nennt auch die <strong>Werkzeuge</strong>, die es außer einem Browser braucht:
 			</p>
 			<DataTable
 				label="Werkzeuge, die ein Prüfverfahren brauchen kann"
@@ -114,42 +144,64 @@ export function ProceduresContent() {
 				]}
 				rows={toolRows}
 			/>
-			<ul>
-				<li>
-					Eine <strong>Technologie-Facette</strong> ist ein Test, den eine Regel an einer Art von
-					Element vornimmt (ein <code>&lt;img&gt;</code> hat ein <code>alt</code>-Attribut). Sie
-					hat kein eigenes Prüfverfahren: <code>coveredBy</code> nennt die umfassendere Facette,
-					deren Prüfverfahren sie bewertet, sodass eine Checkliste einmal aufführt, was eine Person
-					tut.
-				</li>
-				<li>
-					Eine <strong>Variante</strong> ist die engere Frage, die eine Regel zu einem Element
-					stellt: die Schritte, die ihr offener Befund als <code>howToCheck</code> zeigt. Ein Befund
-					zeigt immer seine Variante, nie den allgemeinen Text, und die beiden widersprechen sich
-					nie. Jeder Reason-Code, den eine Regel von core als <code>cantTell</code> melden kann,
-					steht unter genau einer Facette.
-				</li>
-				<li>
-					Was kein Kriterium verlangt, wird getrennt gehalten, unter <code>best-practice</code>,
-					sodass die Prüfverfahren eines Kriteriums nie einen Rat als Fehlschlag darstellen.
-				</li>
-			</ul>
+			<dl>
+				<dt>Technologie-Facette</dt>
+				<dd>
+					Ein Test, den eine Regel an einer Art von Element vornimmt (ein <code>&lt;img&gt;</code>{" "}
+					hat ein <code>alt</code>-Attribut). Sie hat kein eigenes Prüfverfahren.{" "}
+					<code>coveredBy</code> nennt die umfassendere Facette, deren Prüfverfahren sie bewertet,
+					sodass eine Checkliste einmal aufführt, was eine Person tut.
+				</dd>
+				<dt>Variante</dt>
+				<dd>
+					Die engere Frage, die eine Regel zu einem Element stellt: die Schritte, die ihr offener
+					Befund als <code>howToCheck</code> zeigt. Ein Befund zeigt immer seine Variante, nie den
+					allgemeinen Text, und die beiden widersprechen sich nie. Jeder Reason-Code, den eine Regel
+					von core als <code>cantTell</code> melden kann, steht unter genau einer Facette.
+				</dd>
+				<dt><code>best-practice</code></dt>
+				<dd>
+					Was kein Kriterium verlangt, wird getrennt gehalten, unter <code>best-practice</code>. So
+					stellen die Prüfverfahren eines Kriteriums nie einen Rat als Fehlschlag dar.
+				</dd>
+			</dl>
 
 			<h2 id="which-criteria-have-procedures">Welche Kriterien Prüfverfahren haben</h2>
 			<p>
 				Jedes Kriterium, das eine Regel von core bewertet, vollständig, teilweise oder als{" "}
-				<code>cantTell</code>, hat ein Prüfverfahren für jede Facette, auch für die Facetten, die
-				keine Regel prüft, da eine Person sie braucht, um zu vollenden, was der Scan begonnen hat:
-				42 der 87 Kriterien von WCAG 2.2 auf den Stufen A, AA und AAA sowie 4.1.1 (in 2.2
-				entfernt), mit 186 Facetten, 63 eigenen Prüfverfahren und 123 Technologie-Facetten, die von
-				einem davon abgedeckt werden. Ein solches Kriterium ist <code>complete</code>. Die übrigen 45
-				Kriterien, die keine Regel bewertet (etwa 1.2.3 Audiodeskription oder Medienalternative
-				(aufgezeichnet)), werden mit ihren Facetten und ohne Prüfverfahren aufgeführt: Wie sie von
-				Hand zu bewerten sind, liegt außerhalb von core. Die Best Practices haben eines für jede
-				ihrer 14 Facetten: Landmarks, Seitenbereiche als Landmarks, Inhalte in Landmarks, Überschriften, Tabellen-Markup,
-				ARIA-Rollen, Fokusreihenfolge, Access Keys, Skip-Links, Namen und Beschriftungen, Zoom,
-				wiederholte Namen, neue Fenster und Downloads sowie reduzierte Bewegung.
+				<code>cantTell</code>, hat ein Prüfverfahren für jede Facette. Das schließt die Facetten ein,
+				die keine Regel prüft, da eine Person sie braucht, um zu vollenden, was der Scan begonnen
+				hat. Ein solches Kriterium ist <code>complete</code>.
 			</p>
+			<p>Für WCAG 2.2 auf den Stufen A, AA und AAA sowie 4.1.1 (in 2.2 entfernt) sind das:</p>
+			<ul>
+				<li>42 der 87 Kriterien;</li>
+				<li>186 Facetten;</li>
+				<li>63 eigene Prüfverfahren;</li>
+				<li>123 Technologie-Facetten, die von einem davon abgedeckt werden.</li>
+			</ul>
+			<p>
+				Die übrigen 45 Kriterien, die keine Regel bewertet (etwa 1.2.3 Audiodeskription oder
+				Medienalternative (aufgezeichnet)), werden mit ihren Facetten und ohne Prüfverfahren
+				aufgeführt. Wie sie von Hand zu bewerten sind, liegt außerhalb von core.
+			</p>
+			<p>Die Best Practices haben ein Prüfverfahren für jede ihrer 14 Facetten:</p>
+			<ul>
+				<li>Landmarks;</li>
+				<li>Seitenbereiche als Landmarks;</li>
+				<li>Inhalte in Landmarks;</li>
+				<li>Überschriften;</li>
+				<li>Tabellen-Markup;</li>
+				<li>ARIA-Rollen;</li>
+				<li>Fokusreihenfolge;</li>
+				<li>Access Keys;</li>
+				<li>Skip-Links;</li>
+				<li>Namen und Beschriftungen;</li>
+				<li>Zoom;</li>
+				<li>wiederholte Namen;</li>
+				<li>neue Fenster und Downloads;</li>
+				<li>reduzierte Bewegung.</li>
+			</ul>
 
 			<h2 id="reading-them">Sie lesen</h2>
 			<DataTable
@@ -163,13 +215,15 @@ export function ProceduresContent() {
 			/>
 			<p>
 				In Node kommen sie aus <code>@surea11y/core</code>, das die Wörterbücher von der Festplatte
-				liest. Code, der im Browser läuft, importiert dasselbe aus{" "}
-				<code>@surea11y/core/procedures</code>, mit dem Suffix <code>From</code> (
-				<code>proceduresFrom</code>, <code>listProceduresFrom</code>,{" "}
-				<code>procedureChecklistFrom</code>, <code>renderProceduresFrom</code>,{" "}
-				<code>procedureLanguagesFrom</code>), und übergibt die Wörterbücher, die er als{" "}
-				<code>{"@surea11y/core/procedures/<locale>"}</code> importiert: Er braucht kein Dateisystem
-				und erreicht keine der Regeln.
+				liest.
+			</p>
+			<p>
+				Code, der im Browser läuft, importiert dasselbe aus <code>@surea11y/core/procedures</code>,
+				mit dem Suffix <code>From</code>: <code>proceduresFrom</code>,{" "}
+				<code>listProceduresFrom</code>, <code>procedureChecklistFrom</code>,{" "}
+				<code>renderProceduresFrom</code>, <code>procedureLanguagesFrom</code>. Er übergibt die
+				Wörterbücher, die er als <code>{"@surea11y/core/procedures/<locale>"}</code> importiert. Er
+				braucht kein Dateisystem und erreicht keine der Regeln.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -191,18 +245,31 @@ export function ProceduresContent() {
 					"proceduresFrom({ en, fr }, '1.4.12', { locale: 'fr' });",
 				]}
 			/>
+			<p>Jede Facette trägt:</p>
+			<dl>
+				<dt><code>label</code></dt>
+				<dd>Was die Facette prüft.</dd>
+				<dt><code>automation</code></dt>
+				<dd>Wie viel davon Regeln entscheiden.</dd>
+				<dt><code>rules</code></dt>
+				<dd>Die Regeln, die sie beanspruchen.</dd>
+				<dt><code>tools</code></dt>
+				<dd>Die Werkzeuge, die ihr Prüfverfahren braucht.</dd>
+				<dt><code>procedure</code></dt>
+				<dd>
+					<code>{"{ steps, passWhen, failWhen }"}</code> oder <code>null</code> bei einer
+					Technologie-Facette, mit <code>coveredBy</code>.
+				</dd>
+				<dt><code>variants</code></dt>
+				<dd>Jede genau das <code>howToCheck</code> des Befunds dieser Regel für diesen Code.</dd>
+			</dl>
 			<p>
-				Jede Facette trägt ihr <code>label</code>, <code>automation</code>, die{" "}
-				<code>rules</code>, die sie beanspruchen, ihre <code>tools</code>, ihr{" "}
-				<code>procedure</code> (<code>{"{ steps, passWhen, failWhen }"}</code> oder{" "}
-				<code>null</code> bei einer Technologie-Facette, mit <code>coveredBy</code>) und ihre{" "}
-				<code>variants</code>, jede genau das <code>howToCheck</code> des Befunds dieser Regel für
-				diesen Code. Ein Text in einer anderen Sprache als der gelesenen (der eigene Titel einer
-				früheren WCAG-Version, etwa „<span lang="en">Parsing</span>“ von 2.1 für 4.1.1, oder ein
-				Text, der einer Locale fehlt) sagt, in welcher, damit ein Tool ihn mit <code>lang</code>{" "}
-				kennzeichnen kann, wie es WCAG 3.1.2 verlangt.{" "}
+				Ein Text in einer anderen Sprache als der gelesenen sagt, in welcher, damit ein Tool ihn mit{" "}
+				<code>lang</code> kennzeichnen kann, wie es WCAG 3.1.2 verlangt. Das ist der eigene Titel
+				einer früheren WCAG-Version, etwa „<span lang="en">Parsing</span>“ von 2.1 für 4.1.1, oder
+				ein Text, der einer Locale fehlt.{" "}
 				<a href={`${core}/docs/PROCEDURES.md#the-shape`}><code>PROCEDURES.md</code></a> von core
-				auf GitHub enthält die ganze Form.
+				(auf GitHub) enthält die ganze Form.
 			</p>
 
 			<h2 id="listing-them">Sie auflisten</h2>
@@ -226,22 +293,29 @@ export function ProceduresContent() {
 				]}
 				rows={listOptionRows}
 			/>
-			<p>
-				Die Kriterien von WCAG sind die, die die Version hat, auf ihren Stufen: 2.0 und 2.1 führen
-				4.1.1 als Kriterium der Stufe A mit dem Titel „Syntaxanalyse“, 2.2 nicht. Ein anderes
-				Werkzeug als die in der Tabelle oben oder eine andere Automatisierungsstufe als{" "}
-				<code>full</code>, <code>partial</code> und <code>manual</code> wirft einen Fehler, wie
-				eine unbekannte Stufe: Es würde nichts aufführen (ab core 1.18.0). Bei mehreren Filtern
-				muss eine Facette jedem entsprechen; das <code>complete</code> einer Anforderung bleibt
-				ihr eigenes.
-			</p>
+			<ul>
+				<li>
+					Die Kriterien von WCAG sind die, die die Version hat, auf ihren Stufen. 2.0 und 2.1 führen
+					4.1.1 als Kriterium der Stufe A mit dem Titel „Syntaxanalyse“; 2.2 nicht.
+				</li>
+				<li>
+					Ein unbekanntes Werkzeug, eine unbekannte Stufe oder ein unbekannter
+					Automatisierungswert wirft einen Fehler, da es nichts aufführen würde (ab core 1.18.0).
+					Die Werkzeuge sind die in der Tabelle oben; die Automatisierungswerte sind{" "}
+					<code>full</code>, <code>partial</code> und <code>manual</code>.
+				</li>
+				<li>
+					Bei mehreren Filtern muss eine Facette jedem entsprechen. Das <code>complete</code> einer
+					Anforderung bleibt ihr eigenes.
+				</li>
+			</ul>
 
 			<h2 id="a-checklist">Eine Checkliste</h2>
 			<p>
 				<code>procedureChecklist</code> nimmt dieselben Optionen und liefert, was eine Person tut,
-				um den Standard zu bewerten, jeweils einmal: einen Punkt pro allgemeinem Prüfverfahren, mit
-				den Technologie-Facetten, die es ebenfalls bewertet, in <code>covers</code> und den Regeln
-				dahinter in <code>rules</code>.
+				um den Standard zu bewerten, jeweils einmal. Es gibt einen Punkt pro allgemeinem
+				Prüfverfahren, mit den Technologie-Facetten, die es ebenfalls bewertet, in{" "}
+				<code>covers</code> und den Regeln dahinter in <code>rules</code>.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -267,9 +341,9 @@ export function ProceduresContent() {
 			<p>
 				<code>renderProcedures</code> macht aus dem, was <code>listProcedures</code>,{" "}
 				<code>procedureChecklist</code> oder <code>proceduresFor</code> liefert, ein Dokument, das
-				eine Person liest oder durcharbeitet: eine eigenständige HTML-Seite, die sich ohne Server,
-				Netzwerk, Schrift oder Script von anderswo von der Festplatte öffnet, oder Markdown.
-				Dieselbe Eingabe und dieselben Optionen ergeben immer dieselbe Seite.
+				eine Person liest oder durcharbeitet. Das ist eine eigenständige HTML-Seite oder Markdown.
+				Die Seite öffnet sich ohne Server, Netzwerk, Schrift oder Script von anderswo von der
+				Festplatte. Dieselbe Eingabe und dieselben Optionen ergeben immer dieselbe Seite.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -296,24 +370,47 @@ export function ProceduresContent() {
 				]}
 				rows={renderOptionRows}
 			/>
+
+			<h3 id="a-lists-page">Die Seite einer Liste</h3>
+			<p>Die Seite einer Liste ist eine Referenz für den Standard. Sie enthält:</p>
+			<ul>
+				<li>seinen Titel und Umfang;</li>
+				<li>
+					was seine Ergebnisse bedeuten (die Best Practices zählen gegen keine Konformität, Stufe
+					AAA ist eine Empfehlung);
+				</li>
+				<li>„Bevor Sie beginnen“;</li>
+				<li>ein Inhaltsverzeichnis;</li>
+				<li>
+					jede Anforderung mit ihren Facetten: was jede prüft, wie viel davon Regeln entscheiden, die
+					Werkzeuge, die Schritte, was als bestanden und was als nicht bestanden gilt, und die
+					Regeln, die sie testen.
+				</li>
+			</ul>
+
+			<h3 id="a-checklists-page">Die Seite einer Checkliste</h3>
 			<p>
-				<strong>Die Seite einer Liste</strong> ist eine Referenz für den Standard: sein Titel und
-				Umfang, was seine Ergebnisse bedeuten (die Best Practices zählen gegen keine Konformität,
-				Stufe AAA ist eine Empfehlung), „Bevor Sie beginnen“, ein Inhaltsverzeichnis und jede
-				Anforderung mit ihren Facetten: was jede prüft, wie viel davon Regeln entscheiden, die
-				Werkzeuge, die Schritte, was als bestanden und was als nicht bestanden gilt, und die
-				Regeln, die sie testen.
+				Die Seite einer Checkliste ist ein Arbeitsblatt. Unter jedem Punkt hält eine Person ein
+				Ergebnis und Notizen fest. Die Seite:
 			</p>
-			<p>
-				<strong>Die Seite einer Checkliste</strong> ist ein Arbeitsblatt. Unter jedem Punkt hält eine
-				Person ein Ergebnis und Notizen fest; die Seite zählt die Ergebnisse in einer
-				Statusmeldung, die ein Screenreader ansagt, speichert sie im Browser (
-				<code>localStorage</code>, nach Standard, Version und Titel geschlüsselt) und lädt sie als
-				JSON herunter, mit dem Ergebnis jeder Anforderung aus ihren Punkten zusammengefasst, oder
-				als CSV, das eine Tabellenkalkulation mit seinen Akzenten öffnet. Eine Anforderung ist nicht
-				bestanden, wo einer ihrer Punkte nicht bestanden ist, <code>open</code>, wo einer noch nicht
-				geprüft ist, <code>notApplicable</code>, wo keiner zutrifft, und sonst bestanden.
-			</p>
+			<ul>
+				<li>zählt die Ergebnisse in einer Statusmeldung, die ein Screenreader ansagt;</li>
+				<li>
+					speichert sie im Browser (<code>localStorage</code>, nach Standard, Version und Titel
+					geschlüsselt);
+				</li>
+				<li>
+					lädt sie als JSON herunter, mit dem Ergebnis jeder Anforderung aus ihren Punkten
+					zusammengefasst, oder als CSV, das eine Tabellenkalkulation mit seinen Akzenten öffnet.
+				</li>
+			</ul>
+			<p>Das Ergebnis einer Anforderung fasst ihre Punkte zusammen:</p>
+			<ul>
+				<li>nicht bestanden, wo einer ihrer Punkte nicht bestanden ist;</li>
+				<li><code>open</code>, wo einer noch nicht geprüft ist;</li>
+				<li><code>notApplicable</code>, wo keiner zutrifft;</li>
+				<li>sonst bestanden.</li>
+			</ul>
 			<CodeBlock
 				lang="json"
 				lines={[
@@ -333,15 +430,22 @@ export function ProceduresContent() {
 					"}",
 				]}
 			/>
+
+			<h3 id="languages-and-fragments">Sprachen und Fragmente</h3>
 			<p>
-				Die eigenen Wörter einer Seite gibt es in jeder Sprache, die core mitliefert, ebenso die
-				Prüfverfahren, die Bezeichnungen der Facetten und die Prinzipien, Richtlinien und
-				Kriterien von WCAG, mit den Namen, wie sie die veröffentlichte Übersetzung von WCAG in jeder
-				Sprache angibt. Was in einer anderen Sprache als der der Seite steht, ist mit dieser
-				gekennzeichnet, sodass ein Screenreader jeden Teil in seiner Sprache vorliest.{" "}
+				Die eigenen Wörter einer Seite gibt es in jeder Sprache, die core mitliefert. Ebenso die
+				Prüfverfahren, die Bezeichnungen der Facetten und die Prinzipien, Richtlinien und Kriterien
+				von WCAG, mit den Namen, wie sie die veröffentlichte Übersetzung von WCAG in jeder Sprache
+				angibt.
+			</p>
+			<p>
+				Was in einer anderen Sprache als der der Seite steht, ist mit dieser gekennzeichnet, sodass
+				ein Screenreader jeden Teil in seiner Sprache vorliest.
+			</p>
+			<p>
 				<code>fragment: true</code> liefert nur den Inhalt, in einem{" "}
-				<code>{'<div class="surea11y-procedures">'}</code> mit Überschriften ab <code>h1</code>,
-				für eine Dokumentationswebsite, die eigene Styles mitbringt.
+				<code>{'<div class="surea11y-procedures">'}</code> mit Überschriften ab <code>h1</code>. Das
+				ist für eine Dokumentationswebsite, die eigene Styles mitbringt.
 			</p>
 
 			<h2 id="from-the-cli">Aus der CLI</h2>
@@ -365,19 +469,21 @@ export function ProceduresContent() {
 			<h2 id="in-the-html-report">Im HTML-Bericht</h2>
 			<p>
 				Der <a href="/results-reports/html-report/">HTML-Bericht</a> hat einen Abschnitt „Was ein
-				Mensch noch prüfen muss“: jede Anforderung des gescannten Standards mit einer Prüfung, die
-				keine Regel vollständig entscheidet, ihr Ergebnis im Scan daneben und, darunter
-				eingeklappt, diese Prüfungen mit ihren Schritten. Eine Anforderung, deren Regeln alle{" "}
-				<code>pass</code> ergeben, ist erst erfüllt, wenn auch ihre Prüfungen bestanden sind, und
-				der Bericht sagt das. <code>{"renderHtmlReport(result, { manualChecks: false })"}</code>{" "}
-				lässt den Abschnitt weg.
+				Mensch noch prüfen muss“. Er führt jede Anforderung des gescannten Standards mit einer
+				Prüfung auf, die keine Regel vollständig entscheidet, mit ihrem Ergebnis im Scan daneben.
+				Darunter eingeklappt stehen diese Prüfungen mit ihren Schritten.
+			</p>
+			<p>
+				Eine Anforderung, deren Regeln alle <code>pass</code> ergeben, ist erst erfüllt, wenn auch
+				ihre Prüfungen bestanden sind, und der Bericht sagt das.{" "}
+				<code>{"renderHtmlReport(result, { manualChecks: false })"}</code> lässt den Abschnitt weg.
 			</p>
 
 			<h2 id="uses">Anwendungen</h2>
+			<h3 id="a-manual-audit">Ein manuelles Audit, ohne Scan</h3>
 			<p>
-				<strong>Ein manuelles Audit, ohne Scan.</strong> Eine prüfende Person arbeitet das
-				Arbeitsblatt des Standards durch, gegen den das Audit läuft, hält jedes Ergebnis und jede
-				Notiz fest und lädt das JSON für den Bericht herunter:
+				Eine prüfende Person arbeitet das Arbeitsblatt des Standards durch, gegen den das Audit
+				läuft, hält jedes Ergebnis und jede Notiz fest und lädt das JSON für den Bericht herunter:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -386,10 +492,10 @@ export function ProceduresContent() {
 					"fs.writeFileSync('audit-worksheet.html', renderProcedures(checklist, { title: 'Accessibility audit: example.com' }));",
 				]}
 			/>
+			<h3 id="a-test-runs-attachment">Der Anhang eines Testlaufs</h3>
 			<p>
-				<strong>Der Anhang eines Testlaufs.</strong> Ein Playwright-Test, der eine Seite scannt,
-				kann die Prüfungen anhängen, die seine Regeln nicht entscheiden, sodass sie im Testbericht
-				neben dem Scan stehen:
+				Ein Playwright-Test, der eine Seite scannt, kann die Prüfungen anhängen, die seine Regeln
+				nicht entscheiden, sodass sie im Testbericht neben dem Scan stehen:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -404,9 +510,10 @@ export function ProceduresContent() {
 					"});",
 				]}
 			/>
+			<h3 id="a-session-with-a-screen-reader-user">Eine Sitzung mit einer Person, die einen Screenreader nutzt</h3>
 			<p>
-				<strong>Eine Sitzung mit einer Person, die einen Screenreader nutzt.</strong> Nur das, was
-				einen Screenreader braucht, für eine Sitzung mit einer Person, die täglich einen nutzt:
+				Nur das, was einen Screenreader braucht, für eine Sitzung mit einer Person, die täglich
+				einen nutzt:
 			</p>
 			<CodeBlock
 				lang="js"
@@ -415,26 +522,35 @@ export function ProceduresContent() {
 					"fs.writeFileSync('screen-reader-session.html', renderProcedures(sr, { title: 'Screen reader session' }));",
 				]}
 			/>
+			<h3 id="documentation">Dokumentation</h3>
 			<p>
-				<strong>Dokumentation.</strong> Eine Markdown-Datei pro Standard in einer
-				Dokumentationswebsite oder einem Repository, neu erzeugt, wenn core aktualisiert wird,
-				sodass ein Team dieselben Prüfverfahren liest, die seine Werkzeuge verwenden.{" "}
-				<strong>Ein Kriterium, wo es gebraucht wird:</strong> Ein Tool, das einen Befund zeigt,
-				kann zeigen, wie sein ganzes Kriterium zu bewerten ist, mit{" "}
+				Eine Markdown-Datei pro Standard in einer Dokumentationswebsite oder einem Repository, neu
+				erzeugt, wenn core aktualisiert wird. So liest ein Team dieselben Prüfverfahren, die seine
+				Werkzeuge verwenden.
+			</p>
+			<h3 id="one-criterion-where-it-is-needed">Ein Kriterium, wo es gebraucht wird</h3>
+			<p>
+				Ein Tool, das einen Befund zeigt, kann zeigen, wie sein ganzes Kriterium zu bewerten ist,
+				mit{" "}
 				<code>{"renderProcedures(proceduresFor('1.4.12', { locale: 'de' }), { fragment: true })"}</code>.
 			</p>
 
 			<h2 id="a-packs-standard">Der Standard eines Packs</h2>
 			<p>
 				Der Standard eines <a href="/configuration/packs/#procedures">Packs</a> kann sagen, wie eine
-				Person seine eigenen Anforderungen bewertet, und jede der obigen Funktionen liest ihn, wenn
-				sie die Packs erhält: nach seinen eigenen Nummern und Gruppen, in seiner eigenen Sprache,
-				wo er eine angibt. Eine Anforderung, die ein WCAG-Kriterium wiedergibt, übernimmt dessen
-				Prüfverfahren, gelesen als die Anforderung („which fails EN 301 549 9.1.4.3“). Seit core
-				1.16.0 listet eine Facette auch die Regeln von core auf, die die Zuordnung des Standards
-				dem zuweist, was sie bewertet (<code>mappedRules</code>, und im <code>mappedRules</code>{" "}
-				eines Checklistenpunkts), sodass eine Anforderung oder ein Test, den nur Regeln von core
-				prüfen, nicht ungeprüft aussieht.
+				Person seine eigenen Anforderungen bewertet. Jede der obigen Funktionen liest ihn, wenn sie
+				die Packs erhält: nach seinen eigenen Nummern und Gruppen, in seiner eigenen Sprache, wo er
+				eine angibt.
+			</p>
+			<p>
+				Eine Anforderung, die ein WCAG-Kriterium wiedergibt, übernimmt dessen Prüfverfahren, gelesen
+				als die Anforderung („which fails EN 301 549 9.1.4.3“).
+			</p>
+			<p>
+				Eine Facette listet auch die Regeln von core auf, die die Zuordnung des Standards dem
+				zuweist, was sie bewertet (<code>mappedRules</code>, und im <code>mappedRules</code> eines
+				Checklistenpunkts; ab core 1.16.0). So sieht eine Anforderung oder ein Test, den nur Regeln
+				von core prüfen, nicht ungeprüft aus.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -449,14 +565,22 @@ export function ProceduresContent() {
 					"fs.writeFileSync('en-301-549.html', renderProcedures(procedureChecklist(options), { packs: [en301549] }));",
 				]}
 			/>
-			<p>
-				Das <a href="/configuration/packs/#en-301-549-pack">EN-301-549-Pack</a> liefert seit seiner 1.2.0
-				Prüfverfahren für jede Klausel von Kapitel 9, deren Kriterium eine Regel von core bewertet,
-				in fünf Sprachen, und das <a href="/configuration/packs/#wai-aria-pack">WAI-ARIA-Pack</a>{" "}
-				liefert eine Checkliste für jede seiner Anforderungen, mit den gültigen Rollen, Zuständen und
-				Werten vollständig aufgeführt. Ein Pack, das keine Prüfverfahren mitbringt, ändert nichts:
-				Die von WCAG sind mit ihm dieselben wie ohne es.
-			</p>
+			<ul>
+				<li>
+					Das <a href="/configuration/packs/#en-301-549-pack">EN-301-549-Pack</a> (ab 1.2.0) liefert
+					Prüfverfahren für jede Klausel von Kapitel 9, deren Kriterium eine Regel von core bewertet,
+					in fünf Sprachen.
+				</li>
+				<li>
+					Das <a href="/configuration/packs/#wai-aria-pack">WAI-ARIA-Pack</a> liefert eine
+					Checkliste für jede seiner Anforderungen, mit den gültigen Rollen, Zuständen und Werten
+					vollständig aufgeführt.
+				</li>
+				<li>
+					Ein Pack, das keine Prüfverfahren mitbringt, ändert nichts: Die von WCAG sind mit ihm
+					dieselben wie ohne es.
+				</li>
+			</ul>
 		</>
 	);
 }

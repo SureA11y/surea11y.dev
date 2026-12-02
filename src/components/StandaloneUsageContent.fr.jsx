@@ -16,7 +16,7 @@ export function StandaloneUsageContent() {
 			<h2>Utilisation</h2>
 			<p>
 				<code>@surea11y/core</code> fournit <code>surea11y.browser.js</code> à la racine du
-				paquet, un bundle généré à partir des mêmes sources de règles que le paquet Node. Le
+				paquet. C’est un bundle généré à partir des mêmes sources de règles que le paquet Node. Le
 				charger directement définit une seule variable globale, <code>a11ycore</code> :
 			</p>
 			<CodeBlock
@@ -31,10 +31,13 @@ export function StandaloneUsageContent() {
 			/>
 			<p>
 				<code>a11ycore.runa11yCoreInPage</code> est exactement la même fonction que celle
-				qu’appellent les bindings en interne : le bundle sert uniquement à la <em>charger</em>{" "}
-				sans <code>require</code> ni système de modules, pas à ajouter une API distincte.
-				Les arguments sont les mêmes que partout ailleurs. Une analyse limitée à une
-				région et à WCAG 2.2 A et AA, qui laisse de côté deux widgets bruyants :
+				qu’appellent les bindings en interne. Le bundle sert uniquement à la charger sans{" "}
+				<code>require</code> ni système de modules ; il n’ajoute pas d’API distincte. Les arguments
+				sont les mêmes que partout ailleurs.
+			</p>
+			<p>
+				Une analyse limitée à une région et à WCAG 2.2 A et AA, qui laisse de côté deux widgets
+				bruyants :
 			</p>
 			<CodeBlock
 				lang="html"
@@ -53,10 +56,11 @@ export function StandaloneUsageContent() {
 					"</script>",
 				]}
 			/>
+
+			<h3>Autres langues</h3>
 			<p>
-				<strong>Le bundle ne contient que l’anglais.</strong> Chaque autre langue est fournie à
-				côté, dans son propre fichier : chargez ce fichier après le bundle et la langue devient
-				disponible :
+				Le bundle ne contient que l’anglais. Chaque autre langue est fournie à côté, dans son
+				propre fichier. Chargez ce fichier après le bundle et la langue devient disponible :
 			</p>
 			<CodeBlock
 				lang="html"
@@ -72,45 +76,76 @@ export function StandaloneUsageContent() {
 				Si vous demandez une langue dont vous n’avez pas chargé le fichier, vous obtenez
 				l’anglais, pas une erreur. Voir <a href="/configuration/locales/">Langues</a>.
 			</p>
+
+			<h3>Comme module</h3>
 			<p>
-				Le bundle se charge aussi comme un module : <code>import a11ycore from '@surea11y/core/browser'</code>,
-				un import nommé de <code>runa11yCoreInPage</code> et <code>require()</code> donnent tous
-				accès à son API, et la variable globale reste définie.
+				Le bundle se charge aussi comme un module. Chacune de ces formes donne accès à son API, et
+				la variable globale reste définie :
 			</p>
+			<ul>
+				<li><code>import a11ycore from '@surea11y/core/browser'</code> ;</li>
+				<li>un import nommé de <code>runa11yCoreInPage</code> ;</li>
+				<li><code>require()</code>.</li>
+			</ul>
+
+			<h3>Ce que le bundle laisse de côté</h3>
 			<p>
-				<strong>Délibérément exclus du bundle</strong> :{" "}
-				<code>runa11yCoreAcrossFrames</code>/<code>a11yCoreEnableFrameResponder</code> (l’analyse
-				entre frames exige que la frame intégrée charge elle aussi le moteur et donne son accord,
-				ce qui ne convient pas à une simple balise script ajoutée à la page). Utilisez directement
-				le paquet npm si vous en avez besoin : voir{" "}
+				Le bundle laisse délibérément de côté <code>runa11yCoreAcrossFrames</code> et{" "}
+				<code>a11yCoreEnableFrameResponder</code>. L’analyse entre frames exige que la frame
+				intégrée charge elle aussi le moteur et donne son accord, ce qu’une simple balise script
+				ajoutée à la page ne peut pas faire. Si vous en avez besoin, utilisez directement le paquet
+				npm. Voir{" "}
 				<a href={`${core}/docs/INTEGRATION.md#cross-frame-scanning-including-cross-origin`}>
-					<code>INTEGRATION.md</code>
+					l’analyse entre frames dans <code>INTEGRATION.md</code>
 				</a>
 				.
 			</p>
+
+			<h3>Sans le bundle</h3>
 			<p>
-				Appeler directement <code>require('@surea11y/core')</code>, sans aucun binding, est
-				l’autre voie autonome : ce sont les <span lang="en">Pattern 1</span> et <span lang="en">Pattern 2</span> de{" "}
-				<a href={`${core}/docs/INTEGRATION.md`}><code>INTEGRATION.md</code></a>, à savoir jsdom
-				dans Node sans vrai navigateur, ou piloter vous-même Puppeteer/Playwright au lieu de
-				passer par un binding. Depuis un module ES, chaque export peut être importé par son nom (
-				<code>{"import { runDomRulesInPage } from '@surea11y/core'"}</code>), depuis core 1.18.0.
+				L’autre voie autonome consiste à appeler directement <code>require('@surea11y/core')</code>,
+				sans aucun binding. <a href={`${core}/docs/INTEGRATION.md`}><code>INTEGRATION.md</code></a>,
+				le guide d’intégration sur GitHub, les appelle <span lang="en">Pattern 1</span> et{" "}
+				<span lang="en">Pattern 2</span> :
+			</p>
+			<ul>
+				<li>jsdom dans Node, sans vrai navigateur ;</li>
+				<li>piloter vous-même Puppeteer ou Playwright au lieu de passer par un binding.</li>
+			</ul>
+			<p>
+				Depuis un module ES, chaque export peut être importé par son nom (
+				<code>{"import { runDomRulesInPage } from '@surea11y/core'"}</code>). Il faut pour cela core
+				1.18.0 ou ultérieur.
+			</p>
+			<p>
 				Pour les tests, <code>runa11yCoreOnHtml(html, options)</code> de{" "}
-				<code>@surea11y/core/testing</code> analyse une chaîne HTML dans jsdom et
-				prépare le document pour vous ; depuis core 1.12, son option{" "}
-				<code>contentType</code> lit un document SVG ou XHTML comme ce qu’il est. Depuis 1.18.0, il
-				émet un avertissement pour une clé qu’il ne connaît pas, en nommant la plus proche (
-				<code>engineOption</code> : vouliez-vous dire <code>engineOptions</code> ?), et pour une
-				option du moteur qu’il ne lit pas à côté de <code>engineOptions</code> (<code>locale</code> :
-				passez-la comme <code>engineOptions.locale</code>) ; avec{" "}
-				<code>engineOptions.strictOptions</code>, l’un comme l’autre lève une exception.
+				<code>@surea11y/core/testing</code> analyse une chaîne HTML dans jsdom et prépare le
+				document pour vous. Son option <code>contentType</code> (core 1.12 ou ultérieur) lit un
+				document SVG ou XHTML comme ce qu’il est.
+			</p>
+			<p>
+				Depuis core 1.18.0, <code>runa11yCoreOnHtml</code> émet un avertissement pour deux
+				erreurs :
+			</p>
+			<ul>
+				<li>
+					une clé qu’il ne connaît pas, en nommant la plus proche (<code>engineOption</code> :
+					vouliez-vous dire <code>engineOptions</code> ?) ;
+				</li>
+				<li>
+					une option du moteur qu’il ne lit pas à côté de <code>engineOptions</code> (
+					<code>locale</code> : passez-la comme <code>engineOptions.locale</code>).
+				</li>
+			</ul>
+			<p>
+				Avec <code>engineOptions.strictOptions</code>, l’une comme l’autre lève une exception.
 			</p>
 
 			<h2 id="from-the-browser-console">Depuis la console du navigateur</h2>
 			<p>
 				Pour une analyse à la main, le bundle offre quelques outils. Chargez-le dans n’importe
 				quelle page ouverte depuis la console du navigateur (l’onglet Console des outils de
-				développement), puis analysez, listez les constats, encadrez-les sur la page ou ouvrez le
+				développement). Puis analysez, listez les constats, encadrez-les sur la page ou ouvrez le
 				rapport HTML :
 			</p>
 			<CodeBlock
@@ -130,27 +165,57 @@ export function StandaloneUsageContent() {
 					"await a11ycore.inspect('headings'); // what a person checks by hand",
 				]}
 			/>
+			<dl>
+				<dt><code>run(options)</code></dt>
+				<dd>
+					Analyse la page. Accepte les options du moteur et deux qui lui sont propres :{" "}
+					<code>context</code> (un sélecteur, pour n’analyser qu’une partie de la page) et{" "}
+					<code>runOnly</code>. Avant l’analyse, récupère les feuilles de style que la page ne peut
+					pas lire elle-même.
+				</dd>
+				<dt><code>table()</code></dt>
+				<dd>
+					Affiche une ligne par constat : d’abord les échecs, puis les questions qui penchent vers
+					l’échec, celles qui penchent vers la réussite, et celles que seule une personne peut
+					juger.
+				</dd>
+				<dt><code>highlight()</code></dt>
+				<dd>
+					Encadre chaque élément que nomme un <code>fail</code> (rouge plein) ou un{" "}
+					<code>cantTell</code> (ambre en pointillés). Les cadres sont dans une couche à part qui ne
+					touche pas aux éléments de la page. <code>clearHighlights()</code> la retire.
+				</dd>
+				<dt><code>inspect()</code></dt>
+				<dd>
+					Dessine ce qu’une personne vérifie à la main, et ne juge rien : <code>'headings'</code>,{" "}
+					<code>'landmarks'</code>, <code>'names'</code> ou <code>'focus-order'</code>.
+				</dd>
+				<dt><code>openReport()</code></dt>
+				<dd>
+					Récupère <code>surea11y.report.js</code> à côté du bundle la première fois. Le rapport
+					montre comment vérifier chaque question.
+				</dd>
+			</dl>
+			<p>Depuis core 1.18.0, <code>run()</code> vérifie ses options :</p>
+			<ul>
+				<li>il refuse des options du moteur enveloppées dans <code>engineOptions</code> ;</li>
+				<li>
+					il refuse l’ancienne forme de sélection <code>{"{ type: 'tag', values }"}</code> au
+					premier niveau ;
+				</li>
+				<li>
+					il émet un seul avertissement pour une faute de frappe proche comme <code>lcoale</code>,
+					ou une clé qu’aucune option du moteur ne porte.
+				</li>
+			</ul>
 			<p>
-				<code>run(options)</code> accepte les options du moteur et deux qui lui sont propres,{" "}
-				<code>context</code> (un sélecteur, pour n’analyser qu’une partie de la page) et{" "}
-				<code>runOnly</code>, et récupère avant l’analyse les feuilles de style que la page ne peut
-				pas lire elle-même. Depuis core 1.18.0, il les vérifie : il refuse des options du moteur
-				enveloppées dans <code>engineOptions</code>, et l’ancienne forme de sélection{" "}
-				<code>{"{ type: 'tag', values }"}</code> au premier niveau (toutes deux exécutaient
-				auparavant toutes les règles, sans aucune d’elles), et émet un seul avertissement pour une
-				faute de frappe proche comme <code>lcoale</code> ou une clé qu’aucune option du moteur ne
-				porte. <code>table()</code> affiche une ligne par constat : d’abord les échecs,
-				puis les questions qui penchent vers l’échec, celles qui penchent vers la réussite, et
-				celles que seule une personne peut juger. <code>highlight()</code> encadre chaque élément
-				que nomme un <code>fail</code> (rouge plein) ou un <code>cantTell</code> (ambre en
-				pointillés), dans une couche à part qui ne touche pas aux éléments de la page ;{" "}
-				<code>clearHighlights()</code> la retire. <code>inspect()</code> dessine ce qu’une personne
-				vérifie à la main, et ne juge rien : <code>'headings'</code>, <code>'landmarks'</code>,{" "}
-				<code>'names'</code> ou <code>'focus-order'</code>. <code>openReport()</code> récupère{" "}
-				<code>surea11y.report.js</code> à côté du bundle la première fois, et le rapport montre
-				comment vérifier chaque question. La Content Security Policy d’une page peut bloquer un
-				script venant d’un CDN : chargez alors les fichiers depuis l’origine de la page, ou
-				analysez avec un driver. Toutes les options sont dans la{" "}
+				Avant 1.18.0, ces deux formes refusées exécutaient toutes les règles et ignoraient les
+				options.
+			</p>
+			<p>
+				La Content Security Policy d’une page peut bloquer un script venant d’un CDN. Chargez alors
+				les fichiers depuis l’origine de la page, ou analysez avec un driver. Toutes les options
+				sont dans la{" "}
 				<a href={`${core}/docs/INTEGRATION.md#from-the-browser-console`}>
 					section sur la console du navigateur d’<code>INTEGRATION.md</code>
 				</a>
@@ -159,14 +224,22 @@ export function StandaloneUsageContent() {
 
 			<h2 id="packs-in-a-page">Packs dans une page</h2>
 			<p>
-				Un <a href="/configuration/packs/">pack</a> est préparé dans Node : il parvient donc à une
-				page sous forme de script. Pour une page qui charge ses scripts sous forme de fichiers (une
-				balise <code>&lt;script&gt;</code>, un bookmarklet, une extension), construisez un seul
-				fichier dans Node : <code>buildBrowserBundle({"{ packs }"})</code>, de{" "}
+				Un <a href="/configuration/packs/">pack</a> est préparé dans Node : il parvient donc à une
+				page sous forme de script. La façon de construire ce script dépend de la présence du
+				bundle de core dans la page.
+			</p>
+
+			<h3>Un seul fichier avec core et les packs</h3>
+			<p>
+				Pour une page qui charge ses scripts sous forme de fichiers (une balise{" "}
+				<code>&lt;script&gt;</code>, un bookmarklet, une extension), construisez un seul fichier
+				dans Node. <code>buildBrowserBundle({"{ packs }"})</code>, de{" "}
 				<code>@surea11y/core/pack</code>, est le bundle suivi des packs enregistrés. Nommez ensuite
-				les packs dans <code>engineOptions.packs</code> sous la forme <code>name@version</code>. Le
-				code des règles est écrit dans le script sous forme de fonctions, il s’exécute donc là où
-				une Content Security Policy interdit <code>eval</code>.
+				les packs dans <code>engineOptions.packs</code> sous la forme <code>name@version</code>.
+			</p>
+			<p>
+				Le code des règles est écrit dans le script sous forme de fonctions. Il s’exécute donc là
+				où une Content Security Policy interdit <code>eval</code>.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -191,17 +264,22 @@ export function StandaloneUsageContent() {
 				]}
 			/>
 			<p>
-				Le script d’un pack ne s’exécute qu’avec la version de core qui l’a écrit : il contient le
+				Le script d’un pack ne s’exécute qu’avec la version de core qui l’a écrit. Il contient le
 				catalogue que forment core et les packs, vérifié dans Node. Une page dont le bundle est
-				d’une autre version de core lance l’analyse sans les packs et les liste chacun dans{" "}
-				<code>skippedPacks</code>, en nommant les deux versions. Un seul fichier contient les deux :
-				ils ne peuvent donc pas se désynchroniser. Reconstruisez-le quand vous mettez à jour core
-				ou un pack, et mettez à jour le <code>name@version</code> que nomme la page.
+				d’une autre version de core lance l’analyse sans les packs, et les liste chacun dans{" "}
+				<code>skippedPacks</code> en nommant les deux versions.
 			</p>
 			<p>
+				Un seul fichier contient les deux : ils ne peuvent donc pas se désynchroniser.
+				Reconstruisez-le quand vous mettez à jour core ou un pack, et mettez à jour le{" "}
+				<code>name@version</code> que nomme la page.
+			</p>
+
+			<h3>Des packs à côté du bundle de core</h3>
+			<p>
 				Si le bundle de core est déjà dans la page, écrivez <code>packScript(packs)</code> dans un
-				fichier avec la même version de core, et chargez-le après le bundle (et dans chaque frame
-				que vous analysez) :
+				fichier avec la même version de core. Chargez-le après le bundle, et dans chaque frame que
+				vous analysez :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -222,33 +300,39 @@ export function StandaloneUsageContent() {
 			/>
 			<p>
 				La page exécute exactement l’ensemble de packs qu’un appel à <code>packScript</code> a
-				enregistré, avec la version de core avec laquelle il a été préparé : passez à un seul
-				appel tous les packs dont une analyse a besoin. Les packs nommés que la page n’exécute pas
-				sont listés dans <code>skippedPacks</code> avec la raison. Les bindings font tout cela pour
-				vous avec <code>.withPacks()</code>.
+				enregistré, avec la version de core avec laquelle il a été préparé. Passez à un seul appel
+				tous les packs dont une analyse a besoin. Les packs nommés que la page n’exécute pas sont
+				listés dans <code>skippedPacks</code> avec la raison.
 			</p>
+			<p>Les bindings font tout cela pour vous avec <code>.withPacks()</code>.</p>
 
 			<h2 id="waiting-for-the-page">Attendre la page avant une analyse</h2>
 			<p>
 				Une analyse lit la page telle qu’elle est à cet instant. Sur une page qui vient de
-				s’ouvrir, les polices web peuvent encore se charger et les images ne pas être arrivées :
-				la même page analysée une seconde plus tard peut donner un autre résultat. L’analyse le
-				consigne dans <code>engine.environment.fonts</code> et <code>.images</code> (voir{" "}
-				<a href="/results-reports/output-schema/">le schéma de sortie</a>), mais le mieux est de
-				ne pas analyser avant que la page se soit stabilisée.
+				s’ouvrir, les polices web peuvent encore se charger et les images ne pas être arrivées. La
+				même page analysée une seconde plus tard peut donner un autre résultat.
+			</p>
+			<p>
+				L’analyse le consigne dans <code>engine.environment.fonts</code> et <code>.images</code>{" "}
+				(voir <a href="/results-reports/output-schema/">Schéma de sortie</a>). Le mieux est de ne
+				pas analyser avant que la page se soit stabilisée.
 			</p>
 			<p>
 				<code>waitForPageReady(options)</code> se charge de cette attente, et le bundle la place
-				sur le même global. L’analyse ne l’appelle jamais elle-même ; appelez-la juste avant
-				d’analyser. Elle attend l’évènement <code>load</code> de la fenêtre,{" "}
-				<code>document.fonts.ready</code> et chaque image encore en cours de chargement (sauf
-				celles en <code>loading="lazy"</code>), pendant au plus <code>timeoutMs</code> (par
-				défaut <code>5000</code>). Elle ne rejette jamais : quand le temps est écoulé, elle se
-				résout quand même avec <code>ready: false</code> et indique ce qui était encore en
-				attente.
-				Analyser quand même, attendre plus longtemps ou s’arrêter, c’est à vous de
-				choisir ; si vous analysez, conservez avec le résultat ce qui était encore en
-				attente.
+				sur le même global. L’analyse ne l’appelle jamais elle-même : appelez-la juste avant
+				d’analyser. Elle attend, pendant au plus <code>timeoutMs</code> (par défaut{" "}
+				<code>5000</code>) :
+			</p>
+			<ul>
+				<li>l’évènement <code>load</code> de la fenêtre ;</li>
+				<li><code>document.fonts.ready</code> ;</li>
+				<li>chaque image encore en cours de chargement, sauf celles en <code>loading="lazy"</code>.</li>
+			</ul>
+			<p>
+				Elle ne rejette jamais. Quand le temps est écoulé, elle se résout quand même avec{" "}
+				<code>ready: false</code> et indique ce qui était encore en attente. Analyser quand même,
+				attendre plus longtemps ou s’arrêter, c’est à vous de choisir. Si vous analysez, conservez
+				avec le résultat ce qui était encore en attente.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -261,11 +345,13 @@ export function StandaloneUsageContent() {
 				Un driver que vous pilotez vous-même peut l’envoyer dans la page comme{" "}
 				<code>runa11yCoreInPage</code> :{" "}
 				<code>page.evaluate(waitForPageReady, {"{ timeoutMs: 5000 }"})</code>. Sous jsdom, il n’y
-				a rien à attendre : elle se résout aussitôt avec <code>ready: true</code>. Les autres
-				options (<code>quietMs</code>, <code>document</code>) et la valeur de retour complète
-				sont dans{" "}
+				a rien à attendre : elle se résout aussitôt avec <code>ready: true</code>.
+			</p>
+			<p>
+				Les autres options (<code>quietMs</code>, <code>document</code>) et la valeur de retour
+				complète sont dans{" "}
 				<a href={`${core}/docs/INTEGRATION.md#waiting-for-the-page-before-a-scan`}>
-					<code>INTEGRATION.md</code>
+					l’attente de la page dans <code>INTEGRATION.md</code>
 				</a>
 				, le guide d’intégration sur GitHub.
 			</p>
@@ -273,17 +359,23 @@ export function StandaloneUsageContent() {
 			<h2 id="style-sheets-from-another-origin">Feuilles de style d’une autre origine</h2>
 			<p>
 				Le script d’une page ne peut pas lire les règles d’une feuille de style servie depuis une
-				autre origine (un CDN, un service de polices), si bien qu’une règle qui cherche quelque
-				chose dans le CSS, comme <code>css-orientation-lock</code>, ne peut pas savoir s’il y est, et
-				pose une question. Donnez leur texte à l’analyse dans{" "}
-				<code>engineOptions.styleSheetTexts</code> (<code>{"[{ href, text }]"}</code>) et{" "}
-				<code>css-orientation-lock</code>, <code>css-hidden-focus</code> et{" "}
-				<code>css-focus-indicator-suppressed</code> le lisent. Dans le bundle,{" "}
-				<code>runa11yCoreInPageAsync</code> prend les quatre mêmes arguments que{" "}
-				<code>runa11yCoreInPage</code>, récupère avec <code>preloadStyleSheets()</code> les feuilles
-				que leur serveur partage (CORS), puis analyse, dans la limite de{" "}
-				<code>engineOptions.timeBudgetMs</code> s’il est donné (
-				<a href="#a-time-limit-on-a-scan">ci-dessous</a>) :
+				autre origine, comme un CDN ou un service de polices. Une règle qui cherche quelque chose
+				dans le CSS, comme <code>css-orientation-lock</code>, ne peut alors pas savoir s’il y est,
+				et pose une question.
+			</p>
+			<p>
+				Donnez leur texte à l’analyse dans <code>engineOptions.styleSheetTexts</code> (
+				<code>{"[{ href, text }]"}</code>). Ces règles le lisent :
+			</p>
+			<ul>
+				<li><code>css-orientation-lock</code> ;</li>
+				<li><code>css-hidden-focus</code> ;</li>
+				<li><code>css-focus-indicator-suppressed</code>.</li>
+			</ul>
+			<p>
+				Dans le bundle, <code>runa11yCoreInPageAsync</code> prend les quatre mêmes arguments que{" "}
+				<code>runa11yCoreInPage</code>. Il récupère avec <code>preloadStyleSheets()</code> les
+				feuilles que leur serveur partage (CORS), puis analyse :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -292,22 +384,32 @@ export function StandaloneUsageContent() {
 				]}
 			/>
 			<p>
+				Si <code>engineOptions.timeBudgetMs</code> est donné, il reste dans ce budget. Voir{" "}
+				<a href="#a-time-limit-on-a-scan">Une limite de temps pour une analyse</a>.
+			</p>
+			<p>
 				Une feuille que son serveur ne partage pas ne peut pas du tout être lue depuis la page. Un
 				outil qui pilote le navigateur peut la récupérer hors de la page, où CORS ne s’applique pas,
-				et la passer dans la même option ; les bindings le font. <code>preloadStyleSheets()</code>{" "}
-				abandonne chaque feuille après <code>timeoutMs</code> (par défaut <code>5000</code>), ou à{" "}
-				<code>deadline</code> (une heure <code>Date.now()</code>) s’il est donné, et nomme les
-				feuilles ainsi abandonnées dans le <code>notRead</code> de la liste.
+				et la passer dans la même option. Les bindings le font.
+			</p>
+			<p>
+				<code>preloadStyleSheets()</code> abandonne chaque feuille après <code>timeoutMs</code> (par
+				défaut <code>5000</code>), ou à <code>deadline</code> (une heure <code>Date.now()</code>)
+				s’il est donné. Il nomme les feuilles ainsi abandonnées dans le <code>notRead</code> de la
+				liste.
 			</p>
 
 			<h2 id="a-time-limit-on-a-scan">Une limite de temps pour une analyse</h2>
 			<p>
 				Une analyse s’exécute d’un seul tenant dans la page, et rien dans la page ne peut
-				l’arrêter une fois lancée : un getter de la page ou une règle qui ne rend jamais la main
-				bloque cet onglet définitivement. Limitez la durée depuis l’endroit où vous lancez
-				l’analyse, et abandonnez l’onglet quand la limite est dépassée : votre limite de temps arrête l’attente, pas le script qui s’exécute dans la page. 60 secondes, c’est bien
-				plus que ce que prend une page normale : seules les pages défaillantes sont donc
-				concernées :
+				l’arrêter une fois lancée. Un getter de la page ou une règle qui ne rend jamais la main
+				bloque cet onglet définitivement.
+			</p>
+			<p>
+				Limitez la durée depuis l’endroit où vous lancez l’analyse, et abandonnez l’onglet quand
+				la limite est dépassée. Votre limite de temps arrête l’attente, pas le script qui s’exécute
+				dans la page. 60 secondes, c’est bien plus que ce que prend une page normale : seules les
+				pages défaillantes sont donc concernées :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -342,40 +444,56 @@ export function StandaloneUsageContent() {
 				processus enfant, et arrêtez-le quand la limite est dépassée. La limite de temps propre au
 				job de CI reste le dernier recours dans les deux cas.
 			</p>
+
+			<h3>Un budget de temps dans l’analyse</h3>
 			<p>
-				Depuis core 1.18.0, <code>engineOptions.timeBudgetMs</code> permet à l’analyse elle-même
-				de s’arrêter à temps sur une page lourde : une fois qu’elle a passé ce nombre de
-				millisecondes, elle ne lance plus de règle, et le résultat liste celles qu’elle n’a pas
-				lancées dans <code>notRun</code> et se déclare incomplet (<code>engine.incomplete</code>),
-				si bien qu’une analyse écourtée ne se lit jamais comme une réussite. Une règle déjà lancée
-				se termine quand même : il ne remplace donc pas la limite ci-dessus pour une page qui se
-				bloque. Dans <code>runa11yCoreInPageAsync</code>, il couvre aussi la récupération des
-				feuilles de style, qui peut en prendre au plus la moitié ; sur plusieurs frames, c’est
-				celui de toute l’analyse, chaque frame recevant ce qu’il en reste. Voir{" "}
-				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">« Un budget de temps »</a>{" "}
-				dans les options du moteur.
+				Avec <code>engineOptions.timeBudgetMs</code> (core 1.18.0 ou ultérieur), l’analyse
+				elle-même s’arrête à temps sur une page lourde. Une fois qu’elle a passé ce nombre de
+				millisecondes, elle ne lance plus de règle. Le résultat liste celles qu’elle n’a pas
+				lancées dans <code>notRun</code> et se déclare incomplet (<code>engine.incomplete</code>) :
+				une analyse écourtée ne se lit donc jamais comme une réussite.
+			</p>
+			<p>
+				Une règle déjà lancée se termine quand même. Le budget ne remplace donc pas la limite
+				ci-dessus pour une page qui se bloque.
+			</p>
+			<ul>
+				<li>
+					Dans <code>runa11yCoreInPageAsync</code>, il couvre aussi la récupération des feuilles de
+					style, qui peut en prendre au plus la moitié.
+				</li>
+				<li>Sur plusieurs frames, c’est celui de toute l’analyse : chaque frame reçoit ce qu’il en reste.</li>
+			</ul>
+			<p>
+				Voir{" "}
+				<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Un budget de temps</a>{" "}
+				dans Options du moteur.
 			</p>
 
 			<h2 id="internals-hook">Composants web aux internals privés</h2>
 			<p>
-				Un élément personnalisé peut se nommer, fixer ses états et se donner un rôle par
-				ses <code>ElementInternals</code>. Beaucoup gardent leurs internals dans un
-				champ privé, où aucun script ne peut les relire : l’analyse pose donc la
-				question pour un tel élément (<code>cantTell</code>) au lieu de le juger, et ne
-				voit pas du tout un rôle donné ainsi.
+				Un élément personnalisé peut se nommer, fixer ses états et se donner un rôle par ses{" "}
+				<code>ElementInternals</code>. Beaucoup gardent leurs internals dans un champ privé, où
+				aucun script ne peut les relire. L’analyse pose alors la question pour un tel élément (
+				<code>cantTell</code>) au lieu de le juger, et ne voit pas du tout un rôle donné ainsi.
 			</p>
 			<p>
-				<code>internalsHookScript()</code>, de <code>@surea11y/core</code> (pas du
-				bundle), renvoie un script qui enregistre les internals de chaque élément à
-				mesure que la page les attache, pour que l’analyse puisse les lire. Il est
-				facultatif : core ne l’installe jamais. Installez-le avant les scripts de la
-				page, dans chaque frame que vous analysez : avec l’API de scripts
-				d’initialisation de votre driver, ou, sur une page que vous construisez
-				vous-même, comme premier <code>&lt;script&gt;</code> du{" "}
-				<code>&lt;head&gt;</code>. Dans un fichier de setup jsdom, qui s’exécute une
-				fois le document chargé mais avant la définition de tout composant, passez{" "}
-				<code>{"{ early: true }"}</code> :
+				<code>internalsHookScript()</code>, de <code>@surea11y/core</code> (pas du bundle), renvoie
+				un script qui enregistre les internals de chaque élément à mesure que la page les attache,
+				pour que l’analyse puisse les lire. Il est facultatif : core ne l’installe jamais.
 			</p>
+			<p>Installez-le avant les scripts de la page, dans chaque frame que vous analysez :</p>
+			<ul>
+				<li>avec l’API de scripts d’initialisation de votre driver ;</li>
+				<li>
+					sur une page que vous construisez vous-même, comme premier <code>&lt;script&gt;</code> du{" "}
+					<code>&lt;head&gt;</code> ;
+				</li>
+				<li>
+					dans un fichier de setup jsdom, avec <code>{"{ early: true }"}</code>. Ce fichier
+					s’exécute une fois le document chargé, mais avant la définition de tout composant.
+				</li>
+			</ul>
 			<CodeBlock
 				lang="js"
 				lines={[
@@ -392,30 +510,51 @@ export function StandaloneUsageContent() {
 				]}
 			/>
 			<p>
-				Le résultat indique s’il était là, dans{" "}
-				<code>engine.environment.internalsHook</code> : <code>'early'</code> s’il a été
-				installé avant les scripts de la page, <code>'late'</code> s’il l’a été après,
-				auquel cas il ne voit que ce que la page attache ensuite. Tout script de la page
-				peut lire ce que le hook enregistre, si bien que les internals privés d’un
-				composant ne le sont plus : installez-le pour des exécutions de test et d’audit,
-				pas dans des pages servies aux utilisateurs. Les autres façons de l’installer,
-				et ce qu’une page peut remarquer, sont dans{" "}
-				<a href={`${core}/docs/INTEGRATION.md#reading-private-elementinternals-the-internals-hook`}><code>INTEGRATION.md</code></a>.
+				Le résultat indique s’il était là, dans <code>engine.environment.internalsHook</code> :
+			</p>
+			<dl>
+				<dt><code>'early'</code></dt>
+				<dd>Il a été installé avant les scripts de la page.</dd>
+				<dt><code>'late'</code></dt>
+				<dd>Il a été installé après, et ne voit que ce que la page attache ensuite.</dd>
+			</dl>
+			<p>
+				Tout script de la page peut lire ce que le hook enregistre : hook installé, les internals
+				privés d’un composant ne sont donc pas privés. Installez-le pour des exécutions de test et
+				d’audit, pas dans des pages servies aux utilisateurs.
+			</p>
+			<p>
+				Les autres façons de l’installer, et ce qu’une page peut remarquer, sont dans{" "}
+				<a href={`${core}/docs/INTEGRATION.md#reading-private-elementinternals-the-internals-hook`}>
+					la section sur le hook d’internals d’<code>INTEGRATION.md</code>
+				</a>
+				.
 			</p>
 
 			<h2 id="listener-and-live-region-hooks">Gestionnaires de clic et régions live</h2>
 			<p>
-				Deux autres hooks facultatifs, depuis core 1.14, s’installent comme le hook d’internals,
-				avant les scripts de la page elle-même. <code>listenerHookScript()</code> enregistre les
-				écouteurs de clic, de clavier, de focus, de souris et de collage qu’une page ajoute depuis
-				un script, pour que les règles de clavier les jugent : un{" "}
-				<code>&lt;div role="button"&gt;</code> doté d’un écouteur de clic, sans écouteur de clavier
-				là où va un événement clavier venant de lui, échoue (
-				<code>CLICK_HANDLER_NO_KEY_LISTENER</code>). <code>liveRegionHookScript()</code> enregistre
-				ce que reçoivent les régions live : <code>live-region-announcements</code> pose alors une
-				question sur une région ajoutée avec son texte déjà dedans, ou affichée et remplie d’un
-				coup, que les lecteurs d’écran n’annoncent souvent pas, et <code>getAnnouncements()</code>{" "}
-				renvoie ce que la page a mis à disposition pour être annoncé :
+				Deux autres hooks facultatifs (core 1.14 ou ultérieur) s’installent comme le hook
+				d’internals, avant les scripts de la page elle-même :
+			</p>
+			<dl>
+				<dt><code>listenerHookScript()</code></dt>
+				<dd>
+					Enregistre les écouteurs de clic, de clavier, de focus, de souris et de collage qu’une
+					page ajoute depuis un script, pour que les règles de clavier les jugent. Un{" "}
+					<code>&lt;div role="button"&gt;</code> doté d’un écouteur de clic, sans écouteur de
+					clavier là où va un événement clavier venant de lui, échoue (
+					<code>CLICK_HANDLER_NO_KEY_LISTENER</code>).
+				</dd>
+				<dt><code>liveRegionHookScript()</code></dt>
+				<dd>
+					Enregistre ce que reçoivent les régions live. <code>live-region-announcements</code> pose
+					alors une question sur une région ajoutée avec son texte déjà dedans, ou affichée et
+					remplie d’un coup. Les lecteurs d’écran ne les annoncent souvent pas.
+				</dd>
+			</dl>
+			<p>
+				<code>getAnnouncements()</code> renvoie ce que la page a mis à disposition pour être
+				annoncé :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -433,37 +572,60 @@ export function StandaloneUsageContent() {
 				]}
 			/>
 			<p>
-				<code>engine.environment.listenerHook</code> et <code>.liveRegionHook</code> indiquent si une
-				analyse les a vus. Seul un hook d’écouteurs installé avant les scripts de la page (
-				<code>'early'</code>) prouve qu’un écouteur manque ; installé plus tard, les règles ne font
-				que poser une question. Dans le bundle, <code>a11ycore.getAnnouncements()</code> les lit
-				dans la page. Comme le hook d’internals, tous deux gardent ce qu’ils enregistrent là où
-				n’importe quel script de la page peut le lire : installez-les pour les exécutions de test et
-				d’audit. Dans un fichier de configuration jsdom, passez <code>{"{ early: true }"}</code> et,
-				pour le hook d’écouteurs, exécutez d’abord un sélecteur (
-				<code>document.querySelector('*')</code>), car jsdom ajoute ses propres écouteurs de clavier
-				la première fois qu’un sélecteur s’exécute. Un écouteur ajouté avec l’
-				<code>addEventListener</code> d’un autre frame, appelé sur un élément de cette page, est vu
-				quand le hook s’exécute dans les deux frames (core 1.18.0 et ultérieur) ; sans le hook dans
-				ce frame, il ne l’est pas, puisque chaque frame a sa propre copie de la méthode. Un test jsdom qui remplace{" "}
-				<code>showModal()</code> en définissant <code>open</code> et <code>aria-modal="true"</code>{" "}
-				sur une boîte de dialogue installe le hook de régions live avec{" "}
-				<code>{"{ early: true, assumeModal: true }"}</code> et analyse avec{" "}
-				<code>engineOptions.assumeModal: true</code> (core 1.16.0 et ultérieur).
+				<code>engine.environment.listenerHook</code> et <code>.liveRegionHook</code> indiquent si
+				une analyse les a vus. Seul un hook d’écouteurs installé avant les scripts de la page (
+				<code>'early'</code>) prouve qu’un écouteur manque. Installé plus tard, les règles ne font
+				que poser une question.
 			</p>
 			<p>
-				<strong>Le <code>setContent()</code> de Playwright n’est pas une navigation.</strong> Il
-				écrit le balisage dans le document courant de la page, qui est déjà chargé, si bien qu’un
-				script d’initialisation ne s’exécute pas pendant le chargement de ce document. Un script
-				ajouté au contexte avant l’ouverture de la page s’exécute dans le premier document de la
-				page, vide : le hook est là quand <code>setContent()</code> écrit la page, mais il est
-				enregistré comme <code>'late'</code>, et <code>click-handler-keyboard-operable</code> pose
-				une question là où un hook précoce aurait fait échouer l’élément. Un script ajouté à une
-				page déjà ouverte attend son document suivant, et <code>setContent()</code> n’en crée pas :
-				l’analyse s’exécute donc sans hook. Pour une capture précoce, chargez la page par une vraie
-				navigation : <code>page.goto()</code> vers un serveur ou une URL <code>file://</code>, ou{" "}
-				<code>page.route()</code> pour répondre à une URL avec le balisage. Il en va de même pour
-				le hook d’internals :
+				Dans le bundle, <code>a11ycore.getAnnouncements()</code> les lit dans la page. Comme le hook
+				d’internals, tous deux gardent ce qu’ils enregistrent là où n’importe quel script de la
+				page peut le lire : installez-les pour les exécutions de test et d’audit.
+			</p>
+			<p>
+				Un écouteur ajouté avec l’<code>addEventListener</code> d’un autre frame, appelé sur un
+				élément de cette page, est vu quand le hook s’exécute dans les deux frames (core 1.18.0 et
+				ultérieur). Sans le hook dans ce frame, il ne l’est pas, puisque chaque frame a sa propre
+				copie de la méthode.
+			</p>
+
+			<h3>Sous jsdom</h3>
+			<p>
+				Dans un fichier de configuration jsdom, passez <code>{"{ early: true }"}</code>. Pour le
+				hook d’écouteurs, exécutez d’abord un sélecteur (<code>document.querySelector('*')</code>),
+				car jsdom ajoute ses propres écouteurs de clavier la première fois qu’un sélecteur
+				s’exécute.
+			</p>
+			<p>
+				Un test jsdom peut remplacer <code>showModal()</code> en définissant <code>open</code> et{" "}
+				<code>aria-modal="true"</code> sur une boîte de dialogue. Il installe alors le hook de
+				régions live avec <code>{"{ early: true, assumeModal: true }"}</code> et analyse avec{" "}
+				<code>engineOptions.assumeModal: true</code> (core 1.16.0 et ultérieur).
+			</p>
+
+			<h3>Avec le setContent() de Playwright</h3>
+			<p>
+				Le <code>setContent()</code> de Playwright n’est pas une navigation. Il écrit le balisage
+				dans le document courant de la page, qui est déjà chargé, si bien qu’un script
+				d’initialisation ne s’exécute pas pendant le chargement de ce document :
+			</p>
+			<ul>
+				<li>
+					Un script ajouté au contexte avant l’ouverture de la page s’exécute dans le premier
+					document de la page, vide. Le hook est là quand <code>setContent()</code> écrit la page,
+					mais il est enregistré comme <code>'late'</code>.{" "}
+					<code>click-handler-keyboard-operable</code> pose alors une question là où un hook
+					précoce aurait fait échouer l’élément.
+				</li>
+				<li>
+					Un script ajouté à une page déjà ouverte attend son document suivant.{" "}
+					<code>setContent()</code> n’en crée pas : l’analyse s’exécute donc sans hook.
+				</li>
+			</ul>
+			<p>
+				Pour une capture précoce, chargez la page par une vraie navigation : <code>page.goto()</code>{" "}
+				vers un serveur ou une URL <code>file://</code>, ou <code>page.route()</code> pour répondre
+				à une URL avec le balisage. Il en va de même pour le hook d’internals :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -490,14 +652,24 @@ export function StandaloneUsageContent() {
 
 			<h2 id="questions-and-steps">Tendances et étapes des questions</h2>
 			<p>
-				Depuis core 1.14, une occurrence <code>cantTell</code> peut porter un <code>lean</code> :
-				le sens dans lequel vont les éléments de la page (<code>toward: 'fail'</code> ou{" "}
-				<code>'pass'</code>), pourquoi, et ce qui pourrait le contredire. Le résultat reste{" "}
-				<code>cantTell</code>. Chaque question d’une règle de core porte aussi{" "}
-				<code>howToCheck</code>, les étapes qu’une personne suit pour y répondre, dans la langue de
-				l’analyse. Elles sont ajoutées dans Node, pas par le moteur dans la page :{" "}
-				<code>runDomRulesInPage</code> les ajoute, et pour un résultat qui revient d’une page,{" "}
-				<code>addHowToCheck(result)</code> en renvoie une copie qui les contient.{" "}
+				Une occurrence <code>cantTell</code> peut porter un <code>lean</code> (core 1.14 ou
+				ultérieur) : le sens dans lequel vont les éléments de la page (<code>toward: 'fail'</code>{" "}
+				ou <code>'pass'</code>), pourquoi, et ce qui pourrait le contredire. Le résultat reste{" "}
+				<code>cantTell</code>.
+			</p>
+			<p>
+				Chaque question d’une règle de core porte aussi <code>howToCheck</code>, les étapes qu’une
+				personne suit pour y répondre, dans la langue de l’analyse. Elles sont ajoutées dans Node,
+				pas par le moteur dans la page :
+			</p>
+			<ul>
+				<li><code>runDomRulesInPage</code> les ajoute ;</li>
+				<li>
+					pour un résultat qui revient d’une page, <code>addHowToCheck(result)</code> en renvoie une
+					copie qui les contient.
+				</li>
+			</ul>
+			<p>
 				<code>leaningFailures(result)</code> liste les constats qui penchent vers l’échec, pour un
 				seuil à vous :
 			</p>
@@ -514,17 +686,20 @@ export function StandaloneUsageContent() {
 			<p>
 				Qu’un constat penche, et ses textes, peuvent changer dans une version mineure de core ; la
 				forme de <code>lean</code> est stable. Voir{" "}
-				<a href="/results-reports/output-schema/#leans">le schéma de sortie</a> pour ces deux champs.
+				<a href="/results-reports/output-schema/#leans">Tendances</a> dans Schéma de sortie pour ces
+				deux champs.
 			</p>
 
 			<h2 id="procedures-in-a-browser">Les procédures dans un navigateur</h2>
 			<p>
-				Depuis core 1.15, les <a href="/conformance/procedures/">procédures de test</a>, la façon
-				dont une personne évalue chaque critère à la main, sont aussi disponibles pour du code qui
-				s’exécute dans un navigateur, depuis <code>@surea11y/core/procedures</code> : il n’a besoin
-				d’aucun système de fichiers et n’atteint aucune des règles, si bien qu’une extension de
-				navigateur ou une page à vous peut les afficher, ou ouvrir une liste de travail, avec les
-				dictionnaires qu’elle importe :
+				Les <a href="/conformance/procedures/">procédures de test</a>, la façon dont une personne
+				évalue chaque critère à la main, sont aussi disponibles pour du code qui s’exécute dans un
+				navigateur, depuis <code>@surea11y/core/procedures</code> (core 1.15 ou ultérieur).
+			</p>
+			<p>
+				Ce point d’entrée n’a besoin d’aucun système de fichiers et n’atteint aucune des règles.
+				Une extension de navigateur ou une page à vous peut afficher les procédures, ou ouvrir une
+				liste de travail, avec les dictionnaires qu’elle importe :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -542,13 +717,14 @@ export function StandaloneUsageContent() {
 
 			<h2 id="what-a-scan-covers">Savoir ce que couvre une analyse</h2>
 			<p>
-				Un outil qui rapporte par critère WCAG et laisse ses utilisateurs choisir des
-				vérifications peut dire à quelle cible l’analyse correspond :{" "}
-				<code>engineOptions.wcagLevel</code>, à côté de <code>wcagVersion</code>, laisse
-				de côté les critères au-dessus de ce niveau sans changer les vérifications
-				exécutées. <code>getRulesForRunOnly(runOnly, engineOptions)</code> liste les
-				critères que rapporte une analyse avec cette sélection, avant de la lancer, avec
-				la logique même de l’analyse :
+				Un outil qui rapporte par critère WCAG et laisse ses utilisateurs choisir des vérifications
+				peut dire à quelle cible l’analyse correspond. <code>engineOptions.wcagLevel</code>, à côté
+				de <code>wcagVersion</code>, laisse de côté les critères au-dessus de ce niveau sans changer
+				les vérifications exécutées.
+			</p>
+			<p>
+				<code>getRulesForRunOnly(runOnly, engineOptions)</code> liste les critères que rapporte une
+				analyse avec cette sélection, avant de la lancer, avec la logique même de l’analyse :
 			</p>
 			<CodeBlock
 				lang="js"
@@ -565,15 +741,26 @@ export function StandaloneUsageContent() {
 			<p>
 				Un critère dont seules certaines vérifications ont été exécutées revient en{" "}
 				<code>cantTell</code>, chaque vérification non exécutée étant marquée{" "}
-				<code>notSelected: true</code> : affichez-le comme vérifié en partie, jamais
-				comme réussi. Depuis core 1.14, aucun critère n’est rapporté comme réussi : un critère ne
-				réussit que si ses règles vérifient tout ce qu’il demande, et aucun n’est encore recensé
-				comme entièrement vérifié. Construire votre propre outil sur core (une CLI, une intégration
-				CI, un tableau de bord, un générateur de rapports de conformité) est traité dans{" "}
-				<a href={`${core}/docs/BUILDING_ON_CORE.md`}><code>BUILDING_ON_CORE.md</code></a>,
-				sur GitHub : ce sur quoi vous pouvez compter, lancer des analyses, choisir des
-				vérifications, présenter les résultats honnêtement et comparer des exécutions.
+				<code>notSelected: true</code>. Affichez-le comme vérifié en partie, jamais comme réussi.
 			</p>
+			<p>
+				Aucun critère n’est rapporté comme réussi (core 1.14 ou ultérieur). Un critère ne réussit
+				que si ses règles vérifient tout ce qu’il demande, et aucun n’est encore recensé comme
+				entièrement vérifié.
+			</p>
+			<p>
+				Construire votre propre outil sur core, comme une CLI, une intégration CI, un tableau de
+				bord ou un générateur de rapports de conformité, est traité dans{" "}
+				<a href={`${core}/docs/BUILDING_ON_CORE.md`}><code>BUILDING_ON_CORE.md</code></a>, sur
+				GitHub :
+			</p>
+			<ul>
+				<li>ce sur quoi vous pouvez compter ;</li>
+				<li>lancer des analyses ;</li>
+				<li>choisir des vérifications ;</li>
+				<li>présenter les résultats honnêtement ;</li>
+				<li>comparer des exécutions.</li>
+			</ul>
 		</>
 	);
 }
