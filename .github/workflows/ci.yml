@@ -110,10 +110,30 @@ jobs:
           path: a11y-results/
           retention-days: 14
 
+  interactions:
+    name: Interaction tests (search, theme, filter, copy, no-JS)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Interactive features, keyboard and without JavaScript
+        run: npm run check:interactions
+
   deploy:
     name: Deploy to surea11y.dev
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, a11y]
+    needs: [check, a11y, interactions]
     runs-on: ubuntu-latest
     concurrency:
       group: deploy

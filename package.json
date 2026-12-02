@@ -21,6 +21,7 @@
     "check:prose": "node scripts/check-prose.mjs",
     "check:lang": "node scripts/check-lang.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "check:interactions": "node scripts/check-interactions.mjs",
     "i18n:mark": "node scripts/i18n-mark.mjs",
     "docs:sample-report": "node --experimental-strip-types scripts/generate-sample-report.mjs",
     "docs:og-image": "node scripts/generate-og-image.mjs",

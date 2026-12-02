@@ -1539,4 +1539,15 @@ only** — every page works without it; a control that needs it is rendered
 - **Form controls** (catalog filter, search box) are outlined in
   `--text-muted` (about 5:1), not `--border-strong` (about 1.8:1, below
   WCAG 1.4.11's 3:1 for a control's boundary; decorative hairlines only).
+- **Interaction tests**: `npm run check:interactions`
+  (`scripts/check-interactions.mjs`, Chromium against `dist/`, its own CI
+  job gating the deploy): theme (system default, toggle by keyboard,
+  `aria-pressed`, remembered), search (`/` and Ctrl+K, results, the page's
+  language, no `#` in titles, focus returned on Escape), copy buttons
+  (no `$` prompt, "Copied" announced), "On this page" marking, the rules
+  filter (count, URL state, empty state, reset and focus, shared URL), the
+  rule page's copy-ID button, and the site without JavaScript (controls
+  hidden, every rule listed, no theme applied). A new interactive feature
+  gets a test here. Verified to catch a broken feature (a visible no-JS
+  control, a copied prompt).
 
