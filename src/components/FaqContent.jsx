@@ -316,6 +316,12 @@ export function FaqContent() {
 							</li>
 						</ul>
 					</dd>
+					<dt>1.18.4 makes scans fast again</dt>
+					<dd>
+						1.18.3 made scans 6–50% slower than 1.18.2, with the same results. 1.18.4 brings the time
+						back and changes no result. See{" "}
+						<a href="#scan-time">"A scan takes longer after upgrading"</a>.
+					</dd>
 				</dl>
 				<p>New, and changing nothing unless you use it:</p>
 				<ul>
