@@ -238,6 +238,19 @@ export function StandaloneUsageContent() {
 				ページが実行するのは、1回の<code>packScript</code>の呼び出しが登録したとおりのパックのセットで、そのスクリプトを用意したときと同じコアで実行されます。スキャンに必要なパックはすべて1回の呼び出しに渡してください。指定されてもページが実行しないパックは、理由とともに<code>skippedPacks</code>に列挙されます。
 			</p>
 			<p>
+				独自のドライバーは、スクリプトをドキュメントごとに一度だけ送ることができます（core 1.19以降）。スクリプトの2行目がその名前です。<code>packScriptId(script)</code>はそのIDを読み取り、関数として送る<code>packScriptRegistered(id)</code>は、ページがそれを実行済みかどうかを返します。
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { packScript, packScriptId, packScriptRegistered } = require('@surea11y/core/pack');",
+					"const script = packScript([acmePolicy]);",
+					"const id = packScriptId(script);",
+					"",
+					"if (!(await page.evaluate(packScriptRegistered, id))) await page.evaluate(script);",
+				]}
+			/>
+			<p>
 				バインディングでは、<code>.withPacks()</code>がこれをすべて行います。
 			</p>
 
@@ -531,6 +544,64 @@ export function StandaloneUsageContent() {
 					"window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })));",
 				]}
 			/>
+
+			<h2 id="sending-the-engine-once">エンジンをドキュメントごとに一度だけ送る</h2>
+			<p>
+				スキャンのたびに<code>runa11yCoreInPage</code>を送る独自のドライバーは、毎回570万文字を送ることになります。core 1.19からは、<code>@surea11y/core/in-page-engine</code>が送るために作られた同じエンジンです。縮小され、ASCIIだけで書かれ、210万文字で、結果は同じです。
+			</p>
+			<ul>
+				<li>
+					<code>inPageEngine.source()</code>を評価すると<code>runa11yCoreInPage</code>になります。ページに保持し、引数だけでスキャンしてください。
+				</li>
+				<li>
+					<code>inPageEngine.id</code>はビルドの名前です。別のIDを保持しているページや、ナビゲーション後の新しいドキュメントには、エンジンをもう一度送る必要があります。
+				</li>
+				<li>
+					<code>inPageEngine.localeSource(locale)</code>はロケールの辞書で、5番目の引数として渡します。
+				</li>
+			</ul>
+			<p>
+				実例は、GitHubにある連携ガイド<a href={`${core}/docs/INTEGRATION.md#sending-the-engine-once-per-document`}><code>INTEGRATION.md</code>の「Sending the engine once per document」の節</a>を参照してください。バインディングは1.8.0からこれを行います。
+			</p>
+
+			<h2 id="only-the-fails">不合格だけを見る</h2>
+			<p>
+				<code>fail</code>の判定結果だけを読むゲートでは、不合格の判定結果が文書化されていないルール（手動ルールと、<code>contrast-computable</code>などの自動ルール）を除外できます。<code>@surea11y/core/rule-outcomes</code>（core 1.19以降）がそれらを列挙します。スキャンのエンジンオプションを渡してください。
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { rulesWithoutFailOutcome } = require('@surea11y/core/rule-outcomes');",
+					"",
+					"const engineOptions = { profile: 'wcag22-aa' };",
+					"engineOptions.rules = { exclude: rulesWithoutFailOutcome(engineOptions) };",
+					"const result = runa11yCoreOnHtml(html, { engineOptions });",
+				]}
+			/>
+			<p>
+				不合格は、すべてのルールを実行したスキャンと同じです。ニュースとショッピングの5つのページでは、スキャンにかかる時間が14〜29%短くなりました。
+			</p>
+			<dl>
+				<dt>変わること</dt>
+				<dd>
+					それらのルールが確認する達成基準は評価されていないものとして扱われ、その<code>cantTell</code>の検出結果は傾きも含めてなくなります。レポート、<code>leanFail</code>を使うベースライン、不合格に傾く検出結果によるゲートには使わないでください。
+				</dd>
+				<dt>パックとカスタムルール</dt>
+				<dd>
+					一覧からは、スキャンのパックが上書きするルール、カスタムルールが置き換えるルール、パックの規格が不合格にできるルールが除かれ、それらは実行されます。エンジンオプションを渡さない場合、一覧が正しいのはパックもカスタムルールもないスキャンだけです。
+				</dd>
+				<dt><code>runOnly</code>を使う場合</dt>
+				<dd>
+					<code>runOnly</code>のフィルターがあると、スキャンは<code>engineOptions.rules</code>を無視します。その場合は一覧を<code>runOnly.excludeRuleIds</code>として渡してください。
+				</dd>
+				<dt><code>documentedOutcomes(ruleId)</code></dt>
+				<dd>
+					各ルールの文書化された判定結果を返します。このモジュールは自身のデータしか必要としないため、ブラウザー向けにバンドルできます。
+				</dd>
+			</dl>
+			<p>
+				バインディングでは、<code>.failGate()</code>がこれを行います。
+			</p>
 
 			<h2 id="what-a-scan-covers">スキャンの対象を事前に知る</h2>
 			<p>

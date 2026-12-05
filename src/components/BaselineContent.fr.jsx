@@ -330,9 +330,9 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Déplacements par version</h3>
 			<p>
 				Le tableau couvre une version mineure : un déplacement y figure depuis la version qui l’a
-				apporté jusqu’à la version mineure suivante, qui le retire. La 1.15, la 1.16 et la 1.17
-				n’ont déplacé aucun constat. La 1.18 déplace ceux-ci, depuis la 1.17, et la 1.19 les
-				retire :
+				apporté jusqu’à la version mineure suivante, qui le retire. La 1.15, la 1.16, la 1.17 et
+				la 1.19 n’ont déplacé aucun constat. La 1.18 déplace ceux-ci, depuis la 1.17, et la 1.19
+				les retire :
 			</p>
 			<DataTable
 				label="Codes de raison déplacés en 1.18"

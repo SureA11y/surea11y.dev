@@ -7,359 +7,57 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
-				<h2 id="results-changed-1-18">"Mis resultados cambiaron al actualizar a core 1.18"</h2>
+				<h2 id="results-changed-1-19">"Mis resultados cambiaron al actualizar a core 1.19"</h2>
 				<p>
-					La 1.18 añade cinco reglas que preguntan, convierte algunos fallos en preguntas donde las
-					evidencias de la página no bastan para decidirlos y mide más de lo que dibuja un
-					navegador. Los cambios que más probablemente se noten en un pipeline:
+					La 1.19 no cambia ningún resultado. Acelera los análisis a través de las integraciones y
+					añade una forma de usar un umbral solo con fallos. Lo que puedes notar:
 				</p>
 				<dl>
-					<dt>Preguntas nuevas, nunca fallos nuevos</dt>
+					<dt>Ninguna clave con valor <code>undefined</code></dt>
 					<dd>
-						Las cinco reglas nuevas dan <code>cantTell</code>, algunas con tendencia a{" "}
-						<code>fail</code>.
+						Los resultados llevaban algunas claves sin valor: <code>summaryKey</code> e{" "}
+						<code>i18nKey</code> de una comprobación en tres reglas, y{" "}
+						<code>data.details.backgroundFillType</code> o <code>data.details.attr</code> en algunos
+						hallazgos. Ahora esas claves se omiten, así que todos los drivers devuelven el mismo
+						resultado.
 					</dd>
 					<dd>
-						<a href="/rules/form-group-name-present/">
-							<code>form-group-name-present</code>
-						</a>{" "}
-						(1.3.1) pregunta por botones de opción y casillas que comparten nombre pero no están en
-						ningún grupo con nombre. Se ejecuta en un análisis de WCAG 2.2 AA.
+						La salida JSON en Node no cambia. Selenium y WebdriverIO devolvían esos valores como{" "}
+						<code>null</code>, así que una prueba de <code>=== null</code> sobre ellos ya no
+						coincide.
 					</dd>
+					<dt>Análisis más rápidos con las integraciones en la 1.8.0</dt>
 					<dd>
-						<a href="/rules/symbol-graphic-contrast/">
-							<code>symbol-graphic-contrast</code>
-						</a>{" "}
-						(1.4.11) pregunta por símbolos como ★ por debajo de 3:1. Se ejecuta en un análisis de
-						WCAG 2.2 AA.
+						Las integraciones envían el motor de core a una página una vez por documento y, con la
+						1.19, envían su compilación más pequeña para drivers. Los análisis posteriores de un
+						documento solo envían sus argumentos. El motor queda en la página en una global no
+						enumerable, <code>__surea11yEngine</code>.
 					</dd>
+					<dt>Un umbral solo con fallos</dt>
 					<dd>
-						<a href="/rules/reflow-horizontal-scroll/">
-							<code>reflow-horizontal-scroll</code>
-						</a>{" "}
-						(1.4.10) y{" "}
-						<a href="/rules/resize-text-content-loss/">
-							<code>resize-text-content-loss</code>
-						</a>{" "}
-						(1.4.4) solo se aplican a una página maquetada con 320 o 640 píxeles CSS de ancho o
-						menos, en un navegador. Un análisis a un ancho habitual no cambia. Consulta{" "}
-						<a href="/help/known-limitations/">Limitaciones conocidas</a>.
+						<code>.failGate()</code> de las integraciones deja fuera las reglas que nunca pueden
+						fallar, con los mismos fallos. Consulta{" "}
+						<a href="/getting-started/standalone/#only-the-fails">Solo los fallos</a> en Uso
+						independiente.
 					</dd>
+					<dt>Baselines de la 1.17</dt>
 					<dd>
-						<a href="/rules/link-name-quality-link-only/">
-							<code>link-name-quality-link-only</code>
-						</a>{" "}
-						(2.4.9) solo se ejecuta en un análisis con objetivo AAA.
-					</dd>
-
-					<dt>Algunos fallos pasan a preguntar</dt>
-					<dd>
-						Ambos tienden a <code>fail</code>:
-						<ul>
-							<li>
-								Un vídeo sin nombre con un póster (
-								<a href="/rules/video-poster-text-alternative-present/">
-									<code>video-poster-text-alternative-present</code>
-								</a>
-								). Sus claves de mensaje pasan de <code>_fail</code> a <code>_cantTell</code>.
-							</li>
-							<li>
-								Un elemento de lista cuya lista tiene un rol de región de referencia o de estructura
-								que sustituye a list, como <code>&lt;ul role="navigation"&gt;</code> (
-								<a href="/rules/listitem-parent-valid/">
-									<code>listitem-parent-valid</code>
-								</a>
-								). Bajo un rol de widget como <code>tablist</code> o <code>menu</code> sigue
-								fallando.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>
-						El tamaño del objetivo mide más y exime a los controles nativos tal como los dibuja el
-						navegador
-					</dt>
-					<dd>
-						<a href="/rules/target-size-minimum/">
-							<code>target-size-minimum</code>
-						</a>{" "}
-						y{" "}
-						<a href="/rules/target-size-enhanced/">
-							<code>target-size-enhanced</code>
-						</a>{" "}
-						miden cada widget interactivo (casilla, combobox, opción, control deslizante, pestaña y
-						similares), no solo botones y enlaces. Pueden aparecer fallos nuevos.
-					</dd>
-					<dd>
-						Un control nativo sin estilos tiene la excepción del agente de usuario. Los reinicios
-						habituales (normalize.css, <code>{"* { padding: 0 }"}</code>, Bootstrap Reboot) ya no
-						hacen fallar las listas de casillas y botones de opción. Un campo de texto con su propia
-						altura, o una casilla redimensionada fuera de 12 a 16 píxeles, todavía puede fallar.
-					</dd>
-					<dd>
-						Un objetivo fijo o sticky solo se espacia respecto a los objetivos que se mueven con él.
-					</dd>
-
-					<dt>El contraste cambia en tres puntos</dt>
-					<dd>
-						Un símbolo de moneda junto a sus cifras (<code>&lt;span&gt;€&lt;/span&gt;45,00</code>)
-						se juzga como texto, a 4,5:1, con <code>contrast-minimum</code>.
-					</dd>
-					<dd>
-						<code>aria-disabled</code> exime el texto solo en un control, un rol de widget o un
-						elemento enfocable, o dentro de uno. En un <code>&lt;span&gt;</code> o un{" "}
-						<code>&lt;div&gt;</code> sin más no exime nada.
-					</dd>
-					<dd>
-						Con jsdom, el texto SVG tras una forma dibujada, y el texto bajo un{" "}
-						<code>::before</code> o <code>::after</code> posicionado con fondo, se preguntan (
-						<code>contrast-computable</code>, <code>BACKGROUND_OVERLAP</code>). Ya no se miden con
-						una geometría supuesta. En Chromium no cambia nada.
-					</dd>
-
-					<dt>Se comprueban tablas más pequeñas</dt>
-					<dd>
-						<a href="/rules/td-has-header/">
-							<code>td-has-header</code>
-						</a>{" "}
-						comprueba las tablas desde 2 por 2 celdas, donde antes solo miraba las de 4 por 4 o más.
-						Se pregunta por una tabla pequeña sin celdas de encabezado. Una celda de datos sin
-						encabezado, en una tabla que tiene algunos, falla.
-					</dd>
-
-					<dt>Algunos hallazgos pasan a otra regla o a otro código</dt>
-					<dd>
-						<code>button-name-present</code> deja un <code>&lt;button role="tab"&gt;</code>, u otro
-						rol con nombre, a la regla de ese rol, así que se informa una sola vez.
-					</dd>
-					<dd>
-						<code>aria-prohibited-attr</code> nombra el rol de un <code>&lt;p&gt;</code>, un{" "}
-						<code>&lt;strong&gt;</code> y similares (<code>ARIA_ATTR_PROHIBITED</code>, sin
-						tendencia). Una entrada de baseline escrita con <code>leanFail: true</code> para el
-						código antiguo queda obsoleta.
-					</dd>
-					<dd>
-						Dos códigos se dividen según la causa: <code>MARQUEE_STOPS_ONLY_ON_HOVER</code> de{" "}
-						<code>deprecated-elements-not-used</code> y <code>placeholderTitle</code> de{" "}
-						<code>page-title-patterns</code>. Un baseline de la 1.17 sigue coincidiendo con los
-						hallazgos movidos. Consulta{" "}
+						La 1.19 quita los dos cambios de código de motivo de la 1.18. Consulta{" "}
 						<a href="#baseline-after-upgrade">
 							"Tras actualizar, mi baseline indica hallazgos conocidos como nuevos"
 						</a>
 						.
 					</dd>
-
-					<dt>Las zonas excluidas sirven de contexto</dt>
+					<dt>Packs basados en otros packs</dt>
 					<dd>
-						<code>heading-order</code>, <code>page-has-heading-one</code>,{" "}
-						<code>landmark-one-main</code> y <code>bypass-blocks-present</code> leen los
-						encabezados y la región principal de una zona dejada fuera con{" "}
-						<code>excludeSelectors</code>. Excluir el encabezado del sitio ya no se inventa un{" "}
-						<code>&lt;h1&gt;</code> que falta o un nivel saltado.
-					</dd>
-
-					<dt>
-						Una ocurrencia marcada <code>pass</code> cuenta como tal
-					</dt>
-					<dd>
-						<code>occurrenceOutcome()</code> da <code>'pass'</code> para ella, también dentro de una
-						comprobación que falla. SARIF, JUnit, el informe HTML y los baselines ya no la cuentan
-						como fallo. Un <code>switch</code> exhaustivo sobre él necesita un caso{" "}
-						<code>'pass'</code>.
-					</dd>
-
-					<dt>Los packs creados para la 1.17 pueden omitirse</dt>
-					<dd>
-						Un pack cuyo rango <code>core</code> deja fuera la 1.18, como <code>~1.17.0</code>, se
-						omite, y <code>skippedPacks</code> dice por qué. Consulta{" "}
-						<a href="#pack-did-not-run">"Un pack no se ejecutó"</a>. El{" "}
-						<a href="/configuration/packs/#en-301-549-pack">pack de EN 301 549</a> necesita la 1.5.0.
-					</dd>
-					<dd>
-						Las API de packs que eran experimentales desde la 1.16 ya son estables, así que un pack
-						puede ampliar su rango a <code>^1.18.0</code>.
-					</dd>
-
-					<dt>Los frames tienen más tiempo para responder</dt>
-					<dd>
-						<code>runa11yCoreAcrossFrames</code> espera 2 segundos el ping de un frame hijo, no 500
-						ms, así que un frame ocupado ya no se omite como inalcanzable. Una página con un
-						contenido incrustado que nunca responde tarda hasta 1,5 s más por cada nivel de frames.
-						Usa <code>engineOptions.pingWaitTime</code> para conservar la espera anterior.
-					</dd>
-
-					<dt>Los mensajes escriben los decimales como lo hace su idioma</dt>
-					<dd>
-						"2,85:1" en francés, alemán y español, "2.85:1" en inglés y japonés. Una prueba que
-						compare el texto de los mensajes necesita actualizarse. <code>data.details</code> e{" "}
-						<code>i18n.params</code> conservan los números como estaban. Consulta{" "}
-						<a href="/configuration/locales/">Configuración regional</a>.
-					</dd>
-
-					<dt>Las opciones se comprueban con más detalle</dt>
-					<dd>
-						Estos casos generan un aviso, y se rechazan con <code>strictOptions</code>:
-						<ul>
-							<li>
-								una lista <code>runOnly</code> vacía;
-							</li>
-							<li>
-								un filtro <code>rules</code> o <code>tags</code> junto a <code>runOnly</code>;
-							</li>
-							<li>
-								un <code>timestamp</code> que no es una fecha ISO 8601.
-							</li>
-						</ul>
-						Los valores que aceptaba la 1.17 siguen funcionando. Consulta{" "}
-						<a href="#invalid-engine-options">"engineOptions: unknown option"</a>.
-					</dd>
-
-					<dt>La 1.18.1 cambia dos reglas</dt>
-					<dd>
-						<a href="/rules/p-as-heading/">
-							<code>p-as-heading</code>
-						</a>{" "}
-						también pregunta por una línea en negrita en una página cuyo texto de cuerpo es de 18px
-						o más. Pregunta cuando la línea no es más grande que el texto que la sigue, solo tiene
-						más peso, como algunos temas ponen <code>&lt;strong&gt;</code>. La 1.18.0 solo
-						preguntaba por debajo de 18px.
-					</dd>
-					<dd>
-						<a href="/rules/link-in-text-block/">
-							<code>link-in-text-block</code>
-						</a>{" "}
-						compara un enlace con su bloque de texto, el ancestro más cercano que se dispone como
-						bloque, no con un elemento en línea que tenga al lado. Un enlace subrayado junto a un{" "}
-						<code>&lt;abbr&gt;</code> subrayado ya no falla.
-					</dd>
-					<dd>
-						Un enlace sin estilo junto a una etiqueta en negrita o a un span de otro color ya no se
-						distingue por ello. Donde esa era la única diferencia, el enlace ahora falla, o pregunta
-						con 3:1 o más, donde antes pasaba.
-					</dd>
-
-					<dt>La 1.18.2 lee el recorte por desbordamiento como los navegadores</dt>
-					<dd>
-						Una caja que oculta su desbordamiento recorta solo lo que se dispone dentro de ella:
-						<ul>
-							<li>
-								una caja con posición absoluta respecto a una caja exterior, una caja fija y un
-								diálogo modal escapan de ella;
-							</li>
-							<li>el desbordamiento en una caja en línea no recorta nada;</li>
-							<li>
-								un <code>&lt;svg&gt;</code> recorta lo que dibuja;
-							</li>
-							<li>una caja sin altura sigue dibujando lo que la desborda.</li>
-						</ul>
-					</dd>
-					<dd>
-						Afecta al tamaño del objetivo, el contraste, el reflow, el espaciado del texto, el
-						cambio de tamaño del texto, el foco oculto y otras ocho reglas.
-					</dd>
-					<dd>
-						El contenido de un objetivo que oculta su propio desbordamiento ya no cuenta para su
-						tamaño. Un botón de icono se mide como el icono, y algunos fallan{" "}
-						<a href="/rules/target-size-minimum/">
-							<code>target-size-minimum</code>
-						</a>{" "}
-						donde antes pasaban.
-					</dd>
-					<dd>El texto que desborda una caja sin altura se comprueba en contraste.</dd>
-					<dd>
-						Un párrafo en una caja que solo se desplaza en vertical falla{" "}
-						<a href="/rules/avoid-inline-spacing/">
-							<code>avoid-inline-spacing</code>
-						</a>{" "}
-						en lugar de dar lugar a una pregunta.
-					</dd>
-
-					<dt>La 1.18.3 juzga la capa superior como la dibujan los navegadores</dt>
-					<dd>
-						Un diálogo modal o un popover abierto se dibuja aparte de sus ancestros. Su opacidad,
-						filtro, máscara, modo de fusión, clip, clip-path y transformación ya no le afectan; solo{" "}
-						<code>display: none</code> lo sigue ocultando. Así, un diálogo modal dentro de un
-						contenedor atenuado, filtrado o recortado se comprueba, y su contenido puede fallar.
-					</dd>
-
-					<dt>La 1.18.3 recorta donde recortan los navegadores</dt>
-					<dd>
-						<ul>
-							<li>Una caja recorta en su caja de relleno, no en su caja de borde.</li>
-							<li>
-								<code>overflow-clip-margin</code> muestra contenido solo con{" "}
-								<code>overflow: clip</code> en los dos ejes, o con contención de pintado.
-							</li>
-							<li>
-								Una caja con <code>overflow: clip</code> nunca se desplaza, así que lo que recorta se
-								juzga donde está. Un objetivo que recorta se mide por la parte visible, y algunos
-								fallan{" "}
-								<a href="/rules/target-size-minimum/">
-									<code>target-size-minimum</code>
-								</a>
-								.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>La 1.18.3 corrige dos casos de contraste y una señal de enlace</dt>
-					<dd>
-						<ul>
-							<li>
-								El texto blanco sobre blanco dentro de un contenedor semitransparente se deja fuera
-								por invisible, en lugar de fallar con 1:1.
-							</li>
-							<li>
-								El texto que entra en el borde de una caja queda sobre dos colores.{" "}
-								<a href="/rules/contrast-computable/">
-									<code>contrast-computable</code>
-								</a>{" "}
-								pregunta por él (<code>BACKGROUND_OVERLAP</code>).
-							</li>
-							<li>
-								<a href="/rules/link-in-text-block/">
-									<code>link-in-text-block</code>
-								</a>{" "}
-								ya no toma por señal de un enlace un anillo de foco presente durante el análisis,
-								como el del primer foco de un diálogo modal.
-							</li>
-						</ul>
-					</dd>
-					<dt>La 1.18.4 vuelve a hacer rápidos los análisis</dt>
-					<dd>
-						La 1.18.3 hizo los análisis entre un 6 y un 50 % más lentos que la 1.18.2, con los mismos
-						resultados. La 1.18.4 recupera el tiempo y no cambia ningún resultado. Consulta{" "}
-						<a href="#scan-time">"Un análisis tarda más tras actualizar"</a>.
+						<code>uses</code> de un pack es estable, así que un pack derivado puede declarar un rango{" "}
+						<code>^</code>. Uno que declaró <code>~1.17.0</code> o <code>~1.18.0</code> se omite
+						hasta que lo amplíe. Consulta{" "}
+						<a href="/configuration/packs/#experimental">API experimentales</a> en Packs.
 					</dd>
 				</dl>
-				<p>Nuevo, y sin cambiar nada salvo que lo uses:</p>
-				<ul>
-					<li>
-						Un límite de tiempo para un análisis (<code>engineOptions.timeBudgetMs</code>). Enumera
-						en <code>notRun</code> lo que no ejecutó y nunca se lee como un aprobado.
-					</li>
-					<li>
-						Un tope de ocurrencias guardadas por regla (
-						<code>engineOptions.output.maxOccurrencesPerRule</code>). No cambia ningún resultado.
-					</li>
-				</ul>
 				<p>
-					Ambos están en{" "}
-					<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Opciones del motor</a>.
-					Los bindings, la CLI (
-					<a href="/getting-started/cli/#time-budget">
-						<code>--time-budget</code>
-					</a>
-					) y test-matchers los admiten desde la 1.7.0.
-				</p>
-				<p>
-					Una página que pone valores en <code>Object.prototype</code> ya no cambia un análisis.
-					Consulta <a href="#page-builtins-broken">"Un análisis lanzó PAGE_BUILTINS_BROKEN"</a>.
-				</p>
-				<p>
-					Un análisis completo en Chromium es alrededor de un 9 % más lento que con la 1.17.0, el
-					coste de las comprobaciones nuevas. El bundle para navegador pasa de 1.829 a 2.088 KB. La
-					lista completa está en el{" "}
+					La lista completa está en el{" "}
 					<a href={`${core}/CHANGELOG.md`}>
 						<code>CHANGELOG.md</code>
 					</a>{" "}
@@ -1224,6 +922,11 @@ export function FaqContent() {
 						esos hallazgos con la 1.18.x. La 1.19 quita esos cambios, así que reescríbelo o
 						regenéralo con la 1.18 antes de seguir.
 					</dd>
+					<dt>Desde la 1.18</dt>
+					<dd>
+						La 1.19 no movió ningún código. Un baseline escrito por la 1.18 sigue coincidiendo con la
+						1.19.
+					</dd>
 				</dl>
 				<p>
 					Un hallazgo cuyo resultado cambió con la actualización es nuevo o desaparece igualmente; el
@@ -1264,134 +967,358 @@ export function FaqContent() {
 			</article>
 
 			<article>
-				<h2 id="results-changed-1-17">"Mis resultados cambiaron al actualizar a core 1.17"</h2>
+				<h2 id="results-changed-1-18">"Mis resultados cambiaron al actualizar a core 1.18"</h2>
 				<p>
-					La 1.17 añade cuatro reglas, asigna algunas reglas a más criterios y hace que los mensajes
-					nombren la causa de un hallazgo. Por lo demás, los resultados y los códigos de motivo de
-					las reglas existentes no cambian. Los cambios que más probablemente se noten en un
-					pipeline:
+					La 1.18 añade cinco reglas que preguntan, convierte algunos fallos en preguntas donde las
+					evidencias de la página no bastan para decidirlos y mide más de lo que dibuja un
+					navegador. Los cambios que más probablemente se noten en un pipeline:
 				</p>
 				<dl>
-					<dt>Un análisis de WCAG 2.2 AA en un navegador pregunta por el 2.4.11</dt>
+					<dt>Preguntas nuevas, nunca fallos nuevos</dt>
 					<dd>
-						<a href="/rules/focus-not-obscured-minimum/">
-							<code>focus-not-obscured-minimum</code>
-						</a>{" "}
-						pregunta (<code>cantTell</code>) por una caja fija o sticky, como un encabezado, un pie
-						de página o un banner, detrás de la cual los elementos del orden de tabulación pueden
-						recibir el foco ocultos.{" "}
-						<a href="/rules/focus-not-obscured-enhanced/">
-							<code>focus-not-obscured-enhanced</code>
-						</a>{" "}
-						hace lo mismo para el 2.4.12 (AAA).
+						Las cinco reglas nuevas dan <code>cantTell</code>, algunas con tendencia a{" "}
+						<code>fail</code>.
 					</dd>
 					<dd>
-						Con jsdom ambas son <code>notApplicable</code>. Un análisis así tarda alrededor de un 4 %
-						más en Chromium. Consulta{" "}
-						<a href="/help/known-limitations/">Limitaciones conocidas</a> para ver lo que dejan
-						fuera.
+						<a href="/rules/form-group-name-present/">
+							<code>form-group-name-present</code>
+						</a>{" "}
+						(1.3.1) pregunta por botones de opción y casillas que comparten nombre pero no están en
+						ningún grupo con nombre. Se ejecuta en un análisis de WCAG 2.2 AA.
+					</dd>
+					<dd>
+						<a href="/rules/symbol-graphic-contrast/">
+							<code>symbol-graphic-contrast</code>
+						</a>{" "}
+						(1.4.11) pregunta por símbolos como ★ por debajo de 3:1. Se ejecuta en un análisis de
+						WCAG 2.2 AA.
+					</dd>
+					<dd>
+						<a href="/rules/reflow-horizontal-scroll/">
+							<code>reflow-horizontal-scroll</code>
+						</a>{" "}
+						(1.4.10) y{" "}
+						<a href="/rules/resize-text-content-loss/">
+							<code>resize-text-content-loss</code>
+						</a>{" "}
+						(1.4.4) solo se aplican a una página maquetada con 320 o 640 píxeles CSS de ancho o
+						menos, en un navegador. Un análisis a un ancho habitual no cambia. Consulta{" "}
+						<a href="/help/known-limitations/">Limitaciones conocidas</a>.
+					</dd>
+					<dd>
+						<a href="/rules/link-name-quality-link-only/">
+							<code>link-name-quality-link-only</code>
+						</a>{" "}
+						(2.4.9) solo se ejecuta en un análisis con objetivo AAA.
 					</dd>
 
-					<dt>Un análisis que ejecuta reglas AAA hace fallar los objetivos de menos de 44 px</dt>
+					<dt>Algunos fallos pasan a preguntar</dt>
 					<dd>
+						Ambos tienden a <code>fail</code>:
+						<ul>
+							<li>
+								Un vídeo sin nombre con un póster (
+								<a href="/rules/video-poster-text-alternative-present/">
+									<code>video-poster-text-alternative-present</code>
+								</a>
+								). Sus claves de mensaje pasan de <code>_fail</code> a <code>_cantTell</code>.
+							</li>
+							<li>
+								Un elemento de lista cuya lista tiene un rol de región de referencia o de estructura
+								que sustituye a list, como <code>&lt;ul role="navigation"&gt;</code> (
+								<a href="/rules/listitem-parent-valid/">
+									<code>listitem-parent-valid</code>
+								</a>
+								). Bajo un rol de widget como <code>tablist</code> o <code>menu</code> sigue
+								fallando.
+							</li>
+						</ul>
+					</dd>
+
+					<dt>
+						El tamaño del objetivo mide más y exime a los controles nativos tal como los dibuja el
+						navegador
+					</dt>
+					<dd>
+						<a href="/rules/target-size-minimum/">
+							<code>target-size-minimum</code>
+						</a>{" "}
+						y{" "}
 						<a href="/rules/target-size-enhanced/">
 							<code>target-size-enhanced</code>
 						</a>{" "}
-						(2.5.5) se ejecuta en un análisis completo, uno sin objetivo de WCAG, y con un objetivo
-						AAA. Un pipeline que falla con cualquier <code>fail</code> de un análisis completo puede
-						ver fallos nuevos.
+						miden cada widget interactivo (casilla, combobox, opción, control deslizante, pestaña y
+						similares), no solo botones y enlaces. Pueden aparecer fallos nuevos.
 					</dd>
 					<dd>
-						Para juzgar solo por A y AA, analiza con un objetivo, como el perfil{" "}
-						<code>wcag22-aa</code>. Consulta{" "}
-						<a href="/configuration/engine-options/">Opciones del motor</a>.
+						Un control nativo sin estilos tiene la excepción del agente de usuario. Los reinicios
+						habituales (normalize.css, <code>{"* { padding: 0 }"}</code>, Bootstrap Reboot) ya no
+						hacen fallar las listas de casillas y botones de opción. Un campo de texto con su propia
+						altura, o una casilla redimensionada fuera de 12 a 16 píxeles, todavía puede fallar.
 					</dd>
 					<dd>
-						Con las buenas prácticas,{" "}
-						<a href="/rules/page-zones-landmark/">
-							<code>page-zones-landmark</code>
+						Un objetivo fijo o sticky solo se espacia respecto a los objetivos que se mueven con él.
+					</dd>
+
+					<dt>El contraste cambia en tres puntos</dt>
+					<dd>
+						Un símbolo de moneda junto a sus cifras (<code>&lt;span&gt;€&lt;/span&gt;45,00</code>)
+						se juzga como texto, a 4,5:1, con <code>contrast-minimum</code>.
+					</dd>
+					<dd>
+						<code>aria-disabled</code> exime el texto solo en un control, un rol de widget o un
+						elemento enfocable, o dentro de uno. En un <code>&lt;span&gt;</code> o un{" "}
+						<code>&lt;div&gt;</code> sin más no exime nada.
+					</dd>
+					<dd>
+						Con jsdom, el texto SVG tras una forma dibujada, y el texto bajo un{" "}
+						<code>::before</code> o <code>::after</code> posicionado con fondo, se preguntan (
+						<code>contrast-computable</code>, <code>BACKGROUND_OVERLAP</code>). Ya no se miden con
+						una geometría supuesta. En Chromium no cambia nada.
+					</dd>
+
+					<dt>Se comprueban tablas más pequeñas</dt>
+					<dd>
+						<a href="/rules/td-has-header/">
+							<code>td-has-header</code>
 						</a>{" "}
-						pregunta por un encabezado, una navegación, una búsqueda o un pie de página que no es su
-						región de referencia.
+						comprueba las tablas desde 2 por 2 celdas, donde antes solo miraba las de 4 por 4 o más.
+						Se pregunta por una tabla pequeña sin celdas de encabezado. Una celda de datos sin
+						encabezado, en una tabla que tiene algunos, falla.
 					</dd>
 
-					<dt>Algunas reglas cuentan para más criterios</dt>
+					<dt>Algunos hallazgos pasan a otra regla o a otro código</dt>
 					<dd>
+						<code>button-name-present</code> deja un <code>&lt;button role="tab"&gt;</code>, u otro
+						rol con nombre, a la regla de ese rol, así que se informa una sola vez.
+					</dd>
+					<dd>
+						<code>aria-prohibited-attr</code> nombra el rol de un <code>&lt;p&gt;</code>, un{" "}
+						<code>&lt;strong&gt;</code> y similares (<code>ARIA_ATTR_PROHIBITED</code>, sin
+						tendencia). Una entrada de baseline escrita con <code>leanFail: true</code> para el
+						código antiguo queda obsoleta.
+					</dd>
+					<dd>
+						Dos códigos se dividen según la causa: <code>MARQUEE_STOPS_ONLY_ON_HOVER</code> de{" "}
+						<code>deprecated-elements-not-used</code> y <code>placeholderTitle</code> de{" "}
+						<code>page-title-patterns</code>. Un baseline de la 1.17 sigue coincidiendo con los
+						hallazgos movidos. Consulta{" "}
+						<a href="#baseline-after-upgrade">
+							"Tras actualizar, mi baseline indica hallazgos conocidos como nuevos"
+						</a>
+						.
+					</dd>
+
+					<dt>Las zonas excluidas sirven de contexto</dt>
+					<dd>
+						<code>heading-order</code>, <code>page-has-heading-one</code>,{" "}
+						<code>landmark-one-main</code> y <code>bypass-blocks-present</code> leen los
+						encabezados y la región principal de una zona dejada fuera con{" "}
+						<code>excludeSelectors</code>. Excluir el encabezado del sitio ya no se inventa un{" "}
+						<code>&lt;h1&gt;</code> que falta o un nivel saltado.
+					</dd>
+
+					<dt>
+						Una ocurrencia marcada <code>pass</code> cuenta como tal
+					</dt>
+					<dd>
+						<code>occurrenceOutcome()</code> da <code>'pass'</code> para ella, también dentro de una
+						comprobación que falla. SARIF, JUnit, el informe HTML y los baselines ya no la cuentan
+						como fallo. Un <code>switch</code> exhaustivo sobre él necesita un caso{" "}
+						<code>'pass'</code>.
+					</dd>
+
+					<dt>Los packs creados para la 1.17 pueden omitirse</dt>
+					<dd>
+						Un pack cuyo rango <code>core</code> deja fuera la 1.18, como <code>~1.17.0</code>, se
+						omite, y <code>skippedPacks</code> dice por qué. Consulta{" "}
+						<a href="#pack-did-not-run">"Un pack no se ejecutó"</a>. El{" "}
+						<a href="/configuration/packs/#en-301-549-pack">pack de EN 301 549</a> necesita la 1.5.0.
+					</dd>
+					<dd>
+						Las API de packs que eran experimentales desde la 1.16 ya son estables, así que un pack
+						puede ampliar su rango a <code>^1.18.0</code>.
+					</dd>
+
+					<dt>Los frames tienen más tiempo para responder</dt>
+					<dd>
+						<code>runa11yCoreAcrossFrames</code> espera 2 segundos el ping de un frame hijo, no 500
+						ms, así que un frame ocupado ya no se omite como inalcanzable. Una página con un
+						contenido incrustado que nunca responde tarda hasta 1,5 s más por cada nivel de frames.
+						Usa <code>engineOptions.pingWaitTime</code> para conservar la espera anterior.
+					</dd>
+
+					<dt>Los mensajes escriben los decimales como lo hace su idioma</dt>
+					<dd>
+						"2,85:1" en francés, alemán y español, "2.85:1" en inglés y japonés. Una prueba que
+						compare el texto de los mensajes necesita actualizarse. <code>data.details</code> e{" "}
+						<code>i18n.params</code> conservan los números como estaban. Consulta{" "}
+						<a href="/configuration/locales/">Configuración regional</a>.
+					</dd>
+
+					<dt>Las opciones se comprueban con más detalle</dt>
+					<dd>
+						Estos casos generan un aviso, y se rechazan con <code>strictOptions</code>:
 						<ul>
 							<li>
-								<code>css-focus-indicator-suppressed</code> se asigna también al 1.4.11 y al
-								2.4.13, así que sus hallazgos aparecen en el resultado del 1.4.11.
+								una lista <code>runOnly</code> vacía;
 							</li>
 							<li>
-								<code>focus-not-removed-by-script</code> se asigna al 2.4.13.
+								un filtro <code>rules</code> o <code>tags</code> junto a <code>runOnly</code>;
 							</li>
-							<li>Cuatro reglas que se asignan al 2.1.1 se asignan también al 2.1.3.</li>
+							<li>
+								un <code>timestamp</code> que no es una fecha ISO 8601.
+							</li>
+						</ul>
+						Los valores que aceptaba la 1.17 siguen funcionando. Consulta{" "}
+						<a href="#invalid-engine-options">"engineOptions: unknown option"</a>.
+					</dd>
+
+					<dt>La 1.18.1 cambia dos reglas</dt>
+					<dd>
+						<a href="/rules/p-as-heading/">
+							<code>p-as-heading</code>
+						</a>{" "}
+						también pregunta por una línea en negrita en una página cuyo texto de cuerpo es de 18px
+						o más. Pregunta cuando la línea no es más grande que el texto que la sigue, solo tiene
+						más peso, como algunos temas ponen <code>&lt;strong&gt;</code>. La 1.18.0 solo
+						preguntaba por debajo de 18px.
+					</dd>
+					<dd>
+						<a href="/rules/link-in-text-block/">
+							<code>link-in-text-block</code>
+						</a>{" "}
+						compara un enlace con su bloque de texto, el ancestro más cercano que se dispone como
+						bloque, no con un elemento en línea que tenga al lado. Un enlace subrayado junto a un{" "}
+						<code>&lt;abbr&gt;</code> subrayado ya no falla.
+					</dd>
+					<dd>
+						Un enlace sin estilo junto a una etiqueta en negrita o a un span de otro color ya no se
+						distingue por ello. Donde esa era la única diferencia, el enlace ahora falla, o pregunta
+						con 3:1 o más, donde antes pasaba.
+					</dd>
+
+					<dt>La 1.18.2 lee el recorte por desbordamiento como los navegadores</dt>
+					<dd>
+						Una caja que oculta su desbordamiento recorta solo lo que se dispone dentro de ella:
+						<ul>
+							<li>
+								una caja con posición absoluta respecto a una caja exterior, una caja fija y un
+								diálogo modal escapan de ella;
+							</li>
+							<li>el desbordamiento en una caja en línea no recorta nada;</li>
+							<li>
+								un <code>&lt;svg&gt;</code> recorta lo que dibuja;
+							</li>
+							<li>una caja sin altura sigue dibujando lo que la desborda.</li>
+						</ul>
+					</dd>
+					<dd>
+						Afecta al tamaño del objetivo, el contraste, el reflow, el espaciado del texto, el
+						cambio de tamaño del texto, el foco oculto y otras ocho reglas.
+					</dd>
+					<dd>
+						El contenido de un objetivo que oculta su propio desbordamiento ya no cuenta para su
+						tamaño. Un botón de icono se mide como el icono, y algunos fallan{" "}
+						<a href="/rules/target-size-minimum/">
+							<code>target-size-minimum</code>
+						</a>{" "}
+						donde antes pasaban.
+					</dd>
+					<dd>El texto que desborda una caja sin altura se comprueba en contraste.</dd>
+					<dd>
+						Un párrafo en una caja que solo se desplaza en vertical falla{" "}
+						<a href="/rules/avoid-inline-spacing/">
+							<code>avoid-inline-spacing</code>
+						</a>{" "}
+						en lugar de dar lugar a una pregunta.
+					</dd>
+
+					<dt>La 1.18.3 juzga la capa superior como la dibujan los navegadores</dt>
+					<dd>
+						Un diálogo modal o un popover abierto se dibuja aparte de sus ancestros. Su opacidad,
+						filtro, máscara, modo de fusión, clip, clip-path y transformación ya no le afectan; solo{" "}
+						<code>display: none</code> lo sigue ocultando. Así, un diálogo modal dentro de un
+						contenedor atenuado, filtrado o recortado se comprueba, y su contenido puede fallar.
+					</dd>
+
+					<dt>La 1.18.3 recorta donde recortan los navegadores</dt>
+					<dd>
+						<ul>
+							<li>Una caja recorta en su caja de relleno, no en su caja de borde.</li>
+							<li>
+								<code>overflow-clip-margin</code> muestra contenido solo con{" "}
+								<code>overflow: clip</code> en los dos ejes, o con contención de pintado.
+							</li>
+							<li>
+								Una caja con <code>overflow: clip</code> nunca se desplaza, así que lo que recorta se
+								juzga donde está. Un objetivo que recorta se mide por la parte visible, y algunos
+								fallan{" "}
+								<a href="/rules/target-size-minimum/">
+									<code>target-size-minimum</code>
+								</a>
+								.
+							</li>
 						</ul>
 					</dd>
 
-					<dt>Los mensajes nombran la causa de fondo que encuentran las reglas</dt>
+					<dt>La 1.18.3 corrige dos casos de contraste y una señal de enlace</dt>
 					<dd>
 						<ul>
 							<li>
-								por qué un elemento no tiene nombre (<code>data.details.nameCause</code>);
+								El texto blanco sobre blanco dentro de un contenedor semitransparente se deja fuera
+								por invisible, en lugar de fallar con 1:1.
 							</li>
 							<li>
-								una probable errata en un rol, un atributo o un valor de <code>autocomplete</code>;
+								El texto que entra en el borde de una caja queda sobre dos colores.{" "}
+								<a href="/rules/contrast-computable/">
+									<code>contrast-computable</code>
+								</a>{" "}
+								pregunta por él (<code>BACKGROUND_OVERLAP</code>).
 							</li>
-							<li>qué oculta un elemento;</li>
 							<li>
-								el contraste en un fallo de <code>link-in-text-block</code>;
-							</li>
-							<li>
-								cuánto le falta a un objetivo para pasar <code>target-size-minimum</code>.
+								<a href="/rules/link-in-text-block/">
+									<code>link-in-text-block</code>
+								</a>{" "}
+								ya no toma por señal de un enlace un anillo de foco presente durante el análisis,
+								como el del primer foco de un diálogo modal.
 							</li>
 						</ul>
 					</dd>
+					<dt>La 1.18.4 vuelve a hacer rápidos los análisis</dt>
 					<dd>
-						Una prueba que compare el texto de los mensajes necesita actualizarse. También una sobre
-						la clave de la pista de <code>target-size-minimum</code>, ahora{" "}
-						<code>_centerDistance</code> o <code>_regionDistance</code>.
-					</dd>
-
-					<dt>Algunos hallazgos cambian</dt>
-					<dd>
-						<ul>
-							<li>
-								<code>css-hidden-focus</code> tiende a <code>fail</code> cuando el elemento está
-								fuera de la vista y no se sabe de nada que lo traiga a la vista.
-							</li>
-							<li>
-								<code>aria-hidden-focus</code> hace fallar un elemento enfocable devuelto a{" "}
-								<code>visibility: visible</code> dentro de una raíz <code>aria-hidden</code> oculta.
-							</li>
-							<li>
-								<code>aria-conditional-attr</code> da por bueno un valor de{" "}
-								<code>aria-invalid</code> fuera de sus tokens.
-							</li>
-							<li>
-								<code>link-in-text-block</code> solo cuenta el texto de la propia línea del enlace.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>Los packs creados para la 1.16 pueden omitirse</dt>
-					<dd>
-						Un pack que usa las API experimentales de core no acepta ninguna versión menor
-						posterior. Un análisis con la 1.17 lo omite hasta que tenga una versión para la 1.17: el{" "}
-						<a href="/configuration/packs/#en-301-549-pack">pack de EN 301 549</a> necesita la 1.4.0.
-					</dd>
-					<dd>
-						La 1.17 también eliminó cuatro campos de las leyes de un estándar. Un pack que todavía
-						los tenga se rechaza. Consulta <a href="/configuration/packs/#laws">Packs</a>.
+						La 1.18.3 hizo los análisis entre un 6 y un 50 % más lentos que la 1.18.2, con los mismos
+						resultados. La 1.18.4 recupera el tiempo y no cambia ningún resultado. Consulta{" "}
+						<a href="#scan-time">"Un análisis tarda más tras actualizar"</a>.
 					</dd>
 				</dl>
+				<p>Nuevo, y sin cambiar nada salvo que lo uses:</p>
+				<ul>
+					<li>
+						Un límite de tiempo para un análisis (<code>engineOptions.timeBudgetMs</code>). Enumera
+						en <code>notRun</code> lo que no ejecutó y nunca se lee como un aprobado.
+					</li>
+					<li>
+						Un tope de ocurrencias guardadas por regla (
+						<code>engineOptions.output.maxOccurrencesPerRule</code>). No cambia ningún resultado.
+					</li>
+				</ul>
 				<p>
-					Nuevo, y sin cambiar nada salvo que lo uses: un pack construido sobre otro pack (
-					<code>uses</code>, <code>surea11y-pack new --kind derived</code>), experimental hasta la
-					1.19.0. Consulta <a href="/configuration/packs/#a-pack-built-on-another-pack">Packs</a>.
+					Ambos están en{" "}
+					<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Opciones del motor</a>.
+					Los bindings, la CLI (
+					<a href="/getting-started/cli/#time-budget">
+						<code>--time-budget</code>
+					</a>
+					) y test-matchers los admiten desde la 1.7.0.
 				</p>
 				<p>
-					El bundle para navegador pasa de 1.565 a 1.829 KB, sobre todo por los mensajes nuevos. La
+					Una página que pone valores en <code>Object.prototype</code> ya no cambia un análisis.
+					Consulta <a href="#page-builtins-broken">"Un análisis lanzó PAGE_BUILTINS_BROKEN"</a>.
+				</p>
+				<p>
+					Un análisis completo en Chromium es alrededor de un 9 % más lento que con la 1.17.0, el
+					coste de las comprobaciones nuevas. El bundle para navegador pasa de 1.829 a 2.088 KB. La
 					lista completa está en el{" "}
 					<a href={`${core}/CHANGELOG.md`}>
 						<code>CHANGELOG.md</code>

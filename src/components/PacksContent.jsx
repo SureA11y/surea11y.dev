@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "Core's lint rules for rules." },
 	{ id: "standard", file: <><code>requirements.js</code>, <code>rule-map.js</code></>, what: "Standard only: the requirements and the rules that check each." },
 	{ id: "procedures", file: <><code>procedures.js</code>, <code>tests/procedures.test.js</code></>, what: "Standard only: how a person assesses each requirement by hand, and a test that every requirement has a procedure for each of its facets." },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, with <code>@surea11y/core</code> as a peer dependency at the version that wrote it (<code>^1.18.4</code>; <code>~1.18.0</code> for a derived pack), and eslint, jsdom and Playwright as development dependencies.</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, with <code>@surea11y/core</code> as a peer dependency at the version that wrote it (<code>^1.19.0</code>), and eslint, jsdom and Playwright as development dependencies.</> },
 	{ id: "derived", file: <><code>standard-data.js</code>, <code>tests/standard.test.js</code></>, what: <>Derived only, and its only files besides <code>index.js</code>, <code>README.md</code>, <code>package.json</code>, <code>eslint.config.js</code> and <code>.gitignore</code>: the standard derived from the base's data, the base as it is until you change it, and its tests (<a href="#a-pack-built-on-another-pack">A pack built on another pack</a>).</> },
 	{ id: "readme", file: <><code>README.md</code>, <code>.gitignore</code></>, what: "The pack's own guide to these files, and what git leaves out." },
 ];
@@ -732,8 +732,8 @@ export function PacksContent() {
 					older core threw.
 				</li>
 				<li>
-					Its range is <code>~1.16</code> or <code>~1.17</code>, under core 1.18, until it widens it.
-					See <a href="#experimental">Experimental APIs</a>.
+					Its range takes no later minor (<code>~1.17</code>, <code>~1.18</code>) and the scan's core
+					is a later one, until the pack widens it. See <a href="#experimental">Experimental APIs</a>.
 				</li>
 			</ul>
 			<p>
@@ -812,9 +812,8 @@ export function PacksContent() {
 				<code>WCAG</code>, for one, names its standard as one of core's.
 			</p>
 			<p>
-				A derived pack (<code>--kind derived</code>, core 1.17.0 and later,{" "}
-				<a href="#experimental">experimental</a>) is the base as it is, with no rules of its own,
-				until you change it. See <a href="#a-pack-built-on-another-pack">A pack built on another pack</a>.
+				A derived pack (<code>--kind derived</code>, core 1.17.0 and later) is the base as it is,
+				with no rules of its own, until you change it. See <a href="#a-pack-built-on-another-pack">A pack built on another pack</a>.
 			</p>
 			<p>The generated README walks through each file:</p>
 			<DataTable
@@ -869,7 +868,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					<code>surea11y-pack new</code> writes the version that generated the pack (
-					<code>^1.18.4</code>). Keep a range that starts at 1.14 if the pack uses what 1.14 added:{" "}
+					<code>^1.19.0</code>). Keep a range that starts at 1.14 if the pack uses what 1.14 added:{" "}
 					<code>meta.review</code>, <code>reasonCodes</code> and <code>findings</code> rows,{" "}
 					<code>meta.contributions</code>, <code>applicability</code>, <code>partial</code> or{" "}
 					<code>keepsParsing</code>. Start it at 1.15 if the pack uses{" "}
@@ -881,7 +880,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					A pack that uses an API core marks experimental declares a range that takes no later minor
-					(<code>'~1.18.0'</code>). See <a href="#experimental">Experimental APIs</a>.
+					(<code>'~1.19.0'</code>). See <a href="#experimental">Experimental APIs</a>.
 				</dd>
 				<dt><code>title</code></dt>
 				<dd>What results and reports call a checklist.</dd>
@@ -1224,8 +1223,8 @@ export function PacksContent() {
 			<p>
 				When the base's pack has rules of its own, a pack whose standard is derived from it uses
 				them rather than copying them. It names the packs it builds on in <code>uses</code>, and its
-				standard maps their rules by id as it maps core's. Core 1.17.0 and later;{" "}
-				<a href="#experimental">experimental</a> until 1.19.0.
+				standard maps their rules by id as it maps core's. Core 1.17.0 and later, stable from
+				1.19.0, so the pack can declare a <code>^</code> range.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -1233,7 +1232,7 @@ export function PacksContent() {
 					"const base = require('@acme/pack-base');",
 					"",
 					"module.exports = definePack({",
-					"  name: '@acme/pack-derived', version: '1.0.0', namespace: 'derived', core: '~1.18.0',",
+					"  name: '@acme/pack-derived', version: '1.0.0', namespace: 'derived', core: '^1.19.0',",
 					"  uses: [base],   // the pack itself, as installed (a dependency in package.json)",
 					"  standard        // its rule map may name the base's rules, and its profiles run them",
 					"});",
@@ -1280,8 +1279,8 @@ export function PacksContent() {
 					<code>index.js</code>, which uses the base.
 				</li>
 				<li>
-					A <code>~</code> range for core (<code>~1.18.0</code>), since <code>uses</code> is
-					experimental, and the base as a dependency at the version installed.
+					A <code>^</code> range for core (<code>^1.19.0</code>), and the base as a dependency at
+					the version installed.
 				</li>
 				<li>
 					Tests that check the data is valid, that every row it doesn't change is the base's, and
@@ -1663,18 +1662,13 @@ export function PacksContent() {
 			<h3 id="experimental">Experimental APIs</h3>
 			<p>
 				Core marks some APIs experimental. They may change in a minor release, never in a patch,
-				and become stable or are removed within two minors. Two are experimental:
+				and become stable or are removed within two minors. One is experimental: a requirement's{" "}
+				<code>laws</code>, until 1.20.0, since the scan began honouring them in 1.18.0.
 			</p>
-			<ul>
-				<li>
-					A requirement's <code>laws</code>, until 1.20.0, since the scan began honouring them in
-					1.18.0.
-				</li>
-				<li>
-					A pack's <code>uses</code> and <code>surea11y-pack new --kind derived</code>, from 1.17.0
-					until 1.19.0.
-				</li>
-			</ul>
+			<p>
+				Core 1.19.0 made stable a pack's <code>uses</code> and{" "}
+				<code>surea11y-pack new --kind derived</code>, experimental from 1.17.0.
+			</p>
 			<p>Core 1.18.0 made stable the APIs that were experimental from 1.16.0:</p>
 			<ul>
 				<li>standards as data</li>
@@ -1696,9 +1690,9 @@ export function PacksContent() {
 			<p>Laws showed what experimental means: 1.17.0 removed four of their fields.</p>
 			<p>
 				A pack that uses an experimental API declares a <code>core</code> range that takes no later
-				minor (<code>'~1.18.0'</code>), since the next minor may change it. <code>checkPack</code>{" "}
+				minor (<code>'~1.19.0'</code>), since the next minor may change it. <code>checkPack</code>{" "}
 				reports a wider one, including a range that also takes the next major (
-				<code>{"'~1.18.0 || ^2.0.0'"}</code>). <code>describePacks</code> lists what each pack
+				<code>{"'~1.19.0 || ^2.0.0'"}</code>). <code>describePacks</code> lists what each pack
 				uses.
 			</p>
 			<p>
@@ -1706,6 +1700,11 @@ export function PacksContent() {
 				stable is skipped by core 1.18.0, with the reason in <code>skippedPacks</code>. It runs
 				again once it widens its range to <code>'^1.18.0'</code>, as the{" "}
 				<a href="#en-301-549-pack">EN 301 549 pack</a>'s 1.5.0 did.
+			</p>
+			<p>
+				A derived pack written by core 1.17 or 1.18 declares <code>~1.17.0</code> or{" "}
+				<code>~1.18.0</code>, so core 1.19.0 skips it. It runs again once it widens its range to{" "}
+				<code>'^1.19.0'</code>.
 			</p>
 			<p>
 				Everything else on this page is stable across 1.x. Core's{" "}

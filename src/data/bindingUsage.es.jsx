@@ -156,6 +156,41 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			en Opciones del motor.
 		</p>
 
+		<h3>Un umbral que solo falla con fallos</h3>
+		<p>
+			Con core 1.19 y el binding 1.8.0 o posterior, <code>.failGate()</code> deja fuera las reglas
+			integradas que core documenta como incapaces de fallar. Los fallos son los mismos y el análisis
+			tarda menos. Las reglas nombradas con <code>.withRules()</code> se siguen ejecutando, y se
+			conservan las reglas que cambia un pack o una regla personalizada.
+		</p>
+		{cypress ? (
+			<p>
+				El plugin calcula la lista en Node, así que registra <code>@surea11y/cypress/plugin</code> en{" "}
+				<code>setupNodeEvents</code>. Sin él, el análisis ejecuta todas las reglas.
+			</p>
+		) : null}
+		<p>
+			Úsalo solo para un umbral así. Los criterios que comprueban esas reglas se leen como no
+			evaluados, y sus hallazgos <code>cantTell</code> desaparecen. Consulta{" "}
+			<a href="/getting-started/standalone/#only-the-fails">Solo los fallos</a> en Uso independiente.
+		</p>
+		{cypress ? null : (
+			<>
+				<h3>Lo que un análisis deja en la página</h3>
+				<p>
+					Desde el binding 1.8.0, el motor de core llega a una página una vez por documento, y un
+					análisis posterior del mismo documento solo envía sus argumentos. Una navegación empieza
+					un documento nuevo, que vuelve a recibir el motor.
+				</p>
+				<p>
+					El motor y las hojas de estilo que obtuvo el binding quedan en dos globales no
+					enumerables, <code>__surea11yEngine</code> y <code>__surea11yStyleSheets</code>. El código
+					de la página no las ve en <code>Object.keys(window)</code>, pero una prueba que compruebe
+					las globales de una página por su nombre sí.
+				</p>
+			</>
+		)}
+
 		<h3>Modo oscuro, anchos de móvil y un umbral de gravedad</h3>
 		<p>
 			<code>{".conditions([{ colorScheme: 'dark' }, { width: 320 }])"}</code> analiza la página tal

@@ -160,6 +160,44 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			Engine-Optionen.
 		</p>
 
+		<h3>Eine Schwelle, die nur bei Fehlschlägen scheitert</h3>
+		<p>
+			Mit core 1.19 und Binding 1.8.0 oder neuer lässt <code>.failGate()</code> die eingebauten
+			Regeln weg, die laut core nie <code>fail</code> ergeben. Die Fehlschläge bleiben dieselben, und
+			der Scan braucht weniger Zeit. Mit <code>.withRules()</code> genannte Regeln laufen weiter, und
+			die Regeln, die ein Pack oder eine eigene Regel ändert, bleiben erhalten.
+		</p>
+		{cypress ? (
+			<p>
+				Das Plugin ermittelt die Liste in Node, registrieren Sie also{" "}
+				<code>@surea11y/cypress/plugin</code> in <code>setupNodeEvents</code>. Ohne das Plugin
+				führt der Scan jede Regel aus.
+			</p>
+		) : null}
+		<p>
+			Verwenden Sie es nur für eine solche Schwelle. Die Kriterien, die diese Regeln prüfen, gelten
+			als nicht ausgewertet, und ihre <code>cantTell</code>-Befunde fallen weg. Siehe{" "}
+			<a href="/getting-started/standalone/#only-the-fails">Nur die Fehlschläge</a> unter
+			Standalone.
+		</p>
+		{cypress ? null : (
+			<>
+				<h3>Was ein Scan in der Seite hinterlässt</h3>
+				<p>
+					Ab Binding 1.8.0 geht die Engine von core einmal pro Dokument an eine Seite, und ein
+					späterer Scan desselben Dokuments sendet nur seine Argumente. Eine Navigation beginnt ein
+					neues Dokument, das die Engine erneut bekommt.
+				</p>
+				<p>
+					Die Engine und die Stylesheets, die das Binding geholt hat, bleiben in zwei nicht
+					aufzählbaren globalen Variablen, <code>__surea11yEngine</code> und{" "}
+					<code>__surea11yStyleSheets</code>. Der eigene Code der Seite sieht sie nicht in{" "}
+					<code>Object.keys(window)</code>, ein Test, der die globalen Variablen einer Seite beim
+					Namen prüft, aber schon.
+				</p>
+			</>
+		)}
+
 		<h3>Dunkler Modus, Smartphone-Breiten und eine Schwelle nach Schweregrad</h3>
 		<p>
 			<code>{".conditions([{ colorScheme: 'dark' }, { width: 320 }])"}</code> scannt die Seite so,

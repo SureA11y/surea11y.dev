@@ -149,6 +149,41 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			Engine options.
 		</p>
 
+		<h3>A gate that fails only on fails</h3>
+		<p>
+			With core 1.19 and binding 1.8.0 or later, <code>.failGate()</code> leaves out the built-in
+			rules core documents as never failing. The fails are the same, and the scan takes less time.{" "}
+			Rules named with <code>.withRules()</code> still run, and the rules a pack or a custom rule
+			changes are kept.
+		</p>
+		{cypress ? (
+			<p>
+				The plugin works the list out in Node, so register <code>@surea11y/cypress/plugin</code> in{" "}
+				<code>setupNodeEvents</code>. Without it, the scan runs every rule.
+			</p>
+		) : null}
+		<p>
+			Use it only for such a gate. The criteria those rules check read as not evaluated, and their{" "}
+			<code>cantTell</code> findings are gone. See{" "}
+			<a href="/getting-started/standalone/#only-the-fails">Only the fails</a> in Standalone.
+		</p>
+		{cypress ? null : (
+			<>
+				<h3>What a scan leaves in the page</h3>
+				<p>
+					From binding 1.8.0, core's engine goes to a page once per document, and a later scan of
+					the same document sends only its arguments. A navigation starts a new document, which
+					gets the engine again.
+				</p>
+				<p>
+					The engine and the style sheets the binding fetched stay in two non-enumerable globals,{" "}
+					<code>__surea11yEngine</code> and <code>__surea11yStyleSheets</code>. The page's own code
+					doesn't see them in <code>Object.keys(window)</code>, but a test that checks a page's
+					globals by name will.
+				</p>
+			</>
+		)}
+
 		<h3>Dark mode, phone widths and a severity gate</h3>
 		<p>
 			<code>{".conditions([{ colorScheme: 'dark' }, { width: 320 }])"}</code> scans the page as it

@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "Die Lint-Regeln von core für Regeln." },
 	{ id: "standard", file: <><code>requirements.js</code>, <code>rule-map.js</code></>, what: "Nur bei einer Norm: die Anforderungen und die Regeln, die jede prüfen." },
 	{ id: "procedures", file: <><code>procedures.js</code>, <code>tests/procedures.test.js</code></>, what: "Nur bei einer Norm: wie eine Person jede Anforderung von Hand bewertet, und ein Test, dass jede Anforderung für jede ihrer Facetten ein Prüfverfahren hat." },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, mit <code>@surea11y/core</code> als Peer-Dependency in der Version, die es geschrieben hat (<code>^1.18.4</code>; <code>~1.18.0</code> bei einem abgeleiteten Pack), und eslint, jsdom und Playwright als Entwicklungsabhängigkeiten.</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, mit <code>@surea11y/core</code> als Peer-Dependency in der Version, die es geschrieben hat (<code>^1.19.0</code>), und eslint, jsdom und Playwright als Entwicklungsabhängigkeiten.</> },
 	{ id: "derived", file: <><code>standard-data.js</code>, <code>tests/standard.test.js</code></>, what: <>Nur bei einem abgeleiteten Pack, und neben <code>index.js</code>, <code>README.md</code>, <code>package.json</code>, <code>eslint.config.js</code> und <code>.gitignore</code> seine einzigen Dateien: die aus den Daten der Basis abgeleitete Norm, die Basis unverändert, bis Sie sie ändern, und ihre Tests (<a href="#a-pack-built-on-another-pack">Ein Pack, das auf einem anderen aufbaut</a>).</> },
 	{ id: "readme", file: <><code>README.md</code>, <code>.gitignore</code></>, what: "Die eigene Anleitung des Packs zu diesen Dateien, und was git auslässt." },
 ];
@@ -760,8 +760,9 @@ export function PacksContent() {
 					1.18.0; ein älteres core warf den Fehler.
 				</li>
 				<li>
-					sein Bereich unter core 1.18 <code>~1.16</code> oder <code>~1.17</code> ist, bis es ihn
-					erweitert. Siehe <a href="#experimental">Experimentelle APIs</a>.
+					sein Bereich kein späteres Minor zulässt (<code>~1.17</code>, <code>~1.18</code>) und das
+					core des Scans ein späteres ist, bis das Pack ihn erweitert. Siehe{" "}
+					<a href="#experimental">Experimentelle APIs</a>.
 				</li>
 			</ul>
 			<p>
@@ -846,9 +847,8 @@ export function PacksContent() {
 				Titel <code>WCAG</code> etwa gibt seine Norm als eine von core aus.
 			</p>
 			<p>
-				Ein abgeleitetes Pack (<code>--kind derived</code>, ab core 1.17.0,{" "}
-				<a href="#experimental">experimentell</a>) ist die Basis unverändert, ohne eigene Regeln,
-				bis Sie es ändern. Siehe{" "}
+				Ein abgeleitetes Pack (<code>--kind derived</code>, ab core 1.17.0) ist die Basis
+				unverändert, ohne eigene Regeln, bis Sie es ändern. Siehe{" "}
 				<a href="#a-pack-built-on-another-pack">Ein Pack, das auf einem anderen aufbaut</a>.
 			</p>
 			<p>Die erzeugte README geht jede Datei durch:</p>
@@ -904,7 +904,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					<code>surea11y-pack new</code> schreibt die Version, die das Pack erzeugt hat (
-					<code>^1.18.4</code>). Behalten Sie einen Bereich, der bei 1.14 beginnt, wenn das Pack
+					<code>^1.19.0</code>). Behalten Sie einen Bereich, der bei 1.14 beginnt, wenn das Pack
 					nutzt, was 1.14 hinzugefügt hat: <code>meta.review</code>, Zeilen mit{" "}
 					<code>reasonCodes</code> und <code>findings</code>, <code>meta.contributions</code>,{" "}
 					<code>applicability</code>, <code>partial</code> oder <code>keepsParsing</code>. Lassen Sie
@@ -916,7 +916,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					Ein Pack, das eine API nutzt, die core als experimentell kennzeichnet, gibt einen Bereich an,
-					der kein späteres Minor zulässt (<code>'~1.18.0'</code>). Siehe{" "}
+					der kein späteres Minor zulässt (<code>'~1.19.0'</code>). Siehe{" "}
 					<a href="#experimental">Experimentelle APIs</a>.
 				</dd>
 				<dt><code>title</code></dt>
@@ -1270,7 +1270,8 @@ export function PacksContent() {
 				Hat das Basis-Pack eigene Regeln, nutzt ein Pack, dessen Norm davon abgeleitet ist, diese
 				Regeln, statt sie zu kopieren. Es nennt die Packs, auf denen es aufbaut, in{" "}
 				<code>uses</code>, und seine Norm ordnet deren Regeln nach ID zu, wie sie die von core
-				zuordnet. Ab core 1.17.0; <a href="#experimental">experimentell</a> bis 1.19.0.
+				zuordnet. Ab core 1.17.0, stabil ab 1.19.0, sodass das Pack einen Bereich mit{" "}
+				<code>^</code> angeben kann.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -1278,7 +1279,7 @@ export function PacksContent() {
 					"const base = require('@acme/pack-base');",
 					"",
 					"module.exports = definePack({",
-					"  name: '@acme/pack-derived', version: '1.0.0', namespace: 'derived', core: '~1.18.0',",
+					"  name: '@acme/pack-derived', version: '1.0.0', namespace: 'derived', core: '^1.19.0',",
 					"  uses: [base],   // the pack itself, as installed (a dependency in package.json)",
 					"  standard        // its rule map may name the base's rules, and its profiles run them",
 					"});",
@@ -1327,8 +1328,8 @@ export function PacksContent() {
 					<code>index.js</code>, das die Basis nutzt.
 				</li>
 				<li>
-					Einen Bereich <code>~</code> für core (<code>~1.18.0</code>), da <code>uses</code>{" "}
-					experimentell ist, und die Basis als Abhängigkeit in der installierten Version.
+					Einen Bereich <code>^</code> für core (<code>^1.19.0</code>) und die Basis als
+					Abhängigkeit in der installierten Version.
 				</li>
 				<li>
 					Tests, die prüfen, dass die Daten gültig sind, dass jede Zeile, die es nicht ändert, die der
@@ -1727,18 +1728,15 @@ export function PacksContent() {
 			<h3 id="experimental">Experimentelle APIs</h3>
 			<p>
 				Core kennzeichnet einige APIs als experimentell. Sie können sich in einem Minor-Release ändern,
-				nie in einem Patch, und werden innerhalb von zwei Minors stabil oder entfernt. Zwei sind
-				experimentell:
+				nie in einem Patch, und werden innerhalb von zwei Minors stabil oder entfernt. Eine ist
+				experimentell: <code>laws</code> einer Anforderung, bis 1.20.0, da der Scan sie ab 1.18.0
+				beachtet.
 			</p>
-			<ul>
-				<li>
-					<code>laws</code> einer Anforderung, bis 1.20.0, da der Scan sie ab 1.18.0 beachtet.
-				</li>
-				<li>
-					<code>uses</code> eines Packs und <code>surea11y-pack new --kind derived</code>, ab 1.17.0
-					bis 1.19.0.
-				</li>
-			</ul>
+			<p>
+				Core 1.19.0 hat <code>uses</code> eines Packs und{" "}
+				<code>surea11y-pack new --kind derived</code> stabil gemacht, die ab 1.17.0 experimentell
+				waren.
+			</p>
 			<p>Core 1.18.0 hat die APIs stabil gemacht, die ab 1.16.0 experimentell waren:</p>
 			<ul>
 				<li>Normen als Daten</li>
@@ -1760,9 +1758,9 @@ export function PacksContent() {
 			<p>Was experimentell bedeutet, haben die Gesetze gezeigt: 1.17.0 hat vier ihrer Felder entfernt.</p>
 			<p>
 				Ein Pack, das eine experimentelle API nutzt, gibt einen <code>core</code>-Bereich an, der
-				kein späteres Minor zulässt (<code>'~1.18.0'</code>), da das nächste Minor sie ändern kann.{" "}
+				kein späteres Minor zulässt (<code>'~1.19.0'</code>), da das nächste Minor sie ändern kann.{" "}
 				<code>checkPack</code> meldet einen weiteren, auch einen, der zusätzlich das nächste Major
-				zulässt (<code>{"'~1.18.0 || ^2.0.0'"}</code>). <code>describePacks</code> listet auf, was
+				zulässt (<code>{"'~1.19.0 || ^2.0.0'"}</code>). <code>describePacks</code> listet auf, was
 				jedes Pack nutzt.
 			</p>
 			<p>
@@ -1771,6 +1769,11 @@ export function PacksContent() {
 				<code>skippedPacks</code>. Es läuft wieder, sobald es seinen Bereich auf{" "}
 				<code>'^1.18.0'</code> erweitert, wie es Release 1.5.0 des{" "}
 				<a href="#en-301-549-pack">EN-301-549-Packs</a> getan hat.
+			</p>
+			<p>
+				Ein abgeleitetes Pack, das von core 1.17 oder 1.18 geschrieben wurde, gibt{" "}
+				<code>~1.17.0</code> oder <code>~1.18.0</code> an, daher überspringt core 1.19.0 es. Es läuft
+				wieder, sobald es seinen Bereich auf <code>'^1.19.0'</code> erweitert.
 			</p>
 			<p>
 				Alles andere auf dieser Seite ist über 1.x hinweg stabil. Die{" "}

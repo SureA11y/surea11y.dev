@@ -279,6 +279,21 @@ export function StandaloneUsageContent() {
 				core it was prepared with. Pass every pack a scan needs to one call. Named packs the page
 				doesn't run are listed in <code>skippedPacks</code> with the reason.
 			</p>
+			<p>
+				A driver of your own can send the script once per document (core 1.19 or later). Its second
+				line names it: <code>packScriptId(script)</code> reads that id, and{" "}
+				<code>packScriptRegistered(id)</code>, sent as a function, says whether the page has run it.
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { packScript, packScriptId, packScriptRegistered } = require('@surea11y/core/pack');",
+					"const script = packScript([acmePolicy]);",
+					"const id = packScriptId(script);",
+					"",
+					"if (!(await page.evaluate(packScriptRegistered, id))) await page.evaluate(script);",
+				]}
+			/>
 			<p>The bindings do all of this for you with <code>.withPacks()</code>.</p>
 
 			<h2 id="waiting-for-the-page">Waiting for the page before a scan</h2>
@@ -667,6 +682,83 @@ export function StandaloneUsageContent() {
 					"window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })));",
 				]}
 			/>
+
+			<h2 id="sending-the-engine-once">Sending the engine once per document</h2>
+			<p>
+				A driver of your own that sends <code>runa11yCoreInPage</code> with each scan sends 5.7
+				million characters every time. From core 1.19, <code>@surea11y/core/in-page-engine</code> is
+				the same engine built for sending: minified, ASCII only, 2.1 million characters, with the
+				same results.
+			</p>
+			<ul>
+				<li>
+					<code>inPageEngine.source()</code> evaluates to <code>runa11yCoreInPage</code>. Keep it in
+					the page and scan with arguments only.
+				</li>
+				<li>
+					<code>inPageEngine.id</code> names the build. A page holding another id, or a new document
+					after a navigation, needs the engine again.
+				</li>
+				<li>
+					<code>inPageEngine.localeSource(locale)</code> is a locale's dictionary, passed as the
+					fifth argument.
+				</li>
+			</ul>
+			<p>
+				See "Sending the engine once per document" in{" "}
+				<a href={`${core}/docs/INTEGRATION.md#sending-the-engine-once-per-document`}>
+					<code>INTEGRATION.md</code>
+				</a>
+				, the integration guide on GitHub, for a worked example. The bindings do this for you from
+				1.8.0.
+			</p>
+
+			<h2 id="only-the-fails">Only the fails</h2>
+			<p>
+				A gate that reads nothing but <code>fail</code> outcomes can leave out the rules documented
+				with no fail outcome: the manual rules, and automatic rules such as{" "}
+				<code>contrast-computable</code>. <code>@surea11y/core/rule-outcomes</code> (core 1.19 or
+				later) lists them. Give it the scan's engine options:
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { rulesWithoutFailOutcome } = require('@surea11y/core/rule-outcomes');",
+					"",
+					"const engineOptions = { profile: 'wcag22-aa' };",
+					"engineOptions.rules = { exclude: rulesWithoutFailOutcome(engineOptions) };",
+					"const result = runa11yCoreOnHtml(html, { engineOptions });",
+				]}
+			/>
+			<p>
+				The fails are the same as a full scan's. On five news and shopping pages the scan took
+				14–29% less time.
+			</p>
+			<dl>
+				<dt>What changes</dt>
+				<dd>
+					The criteria those rules check read as not evaluated, and their <code>cantTell</code>{" "}
+					findings are gone, leans included. Don't use it for a report, a baseline with{" "}
+					<code>leanFail</code>, or a gate on findings that lean fail.
+				</dd>
+				<dt>Packs and custom rules</dt>
+				<dd>
+					The list leaves out the rules the scan's packs override, its custom rules replace, and a
+					pack's standard can turn into a fail, so they still run. Without the engine options, it
+					is right only for a scan with no packs and no custom rules.
+				</dd>
+				<dt>With <code>runOnly</code></dt>
+				<dd>
+					A <code>runOnly</code> filter makes the scan ignore <code>engineOptions.rules</code>. Pass
+					the list as <code>runOnly.excludeRuleIds</code> then.
+				</dd>
+				<dt><code>documentedOutcomes(ruleId)</code></dt>
+				<dd>
+					Gives each rule's documented outcomes. The module needs only its own data, so it bundles
+					for a browser.
+				</dd>
+			</dl>
+			<p>The bindings do this for you with <code>.failGate()</code>.</p>
 
 			<h2 id="what-a-scan-covers">Knowing what a scan covers</h2>
 			<p>

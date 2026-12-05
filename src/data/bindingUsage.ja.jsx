@@ -166,6 +166,48 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			を参照してください。
 		</p>
 
+		<h3>不合格だけで止めるゲート</h3>
+		<p>
+			core 1.19とバインディング1.8.0以降では、
+			<code>.failGate()</code>
+			が、coreが決して不合格にならないと文書化している組み込みルールを除外します。不合格は同じままで、スキャンにかかる時間は短くなります。
+			<code>.withRules()</code>
+			で指定したルールは実行され、パックやカスタムルールが変更するルールも残ります。
+		</p>
+		{cypress ? (
+			<p>
+				プラグインがNodeで一覧を求めるため、
+				<code>setupNodeEvents</code>
+				で
+				<code>@surea11y/cypress/plugin</code>
+				を登録してください。登録しない場合、スキャンはすべてのルールを実行します。
+			</p>
+		) : null}
+		<p>
+			このようなゲートにだけ使ってください。除外したルールが確認する達成基準は評価されていないものとして扱われ、それらの
+			<code>cantTell</code>
+			の検出結果はなくなります。スタンドアロンの
+			<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>
+			を参照してください。
+		</p>
+		{cypress ? null : (
+			<>
+				<h3>スキャンがページに残すもの</h3>
+				<p>
+					バインディング1.8.0からは、coreのエンジンはドキュメントごとに一度だけページに送られ、同じドキュメントの以降のスキャンは引数だけを送ります。ナビゲーションで新しいドキュメントになると、エンジンはもう一度送られます。
+				</p>
+				<p>
+					エンジンとバインディングが取得したスタイルシートは、列挙できない2つのグローバル、
+					<code>__surea11yEngine</code>
+					と
+					<code>__surea11yStyleSheets</code>
+					に残ります。ページ自身のコードからは
+					<code>Object.keys(window)</code>
+					で見えませんが、ページのグローバルを名前で確認するテストでは見えます。
+				</p>
+			</>
+		)}
+
 		<h3>ダークモード、スマートフォンの幅、重大度によるゲート</h3>
 		<p>
 			<code>{".conditions([{ colorScheme: 'dark' }, { width: 320 }])"}</code>
