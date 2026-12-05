@@ -1605,3 +1605,29 @@ version). Every language:
 - Samples say core 1.18.4: the quickstart re-run with CLI 1.7.0 on core 1.18.4
   gave the same output; CLI, test-matchers, Output schema, Packs (`^1.18.4`)
   and the homepage terminal follow.
+
+## Core 1.19.0 update (2026-12-05)
+
+Pinned `@surea11y/core` 1.19.0 and `@surea11y/playwright` 1.8.0. Covers the
+bindings at 1.8.0 (binding-base 1.9.0: the engine sent once per document,
+except Cypress; `.failGate()`); CLI, test-matchers and packs unchanged. No
+rule text, review step, locale count, sample procedure or sample HTML report
+changed. wrangler 4.171.0 fixes the `ws` advisory (GHSA-37g9-w4hg-h9qr).
+Every language:
+
+- Binding pages (shared `alsoAvailable`): "A gate that fails only on fails"
+  (Cypress needs its plugin) and, except Cypress, "What a scan leaves in the
+  page" (`__surea11yEngine`, `__surea11yStyleSheets`).
+- Standalone: `packScriptId`/`packScriptRegistered` under packs,
+  `#sending-the-engine-once` (`@surea11y/core/in-page-engine`, worked example
+  left to INTEGRATION.md) and `#only-the-fails` (`@surea11y/core/rule-outcomes`).
+- Packs: `uses` and `--kind derived` stable (only requirement `laws` stay
+  experimental, to 1.20.0); `new` writes `^1.19.0` for every kind; a derived
+  pack on `~1.17.0`/`~1.18.0` is skipped by 1.19 until it widens its range.
+- Baseline: 1.19 moved no code. FAQ: `#results-changed-1-19` first, dated
+  (move or drop it later); `#results-changed-1-18` moved down;
+  `#results-changed-1-17` dropped (nothing linked to it); "From 1.18" under
+  `#baseline-after-upgrade`.
+- Samples re-run with CLI 1.7.0 on core 1.19.0 (quickstart, both CLI
+  samples): same output, version line only; test-matchers, Output schema and
+  the homepage terminal follow.

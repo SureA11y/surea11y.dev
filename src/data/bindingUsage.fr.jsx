@@ -163,6 +163,41 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			Options du moteur.
 		</p>
 
+		<h3>Un seuil qui n’échoue que sur les échecs</h3>
+		<p>
+			Avec core 1.19 et le binding 1.8.0 ou ultérieur, <code>.failGate()</code> laisse de côté les
+			règles intégrées que core documente comme n’échouant jamais. Les échecs sont les mêmes, et
+			l’analyse prend moins de temps. Les règles nommées avec <code>.withRules()</code> s’exécutent
+			toujours, et les règles qu’un pack ou une règle personnalisée modifie sont conservées.
+		</p>
+		{cypress ? (
+			<p>
+				Le plugin établit la liste dans Node, donc enregistrez <code>@surea11y/cypress/plugin</code>{" "}
+				dans <code>setupNodeEvents</code>. Sans lui, l’analyse exécute toutes les règles.
+			</p>
+		) : null}
+		<p>
+			Ne l’utilisez que pour un tel seuil. Les critères que ces règles vérifient apparaissent comme
+			non évalués, et leurs constats <code>cantTell</code> disparaissent. Voir{" "}
+			<a href="/getting-started/standalone/#only-the-fails">Uniquement les échecs</a> dans Autonome.
+		</p>
+		{cypress ? null : (
+			<>
+				<h3>Ce qu’une analyse laisse dans la page</h3>
+				<p>
+					À partir du binding 1.8.0, le moteur de core est envoyé à une page une fois par document,
+					et une analyse ultérieure du même document n’envoie que ses arguments. Une navigation
+					ouvre un nouveau document, qui reçoit à nouveau le moteur.
+				</p>
+				<p>
+					Le moteur et les feuilles de style récupérées par le binding restent dans deux globales
+					non énumérables, <code>__surea11yEngine</code> et <code>__surea11yStyleSheets</code>. Le
+					code de la page ne les voit pas dans <code>Object.keys(window)</code>, mais un test qui
+					vérifie les globales d’une page par leur nom les verra.
+				</p>
+			</>
+		)}
+
 		<h3>Mode sombre, largeurs de téléphone et seuil de gravité</h3>
 		<p>
 			<code>{".conditions([{ colorScheme: 'dark' }, { width: 320 }])"}</code> analyse la page telle

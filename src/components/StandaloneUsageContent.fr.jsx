@@ -304,6 +304,22 @@ export function StandaloneUsageContent() {
 				tous les packs dont une analyse a besoin. Les packs nommés que la page n’exécute pas sont
 				listés dans <code>skippedPacks</code> avec la raison.
 			</p>
+			<p>
+				Un pilote de votre cru peut envoyer le script une fois par document (core 1.19 ou
+				ultérieur). Sa deuxième ligne le nomme : <code>packScriptId(script)</code> lit cet
+				identifiant, et <code>packScriptRegistered(id)</code>, envoyée comme fonction, indique si la
+				page l’a déjà exécuté.
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { packScript, packScriptId, packScriptRegistered } = require('@surea11y/core/pack');",
+					"const script = packScript([acmePolicy]);",
+					"const id = packScriptId(script);",
+					"",
+					"if (!(await page.evaluate(packScriptRegistered, id))) await page.evaluate(script);",
+				]}
+			/>
 			<p>Les bindings font tout cela pour vous avec <code>.withPacks()</code>.</p>
 
 			<h2 id="waiting-for-the-page">Attendre la page avant une analyse</h2>
@@ -714,6 +730,85 @@ export function StandaloneUsageContent() {
 					"window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })));",
 				]}
 			/>
+
+			<h2 id="sending-the-engine-once">Envoyer le moteur une fois par document</h2>
+			<p>
+				Un pilote de votre cru qui envoie <code>runa11yCoreInPage</code> à chaque analyse envoie
+				5,7 millions de caractères à chaque fois. À partir de core 1.19,{" "}
+				<code>@surea11y/core/in-page-engine</code> est le même moteur construit pour l’envoi :
+				minifié, en ASCII uniquement, 2,1 millions de caractères, avec les mêmes résultats.
+			</p>
+			<ul>
+				<li>
+					<code>inPageEngine.source()</code> s’évalue en <code>runa11yCoreInPage</code>. Gardez-le
+					dans la page et analysez avec les seuls arguments.
+				</li>
+				<li>
+					<code>inPageEngine.id</code> nomme le build. Une page qui en détient un autre, ou un
+					nouveau document après une navigation, a de nouveau besoin du moteur.
+				</li>
+				<li>
+					<code>inPageEngine.localeSource(locale)</code> est le dictionnaire d’une langue, passé en
+					cinquième argument.
+				</li>
+			</ul>
+			<p>
+				Voir « Sending the engine once per document » dans{" "}
+				<a href={`${core}/docs/INTEGRATION.md#sending-the-engine-once-per-document`}>
+					<code>INTEGRATION.md</code>
+				</a>
+				, le guide d’intégration sur GitHub, pour un exemple complet. Les bindings le font pour vous
+				à partir de la 1.8.0.
+			</p>
+
+			<h2 id="only-the-fails">Uniquement les échecs</h2>
+			<p>
+				Un seuil qui ne lit que les résultats <code>fail</code> peut laisser de côté les règles
+				documentées sans résultat d’échec : les règles manuelles, et des règles automatiques comme{" "}
+				<code>contrast-computable</code>. <code>@surea11y/core/rule-outcomes</code> (core 1.19 ou
+				ultérieur) les liste. Donnez-lui les options du moteur de l’analyse :
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { rulesWithoutFailOutcome } = require('@surea11y/core/rule-outcomes');",
+					"",
+					"const engineOptions = { profile: 'wcag22-aa' };",
+					"engineOptions.rules = { exclude: rulesWithoutFailOutcome(engineOptions) };",
+					"const result = runa11yCoreOnHtml(html, { engineOptions });",
+				]}
+			/>
+			<p>
+				Les échecs sont les mêmes que ceux d’une analyse complète. Sur cinq pages d’actualités et de
+				commerce, l’analyse a pris 14 à 29 % de temps en moins.
+			</p>
+			<dl>
+				<dt>Ce qui change</dt>
+				<dd>
+					Les critères que ces règles vérifient apparaissent comme non évalués, et leurs constats{" "}
+					<code>cantTell</code> disparaissent, tendances comprises. Ne l’utilisez pas pour un
+					rapport, une baseline avec <code>leanFail</code>, ni un seuil sur les constats qui penchent
+					vers l’échec.
+				</dd>
+				<dt>Packs et règles personnalisées</dt>
+				<dd>
+					La liste laisse de côté les règles que les packs de l’analyse remplacent, celles que ses
+					règles personnalisées remplacent, et celles que la norme d’un pack peut transformer en
+					échec, si bien qu’elles s’exécutent toujours. Sans les options du moteur, elle n’est juste
+					que pour une analyse sans packs ni règles personnalisées.
+				</dd>
+				<dt>Avec <code>runOnly</code></dt>
+				<dd>
+					Un filtre <code>runOnly</code> fait ignorer <code>engineOptions.rules</code> à l’analyse.
+					Passez alors la liste dans <code>runOnly.excludeRuleIds</code>.
+				</dd>
+				<dt><code>documentedOutcomes(ruleId)</code></dt>
+				<dd>
+					Donne les résultats documentés de chaque règle. Le module n’a besoin que de ses propres
+					données, il s’intègre donc dans un bundle pour navigateur.
+				</dd>
+			</dl>
+			<p>Les bindings le font pour vous avec <code>.failGate()</code>.</p>
 
 			<h2 id="what-a-scan-covers">Savoir ce que couvre une analyse</h2>
 			<p>

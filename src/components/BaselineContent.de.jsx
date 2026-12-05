@@ -332,8 +332,8 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Verschiebungen nach Release</h3>
 			<p>
 				Die Tabelle gilt für ein Minor-Release: Eine Verschiebung steht darin ab dem Release, mit
-				dem sie kam, bis zum nächsten Minor-Release, das sie entfernt. 1.15, 1.16 und 1.17 haben
-				keinen Befund verschoben. 1.18 verschiebt diese, gegenüber 1.17, und 1.19 entfernt sie:
+				dem sie kam, bis zum nächsten Minor-Release, das sie entfernt. 1.15, 1.16, 1.17 und 1.19
+				haben keinen Befund verschoben. 1.18 verschiebt diese, gegenüber 1.17, und 1.19 entfernt sie:
 			</p>
 			<DataTable
 				label="In 1.18 verschobene Reason-Codes"

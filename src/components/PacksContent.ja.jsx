@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "ルールに対するコアのlintルールです。" },
 	{ id: "standard", file: <><code>requirements.js</code>、<code>rule-map.js</code></>, what: "規格の場合のみ：要件と、それぞれを検査するルールです。" },
 	{ id: "procedures", file: <><code>procedures.js</code>、<code>tests/procedures.test.js</code></>, what: "規格の場合のみ：人が各要件を手作業でどう評価するかと、すべての要件がその各ファセットについて手順を持つことを確かめるテストです。" },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>で、<code>@surea11y/core</code>を、それを書き出したバージョン（<code>^1.18.4</code>。派生パックでは<code>~1.18.0</code>）でpeer依存関係に、eslint、jsdom、Playwrightを開発用の依存関係に持ちます。</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>で、<code>@surea11y/core</code>を、それを書き出したバージョン（<code>^1.19.0</code>）でpeer依存関係に、eslint、jsdom、Playwrightを開発用の依存関係に持ちます。</> },
 	{ id: "derived", file: <><code>standard-data.js</code>、<code>tests/standard.test.js</code></>, what: <>派生パックだけのファイルで、<code>index.js</code>、<code>README.md</code>、<code>package.json</code>、<code>eslint.config.js</code>、<code>.gitignore</code>のほかにはこれだけです。基のデータから派生した規格（変更するまでは基そのもの）と、そのテストです（<a href="#a-pack-built-on-another-pack">別のパックを基にしたパック</a>）。</> },
 	{ id: "readme", file: <><code>README.md</code>、<code>.gitignore</code></>, what: "これらのファイルについてのパック自身のガイドと、gitが対象外にするものです。" },
 ];
@@ -573,7 +573,7 @@ export function PacksContent() {
 					読み取り時に例外を投げる。<code>name</code>、<code>version</code>、<code>standard</code>などのゲッターやProxyのトラップです。core 1.18.0以降で、それより前のコアではスキャンが例外を投げていました。
 				</li>
 				<li>
-					範囲が<code>~1.16</code>や<code>~1.17</code>で、core 1.18のもとで範囲を広げていない。<a href="#experimental">実験的なAPI</a>を参照してください。
+					範囲がそれ以降のマイナーを含まず（<code>~1.17</code>、<code>~1.18</code>）、スキャンのコアがそれより新しく、パックが範囲を広げていない。<a href="#experimental">実験的なAPI</a>を参照してください。
 				</li>
 			</ul>
 			<p>
@@ -634,7 +634,7 @@ export function PacksContent() {
 				<code>surea11y-pack new</code>は、何かを書き出す前にスキャンと同じようにパックを確認します。パックを無効にする名前、名前空間、タイトルは、理由を示して拒否します。たとえば<code>WCAG</code>というタイトルは、その規格をコアの規格の1つとして示してしまいます。
 			</p>
 			<p>
-				派生パック（<code>--kind derived</code>、core 1.17.0以降、<a href="#experimental">実験的</a>）は、変更するまでは独自のルールを持たない、基そのものです。<a href="#a-pack-built-on-another-pack">別のパックを基にしたパック</a>を参照してください。
+				派生パック（<code>--kind derived</code>、core 1.17.0以降）は、変更するまでは独自のルールを持たない、基そのものです。<a href="#a-pack-built-on-another-pack">別のパックを基にしたパック</a>を参照してください。
 			</p>
 			<p>生成されたREADMEが各ファイルを順に説明しています。</p>
 			<DataTable
@@ -674,13 +674,13 @@ export function PacksContent() {
 					パックが動作するコアのバージョンの範囲（<code>'^1.11.1'</code>）で、npmと同じように範囲として読まれます。範囲外のコアでのスキャンはパックをスキップし、理由を<code>skippedPacks</code>に示します。新しいパックは1.11.1から始めてください。1.11.0のパッケージには、Nodeでパックに必要なファイルが含まれていませんでした。
 				</dd>
 				<dd>
-					<code>surea11y-pack new</code>は、パックを生成したバージョン（<code>^1.18.4</code>）を書き出します。1.14で追加されたもの（<code>meta.review</code>、<code>reasonCodes</code>や<code>findings</code>の行、<code>meta.contributions</code>、<code>applicability</code>、<code>partial</code>、<code>keepsParsing</code>）をパックが使う場合は、1.14から始まる範囲のままにしてください。<code>outcome: 'fail'</code>を使う場合は1.15から始まる範囲にしてください。
+					<code>surea11y-pack new</code>は、パックを生成したバージョン（<code>^1.19.0</code>）を書き出します。1.14で追加されたもの（<code>meta.review</code>、<code>reasonCodes</code>や<code>findings</code>の行、<code>meta.contributions</code>、<code>applicability</code>、<code>partial</code>、<code>keepsParsing</code>）をパックが使う場合は、1.14から始まる範囲のままにしてください。<code>outcome: 'fail'</code>を使う場合は1.15から始まる範囲にしてください。
 				</dd>
 				<dd>
 					1.15が読むそのほかのもの（規格のテスト手順、グループ、翻訳、独自の確認手順）は、古いコアでは無視されます。
 				</dd>
 				<dd>
-					コアが実験的とするAPIを使うパックは、それ以降のマイナーを含まない範囲（<code>'~1.18.0'</code>）を宣言します。<a href="#experimental">実験的なAPI</a>を参照してください。
+					コアが実験的とするAPIを使うパックは、それ以降のマイナーを含まない範囲（<code>'~1.19.0'</code>）を宣言します。<a href="#experimental">実験的なAPI</a>を参照してください。
 				</dd>
 				<dt><code>title</code></dt>
 				<dd>結果やレポートでのチェックリストの呼び名です。</dd>
@@ -942,7 +942,7 @@ export function PacksContent() {
 
 			<h3 id="a-pack-built-on-another-pack">別のパックを基にしたパック</h3>
 			<p>
-				基の規格のパックが独自のルールを持つ場合、それから派生した規格を持つパックは、そのルールをコピーせずに使います。基にするパックを<code>uses</code>で示し、その規格は、コアのルールと同じように、それらのルールをIDで対応付けます。core 1.17.0以降で、1.19.0まで<a href="#experimental">実験的</a>です。
+				基の規格のパックが独自のルールを持つ場合、それから派生した規格を持つパックは、そのルールをコピーせずに使います。基にするパックを<code>uses</code>で示し、その規格は、コアのルールと同じように、それらのルールをIDで対応付けます。core 1.17.0以降で、1.19.0から安定版なので、パックは<code>^</code>の範囲を宣言できます。
 			</p>
 			<CodeBlock
 				lang="js"
@@ -950,7 +950,7 @@ export function PacksContent() {
 					"const base = require('@acme/pack-base');",
 					"",
 					"module.exports = definePack({",
-					"  name: '@acme/pack-derived', version: '1.0.0', namespace: 'derived', core: '~1.18.0',",
+					"  name: '@acme/pack-derived', version: '1.0.0', namespace: 'derived', core: '^1.19.0',",
 					"  uses: [base],   // the pack itself, as installed (a dependency in package.json)",
 					"  standard        // its rule map may name the base's rules, and its profiles run them",
 					"});",
@@ -985,7 +985,7 @@ export function PacksContent() {
 					<code>index.js</code>：基を使います。
 				</li>
 				<li>
-					コアの<code>~</code>の範囲（<code>~1.18.0</code>）。<code>uses</code>が実験的なためです。基は、インストールされたバージョンで依存関係になります。
+					コアの<code>^</code>の範囲（<code>^1.19.0</code>）。基は、インストールされたバージョンで依存関係になります。
 				</li>
 				<li>
 					テスト：データが妥当であること、変更しないすべての行が基のものであること、そのプロファイルが基と一緒なら実行され、基がなければスキップされることを確認します。
@@ -1261,16 +1261,11 @@ export function PacksContent() {
 
 			<h3 id="experimental">実験的なAPI</h3>
 			<p>
-				コアは一部のAPIを実験的としています。それらはマイナーリリースで変わることがありますが、パッチリリースで変わることはなく、2つのマイナーリリースのうちに安定版になるか削除されます。実験的なものは2つあります。
+				コアは一部のAPIを実験的としています。それらはマイナーリリースで変わることがありますが、パッチリリースで変わることはなく、2つのマイナーリリースのうちに安定版になるか削除されます。実験的なものは1つで、要件の<code>laws</code>です。スキャンが従うようになったのが1.18.0からなので、1.20.0まで実験的です。
 			</p>
-			<ul>
-				<li>
-					要件の<code>laws</code>：スキャンが従うようになったのが1.18.0からなので、1.20.0まで実験的です。
-				</li>
-				<li>
-					パックの<code>uses</code>と<code>surea11y-pack new --kind derived</code>：1.17.0から1.19.0まで実験的です。
-				</li>
-			</ul>
+			<p>
+				core 1.19.0は、1.17.0から実験的だったパックの<code>uses</code>と<code>surea11y-pack new --kind derived</code>を安定版にしました。
+			</p>
 			<p>core 1.18.0は、1.16.0から実験的だったAPIを安定版にしました。</p>
 			<ul>
 				<li>データとしての規格</li>
@@ -1291,10 +1286,13 @@ export function PacksContent() {
 			</ul>
 			<p>実験的とは何を意味するかは法律が示しました。1.17.0では、法律のフィールドが4つ削除されました。</p>
 			<p>
-				実験的なAPIを使うパックは、次のマイナーで変わる可能性があるため、それ以降のマイナーを含まない<code>core</code>の範囲（<code>'~1.18.0'</code>）を宣言します。<code>checkPack</code>はそれより広い範囲を報告し、次のメジャーも含む範囲（<code>{"'~1.18.0 || ^2.0.0'"}</code>）も報告します。<code>describePacks</code>は各パックが何を使っているかを列挙します。
+				実験的なAPIを使うパックは、次のマイナーで変わる可能性があるため、それ以降のマイナーを含まない<code>core</code>の範囲（<code>'~1.19.0'</code>）を宣言します。<code>checkPack</code>はそれより広い範囲を報告し、次のメジャーも含む範囲（<code>{"'~1.19.0 || ^2.0.0'"}</code>）も報告します。<code>describePacks</code>は各パックが何を使っているかを列挙します。
 			</p>
 			<p>
 				1.18.0が安定版にしたAPIのために<code>~1.16</code>や<code>~1.17</code>を宣言したパックは、core 1.18.0でスキップされ、理由は<code>skippedPacks</code>に示されます。範囲を<code>'^1.18.0'</code>に広げれば、再び実行されます。<a href="#en-301-549-pack">EN 301 549のパック</a>の1.5.0は、そのように範囲を広げました。
+			</p>
+			<p>
+				core 1.17や1.18で書いた派生パックは<code>~1.17.0</code>や<code>~1.18.0</code>を宣言しているため、core 1.19.0でスキップされます。範囲を<code>'^1.19.0'</code>に広げれば、再び実行されます。
 			</p>
 			<p>
 				このページのそれ以外のものはすべて、1.xを通じて安定しています。一覧は、GitHub上のコアの<a href={`${core}/docs/API_STABILITY.md#experimental-may-change-in-a-minor`}>APIの安定性ポリシー</a>にあります。

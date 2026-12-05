@@ -299,6 +299,22 @@ export function StandaloneUsageContent() {
 				braucht, an einen einzigen Aufruf. Genannte Packs, die die Seite nicht ausführt, stehen mit
 				dem Grund in <code>skippedPacks</code>.
 			</p>
+			<p>
+				Ein eigener Treiber kann das Skript einmal pro Dokument senden (core 1.19 oder neuer). Seine
+				zweite Zeile benennt es: <code>packScriptId(script)</code> liest diese ID, und{" "}
+				<code>packScriptRegistered(id)</code>, als Funktion gesendet, sagt, ob die Seite es schon
+				ausgeführt hat.
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { packScript, packScriptId, packScriptRegistered } = require('@surea11y/core/pack');",
+					"const script = packScript([acmePolicy]);",
+					"const id = packScriptId(script);",
+					"",
+					"if (!(await page.evaluate(packScriptRegistered, id))) await page.evaluate(script);",
+				]}
+			/>
 			<p>Die Bindings erledigen all das mit <code>.withPacks()</code> für Sie.</p>
 
 			<h2 id="waiting-for-the-page">Vor dem Scan auf die Seite warten</h2>
@@ -703,6 +719,84 @@ export function StandaloneUsageContent() {
 					"window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })));",
 				]}
 			/>
+
+			<h2 id="sending-the-engine-once">Die Engine einmal pro Dokument senden</h2>
+			<p>
+				Ein eigener Treiber, der <code>runa11yCoreInPage</code> mit jedem Scan sendet, schickt jedes
+				Mal 5,7 Millionen Zeichen. Ab core 1.19 ist <code>@surea11y/core/in-page-engine</code>{" "}
+				dieselbe Engine, zum Senden gebaut: minifiziert, nur ASCII, 2,1 Millionen Zeichen, mit
+				denselben Ergebnissen.
+			</p>
+			<ul>
+				<li>
+					<code>inPageEngine.source()</code> ergibt ausgewertet <code>runa11yCoreInPage</code>.
+					Behalten Sie sie in der Seite und scannen Sie nur mit Argumenten.
+				</li>
+				<li>
+					<code>inPageEngine.id</code> benennt den Build. Eine Seite mit einer anderen ID oder ein
+					neues Dokument nach einer Navigation braucht die Engine erneut.
+				</li>
+				<li>
+					<code>inPageEngine.localeSource(locale)</code> ist das Wörterbuch einer Locale, übergeben
+					als fünftes Argument.
+				</li>
+			</ul>
+			<p>
+				Ein durchgearbeitetes Beispiel steht unter „Sending the engine once per document“ in{" "}
+				<a href={`${core}/docs/INTEGRATION.md#sending-the-engine-once-per-document`}>
+					<code>INTEGRATION.md</code>
+				</a>
+				, dem Integrationsleitfaden auf GitHub. Die Bindings tun das ab 1.8.0 für Sie.
+			</p>
+
+			<h2 id="only-the-fails">Nur die Fehlschläge</h2>
+			<p>
+				Eine Schwelle, die nur <code>fail</code>-Ergebnisse liest, kann die Regeln weglassen, die
+				ohne <code>fail</code>-Ergebnis dokumentiert sind: die manuellen Regeln und automatische
+				Regeln wie <code>contrast-computable</code>. <code>@surea11y/core/rule-outcomes</code> (core
+				1.19 oder neuer) listet sie auf. Geben Sie ihm die Engine-Optionen des Scans:
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { rulesWithoutFailOutcome } = require('@surea11y/core/rule-outcomes');",
+					"",
+					"const engineOptions = { profile: 'wcag22-aa' };",
+					"engineOptions.rules = { exclude: rulesWithoutFailOutcome(engineOptions) };",
+					"const result = runa11yCoreOnHtml(html, { engineOptions });",
+				]}
+			/>
+			<p>
+				Die Fehlschläge sind dieselben wie bei einem vollständigen Scan. Auf fünf Nachrichten- und
+				Shopping-Seiten brauchte der Scan 14–29 % weniger Zeit.
+			</p>
+			<dl>
+				<dt>Was sich ändert</dt>
+				<dd>
+					Die Kriterien, die diese Regeln prüfen, gelten als nicht ausgewertet, und ihre{" "}
+					<code>cantTell</code>-Befunde fallen weg, Tendenzen eingeschlossen. Verwenden Sie es nicht
+					für einen Bericht, eine Baseline mit <code>leanFail</code> oder eine Schwelle für Befunde
+					mit Tendenz zu <code>fail</code>.
+				</dd>
+				<dt>Packs und eigene Regeln</dt>
+				<dd>
+					Die Liste lässt die Regeln aus, die die Packs des Scans überschreiben, seine eigenen Regeln
+					ersetzen und der Standard eines Packs zu einem <code>fail</code> machen kann, sodass sie
+					weiter laufen. Ohne die
+					Engine-Optionen stimmt sie nur für einen Scan ohne Packs und ohne eigene Regeln.
+				</dd>
+				<dt>Mit <code>runOnly</code></dt>
+				<dd>
+					Ein <code>runOnly</code>-Filter lässt den Scan <code>engineOptions.rules</code>{" "}
+					ignorieren. Übergeben Sie die Liste dann als <code>runOnly.excludeRuleIds</code>.
+				</dd>
+				<dt><code>documentedOutcomes(ruleId)</code></dt>
+				<dd>
+					Liefert die dokumentierten Ergebnisse jeder Regel. Das Modul braucht nur seine eigenen
+					Daten und lässt sich daher für einen Browser bündeln.
+				</dd>
+			</dl>
+			<p>Die Bindings erledigen das mit <code>.failGate()</code> für Sie.</p>
 
 			<h2 id="what-a-scan-covers">Wissen, was ein Scan abdeckt</h2>
 			<p>

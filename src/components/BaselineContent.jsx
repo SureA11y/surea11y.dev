@@ -311,8 +311,8 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Moves by release</h3>
 			<p>
 				The table covers one minor release: a move is listed from the release it shipped in until
-				the next minor release, which drops it. 1.15, 1.16 and 1.17 moved no finding. 1.18 moves
-				these, from 1.17, and 1.19 drops them:
+				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.18
+				moves these, from 1.17, and 1.19 drops them:
 			</p>
 			<DataTable
 				label="Reason codes moved in 1.18"

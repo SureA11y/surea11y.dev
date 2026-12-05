@@ -323,8 +323,8 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Cambios por versión</h3>
 			<p>
 				La tabla cubre una versión menor: un cambio figura desde la versión en que llegó hasta la
-				siguiente versión menor, que lo quita. Ni la 1.15, ni la 1.16, ni la 1.17 movieron ningún
-				hallazgo. La 1.18 mueve estos, desde la 1.17, y la 1.19 los quita:
+				siguiente versión menor, que lo quita. Ni la 1.15, ni la 1.16, ni la 1.17, ni la 1.19
+				movieron ningún hallazgo. La 1.18 mueve estos, desde la 1.17, y la 1.19 los quita:
 			</p>
 			<DataTable
 				label="Códigos de motivo movidos en la 1.18"
