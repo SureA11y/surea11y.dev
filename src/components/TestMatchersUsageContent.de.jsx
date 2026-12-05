@@ -53,7 +53,7 @@ const apiRows = [
 		type: "Objekt (optional)",
 		meaning: (
 			<>
-				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>: siehe{" "}
+				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>: siehe{" "}
 				<a href="#failing-only-on-serious-problems">Nur bei schwerwiegenden Problemen fehlschlagen</a>{" "}
 				und <a href="#questions-that-likely-fail">Fragen, die wahrscheinlich nicht erfüllt sind</a>.
 				Jede Option ersetzt den Standardwert, den <code>configureA11yMatchers()</code> setzt.
@@ -378,7 +378,7 @@ export function TestMatchersUsageContent() {
 			/>
 			<p>
 				Das zweite Argument kann stattdessen ein einziges Objekt mit allem sein,{" "}
-				<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>:{" "}
+				<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>:{" "}
 				<code>{"toHaveNoA11yViolations({ leanFail: true })"}</code>. Es wird so gelesen, wenn es
 				einen dieser Schlüssel hat, von denen keiner eine Engine-Option ist. Ein Objekt, das sie mit
 				Engine-Optionen mischt, wirft einen <code>TypeError</code>.
@@ -619,6 +619,39 @@ export function TestMatchersUsageContent() {
 				und in welche Richtung, kann sich in einer Minor-Version von core ändern.{" "}
 				<code>{"configureA11yMatchers({ leanFail: true })"}</code> schaltet es für die ganze Suite
 				ein.
+			</p>
+
+			<h2 id="fail-gate">Schnellere Assertions nur für Fehlschläge</h2>
+			<p>
+				Mit test-matchers 1.8.0 und core 1.19 oder neuer lässt <code>{"{ failGate: true }"}</code>{" "}
+				die eingebauten Regeln aus dem Scan weg, die laut core nie <code>fail</code> ergeben.
+				Dieselben Fehlschläge lassen dieselben Assertions scheitern, und jeder Scan braucht weniger
+				Zeit.
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"configureA11yMatchers({ failGate: true });",
+					"expect(container).toHaveNoA11yViolations({ failGate: true });",
+				]}
+			/>
+			<ul>
+				<li>
+					Die Regeln, die ein Pack oder eine eigene Regel ändert, laufen weiter, ebenso eine Regel,
+					die ein <code>runOnly</code>-Objekt in <code>includeRuleIds</code> nennt.
+				</li>
+				<li>
+					Die Fragen der weggelassenen Regeln erscheinen nicht mehr in der Fehlermeldung, daher lässt
+					es sich nicht mit <code>leanFail</code> kombinieren: Ein <code>TypeError</code> sagt das.
+				</li>
+				<li>
+					Mit core 1.18, einem nur als String genannten Pack oder einem als Liste übergebenen{" "}
+					<code>runOnly</code> führt der Scan jede Regel aus.
+				</li>
+			</ul>
+			<p>
+				Siehe <a href="/getting-started/standalone/#only-the-fails">Nur die Fehlschläge</a> unter
+				Standalone.
 			</p>
 
 			<h2 id="web-components">Web Components</h2>

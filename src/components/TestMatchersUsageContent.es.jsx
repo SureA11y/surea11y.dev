@@ -54,7 +54,7 @@ const apiRows = [
 		type: "objeto (opcional)",
 		meaning: (
 			<>
-				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>: consulta{" "}
+				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>: consulta{" "}
 				<a href="#failing-only-on-serious-problems">Fallar solo con problemas graves</a> y{" "}
 				<a href="#questions-that-likely-fail">Preguntas que probablemente fallan</a>. Cada una
 				sustituye al valor por defecto que fija <code>configureA11yMatchers()</code>.
@@ -376,7 +376,7 @@ export function TestMatchersUsageContent() {
 			/>
 			<p>
 				El segundo argumento puede ser, en cambio, un único objeto con todos ellos,{" "}
-				<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>:{" "}
+				<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>:{" "}
 				<code>{"toHaveNoA11yViolations({ leanFail: true })"}</code>. Se lee así cuando tiene alguna
 				de esas claves, ninguna de las cuales es una opción del motor. Un objeto que las mezcla con
 				opciones del motor lanza un <code>TypeError</code>.
@@ -613,6 +613,38 @@ export function TestMatchersUsageContent() {
 				Es opcional porque una tendencia es una evidencia, no una prueba: si un hallazgo tiene
 				tendencia, y hacia dónde, puede cambiar en una versión menor de core.{" "}
 				<code>{"configureA11yMatchers({ leanFail: true })"}</code> lo activa para toda la suite.
+			</p>
+
+			<h2 id="fail-gate">Aserciones más rápidas que solo fallan con fallos</h2>
+			<p>
+				Con test-matchers 1.8.0 y core 1.19 o posterior, <code>{"{ failGate: true }"}</code> deja
+				fuera del análisis las reglas integradas que core documenta como incapaces de fallar. Los
+				mismos fallos hacen fallar las mismas aserciones, y cada análisis tarda menos.
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"configureA11yMatchers({ failGate: true });",
+					"expect(container).toHaveNoA11yViolations({ failGate: true });",
+				]}
+			/>
+			<ul>
+				<li>
+					Las reglas que cambia un pack o una regla personalizada se siguen ejecutando, igual que
+					una regla que un objeto <code>runOnly</code> nombra en <code>includeRuleIds</code>.
+				</li>
+				<li>
+					Las preguntas de las reglas que quedan fuera ya no aparecen en el mensaje de fallo, así
+					que no se puede combinar con <code>leanFail</code>: un <code>TypeError</code> lo indica.
+				</li>
+				<li>
+					Con core 1.18, un pack nombrado solo por una cadena o un <code>runOnly</code> dado como
+					lista, el análisis ejecuta todas las reglas.
+				</li>
+			</ul>
+			<p>
+				Consulta <a href="/getting-started/standalone/#only-the-fails">Solo los fallos</a> en Uso
+				independiente.
 			</p>
 
 			<h2 id="web-components">Componentes web</h2>

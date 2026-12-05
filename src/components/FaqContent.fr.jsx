@@ -24,19 +24,21 @@ export function FaqContent() {
 					<dd>
 						La sortie JSON dans Node ne change pas. Selenium et WebdriverIO renvoyaient ces valeurs
 						comme <code>null</code> ; un test <code>=== null</code> sur elles ne correspond donc
-						plus.
+						plus. Un test qui fait un snapshot d’un résultat d’analyse voit ces clés disparaître.
 					</dd>
 					<dt>Des analyses plus rapides avec les bindings 1.8.0</dt>
 					<dd>
 						Les bindings envoient le moteur de core à une page une fois par document, et avec la
 						1.19 ils envoient sa version plus légère destinée aux pilotes. Les analyses suivantes
 						d’un document n’envoient que leurs arguments. Le moteur reste dans la page dans une
-						globale non énumérable, <code>__surea11yEngine</code>.
+						globale non énumérable, <code>__surea11yEngine</code>. Les analyses{" "}
+						<code>--browser</code> de la CLI sont aussi plus rapides à partir de la 1.7.1.
 					</dd>
 					<dt>Un seuil sur les seuls échecs</dt>
 					<dd>
-						Le <code>.failGate()</code> des bindings laisse de côté les règles qui ne peuvent jamais
-						échouer, avec les mêmes échecs. Voir{" "}
+						Le <code>.failGate()</code> des bindings et le <code>{"{ failGate: true }"}</code> de
+						test-matchers (1.8.0) laissent de côté les règles qui ne peuvent jamais échouer, avec les
+						mêmes échecs. Voir{" "}
 						<a href="/getting-started/standalone/#only-the-fails">Uniquement les échecs</a> dans
 						Autonome.
 					</dd>

@@ -52,7 +52,7 @@ const apiRows = [
 		type: "object (optional)",
 		meaning: (
 			<>
-				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>: see{" "}
+				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>: see{" "}
 				<a href="#failing-only-on-serious-problems">Failing only on serious problems</a> and{" "}
 				<a href="#questions-that-likely-fail">Questions that likely fail</a>. Each overrides the
 				default <code>configureA11yMatchers()</code> set.
@@ -359,7 +359,7 @@ export function TestMatchersUsageContent() {
 			/>
 			<p>
 				The second argument can instead be one object holding them all,{" "}
-				<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>:{" "}
+				<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>:{" "}
 				<code>{"toHaveNoA11yViolations({ leanFail: true })"}</code>. It's read that way when it has
 				any of those keys, none of which is an engine option. An object that mixes them with engine
 				options throws a <code>TypeError</code>.
@@ -584,6 +584,37 @@ export function TestMatchersUsageContent() {
 				It's opt-in because a lean is evidence, not proof: whether a finding leans, and which way,
 				may change in a minor release of core. <code>{"configureA11yMatchers({ leanFail: true })"}</code>{" "}
 				turns it on for the whole suite.
+			</p>
+
+			<h2 id="fail-gate">Faster fail-only assertions</h2>
+			<p>
+				With test-matchers 1.8.0 and core 1.19 or later, <code>{"{ failGate: true }"}</code> leaves
+				out of the scan the built-in rules core documents as never failing. The same failures fail
+				the same assertions, and each scan takes less time.
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"configureA11yMatchers({ failGate: true });",
+					"expect(container).toHaveNoA11yViolations({ failGate: true });",
+				]}
+			/>
+			<ul>
+				<li>
+					The rules a pack or a custom rule changes still run, and so does a rule a{" "}
+					<code>runOnly</code> object names in <code>includeRuleIds</code>.
+				</li>
+				<li>
+					The questions of the rules left out no longer appear in the failure message, so it can't
+					be combined with <code>leanFail</code>: a <code>TypeError</code> says so.
+				</li>
+				<li>
+					With core 1.18, a pack named only by string, or a <code>runOnly</code> given as a list,
+					the scan runs every rule.
+				</li>
+			</ul>
+			<p>
+				See <a href="/getting-started/standalone/#only-the-fails">Only the fails</a> in Standalone.
 			</p>
 
 			<h2 id="web-components">Web components</h2>

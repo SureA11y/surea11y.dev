@@ -24,19 +24,22 @@ export function FaqContent() {
 					<dd>
 						La salida JSON en Node no cambia. Selenium y WebdriverIO devolvían esos valores como{" "}
 						<code>null</code>, así que una prueba de <code>=== null</code> sobre ellos ya no
-						coincide.
+						coincide. Una prueba que guarda una instantánea de un resultado verá desaparecer esas
+						claves.
 					</dd>
 					<dt>Análisis más rápidos con las integraciones en la 1.8.0</dt>
 					<dd>
 						Las integraciones envían el motor de core a una página una vez por documento y, con la
 						1.19, envían su compilación más pequeña para drivers. Los análisis posteriores de un
 						documento solo envían sus argumentos. El motor queda en la página en una global no
-						enumerable, <code>__surea11yEngine</code>.
+						enumerable, <code>__surea11yEngine</code>. Los análisis con <code>--browser</code> de la
+						CLI también son más rápidos desde la 1.7.1.
 					</dd>
 					<dt>Un umbral solo con fallos</dt>
 					<dd>
-						<code>.failGate()</code> de las integraciones deja fuera las reglas que nunca pueden
-						fallar, con los mismos fallos. Consulta{" "}
+						<code>.failGate()</code> de las integraciones y <code>{"{ failGate: true }"}</code> de
+						test-matchers (1.8.0) dejan fuera las reglas que nunca pueden fallar, con los mismos
+						fallos. Consulta{" "}
 						<a href="/getting-started/standalone/#only-the-fails">Solo los fallos</a> en Uso
 						independiente.
 					</dd>
