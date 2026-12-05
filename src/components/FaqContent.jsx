@@ -22,18 +22,21 @@ export function FaqContent() {
 					</dd>
 					<dd>
 						JSON output in Node is unchanged. Selenium and WebdriverIO returned these values as{" "}
-						<code>null</code>, so a test for <code>=== null</code> on them no longer matches.
+						<code>null</code>, so a test for <code>=== null</code> on them no longer matches. A test
+						that snapshots a scan result sees those keys go.
 					</dd>
 					<dt>Faster scans with the bindings at 1.8.0</dt>
 					<dd>
 						The bindings send core's engine to a page once per document, and with 1.19 they send its
 						smaller build for drivers. Later scans of a document send only their arguments. The
-						engine stays in the page in a non-enumerable global, <code>__surea11yEngine</code>.
+						engine stays in the page in a non-enumerable global, <code>__surea11yEngine</code>. The
+						CLI's <code>--browser</code> scans are faster from 1.7.1 too.
 					</dd>
 					<dt>A gate on fails alone</dt>
 					<dd>
-						The bindings' <code>.failGate()</code> leaves out the rules that can never fail, with the
-						same fails. See <a href="/getting-started/standalone/#only-the-fails">Only the fails</a>{" "}
+						The bindings' <code>.failGate()</code> and test-matchers'{" "}
+						<code>{"{ failGate: true }"}</code> (1.8.0) leave out the rules that can never fail, with
+						the same fails. See <a href="/getting-started/standalone/#only-the-fails">Only the fails</a>{" "}
 						in Standalone.
 					</dd>
 					<dt>Baselines from 1.17</dt>

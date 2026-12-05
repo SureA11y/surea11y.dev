@@ -1610,7 +1610,9 @@ version). Every language:
 
 Pinned `@surea11y/core` 1.19.0 and `@surea11y/playwright` 1.8.0. Covers the
 bindings at 1.8.0 (binding-base 1.9.0: the engine sent once per document,
-except Cypress; `.failGate()`); CLI, test-matchers and packs unchanged. No
+except Cypress; `.failGate()`), `@surea11y/test-matchers` 1.8.0 (`failGate`,
+test-matchers `#fail-gate`) and `@surea11y/cli` 1.7.1 (faster `--browser`
+scans, same samples); packs unchanged. No
 rule text, review step, locale count, sample procedure or sample HTML report
 changed. wrangler 4.171.0 fixes the `ws` advisory (GHSA-37g9-w4hg-h9qr).
 Every language:
@@ -1628,6 +1630,6 @@ Every language:
   (move or drop it later); `#results-changed-1-18` moved down;
   `#results-changed-1-17` dropped (nothing linked to it); "From 1.18" under
   `#baseline-after-upgrade`.
-- Samples re-run with CLI 1.7.0 on core 1.19.0 (quickstart, both CLI
+- Samples re-run with CLI 1.7.0 and 1.7.1 on core 1.19.0 (quickstart, both CLI
   samples): same output, version line only; test-matchers, Output schema and
   the homepage terminal follow.

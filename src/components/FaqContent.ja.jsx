@@ -17,15 +17,15 @@ export function FaqContent() {
 						結果には、値のないキーがいくつか含まれていました。3つのルールでのチェックの<code>summaryKey</code>と<code>i18nKey</code>、一部の検出結果の<code>data.details.backgroundFillType</code>や<code>data.details.attr</code>です。これらのキーは省かれるようになり、どのドライバーも同じ結果を返します。
 					</dd>
 					<dd>
-						NodeでのJSON出力は変わりません。SeleniumとWebdriverIOはこれらの値を<code>null</code>として返していたため、それらに対する<code>=== null</code>のテストは一致しなくなります。
+						NodeでのJSON出力は変わりません。SeleniumとWebdriverIOはこれらの値を<code>null</code>として返していたため、それらに対する<code>=== null</code>のテストは一致しなくなります。スキャン結果のスナップショットを取るテストでは、これらのキーがなくなります。
 					</dd>
 					<dt>バインディング1.8.0でスキャンが速くなる</dt>
 					<dd>
-						バインディングは、coreのエンジンをドキュメントごとに一度だけページに送り、1.19ではドライバー向けの小さいビルドを送ります。同じドキュメントの以降のスキャンは引数だけを送ります。エンジンは、列挙できないグローバル<code>__surea11yEngine</code>としてページに残ります。
+						バインディングは、coreのエンジンをドキュメントごとに一度だけページに送り、1.19ではドライバー向けの小さいビルドを送ります。同じドキュメントの以降のスキャンは引数だけを送ります。エンジンは、列挙できないグローバル<code>__surea11yEngine</code>としてページに残ります。CLIの<code>--browser</code>によるスキャンも、1.7.1から速くなります。
 					</dd>
 					<dt>不合格だけで止めるゲート</dt>
 					<dd>
-						バインディングの<code>.failGate()</code>は、決して不合格にならないルールを除外し、不合格は同じままです。スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
+						バインディングの<code>.failGate()</code>とtest-matchersの<code>{"{ failGate: true }"}</code>（1.8.0）は、決して不合格にならないルールを除外し、不合格は同じままです。スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
 					</dd>
 					<dt>1.17で書いたベースライン</dt>
 					<dd>

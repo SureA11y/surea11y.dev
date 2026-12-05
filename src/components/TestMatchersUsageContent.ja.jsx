@@ -71,7 +71,7 @@ const apiRows = [
 		type: "オブジェクト（省略可）",
 		meaning: (
 			<>
-				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>
+				<code>{"{ failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>
 				。
 				<a href="#failing-only-on-serious-problems">重大な問題でだけ失敗させる</a>
 				と
@@ -338,7 +338,7 @@ export function TestMatchersUsageContent() {
 				rows={apiRows}
 			/>
 			<p>
-				2番目の引数には、代わりにすべてをまとめた1つのオブジェクト<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck }"}</code>を渡すこともできます（<code>{"toHaveNoA11yViolations({ leanFail: true })"}</code>）。これらのキーはどれもエンジンのオプションではなく、いずれかのキーがあればこの形として読まれます。これらとエンジンのオプションが混ざったオブジェクトは<code>TypeError</code>を投げます。
+				2番目の引数には、代わりにすべてをまとめた1つのオブジェクト<code>{"{ engineOptions, runOnly, failOnSeverity, leanFail, wcagOnly, howToCheck, failGate }"}</code>を渡すこともできます（<code>{"toHaveNoA11yViolations({ leanFail: true })"}</code>）。これらのキーはどれもエンジンのオプションではなく、いずれかのキーがあればこの形として読まれます。これらとエンジンのオプションが混ざったオブジェクトは<code>TypeError</code>を投げます。
 			</p>
 			<p>
 				マッチャーは、どちらのフレームワークの<code>expect.extend()</code>も期待する<code>{"{ pass, message }"}</code>の形を返します。これを直接呼ぶことはありません。上の「セットアップ」で示したとおり、<code>expect.extend()</code>で1度登録するだけです。
@@ -489,6 +489,32 @@ export function TestMatchersUsageContent() {
 			/>
 			<p>
 				傾きは証拠であって証明ではなく、検出結果が傾くかどうか、どちらに傾くかはcoreのマイナーリリースで変わることがあるため、オプトインになっています。<code>{"configureA11yMatchers({ leanFail: true })"}</code>でスイート全体に適用できます。
+			</p>
+
+			<h2 id="fail-gate">不合格だけを確かめるアサーションを速くする</h2>
+			<p>
+				test-matchers 1.8.0とcore 1.19以降では、<code>{"{ failGate: true }"}</code>が、coreが決して不合格にならないと文書化している組み込みルールをスキャンから除外します。同じ不合格で同じアサーションが失敗し、各スキャンにかかる時間は短くなります。
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"configureA11yMatchers({ failGate: true });",
+					"expect(container).toHaveNoA11yViolations({ failGate: true });",
+				]}
+			/>
+			<ul>
+				<li>
+					パックやカスタムルールが変更するルールは引き続き実行され、<code>runOnly</code>オブジェクトの<code>includeRuleIds</code>で指定したルールも実行されます。
+				</li>
+				<li>
+					除外したルールの問いは失敗メッセージに表示されなくなるため、<code>leanFail</code>とは組み合わせられません。組み合わせると<code>TypeError</code>がそのことを示します。
+				</li>
+				<li>
+					core 1.18の場合、文字列だけで指定したパックがある場合、<code>runOnly</code>を配列で渡した場合は、スキャンはすべてのルールを実行します。
+				</li>
+			</ul>
+			<p>
+				スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
 			</p>
 
 			<h2 id="web-components">Webコンポーネント</h2>

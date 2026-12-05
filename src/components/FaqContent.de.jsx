@@ -23,18 +23,22 @@ export function FaqContent() {
 					<dd>
 						Die JSON-Ausgabe in Node ist unverändert. Selenium und WebdriverIO lieferten diese Werte
 						als <code>null</code>, ein Test auf <code>=== null</code> trifft daher nicht mehr zu.
+						Ein Test, der einen Snapshot eines Scan-Ergebnisses vergleicht, sieht diese Schlüssel
+						wegfallen.
 					</dd>
 					<dt>Schnellere Scans mit den Bindings ab 1.8.0</dt>
 					<dd>
 						Die Bindings senden die Engine von core einmal pro Dokument an eine Seite, und mit 1.19
 						deren kleineren Build für Treiber. Spätere Scans eines Dokuments senden nur ihre
 						Argumente. Die Engine bleibt in einer nicht aufzählbaren globalen Variable in der Seite,{" "}
-						<code>__surea11yEngine</code>.
+						<code>__surea11yEngine</code>. Auch die Scans der CLI mit <code>--browser</code> sind ab
+						1.7.1 schneller.
 					</dd>
 					<dt>Eine Schwelle nur für Fehlschläge</dt>
 					<dd>
-						<code>.failGate()</code> der Bindings lässt die Regeln weg, die nie <code>fail</code>{" "}
-						ergeben können, bei denselben Fehlschlägen. Siehe{" "}
+						<code>.failGate()</code> der Bindings und <code>{"{ failGate: true }"}</code> von
+						test-matchers (1.8.0) lassen die Regeln weg, die nie <code>fail</code> ergeben können,
+						bei denselben Fehlschlägen. Siehe{" "}
 						<a href="/getting-started/standalone/#only-the-fails">Nur die Fehlschläge</a> unter
 						Standalone.
 					</dd>
