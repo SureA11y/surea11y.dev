@@ -1636,13 +1636,12 @@ Every language:
 
 ## Core 1.19.1 update (2026-12-07)
 
-Pinned `@surea11y/core` 1.19.1 and `@surea11y/playwright` 1.8.1. Covers the
-bindings at 1.8.1 (binding-base 1.9.1: unreadable style sheets checked in the
-scan's own call; Selenium and WebdriverIO leave the frame's address to core)
-and `@surea11y/cli` 1.7.2 (faster start); test-matchers and packs unchanged.
-Generated before npm had them, from `npm pack` of each release branch copied
-into `node_modules`; `package-lock.json` still names 1.19.0/1.8.0 until the
-packages are on npm, so CI's `npm ci` fails until then. Four rules' text
+Pinned `@surea11y/core` 1.19.1. Covers the bindings at 1.8.1 (binding-base
+1.9.1: unreadable style sheets checked in the scan's own call; Selenium and
+WebdriverIO leave the frame's address to core) and `@surea11y/cli` 1.7.2
+(faster start); test-matchers and packs unchanged. Generated from `npm pack`
+of core's release branch before npm had it; the npm package gave the same
+data. `@surea11y/playwright` stays at 1.8.0 until 1.8.1 is on npm. Four rules' text
 changed (`aria-required-children`'s aria-owns sentence, `contrast-minimum`'s
 hidden placeholders and icon ligatures, `label-in-name`'s ligature glyphs,
 `text-spacing-content-loss`'s line-clamp and 3,000-text limit); every overlay
