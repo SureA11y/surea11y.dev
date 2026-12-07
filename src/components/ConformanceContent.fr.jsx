@@ -53,6 +53,23 @@ export function ConformanceContent() {
 			<p>
 				Voir <a href="/conformance/baseline/">Baseline / allowlist</a>.
 			</p>
+
+			<h2>Ce que l’automatisation ne détecte pas</h2>
+			<p>
+				Réussir toutes les vérifications automatisées n’est pas la même chose qu’être accessible. Une
+				analyse confirme qu’un texte alternatif existe, pas que c’est le bon, et elle n’appuie jamais
+				sur une touche. Savoir où s’arrête l’analyse vous dit quelle part du travail reste à faire.
+				Cette page traite :
+			</p>
+			<ul>
+				<li>des critères WCAG qu’aucune règle n’examine, regroupés selon la raison ;</li>
+				<li>des cas courants qu’une analyse accepte, et de ce que fait le moteur pour chacun ;</li>
+				<li>de la façon dont le moteur énonce un écart au lieu de deviner ;</li>
+				<li>d’une démarche qui combine analyses, vérifications manuelles et audit.</li>
+			</ul>
+			<p>
+				Voir <a href="/conformance/automation-limits/">Ce que l’automatisation ne détecte pas</a>.
+			</p>
 		</>
 	);
 }

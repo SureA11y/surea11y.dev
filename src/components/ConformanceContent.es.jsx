@@ -52,6 +52,22 @@ export function ConformanceContent() {
 			<p>
 				Consulta <a href="/conformance/baseline/">Baseline / allowlist</a>.
 			</p>
+
+			<h2>Lo que la automatización no detecta</h2>
+			<p>
+				Cumplir todas las comprobaciones automatizadas no es lo mismo que ser accesible. Un análisis
+				confirma que existe un texto alternativo, no que sea el correcto, y nunca pulsa una tecla.
+				Saber dónde se detiene el análisis te dice cuánto trabajo queda. Trata:
+			</p>
+			<ul>
+				<li>los criterios de WCAG que ninguna regla mira, agrupados por el motivo;</li>
+				<li>casos frecuentes que un análisis da por buenos, y qué hace el motor con cada uno;</li>
+				<li>cómo declara el motor una diferencia en lugar de adivinar;</li>
+				<li>un proceso que combina análisis, comprobaciones manuales y una auditoría.</li>
+			</ul>
+			<p>
+				Consulta <a href="/conformance/automation-limits/">Lo que la automatización no detecta</a>.
+			</p>
 		</>
 	);
 }

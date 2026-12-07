@@ -361,31 +361,57 @@ function main() {
   const corePkg = require(path.join(CORE_DIR, 'package.json'));
   // The composite WCAG rollups aren't in getChecksCatalog(); pages quote
   // their count, and RULE_CATALOG.md's heading anchor carries it.
-  // How much of WCAG 2.2 A and AA a scan decides, by core's own breakdown:
-  // each criterion's procedure lists facets, each marked full/partial/manual
-  // by how far rules decide it. The "What automation can't catch" page quotes
-  // these, so they come from core, not from this site.
+  // Facet counts for WCAG 2.2 A and AA, by how far rules decide each, as core
+  // reports them; "What automation can't catch" quotes them.
   const procedures = require(CORE_DIR).listProcedures({ levels: ['A', 'AA'] });
+  const titleLocales = require(CORE_DIR).procedureLanguages().filter((l) => l.complete).map((l) => l.locale);
+  const localized = new Map();
+  for (const locale of titleLocales) {
+    const text = (value) => (UNSPACED_LOCALES.has(locale) ? unspaceJa(value) : value);
+    for (const requirement of require(CORE_DIR).listProcedures({ levels: ['A', 'AA'], locale }).requirements) {
+      const entry = localized.get(requirement.id) || { title: {}, facets: new Map() };
+      entry.title[locale] = text(requirement.title);
+      for (const facet of requirement.facets || []) {
+        entry.facets.set(facet.id, { ...entry.facets.get(facet.id), [locale]: text(facet.label) });
+      }
+      localized.set(requirement.id, entry);
+    }
+  }
   const facets = { full: 0, partial: 0, manual: 0 };
-  let criteriaAllManual = 0;
+  let criteriaAllFull = 0;
   for (const requirement of procedures.requirements) {
     const list = requirement.facets || [];
     for (const facet of list) facets[facet.automation] += 1;
-    if (list.length && list.every((facet) => facet.automation === 'manual')) criteriaAllManual += 1;
+    if (list.length && list.every((facet) => facet.automation === 'full')) criteriaAllFull += 1;
   }
+  // One criterion broken into facets, one of each automation level, as the page's worked example.
+  const exampleId = '1.1.1';
+  const exampleFacetIds = ['img-alt-attr-present', 'text-alternative-quality', 'decorative-null'];
+  const example = procedures.requirements.find((requirement) => requirement.id === exampleId);
+  const exampleCounts = { full: 0, partial: 0, manual: 0 };
+  for (const facet of example.facets) exampleCounts[facet.automation] += 1;
   const engine = {
     version: corePkg.version,
     license: corePkg.license,
     composites: core.getRulesCatalog().length,
     procedures: {
       criteria: procedures.requirements.length,
-      criteriaAllManual,
+      criteriaAllFull,
       facets,
-      // Criteria no rule of core's touches at all, in WCAG's order: what a
-      // scan never looks at, as opposed to what it asks about.
+      example: {
+        id: exampleId,
+        title: localized.get(exampleId).title,
+        facets: exampleCounts,
+        shown: exampleFacetIds.map((id) => {
+          const facet = example.facets.find((f) => f.id === id);
+          if (!facet) throw new Error(`generate-rules-data: ${exampleId} has no facet "${id}"`);
+          return { id, automation: facet.automation, rules: facet.rules || [], label: localized.get(exampleId).facets.get(id) };
+        }),
+      },
+      // Criteria no rule touches, in WCAG's order, titled in each locale core ships.
       criteriaWithoutRules: procedures.requirements
         .filter((requirement) => !(requirement.rules || []).length)
-        .map((requirement) => ({ id: requirement.id, title: requirement.title, level: requirement.level })),
+        .map((requirement) => ({ id: requirement.id, title: localized.get(requirement.id).title, level: requirement.level })),
     },
   };
   const engineJson = JSON.stringify(engine, null, 2) + '\n';
