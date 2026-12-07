@@ -1,0 +1,490 @@
+/* Editorial pieces for long-form articles (ArticleParts.jsx). Ultraviolet is the
+   brand's editorial accent; result colours stay reserved for outcomes. Selectors
+   carry `.prose` and an extra class to outrank BaseLayout's `.prose :global(...)`. */
+
+.prose.prose .article-label {
+	display: block;
+	margin: 0 0 var(--space-1);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-regular);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+/* At a glance */
+.prose.prose .article-glance {
+	margin: var(--space-8) 0 var(--space-10);
+	padding: var(--space-6);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--surface-raised);
+}
+
+.prose.prose .article-glance > h2 {
+	margin: 0 0 var(--space-4);
+	padding: 0;
+	border: 0;
+	font-size: var(--text-lg);
+}
+
+.prose.prose .article-glance .article-glance-columns {
+	display: grid;
+	gap: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+	.prose .article-glance .article-glance-columns {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.prose.prose .article-glance .article-glance-column > h3 {
+	margin: 0 0 var(--space-2);
+	font-size: var(--text-md);
+}
+
+.prose.prose .article-glance .article-glance-column > ul {
+	margin: 0;
+	padding-left: var(--space-6);
+}
+
+.prose.prose .article-glance .article-glance-column li {
+	margin: var(--space-1) 0;
+}
+
+.prose.prose .article-glance .article-glance-column--can li::marker {
+	content: "✓  " / "";
+	color: var(--accent-2);
+}
+
+.prose.prose .article-glance .article-glance-column--cannot li::marker {
+	content: "✕  " / "";
+	color: var(--text-muted);
+}
+
+/* Numbered cards */
+.prose.prose ol.article-ways {
+	display: grid;
+	gap: var(--space-4);
+	margin: var(--space-6) 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: way;
+}
+
+@media (min-width: 48rem) {
+	.prose ol.article-ways {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.prose.prose .article-ways > .article-way {
+	position: relative;
+	margin: 0;
+	padding: var(--space-5);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+	counter-increment: way;
+}
+
+.prose.prose .article-ways > .article-way::before {
+	content: counter(way, decimal-leading-zero) / "";
+	display: block;
+	margin-bottom: var(--space-2);
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+	color: var(--accent-2);
+}
+
+.prose.prose .article-ways > .article-way:hover {
+	border-color: var(--accent-2);
+}
+
+.prose.prose .article-ways > .article-way:focus-within {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+.prose.prose .article-ways .article-way-title {
+	margin: 0 0 var(--space-2);
+	font-family: var(--font-display);
+	font-size: var(--text-md);
+	font-weight: var(--weight-bold);
+}
+
+.prose.prose .article-ways .article-way-title a {
+	color: var(--text-strong);
+	text-decoration: none;
+}
+
+.prose.prose .article-ways .article-way-title a:focus-visible {
+	outline: none;
+}
+
+.prose.prose .article-ways .article-way-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.prose.prose .article-ways .article-way > p:last-child {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--text-body);
+}
+
+/* A statement that pauses the reading */
+.prose.prose p.article-statement {
+	margin: var(--space-10) 0;
+	padding-left: var(--space-5);
+	border-left: var(--stroke-accent-bar, 3px) solid var(--accent-2);
+	max-width: 30ch;
+	font-family: var(--font-display);
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-medium);
+	line-height: var(--leading-snug);
+	letter-spacing: var(--tracking-heading);
+	color: var(--text-strong);
+}
+
+/* Cases a scan passes */
+.prose.prose dl.article-cases {
+	display: grid;
+	gap: var(--space-3);
+	margin: var(--space-6) 0;
+}
+
+.prose.prose .article-cases > .article-case {
+	padding: var(--space-4) var(--space-5);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+}
+
+.prose.prose .article-cases > .article-case > dt {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-md);
+}
+
+.prose.prose .article-cases > .article-case > dd {
+	margin: var(--space-2) 0 0;
+}
+
+.prose.prose .article-cases .article-case-engine > summary {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: 24px;
+	list-style: none;
+	cursor: pointer;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	color: var(--link);
+}
+
+.prose.prose .article-cases .article-case-engine > summary::-webkit-details-marker {
+	display: none;
+}
+
+.prose.prose .article-cases .article-case-engine > summary::before {
+	content: "▸" / "";
+	display: inline-block;
+	transition: transform 0.15s ease;
+}
+
+.prose.prose .article-cases .article-case-engine[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prose.prose .article-cases .article-case-engine > summary::before {
+		transition: none;
+	}
+}
+
+.prose.prose .article-cases .article-case-engine > summary:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+	border-radius: var(--radius-xs);
+}
+
+.prose.prose .article-cases .article-case-engine > p {
+	margin: var(--space-2) 0 0;
+	font-size: var(--text-sm);
+}
+
+/* Criteria no rule looks at */
+.prose.prose .article-unseen {
+	display: grid;
+	gap: var(--space-4);
+	margin: var(--space-6) 0;
+}
+
+@media (min-width: 40rem) {
+	.prose .article-unseen {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.prose.prose .article-unseen > .article-unseen-group {
+	padding: var(--space-5);
+	border: 1px solid var(--border);
+	border-top: 3px solid var(--accent-2);
+	border-radius: var(--radius-md);
+	background: var(--surface-raised);
+}
+
+.prose.prose .article-unseen-group > h3 {
+	margin: 0 0 var(--space-2);
+	font-size: var(--text-md);
+}
+
+.prose.prose .article-unseen-group > p {
+	margin: 0 0 var(--space-3);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+.prose.prose .article-unseen-group > ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--text-sm);
+}
+
+.prose.prose .article-unseen-group > ul > li {
+	margin: var(--space-1) 0;
+}
+
+.prose.prose .article-unseen-group .article-level {
+	color: var(--text-muted);
+}
+
+/* One criterion, broken down */
+.prose.prose dl.article-facet-example {
+	margin: var(--space-4) 0 var(--space-6);
+}
+
+.prose.prose .article-facet-example > .article-facet {
+	padding: var(--space-2) 0 var(--space-2) var(--space-4);
+	border-left: 4px solid var(--accent-2);
+}
+
+.prose.prose .article-facet-example > .article-facet + .article-facet {
+	margin-top: var(--space-3);
+}
+
+.prose.prose .article-facet-example > .article-facet--partial {
+	border-left-style: dashed;
+}
+
+.prose.prose .article-facet-example > .article-facet--manual {
+	border-left-color: var(--text-muted);
+	border-left-style: dotted;
+}
+
+.prose.prose .article-facet-example > .article-facet > dt {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* Facet counts as a bar */
+.prose.prose figure.article-facet-bar {
+	margin: var(--space-4) 0 var(--space-6);
+}
+
+.prose.prose .article-facet-bar .article-bar {
+	display: flex;
+	gap: 3px;
+	height: 1.25rem;
+}
+
+.prose.prose .article-facet-bar .article-bar-part {
+	flex-basis: 0;
+	border-radius: var(--radius-xs);
+}
+
+.prose.prose .article-facet-bar .article-facet--full .article-swatch,
+.prose.prose .article-facet-bar .article-bar-part.article-facet--full {
+	background: var(--accent-2);
+}
+
+.prose.prose .article-facet-bar .article-facet--partial .article-swatch,
+.prose.prose .article-facet-bar .article-bar-part.article-facet--partial {
+	background: repeating-linear-gradient(135deg, var(--accent-2) 0 3px, transparent 3px 7px);
+	box-shadow: inset 0 0 0 1px var(--accent-2);
+}
+
+.prose.prose .article-facet-bar .article-facet--manual .article-swatch,
+.prose.prose .article-facet-bar .article-bar-part.article-facet--manual {
+	background: var(--text-muted);
+}
+
+.prose.prose .article-facet-bar dl.article-bar-legend {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--space-4);
+	margin: var(--space-4) 0 0;
+}
+
+.prose.prose .article-bar-legend > div > dt {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-bold);
+	color: var(--text-strong);
+}
+
+.prose.prose .article-bar-legend .article-swatch {
+	display: inline-block;
+	flex: none;
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 2px;
+}
+
+.prose.prose .article-bar-legend > div > dd {
+	margin: var(--space-1) 0 0;
+	font-size: var(--text-sm);
+}
+
+.prose.prose .article-facet-bar > figcaption {
+	margin-top: var(--space-3);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+/* A real finding */
+.prose.prose figure.article-finding {
+	margin: var(--space-6) 0;
+}
+
+.prose.prose .article-finding .article-finding-card {
+	padding: var(--space-5);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--surface-raised);
+}
+
+.prose.prose .article-finding .article-finding-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-3);
+}
+
+.prose.prose .article-finding .article-finding-outcome {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.prose.prose .article-finding dl {
+	margin: var(--space-4) 0 0;
+}
+
+.prose.prose .article-finding dl > dt {
+	padding-top: var(--space-3);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-regular);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.prose.prose .article-finding dl > dd + dt {
+	margin-top: var(--space-3);
+}
+
+.prose.prose .article-finding .article-finding-steps {
+	margin-top: var(--space-4);
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--border);
+}
+
+.prose.prose .article-finding .article-finding-steps > summary {
+	min-height: 24px;
+	cursor: pointer;
+	font-weight: var(--weight-medium);
+	color: var(--link);
+}
+
+.prose.prose .article-finding .article-finding-steps > summary:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+	border-radius: var(--radius-xs);
+}
+
+.prose.prose .article-finding .article-finding-steps > ol {
+	margin: var(--space-3) 0 0;
+	padding-left: var(--space-6);
+}
+
+.prose.prose .article-finding > figcaption {
+	margin-top: var(--space-2);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+/* Where to go from here */
+.prose.prose .article-next {
+	display: grid;
+	gap: var(--space-4);
+	margin: var(--space-6) 0;
+}
+
+@media (min-width: 40rem) {
+	.prose.prose .article-next {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.prose.prose .article-next > .article-next-card {
+	padding: var(--space-5);
+	border-left: var(--stroke-accent-bar, 4px) solid var(--accent-2);
+	border-radius: 0 var(--radius-md) var(--radius-md) 0;
+	background: var(--surface-raised);
+}
+
+.prose.prose .article-next-card > h3 {
+	margin: 0 0 var(--space-2);
+	font-size: var(--text-md);
+}
+
+.prose.prose .article-next-card > p:last-child {
+	margin-bottom: 0;
+}
+
+/* "In surea11y: …" after a generic point: the tool as the example, set quieter. */
+.prose.prose .article-ref {
+	display: block;
+	margin-top: var(--space-1);
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
+@media (max-width: 30rem) {
+	.prose .article-facet-bar dl.article-bar-legend {
+		grid-template-columns: 1fr;
+	}
+
+	.prose p.article-statement {
+		font-size: var(--text-xl);
+	}
+}

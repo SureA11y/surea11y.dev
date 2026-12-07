@@ -54,12 +54,18 @@ export function ConformanceContent() {
 
 			<h2>What automation can't catch</h2>
 			<p>
-				Passing every automated check is not the same as being accessible: a scan confirms that an
-				alternative text exists, not that it's the right one, and it never presses a key. This page
-				sets out where automated testing stops, what the engine does at that edge instead of
-				guessing, and how to combine scans, manual checks and an audit so each does the work it's
-				good at. See{" "}
-				<a href="/conformance/automation-limits/">What automation can't catch</a>.
+				Passing every automated check is not the same as being accessible. A scan confirms that an
+				alternative text exists, not that it's the right one, and it never presses a key. Knowing
+				where the scan stops tells you how much of the work is left. It covers:
+			</p>
+			<ul>
+				<li>the WCAG criteria no rule looks at, grouped by why;</li>
+				<li>common cases a scan passes, and what the engine does about each;</li>
+				<li>how the engine states a gap instead of guessing;</li>
+				<li>a process that combines scans, manual checks and an audit.</li>
+			</ul>
+			<p>
+				See <a href="/conformance/automation-limits/">What automation can't catch</a>.
 			</p>
 		</>
 	);

@@ -52,6 +52,23 @@ export function ConformanceContent() {
 			<p>
 				Siehe <a href="/conformance/baseline/">Baseline / Allowlist</a>.
 			</p>
+
+			<h2>Was Automatisierung nicht erkennt</h2>
+			<p>
+				Jede automatisierte Prüfung zu bestehen ist nicht dasselbe wie barrierefrei zu sein. Ein
+				Scan bestätigt, dass ein Alternativtext existiert, nicht dass es der richtige ist, und er
+				drückt nie eine Taste. Zu wissen, wo der Scan aufhört, sagt Ihnen, wie viel Arbeit noch übrig
+				ist. Die Seite behandelt:
+			</p>
+			<ul>
+				<li>die WCAG-Kriterien, die keine Regel ansieht, nach dem Grund gruppiert;</li>
+				<li>häufige Fälle, die ein Scan besteht, und was die Engine jeweils dagegen tut;</li>
+				<li>wie die Engine eine Lücke benennt, statt zu raten;</li>
+				<li>einen Prozess, der Scans, manuelle Prüfungen und ein Audit verbindet.</li>
+			</ul>
+			<p>
+				Siehe <a href="/conformance/automation-limits/">Was Automatisierung nicht erkennt</a>.
+			</p>
 		</>
 	);
 }

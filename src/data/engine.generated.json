@@ -4,121 +4,318 @@
   "composites": 43,
   "procedures": {
     "criteria": 55,
-    "criteriaAllManual": 30,
+    "criteriaAllFull": 0,
     "facets": {
       "full": 69,
       "partial": 49,
       "manual": 67
     },
+    "example": {
+      "id": "1.1.1",
+      "title": {
+        "en": "Non-text Content",
+        "de": "Nicht-Text-Inhalt",
+        "es": "Contenido no textual",
+        "fr": "Contenu non textuel",
+        "ja": "非テキストコンテンツ"
+      },
+      "facets": {
+        "full": 6,
+        "partial": 11,
+        "manual": 3
+      },
+      "shown": [
+        {
+          "id": "img-alt-attr-present",
+          "automation": "full",
+          "rules": [
+            "img-alt-present"
+          ],
+          "label": {
+            "en": "<img> has alt attribute",
+            "de": "<img> hat ein alt-Attribut",
+            "es": "<img> tiene atributo alt",
+            "fr": "<img> a un attribut alt",
+            "ja": "<img>にalt属性がある"
+          }
+        },
+        {
+          "id": "text-alternative-quality",
+          "automation": "partial",
+          "rules": [
+            "area-alt-quality",
+            "canvas-text-alternative-quality",
+            "embed-text-alternative-quality",
+            "img-alt-decorative",
+            "img-alt-quality",
+            "input-image-alt-decorative",
+            "input-image-alt-quality",
+            "object-text-alternative-quality",
+            "svg-text-alternative-quality"
+          ],
+          "label": {
+            "en": "Each text alternative gives what its image gives",
+            "de": "Jede Textalternative gibt wieder, was ihr Bild vermittelt",
+            "es": "Cada alternativa textual da lo que da su imagen",
+            "fr": "Chaque équivalent textuel donne ce que donne son image",
+            "ja": "各テキストによる代替が、画像が伝えるものを伝えている"
+          }
+        },
+        {
+          "id": "decorative-null",
+          "automation": "manual",
+          "rules": [],
+          "label": {
+            "en": "Decorative images are hidden from assistive technology, and only those",
+            "de": "Dekorative Bilder sind vor assistiven Technologien verborgen, und nur diese",
+            "es": "Las imágenes decorativas, y solo ellas, están ocultas para las tecnologías de apoyo",
+            "fr": "Les images décoratives, et seulement elles, sont masquées aux technologies d’assistance",
+            "ja": "装飾的な画像だけが支援技術から隠されている"
+          }
+        }
+      ]
+    },
     "criteriaWithoutRules": [
       {
         "id": "1.2.3",
-        "title": "Audio Description or Media Alternative (Prerecorded)",
+        "title": {
+          "en": "Audio Description or Media Alternative (Prerecorded)",
+          "de": "Audiodeskription oder Medienalternative (aufgezeichnet)",
+          "es": "Audiodescripción o medio alternativo (grabado)",
+          "fr": "Audio-description ou version de remplacement pour un média temporel (pré-enregistré)",
+          "ja": "音声解説、又はメディアに対する代替（収録済み）"
+        },
         "level": "A"
       },
       {
         "id": "1.2.4",
-        "title": "Captions (Live)",
+        "title": {
+          "en": "Captions (Live)",
+          "de": "Untertitel (Live)",
+          "es": "Subtítulos (en directo)",
+          "fr": "Sous-titres (en direct)",
+          "ja": "キャプション（ライブ）"
+        },
         "level": "AA"
       },
       {
         "id": "1.2.5",
-        "title": "Audio Description (Prerecorded)",
+        "title": {
+          "en": "Audio Description (Prerecorded)",
+          "de": "Audiodeskription (aufgezeichnet)",
+          "es": "Audiodescripción (grabada)",
+          "fr": "Audio-description (pré-enregistrée)",
+          "ja": "音声解説（収録済み）"
+        },
         "level": "AA"
       },
       {
         "id": "1.3.2",
-        "title": "Meaningful Sequence",
+        "title": {
+          "en": "Meaningful Sequence",
+          "de": "Bedeutungstragende Reihenfolge",
+          "es": "Secuencia significativa",
+          "fr": "Ordre séquentiel logique",
+          "ja": "意味をなすシーケンス"
+        },
         "level": "A"
       },
       {
         "id": "1.3.3",
-        "title": "Sensory Characteristics",
+        "title": {
+          "en": "Sensory Characteristics",
+          "de": "Sensorische Eigenschaften",
+          "es": "Características sensoriales",
+          "fr": "Caractéristiques sensorielles",
+          "ja": "感覚による特性"
+        },
         "level": "A"
       },
       {
         "id": "1.4.13",
-        "title": "Content on Hover or Focus",
+        "title": {
+          "en": "Content on Hover or Focus",
+          "de": "Inhalt bei Überfahren mit dem Zeiger oder Tastaturfokus („Hover“ oder „Focus“)",
+          "es": "Contenido señalado con el puntero o que tiene el foco",
+          "fr": "Contenu au survol ou au focus",
+          "ja": "ホバー時又はフォーカス時のコンテンツ"
+        },
         "level": "AA"
       },
       {
         "id": "2.1.2",
-        "title": "No Keyboard Trap",
+        "title": {
+          "en": "No Keyboard Trap",
+          "de": "Keine Tastaturfalle",
+          "es": "Sin trampas para el foco del teclado",
+          "fr": "Pas de piège au clavier",
+          "ja": "キーボードトラップなし"
+        },
         "level": "A"
       },
       {
         "id": "2.1.4",
-        "title": "Character Key Shortcuts",
+        "title": {
+          "en": "Character Key Shortcuts",
+          "de": "Zeichentastenbefehle",
+          "es": "Atajos del teclado",
+          "fr": "Raccourcis clavier utilisant des caractères",
+          "ja": "文字キーによるショートカット"
+        },
         "level": "A"
       },
       {
         "id": "2.3.1",
-        "title": "Three Flashes or Below Threshold",
+        "title": {
+          "en": "Three Flashes or Below Threshold",
+          "de": "Grenzwert von dreimaligem Blitzen oder weniger",
+          "es": "Umbral de tres destellos o menos",
+          "fr": "Pas plus de trois flashs ou sous le seuil critique",
+          "ja": "3回の閃光、又は閾値以下"
+        },
         "level": "A"
       },
       {
         "id": "2.4.5",
-        "title": "Multiple Ways",
+        "title": {
+          "en": "Multiple Ways",
+          "de": "Verschiedene Methoden",
+          "es": "Múltiples vías",
+          "fr": "Accès multiples",
+          "ja": "複数の経路"
+        },
         "level": "AA"
       },
       {
         "id": "2.5.1",
-        "title": "Pointer Gestures",
+        "title": {
+          "en": "Pointer Gestures",
+          "de": "Zeigergesten",
+          "es": "Gestos con el puntero",
+          "fr": "Gestes pour le contrôle du pointeur",
+          "ja": "ポインタジェスチャ"
+        },
         "level": "A"
       },
       {
         "id": "2.5.2",
-        "title": "Pointer Cancellation",
+        "title": {
+          "en": "Pointer Cancellation",
+          "de": "Zeigeraufhebung",
+          "es": "Cancelación del puntero",
+          "fr": "Annulation de l’action du pointeur",
+          "ja": "ポインタキャンセル"
+        },
         "level": "A"
       },
       {
         "id": "2.5.4",
-        "title": "Motion Actuation",
+        "title": {
+          "en": "Motion Actuation",
+          "de": "Auslösen durch Bewegung",
+          "es": "Activación mediante movimiento",
+          "fr": "Activation par le mouvement",
+          "ja": "動きによる起動"
+        },
         "level": "A"
       },
       {
         "id": "2.5.7",
-        "title": "Dragging Movements",
+        "title": {
+          "en": "Dragging Movements",
+          "de": "Ziehbewegungen",
+          "es": "Movimientos de arrastre",
+          "fr": "Mouvements de glissement",
+          "ja": "ドラッグ動作"
+        },
         "level": "AA"
       },
       {
         "id": "3.2.1",
-        "title": "On Focus",
+        "title": {
+          "en": "On Focus",
+          "de": "Bei Fokus",
+          "es": "Al recibir el foco",
+          "fr": "Au focus",
+          "ja": "フォーカス時"
+        },
         "level": "A"
       },
       {
         "id": "3.2.2",
-        "title": "On Input",
+        "title": {
+          "en": "On Input",
+          "de": "Bei Eingabe",
+          "es": "Al recibir entradas",
+          "fr": "À la saisie",
+          "ja": "入力時"
+        },
         "level": "A"
       },
       {
         "id": "3.2.3",
-        "title": "Consistent Navigation",
+        "title": {
+          "en": "Consistent Navigation",
+          "de": "Konsistente Navigation",
+          "es": "Navegación coherente",
+          "fr": "Navigation cohérente",
+          "ja": "一貫したナビゲーション"
+        },
         "level": "AA"
       },
       {
         "id": "3.2.4",
-        "title": "Consistent Identification",
+        "title": {
+          "en": "Consistent Identification",
+          "de": "Konsistente Erkennung",
+          "es": "Identificación coherente",
+          "fr": "Identification cohérente",
+          "ja": "一貫した識別性"
+        },
         "level": "AA"
       },
       {
         "id": "3.2.6",
-        "title": "Consistent Help",
+        "title": {
+          "en": "Consistent Help",
+          "de": "Konsistente Hilfe",
+          "es": "Ayuda coherente",
+          "fr": "Aide cohérente",
+          "ja": "一貫したヘルプ"
+        },
         "level": "A"
       },
       {
         "id": "3.3.3",
-        "title": "Error Suggestion",
+        "title": {
+          "en": "Error Suggestion",
+          "de": "Fehlerempfehlung",
+          "es": "Sugerencias ante errores",
+          "fr": "Suggestion après une erreur",
+          "ja": "エラーの修正提案"
+        },
         "level": "AA"
       },
       {
         "id": "3.3.4",
-        "title": "Error Prevention (Legal, Financial, Data)",
+        "title": {
+          "en": "Error Prevention (Legal, Financial, Data)",
+          "de": "Fehlervermeidung (rechtliche, finanzielle, Daten)",
+          "es": "Prevención de errores (legales, financieros, datos)",
+          "fr": "Prévention des erreurs (juridiques, financières, de données)",
+          "ja": "誤り防止（法的・金融・データ）"
+        },
         "level": "AA"
       },
       {
         "id": "3.3.7",
-        "title": "Redundant Entry",
+        "title": {
+          "en": "Redundant Entry",
+          "de": "Redundante Eingabe",
+          "es": "Entrada redundante",
+          "fr": "Saisie redondante",
+          "ja": "冗長な入力項目"
+        },
         "level": "A"
       }
     ]
