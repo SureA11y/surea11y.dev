@@ -9,8 +9,9 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-19">"Mis resultados cambiaron al actualizar a core 1.19"</h2>
 				<p>
-					La 1.19 no cambia ningún resultado. Acelera los análisis a través de las integraciones y
-					añade una forma de usar un umbral solo con fallos. Lo que puedes notar:
+					La 1.19.0 no cambia ningún resultado. Acelera los análisis a través de las integraciones y
+					añade una forma de usar un umbral solo con fallos. La 1.19.1 corrige cómo leen la página algunas reglas. Lo que
+					puedes notar:
 				</p>
 				<dl>
 					<dt>Ninguna clave con valor <code>undefined</code></dt>
@@ -35,6 +36,12 @@ export function FaqContent() {
 						enumerable, <code>__surea11yEngine</code>. Los análisis con <code>--browser</code> de la
 						CLI también son más rápidos desde la 1.7.1.
 					</dd>
+					<dd>
+						Las integraciones en la 1.8.1 comprueban las hojas de estilo que la página no puede leer
+						en la propia llamada del análisis, un viaje de ida y vuelta menos por análisis y frame. La
+						CLI arranca más rápido desde la 1.7.2. Core 1.19.1 mide menos para el tamaño de los
+						objetivos y el espaciado de texto en un análisis con alcance, con los mismos resultados.
+					</dd>
 					<dt>Un umbral solo con fallos</dt>
 					<dd>
 						<code>.failGate()</code> de las integraciones y <code>{"{ failGate: true }"}</code> de
@@ -57,6 +64,57 @@ export function FaqContent() {
 						<code>^</code>. Uno que declaró <code>~1.17.0</code> o <code>~1.18.0</code> se omite
 						hasta que lo amplíe. Consulta{" "}
 						<a href="/configuration/packs/#experimental">API experimentales</a> en Packs.
+					</dd>
+
+					<dt>La 1.19.1 juzga en conjunto el texto con line-clamp</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						ya no da otro resultado a una caja recortada cuando su texto está repartido en muchos
+						nodos, como en el código resaltado. Un clamp que ya cortaba su texto es un extracto y
+						pasa, salvo que su propio límite de altura muestre menos líneas con el espaciado, caso en
+						que se pregunta. Uno que mostraba todo su texto falla cuando el espaciado corta parte.
+					</dd>
+					<dd>
+						La regla mide como máximo 3.000 textos. Una página con más recibe una pregunta (
+						<code>TEXT_LIMIT_REACHED</code>) en lugar de pasar, y un análisis con alcance mide primero
+						su propio texto.
+					</dd>
+
+					<dt>La 1.19.1 deja fuera los glifos de iconos y los placeholders ocultos</dt>
+					<dd>
+						Una palabra que una fuente de iconos dibuja como un solo glifo, como{" "}
+						<code>lightbulb</code>, ya no la miden las reglas de contraste, y{" "}
+						<a href="/rules/label-in-name/">
+							<code>label-in-name</code>
+						</a>{" "}
+						ya no la toma por palabras de la etiqueta. Eso incluye la fuente de iconos propia de un
+						sistema de diseño. Donde la fuente no se cargó, la palabra se ve y se mide.
+					</dd>
+					<dd>
+						Un placeholder que su estilo <code>::placeholder</code> oculta ya no se indica con 1:1. Un
+						placeholder visible en un campo cuyo propio texto es transparente sí se mide.
+					</dd>
+
+					<dt>
+						La 1.19.1 sigue <code>aria-owns</code> como los navegadores
+					</dt>
+					<dd>
+						Un elemento que nombra el <code>aria-owns</code> de otro pertenece a ese propietario, con
+						lo que contiene.{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
+						</a>{" "}
+						ya no indica un campo de búsqueda que una capa superpuesta saca de un listbox.{" "}
+						<a href="/rules/aria-required-parent/">
+							<code>aria-required-parent</code>
+						</a>{" "}
+						y{" "}
+						<a href="/rules/aria-required-children/">
+							<code>aria-required-children</code>
+						</a>{" "}
+						encuentran un elemento sacado de su lista.
 					</dd>
 				</dl>
 				<p>

@@ -9,8 +9,9 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-19">« Mes résultats ont changé après la mise à jour vers core 1.19 »</h2>
 				<p>
-					La 1.19 ne change aucun résultat. Elle accélère les analyses grâce aux bindings et ajoute
-					un moyen de bloquer sur les seuls échecs. Ce que vous pourriez remarquer :
+					La 1.19.0 ne change aucun résultat. Elle accélère les analyses grâce aux bindings et ajoute
+					un moyen de bloquer sur les seuls échecs. La 1.19.1 corrige la façon dont quelques règles lisent une
+					page. Ce que vous pourriez remarquer :
 				</p>
 				<dl>
 					<dt>Plus de clés à <code>undefined</code></dt>
@@ -34,6 +35,13 @@ export function FaqContent() {
 						globale non énumérable, <code>__surea11yEngine</code>. Les analyses{" "}
 						<code>--browser</code> de la CLI sont aussi plus rapides à partir de la 1.7.1.
 					</dd>
+					<dd>
+						Les bindings en 1.8.1 vérifient les feuilles de style que la page ne peut pas lire dans
+						l’appel même de l’analyse, soit un aller-retour de moins par analyse et par frame. La CLI
+						démarre plus vite à partir de la 1.7.2. Core 1.19.1 mesure moins pour la taille des
+						cibles et l’espacement du texte dans une analyse à portée restreinte, avec les mêmes
+						résultats.
+					</dd>
 					<dt>Un seuil sur les seuls échecs</dt>
 					<dd>
 						Le <code>.failGate()</code> des bindings et le <code>{"{ failGate: true }"}</code> de
@@ -56,6 +64,58 @@ export function FaqContent() {
 						<code>^</code>. Celui qui déclarait <code>~1.17.0</code> ou <code>~1.18.0</code> est
 						ignoré jusqu’à ce qu’il l’élargisse. Voir{" "}
 						<a href="/configuration/packs/#experimental">API expérimentales</a> dans Packs.
+					</dd>
+
+					<dt>La 1.19.1 juge dans son ensemble un texte limité par line-clamp</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						ne donne plus un autre résultat à une boîte limitée quand son texte est réparti sur
+						plusieurs nœuds, comme dans du code surligné. Un clamp qui coupait déjà son texte est un
+						extrait et réussit, sauf si sa propre limite de hauteur montre moins de lignes avec
+						l’espacement, ce qui donne lieu à une question. Celui qui montrait tout son texte échoue
+						quand l’espacement en coupe une partie.
+					</dd>
+					<dd>
+						La règle mesure au plus 3 000 textes. Une page qui en a davantage donne lieu à une
+						question (<code>TEXT_LIMIT_REACHED</code>) au lieu de réussir, et une analyse à portée
+						restreinte mesure d’abord son propre texte.
+					</dd>
+
+					<dt>La 1.19.1 écarte les glyphes d’icônes et les placeholders masqués</dt>
+					<dd>
+						Un mot qu’une police d’icônes dessine en un seul glyphe, comme <code>lightbulb</code>,
+						n’est plus mesuré par les règles de contraste, et{" "}
+						<a href="/rules/label-in-name/">
+							<code>label-in-name</code>
+						</a>{" "}
+						ne le prend plus pour des mots du libellé. Cela vaut aussi pour la police d’icônes propre
+						à un design system. Là où la police ne s’est pas chargée, le mot s’affiche et est mesuré.
+					</dd>
+					<dd>
+						Un placeholder que son style <code>::placeholder</code> masque n’est plus signalé à 1:1. Un
+						placeholder visible dans un champ dont le texte propre est transparent est mesuré.
+					</dd>
+
+					<dt>
+						La 1.19.1 suit <code>aria-owns</code> comme les navigateurs
+					</dt>
+					<dd>
+						Un élément que nomme l’<code>aria-owns</code> d’un autre appartient à ce propriétaire,
+						avec ce qu’il contient.{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
+						</a>{" "}
+						ne signale plus un champ de recherche qu’une surcouche sort d’une listbox.{" "}
+						<a href="/rules/aria-required-parent/">
+							<code>aria-required-parent</code>
+						</a>{" "}
+						et{" "}
+						<a href="/rules/aria-required-children/">
+							<code>aria-required-children</code>
+						</a>{" "}
+						trouvent un élément déplacé hors de sa liste.
 					</dd>
 				</dl>
 				<p>

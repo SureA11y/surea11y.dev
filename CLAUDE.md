@@ -1633,3 +1633,27 @@ Every language:
 - Samples re-run with CLI 1.7.0 and 1.7.1 on core 1.19.0 (quickstart, both CLI
   samples): same output, version line only; test-matchers, Output schema and
   the homepage terminal follow.
+
+## Core 1.19.1 update (2026-12-07)
+
+Pinned `@surea11y/core` 1.19.1 and `@surea11y/playwright` 1.8.1. Covers the
+bindings at 1.8.1 (binding-base 1.9.1: unreadable style sheets checked in the
+scan's own call; Selenium and WebdriverIO leave the frame's address to core)
+and `@surea11y/cli` 1.7.2 (faster start); test-matchers and packs unchanged.
+Generated before npm had them, from `npm pack` of each release branch copied
+into `node_modules`; `package-lock.json` still names 1.19.0/1.8.0 until the
+packages are on npm, so CI's `npm ci` fails until then. Four rules' text
+changed (`aria-required-children`'s aria-owns sentence, `contrast-minimum`'s
+hidden placeholders and icon ligatures, `label-in-name`'s ligature glyphs,
+`text-spacing-content-loss`'s line-clamp and 3,000-text limit); every overlay
+follows. New review steps for `TEXT_LIMIT_REACHED` come from core. Locale key
+counts 1,858. No finding identity moved. Sample procedures and sample HTML
+reports unchanged. Every language:
+
+- FAQ: in `#results-changed-1-19`, the intro says 1.19.0 changes no outcome
+  and 1.19.1 fixes a few rules; a speed paragraph (bindings 1.8.1, CLI 1.7.2,
+  scoped scans); three 1.19.1 entries (line-clamp and the text limit, icon
+  glyphs and hidden placeholders, `aria-owns`).
+- Samples re-run with CLI 1.7.2 on core 1.19.1 (quickstart, both CLI
+  samples): same output, version line only; test-matchers, Output schema,
+  the homepage terminal and Packs (`^1.19.1` from `surea11y-pack new`) follow.
