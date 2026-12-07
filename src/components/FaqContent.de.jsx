@@ -9,8 +9,9 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-19">„Meine Ergebnisse haben sich nach dem Update auf core 1.19 geändert“</h2>
 				<p>
-					1.19 ändert kein Ergebnis. Es macht Scans über die Bindings schneller und bietet eine
-					Schwelle, die nur bei Fehlschlägen scheitert. Was Ihnen auffallen kann:
+					1.19.0 ändert kein Ergebnis. Es macht Scans über die Bindings schneller und bietet eine
+					Schwelle, die nur bei Fehlschlägen scheitert. 1.19.1 korrigiert, wie einige Regeln eine
+					Seite lesen. Was Ihnen auffallen kann:
 				</p>
 				<dl>
 					<dt>Keine Schlüssel mit dem Wert <code>undefined</code></dt>
@@ -34,6 +35,12 @@ export function FaqContent() {
 						<code>__surea11yEngine</code>. Auch die Scans der CLI mit <code>--browser</code> sind ab
 						1.7.1 schneller.
 					</dd>
+					<dd>
+						Die Bindings ab 1.8.1 prüfen die Stylesheets, die die Seite nicht lesen kann, im Aufruf
+						des Scans selbst, ein Roundtrip weniger pro Scan und Frame. Die CLI startet ab 1.7.2
+						schneller. Core 1.19.1 misst in einem eingegrenzten Scan weniger für Zielgröße und
+						Textabstände, mit denselben Ergebnissen.
+					</dd>
 					<dt>Eine Schwelle nur für Fehlschläge</dt>
 					<dd>
 						<code>.failGate()</code> der Bindings und <code>{"{ failGate: true }"}</code> von
@@ -56,6 +63,60 @@ export function FaqContent() {
 						Bereich mit <code>^</code> angeben. Eines, das <code>~1.17.0</code> oder{" "}
 						<code>~1.18.0</code> angegeben hat, wird übersprungen, bis es den Bereich erweitert.
 						Siehe <a href="/configuration/packs/#experimental">Experimentelle APIs</a> unter Packs.
+					</dd>
+
+					<dt>1.19.1 beurteilt Text mit line-clamp als Ganzes</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						gibt einer gekürzten Box kein anderes Ergebnis mehr, wenn ihr Text auf viele Knoten
+						verteilt ist, wie bei hervorgehobenem Code. Ein Clamp, der seinen Text schon kürzte, ist
+						ein Auszug und ergibt <code>pass</code>, außer seine eigene Höhenbegrenzung zeigt mit dem
+						Abstand weniger Zeilen; dann wird nachgefragt. Einer, der seinen ganzen Text zeigte,
+						ergibt <code>fail</code>, wenn der Abstand etwas davon abschneidet.
+					</dd>
+					<dd>
+						Die Regel misst höchstens 3.000 Texte. Bei einer Seite mit mehr wird nachgefragt (
+						<code>TEXT_LIMIT_REACHED</code>), statt dass sie als bestanden gilt, und ein eingegrenzter
+						Scan misst zuerst seinen eigenen Text.
+					</dd>
+
+					<dt>1.19.1 lässt Icon-Glyphen und verborgene Platzhalter weg</dt>
+					<dd>
+						Ein Wort, das eine Icon-Schrift als eine einzige Glyphe zeichnet, etwa{" "}
+						<code>lightbulb</code>, messen die Kontrastregeln nicht mehr, und{" "}
+						<a href="/rules/label-in-name/">
+							<code>label-in-name</code>
+						</a>{" "}
+						hält es nicht mehr für Wörter der Beschriftung. Das gilt auch für die eigene Icon-Schrift
+						eines Designsystems. Wo die Schrift nicht geladen wurde, ist das Wort zu sehen und wird
+						gemessen.
+					</dd>
+					<dd>
+						Ein Platzhalter, den sein <code>::placeholder</code>-Stil verbirgt, wird nicht mehr mit 1:1
+						gemeldet. Ein sichtbarer Platzhalter in einem Feld, dessen eigener Text transparent ist,
+						wird gemessen.
+					</dd>
+
+					<dt>
+						1.19.1 folgt <code>aria-owns</code> wie Browser
+					</dt>
+					<dd>
+						Ein Element, das das <code>aria-owns</code> eines anderen nennt, gehört samt seinem Inhalt
+						zu diesem Besitzer.{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
+						</a>{" "}
+						meldet kein Suchfeld mehr, das ein Overlay aus einer Listbox herausnimmt.{" "}
+						<a href="/rules/aria-required-parent/">
+							<code>aria-required-parent</code>
+						</a>{" "}
+						und{" "}
+						<a href="/rules/aria-required-children/">
+							<code>aria-required-children</code>
+						</a>{" "}
+						finden einen Eintrag, der aus seiner Liste verschoben wurde.
 					</dd>
 				</dl>
 				<p>

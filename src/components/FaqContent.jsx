@@ -9,8 +9,8 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-19">"My results changed after upgrading to core 1.19"</h2>
 				<p>
-					1.19 changes no outcome. It makes scans faster through the bindings, and adds a way to
-					gate on fails alone. What you may notice:
+					1.19.0 changes no outcome. It makes scans faster through the bindings, and adds a way to
+					gate on fails alone. 1.19.1 fixes how a few rules read a page. What you may notice:
 				</p>
 				<dl>
 					<dt>No keys set to <code>undefined</code></dt>
@@ -31,6 +31,11 @@ export function FaqContent() {
 						smaller build for drivers. Later scans of a document send only their arguments. The
 						engine stays in the page in a non-enumerable global, <code>__surea11yEngine</code>. The
 						CLI's <code>--browser</code> scans are faster from 1.7.1 too.
+					</dd>
+					<dd>
+						The bindings at 1.8.1 check the style sheets a page can't read in the scan's own call, one
+						round trip fewer per scan and frame. The CLI starts faster from 1.7.2. Core 1.19.1
+						measures less for target size and text spacing in a scoped scan, with the same results.
 					</dd>
 					<dt>A gate on fails alone</dt>
 					<dd>
@@ -53,6 +58,57 @@ export function FaqContent() {
 						range. One that declared <code>~1.17.0</code> or <code>~1.18.0</code> is skipped until it
 						widens it. See <a href="/configuration/packs/#experimental">Experimental APIs</a> in
 						Packs.
+					</dd>
+
+					<dt>1.19.1 judges line-clamped text as a whole</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						no longer gives a clamped box a different outcome when its text is split over many nodes,
+						as in highlighted code. A clamp that already cut its text short is an excerpt and passes,
+						unless its own height cap shows fewer lines with the spacing, which is asked about. One
+						that showed all its text fails when the spacing cuts some off.
+					</dd>
+					<dd>
+						The rule measures at most 3,000 texts. A page with more is asked about (
+						<code>TEXT_LIMIT_REACHED</code>) instead of passing, and a scoped scan measures its own
+						text first.
+					</dd>
+
+					<dt>1.19.1 leaves out icon glyphs and hidden placeholders</dt>
+					<dd>
+						A word an icon font draws as one glyph, such as <code>lightbulb</code>, is no longer
+						measured by the contrast rules, and{" "}
+						<a href="/rules/label-in-name/">
+							<code>label-in-name</code>
+						</a>{" "}
+						no longer takes it for label words. That includes a design system's own icon font. Where
+						the font didn't load, the word shows and is measured.
+					</dd>
+					<dd>
+						A placeholder its <code>::placeholder</code> style hides is no longer reported at 1:1. A
+						visible placeholder in a field whose own text is transparent is measured.
+					</dd>
+
+					<dt>
+						1.19.1 follows <code>aria-owns</code> as browsers do
+					</dt>
+					<dd>
+						An element another element's <code>aria-owns</code> names belongs to that owner, with
+						what it holds.{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
+						</a>{" "}
+						no longer reports a search field an overlay moves out of a listbox.{" "}
+						<a href="/rules/aria-required-parent/">
+							<code>aria-required-parent</code>
+						</a>{" "}
+						and{" "}
+						<a href="/rules/aria-required-children/">
+							<code>aria-required-children</code>
+						</a>{" "}
+						find an item moved away from its list.
 					</dd>
 				</dl>
 				<p>

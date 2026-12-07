@@ -15039,6 +15039,61 @@
       }
     },
     {
+      "code": "TEXT_LIMIT_REACHED",
+      "text": {
+        "de": {
+          "steps": [
+            "Fügen Sie im Bereich „Stile“ der Entwicklertools eine neue Stilregel für * mit line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important hinzu sowie eine Regel für p mit margin-bottom: 2em !important.",
+            "Scrollen Sie durch die ganze Seite bis zu ihrem Ende und suchen Sie nach Text, der abgeschnitten wird, anderen Text überlappt oder verschwindet.",
+            "Wo Text abgeschnitten ist, prüfen Sie, ob die Seite eine Möglichkeit bietet, ihn ganz anzuzeigen, etwa einen Link „Weiterlesen“ oder eine Schaltfläche, die den Bereich aufklappt. Das zählt nur, wenn sie sich mit der Tastatur bedienen lässt und bei weiterhin angewendeten Abständen den ganzen Text zeigt.",
+            "Prüfen Sie, ob Bedienelemente und Menüs weiterhin funktionieren und ihren gesamten Text zeigen."
+          ],
+          "passWhen": "Aller Text bleibt sichtbar und lesbar, oder abgeschnittener Text lässt sich mit der Tastatur ganz anzeigen, und mit den angewendeten Abständen funktioniert alles weiter.",
+          "failWhen": "Mit den angewendeten Abständen wird Text abgeschnitten, überlappt oder geht verloren und lässt sich auf keinem anderen Weg ganz anzeigen; das verstößt gegen WCAG 1.4.12."
+        },
+        "en": {
+          "steps": [
+            "In the developer tools' Styles pane, add a new style rule for * setting line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important, and a rule for p setting margin-bottom: 2em !important.",
+            "Scroll through the whole page, to its end, and look for text that is cut off, overlaps other text or disappears.",
+            "Where text is cut off, check whether the page offers a way to show all of it, such as a \"Read more\" link or a button that expands the box. It only counts if you can use it with the keyboard and, with the spacing still applied, it shows the whole text.",
+            "Check that controls and menus still work and show all their text."
+          ],
+          "passWhen": "All text stays visible and readable, or any text that is cut off can be shown in full with the keyboard, and nothing stops working with the spacing applied.",
+          "failWhen": "Some text is cut off, overlaps or is lost with the spacing applied and cannot be shown in full another way, which fails WCAG 1.4.12."
+        },
+        "es": {
+          "steps": [
+            "En el panel Styles de las herramientas para desarrolladores, añadir una regla de estilo nueva para * con line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important, y una regla para p con margin-bottom: 2em !important.",
+            "Desplazarse por toda la página, hasta el final, y buscar texto que quede cortado, se superponga a otro texto o desaparezca.",
+            "Donde el texto quede cortado, comprobar si la página ofrece una forma de mostrarlo entero, como un enlace «Leer más» o un botón que amplía el recuadro. Solo cuenta si se puede usar con el teclado y, con el espaciado aún aplicado, muestra el texto completo.",
+            "Comprobar que los controles y los menús siguen funcionando y muestran todo su texto."
+          ],
+          "passWhen": "Todo el texto sigue visible y legible, o el texto cortado se puede mostrar entero con el teclado, y nada deja de funcionar con el espaciado aplicado.",
+          "failWhen": "Con el espaciado aplicado, algún texto queda cortado, se superpone o se pierde y no se puede mostrar entero de otra forma, lo que incumple WCAG 1.4.12."
+        },
+        "fr": {
+          "steps": [
+            "Dans le panneau Styles des outils de développement, ajoutez une nouvelle règle de style pour * définissant line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important, et une règle pour p définissant margin-bottom: 2em !important.",
+            "Faites défiler toute la page, jusqu’à la fin, et cherchez du texte coupé, qui chevauche un autre texte ou qui disparaît.",
+            "Là où du texte est coupé, vérifiez si la page propose un moyen de l’afficher en entier, comme un lien « Lire la suite » ou un bouton qui agrandit la zone. Cela ne compte que s’il est utilisable au clavier et qu’il affiche tout le texte avec l’espacement toujours appliqué.",
+            "Vérifiez que les contrôles et les menus fonctionnent toujours et affichent tout leur texte."
+          ],
+          "passWhen": "Tout le texte reste visible et lisible, ou le texte coupé peut être affiché en entier au clavier, et rien ne cesse de fonctionner avec l’espacement appliqué.",
+          "failWhen": "Avec l’espacement appliqué, du texte est coupé, se chevauche ou est perdu et ne peut pas être affiché en entier autrement, ce qui ne respecte pas le critère WCAG 1.4.12."
+        },
+        "ja": {
+          "steps": [
+            "開発者ツールの[Styles]ペインで、*にline-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !importantを指定するスタイルルールと、pにmargin-bottom: 2em !importantを指定するルールを新たに追加してください。",
+            "ページを最後までスクロールし、切れている、ほかのテキストと重なっている、または消えているテキストがないか探してください。",
+            "テキストが切れている箇所では、「続きを読む」リンクや枠を広げるボタンなど、全文を表示する方法がページにあるか確認してください。キーボードで使え、間隔を適用したままで全文が表示される場合にだけ、それを認めます。",
+            "コントロールとメニューが引き続き機能し、すべてのテキストを表示していることを確認してください。"
+          ],
+          "passWhen": "すべてのテキストが見えて読めるか、切れたテキストをキーボードで全文表示でき、間隔を適用しても何も動作しなくなりません。",
+          "failWhen": "間隔を適用すると、テキストが切れる、重なる、または失われ、別の方法でも全文を表示できないため、WCAG 1.4.12を満たしません。"
+        }
+      }
+    },
+    {
       "code": "TEXT_OVERLAPS",
       "text": {
         "de": {

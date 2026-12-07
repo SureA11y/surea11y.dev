@@ -9,7 +9,7 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-19">「core 1.19にアップグレードしたら、結果が変わった」</h2>
 				<p>
-					1.19で変わる判定結果はありません。バインディングを通じてスキャンが速くなり、不合格だけでゲートする方法が加わります。気づく可能性があるのは次の点です。
+					1.19.0で変わる判定結果はありません。バインディングを通じてスキャンが速くなり、不合格だけでゲートする方法が加わります。1.19.1では、いくつかのルールのページの読み方が修正されます。気づく可能性があるのは次の点です。
 				</p>
 				<dl>
 					<dt><code>undefined</code>のキーがなくなった</dt>
@@ -23,6 +23,9 @@ export function FaqContent() {
 					<dd>
 						バインディングは、coreのエンジンをドキュメントごとに一度だけページに送り、1.19ではドライバー向けの小さいビルドを送ります。同じドキュメントの以降のスキャンは引数だけを送ります。エンジンは、列挙できないグローバル<code>__surea11yEngine</code>としてページに残ります。CLIの<code>--browser</code>によるスキャンも、1.7.1から速くなります。
 					</dd>
+					<dd>
+						1.8.1のバインディングは、ページが読めないスタイルシートの確認をスキャンそのものの呼び出しの中で行うため、スキャンとフレームごとに往復が1回減ります。CLIは1.7.2から起動が速くなります。core 1.19.1は、範囲を絞ったスキャンでターゲットサイズとテキストの間隔について測定する量が減り、結果は同じです。
+					</dd>
 					<dt>不合格だけで止めるゲート</dt>
 					<dd>
 						バインディングの<code>.failGate()</code>とtest-matchersの<code>{"{ failGate: true }"}</code>（1.8.0）は、決して不合格にならないルールを除外し、不合格は同じままです。スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
@@ -34,6 +37,27 @@ export function FaqContent() {
 					<dt>パックの上に作るパック</dt>
 					<dd>
 						パックの<code>uses</code>が安定版になったため、派生パックは<code>^</code>の範囲を宣言できます。<code>~1.17.0</code>や<code>~1.18.0</code>を宣言したパックは、範囲を広げるまでスキップされます。パックの<a href="/configuration/packs/#experimental">実験的なAPI</a>を参照してください。
+					</dd>
+
+					<dt>1.19.1はline-clampのテキストを全体として判定する</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>は、ハイライトされたコードのようにテキストが多くのノードに分かれていても、クランプされたボックスに異なる判定結果を出さなくなります。すでにテキストを途中で切っていたクランプは、抜粋として合格になります。ただし、間隔を適用すると自身の高さの上限で表示される行が減る場合は、確認を求めます。すべてのテキストを表示していたクランプは、間隔の適用で一部が切れると不合格になります。
+					</dd>
+					<dd>
+						このルールが測定するテキストは最大3,000個です。それより多いページは、合格にせず確認を求めます（<code>TEXT_LIMIT_REACHED</code>）。範囲を絞ったスキャンは、その範囲のテキストを先に測定します。
+					</dd>
+
+					<dt>1.19.1はアイコンのグリフと隠れたプレースホルダーを除外する</dt>
+					<dd>
+						<code>lightbulb</code>のように、アイコンフォントが1つのグリフとして描画する単語は、コントラストのルールで測定されなくなり、<a href="/rules/label-in-name/"><code>label-in-name</code></a>もラベルの単語とみなさなくなります。デザインシステム独自のアイコンフォントも同じです。フォントが読み込まれなかった場合は単語が表示されるため、測定します。
+					</dd>
+					<dd>
+						<code>::placeholder</code>のスタイルで隠れたプレースホルダーは、1:1として報告されなくなります。フィールド自身のテキストが透明でも、表示されているプレースホルダーは測定します。
+					</dd>
+
+					<dt>1.19.1はブラウザーと同じように<code>aria-owns</code>をたどる</dt>
+					<dd>
+						別の要素の<code>aria-owns</code>が指す要素は、その中身ごと、その所有者の子になります。<a href="/rules/aria-prohibited-children/"><code>aria-prohibited-children</code></a>は、オーバーレイがリストボックスの外へ移した検索フィールドを報告しなくなります。<a href="/rules/aria-required-parent/"><code>aria-required-parent</code></a>と<a href="/rules/aria-required-children/"><code>aria-required-children</code></a>は、リストの外へ移された項目を見つけます。
 					</dd>
 				</dl>
 				<p>
