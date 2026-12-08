@@ -10,7 +10,7 @@ export function FaqContent() {
 				<h2 id="results-changed-1-19">„Meine Ergebnisse haben sich nach dem Update auf core 1.19 geändert“</h2>
 				<p>
 					1.19.0 ändert kein Ergebnis. Es macht Scans über die Bindings schneller und bietet eine
-					Schwelle, die nur bei Fehlschlägen scheitert. 1.19.1 korrigiert, wie einige Regeln eine
+					Schwelle, die nur bei Fehlschlägen scheitert. 1.19.1 und 1.19.2 korrigieren, wie einige Regeln eine
 					Seite lesen. Was Ihnen auffallen kann:
 				</p>
 				<dl>
@@ -117,6 +117,36 @@ export function FaqContent() {
 							<code>aria-required-children</code>
 						</a>{" "}
 						finden einen Eintrag, der aus seiner Liste verschoben wurde.
+					</dd>
+
+					<dt>1.19.2 misst Text, der aus dem sichtbaren Bereich gescrollt ist</dt>
+					<dd>
+						Die Kontrastregeln messen Text, den ein Scroll-Container außerhalb des sichtbaren Bereichs
+						hält, bei jeder Scrollposition. Das gilt auch für eine App-Shell:{" "}
+						<code>overflow: hidden</code> an <code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code>{" "}
+						oder eine <code>100vh</code>-Shell um ein scrollendes <code>&lt;main&gt;</code>. Dieser
+						Text blieb ohne Befund außen vor, daher kann ein Scan neue Kontrast-Fehlschläge zeigen.
+					</dd>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						findet Text, den die Abstände überlappen lassen, überall in seinem Scroll-Container, nicht
+						nur im sichtbaren Teil. Text, den eine Box ohne Scroll-Container abschneidet, der ihn
+						zurückholt, bleibt weiterhin außen vor.
+					</dd>
+
+					<dt>1.19.2 lässt mehr Beschriftungen deaktivierter Steuerelemente aus</dt>
+					<dd>
+						Die Kontrastregeln lassen Text aus, mit dem <code>aria-labelledby</code> nur deaktivierte
+						Steuerelemente benennt, und die Beschriftung einer Gruppe, deren Steuerelemente alle
+						deaktiviert sind, etwa ein <code>&lt;fieldset&gt;</code> mit deaktivierten Feldern. Eine
+						Beschriftung, die sich mit einem aktiven Steuerelement geteilt wird, wird gemessen, ebenso
+						der Titel eines Dialogs, eines Formulars oder einer Region. Siehe{" "}
+						<a href="/rules/contrast-minimum/">
+							<code>contrast-minimum</code>
+						</a>
+						.
 					</dd>
 				</dl>
 				<p>

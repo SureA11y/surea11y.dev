@@ -9,7 +9,7 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-19">「core 1.19にアップグレードしたら、結果が変わった」</h2>
 				<p>
-					1.19.0で変わる判定結果はありません。バインディングを通じてスキャンが速くなり、不合格だけでゲートする方法が加わります。1.19.1では、いくつかのルールのページの読み方が修正されます。気づく可能性があるのは次の点です。
+					1.19.0で変わる判定結果はありません。バインディングを通じてスキャンが速くなり、不合格だけでゲートする方法が加わります。1.19.1と1.19.2では、いくつかのルールのページの読み方が修正されます。気づく可能性があるのは次の点です。
 				</p>
 				<dl>
 					<dt><code>undefined</code>のキーがなくなった</dt>
@@ -58,6 +58,19 @@ export function FaqContent() {
 					<dt>1.19.1はブラウザーと同じように<code>aria-owns</code>をたどる</dt>
 					<dd>
 						別の要素の<code>aria-owns</code>が指す要素は、その中身ごと、その所有者の子になります。<a href="/rules/aria-prohibited-children/"><code>aria-prohibited-children</code></a>は、オーバーレイがリストボックスの外へ移した検索フィールドを報告しなくなります。<a href="/rules/aria-required-parent/"><code>aria-required-parent</code></a>と<a href="/rules/aria-required-children/"><code>aria-required-children</code></a>は、リストの外へ移された項目を見つけます。
+					</dd>
+
+					<dt>1.19.2はスクロールで表示範囲の外にあるテキストを測定する</dt>
+					<dd>
+						コントラストのルールは、スクロールコンテナーが表示範囲の外に持つテキストを、どのスクロール位置でも測定します。アプリシェル（<code>&lt;html&gt;</code>や<code>&lt;body&gt;</code>の<code>overflow: hidden</code>、またはスクロールする<code>&lt;main&gt;</code>を囲む<code>100vh</code>のシェル）の場合も同じです。このようなテキストは、これまで何も報告されずに除外されていたため、スキャンで新しいコントラストの不合格が出ることがあります。
+					</dd>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>は、テキスト間隔によって重なるテキストを、表示されている部分だけでなく、スクロールコンテナーのどこにあっても見つけます。スクロールで戻せるコンテナーがなく、ボックスが切り取るテキストは、引き続き除外します。
+					</dd>
+
+					<dt>1.19.2は無効なコントロールのラベルをより多く除外する</dt>
+					<dd>
+						コントラストのルールは、<code>aria-labelledby</code>で無効なコントロールだけを名付けるテキストと、コントロールがすべて無効なグループ（無効なフィールドを含む<code>&lt;fieldset&gt;</code>など）のラベルを除外します。有効なコントロールと共有するラベルは測定します。ダイアログ、フォーム、リージョンのタイトルも同様です。<a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a>を参照してください。
 					</dd>
 				</dl>
 				<p>

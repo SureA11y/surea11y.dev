@@ -10,7 +10,7 @@ export function FaqContent() {
 				<h2 id="results-changed-1-19">"Mis resultados cambiaron al actualizar a core 1.19"</h2>
 				<p>
 					La 1.19.0 no cambia ningún resultado. Acelera los análisis a través de las integraciones y
-					añade una forma de usar un umbral solo con fallos. La 1.19.1 corrige cómo leen la página algunas reglas. Lo que
+					añade una forma de usar un umbral solo con fallos. La 1.19.1 y la 1.19.2 corrigen cómo leen la página algunas reglas. Lo que
 					puedes notar:
 				</p>
 				<dl>
@@ -115,6 +115,37 @@ export function FaqContent() {
 							<code>aria-required-children</code>
 						</a>{" "}
 						encuentran un elemento sacado de su lista.
+					</dd>
+
+					<dt>La 1.19.2 mide el texto desplazado fuera de la vista</dt>
+					<dd>
+						Las reglas de contraste miden el texto que un contenedor con desplazamiento tiene fuera de
+						la vista, en cualquier posición de desplazamiento. Eso incluye un armazón de aplicación:{" "}
+						<code>overflow: hidden</code> en <code>&lt;html&gt;</code> o <code>&lt;body&gt;</code>, o un
+						armazón de <code>100vh</code> alrededor de un <code>&lt;main&gt;</code> con desplazamiento.
+						Ese texto quedaba fuera sin ningún hallazgo, así que un análisis puede mostrar fallos de
+						contraste nuevos.
+					</dd>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						encuentra el texto que el espaciado hace solaparse en cualquier parte de su contenedor con
+						desplazamiento, no solo en la parte visible. El texto que una caja recorta sin un
+						contenedor con desplazamiento que lo devuelva sigue quedando fuera.
+					</dd>
+
+					<dt>La 1.19.2 deja fuera más etiquetas de controles deshabilitados</dt>
+					<dd>
+						Las reglas de contraste dejan fuera el texto con el que <code>aria-labelledby</code> nombra
+						solo controles deshabilitados, y la etiqueta de un grupo cuyos controles están todos
+						deshabilitados, como un <code>&lt;fieldset&gt;</code> de campos deshabilitados. Una
+						etiqueta compartida con un control habilitado se mide, igual que el título de un diálogo,
+						un formulario o una región. Consulta{" "}
+						<a href="/rules/contrast-minimum/">
+							<code>contrast-minimum</code>
+						</a>
+						.
 					</dd>
 				</dl>
 				<p>
