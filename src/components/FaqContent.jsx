@@ -10,7 +10,7 @@ export function FaqContent() {
 				<h2 id="results-changed-1-19">"My results changed after upgrading to core 1.19"</h2>
 				<p>
 					1.19.0 changes no outcome. It makes scans faster through the bindings, and adds a way to
-					gate on fails alone. 1.19.1 fixes how a few rules read a page. What you may notice:
+					gate on fails alone. 1.19.1 and 1.19.2 fix how a few rules read a page. What you may notice:
 				</p>
 				<dl>
 					<dt>No keys set to <code>undefined</code></dt>
@@ -109,6 +109,34 @@ export function FaqContent() {
 							<code>aria-required-children</code>
 						</a>{" "}
 						find an item moved away from its list.
+					</dd>
+
+					<dt>1.19.2 measures text scrolled out of view</dt>
+					<dd>
+						The contrast rules measure text a scroll container holds out of view, at any scroll
+						position. That includes an app shell: <code>overflow: hidden</code> on{" "}
+						<code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>, or a <code>100vh</code> shell
+						around a scrolling <code>&lt;main&gt;</code>. Such text was left out with no finding, so a
+						scan may show new contrast fails.
+					</dd>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						finds text the spacing makes overlap anywhere in its scroll container, not only in the part
+						in view. Text a box cuts off with no scroll container to bring it back is still left out.
+					</dd>
+
+					<dt>1.19.2 leaves out more labels of disabled controls</dt>
+					<dd>
+						The contrast rules leave out text that <code>aria-labelledby</code> names only disabled
+						controls with, and the label of a group whose controls are all disabled, such as a{" "}
+						<code>&lt;fieldset&gt;</code> of disabled fields. A label shared with an enabled control
+						is measured, as is the title of a dialog, form or region. See{" "}
+						<a href="/rules/contrast-minimum/">
+							<code>contrast-minimum</code>
+						</a>
+						.
 					</dd>
 				</dl>
 				<p>

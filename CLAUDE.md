@@ -1656,3 +1656,22 @@ reports unchanged. Every language:
 - Samples re-run with CLI 1.7.2 on core 1.19.1 (quickstart, both CLI
   samples): same output, version line only; test-matchers, Output schema,
   the homepage terminal and Packs (`^1.19.1` from `surea11y-pack new`) follow.
+
+## Core 1.19.2 update (2026-12-08)
+
+Pinned `@surea11y/core` 1.19.2 (bindings, CLI, test-matchers and packs
+unchanged). Generated from `npm pack` of core's `v1.19.2` tag before npm had
+it; the npm package gave the same data. One rule's text changed:
+`contrast-computable`'s applicability (which labels of disabled controls are
+left out; a dialog, form or region title is still measured); every overlay
+follows. Review steps, locale counts, sample procedures and sample HTML
+reports unchanged. Every language:
+
+- FAQ: two 1.19.2 entries in `#results-changed-1-19` (text scrolled out of
+  view, in contrast and `text-spacing-content-loss`; more labels of disabled
+  controls left out). The icon-detection speed-up changes no result and isn't
+  listed.
+- Samples re-run with CLI 1.7.2 on core 1.19.2 (quickstart, both CLI
+  samples): same output, version line only; test-matchers, Output schema,
+  the homepage terminal and Packs (`^1.19.2` from `surea11y-pack new`)
+  follow.

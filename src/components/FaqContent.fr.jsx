@@ -10,7 +10,7 @@ export function FaqContent() {
 				<h2 id="results-changed-1-19">« Mes résultats ont changé après la mise à jour vers core 1.19 »</h2>
 				<p>
 					La 1.19.0 ne change aucun résultat. Elle accélère les analyses grâce aux bindings et ajoute
-					un moyen de bloquer sur les seuls échecs. La 1.19.1 corrige la façon dont quelques règles lisent une
+					un moyen de bloquer sur les seuls échecs. La 1.19.1 et la 1.19.2 corrigent la façon dont quelques règles lisent une
 					page. Ce que vous pourriez remarquer :
 				</p>
 				<dl>
@@ -116,6 +116,37 @@ export function FaqContent() {
 							<code>aria-required-children</code>
 						</a>{" "}
 						trouvent un élément déplacé hors de sa liste.
+					</dd>
+
+					<dt>La 1.19.2 mesure le texte défilé hors de la vue</dt>
+					<dd>
+						Les règles de contraste mesurent le texte qu’un conteneur à défilement garde hors de la
+						vue, quelle que soit la position de défilement. Cela comprend une coquille
+						d’application : <code>overflow: hidden</code> sur <code>&lt;html&gt;</code> ou{" "}
+						<code>&lt;body&gt;</code>, ou une coquille de <code>100vh</code> autour d’un{" "}
+						<code>&lt;main&gt;</code> qui défile. Ce texte était laissé de côté sans aucun constat, si
+						bien qu’une analyse peut montrer de nouveaux échecs de contraste.
+					</dd>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						trouve le texte que l’espacement fait se chevaucher n’importe où dans son conteneur à
+						défilement, pas seulement dans la partie visible. Le texte qu’une boîte coupe sans
+						conteneur à défilement pour le ramener reste laissé de côté.
+					</dd>
+
+					<dt>La 1.19.2 laisse de côté davantage de libellés de contrôles désactivés</dt>
+					<dd>
+						Les règles de contraste laissent de côté le texte par lequel <code>aria-labelledby</code>{" "}
+						ne nomme que des contrôles désactivés, ainsi que le libellé d’un groupe dont tous les
+						contrôles sont désactivés, comme un <code>&lt;fieldset&gt;</code> de champs désactivés. Un
+						libellé partagé avec un contrôle activé est mesuré, tout comme le titre d’une boîte de
+						dialogue, d’un formulaire ou d’une région. Voir{" "}
+						<a href="/rules/contrast-minimum/">
+							<code>contrast-minimum</code>
+						</a>
+						.
 					</dd>
 				</dl>
 				<p>
