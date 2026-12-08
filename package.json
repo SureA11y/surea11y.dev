@@ -44,7 +44,7 @@
     "esbuild": true
   },
   "devDependencies": {
-    "@surea11y/core": "1.19.1",
+    "@surea11y/core": "1.19.2",
     "@surea11y/playwright": "1.8.1",
     "pagefind": "^1.6.0",
     "playwright": "1.64.0",
