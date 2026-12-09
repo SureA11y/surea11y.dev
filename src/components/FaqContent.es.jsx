@@ -50,6 +50,14 @@ export function FaqContent() {
 						<a href="/getting-started/standalone/#only-the-fails">Solo los fallos</a> en Uso
 						independiente.
 					</dd>
+					<dt>Core como dependencia peer desde las integraciones en la 2.0.0</dt>
+					<dd>
+						Las integraciones y test-matchers en la 2.0.0 toman <code>@surea11y/core</code> como
+						dependencia peer, <code>^1.18.0</code>: analizan con el core que instala tu proyecto. Un{" "}
+						<code>package.json</code> que incluye core, como hace cada línea de instalación de este
+						sitio, no necesita cambios. npm y pnpm instalan una dependencia peer que falta; Yarn solo
+						avisa, así que inclúyelo tú.
+					</dd>
 					<dt>Baselines de la 1.17</dt>
 					<dd>
 						La 1.19 quita los dos cambios de código de motivo de la 1.18. Consulta{" "}

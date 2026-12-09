@@ -49,6 +49,14 @@ export function FaqContent() {
 						<a href="/getting-started/standalone/#only-the-fails">Nur die Fehlschläge</a> unter
 						Standalone.
 					</dd>
+					<dt>Core als Peer-Dependency ab den Bindings 2.0.0</dt>
+					<dd>
+						Die Bindings und test-matchers 2.0.0 nehmen <code>@surea11y/core</code> als
+						Peer-Dependency, <code>^1.18.0</code>: Sie scannen mit dem core, den Ihr Projekt
+						installiert. Eine <code>package.json</code>, die core aufführt, wie jede Installationszeile
+						hier, braucht keine Änderung. npm und pnpm installieren eine fehlende Peer-Dependency; Yarn
+						warnt nur, führen Sie core dort also selbst auf.
+					</dd>
 					<dt>Baselines aus 1.17</dt>
 					<dd>
 						1.19 entfernt die beiden Reason-Code-Verschiebungen von 1.18. Siehe{" "}

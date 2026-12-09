@@ -938,9 +938,9 @@ the site names `@surea11y/core` beside the binding
 (`npm install @surea11y/core @surea11y/playwright playwright`), in
 `bindingUsage*.jsx`, `TestMatchersUsageContent*`, the Overview package
 table, and the pack install sentences (Packs, FAQ), every language. The
-site presents only this way: it doesn't say core also comes with the
-binding as a dependency, and it doesn't mention the bindings' planned
-2.0 peer change. Keep it that way. The CLI (`npm install -g
+site presents only this way: it doesn't say core came with the binding
+as a dependency before 2.0.0. Keep it that way. The 2.0.0 peer change is
+covered only by the FAQ entry below. The CLI (`npm install -g
 @surea11y/cli`) is unchanged.
 
 ## Core 1.13.0 update (2026-10-17)
@@ -1675,3 +1675,15 @@ reports unchanged. Every language:
   samples): same output, version line only; test-matchers, Output schema,
   the homepage terminal and Packs (`^1.19.2` from `surea11y-pack new`)
   follow.
+
+## Bindings 2.0.0 update (2026-12-09)
+
+Pinned `@surea11y/playwright` 2.0.0 (binding-base 1.10.0 in the lock).
+The bindings and test-matchers 2.0.0 take `@surea11y/core` `^1.18.0` as a
+peer dependency; the lock now has one core. Every language:
+
+- FAQ: a `#results-changed-1-19` entry, "Core as a peer dependency from the
+  bindings at 2.0.0": install lines that list core need no change; Yarn
+  only warns about a missing peer.
+- Sample HTML reports regenerated with 2.0.0: unchanged. `check:a11y`: 0
+  fail at both widths.
