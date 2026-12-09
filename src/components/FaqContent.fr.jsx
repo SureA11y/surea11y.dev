@@ -50,6 +50,14 @@ export function FaqContent() {
 						<a href="/getting-started/standalone/#only-the-fails">Uniquement les échecs</a> dans
 						Autonome.
 					</dd>
+					<dt>Core en dépendance peer à partir des bindings 2.0.0</dt>
+					<dd>
+						Les bindings et test-matchers en 2.0.0 prennent <code>@surea11y/core</code> en
+						dépendance peer, <code>^1.18.0</code> : ils analysent avec le core que votre projet
+						installe. Un <code>package.json</code> qui liste core, comme chaque ligne d’installation de
+						ce site, n’a rien à changer. npm et pnpm installent une dépendance peer manquante ; Yarn ne
+						fait qu’avertir, listez donc core vous-même.
+					</dd>
 					<dt>Baselines de la 1.17</dt>
 					<dd>
 						La 1.19 retire les deux déplacements de codes de raison de la 1.18. Voir{" "}

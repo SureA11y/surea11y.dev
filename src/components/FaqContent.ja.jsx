@@ -30,6 +30,10 @@ export function FaqContent() {
 					<dd>
 						バインディングの<code>.failGate()</code>とtest-matchersの<code>{"{ failGate: true }"}</code>（1.8.0）は、決して不合格にならないルールを除外し、不合格は同じままです。スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
 					</dd>
+					<dt>バインディング2.0.0からcoreは<span lang="en">peer dependency</span></dt>
+					<dd>
+						2.0.0のバインディングとtest-matchersは、<code>@surea11y/core</code>を<span lang="en">peer dependency</span>（<code>^1.18.0</code>）として扱い、プロジェクトがインストールしたcoreでスキャンします。このサイトのインストール行のようにcoreを記載した<code>package.json</code>は、変更不要です。npmとpnpmは足りない<span lang="en">peer dependency</span>をインストールしますが、Yarnは警告するだけなので、coreを自分で記載してください。
+					</dd>
 					<dt>1.17で書いたベースライン</dt>
 					<dd>
 						1.19は、1.18の2つの理由コードの移動を削除します。<a href="#baseline-after-upgrade">「アップグレード後、ベースラインが既知の検出結果を新規として、そのエントリーをstaleとして報告する」</a>を参照してください。

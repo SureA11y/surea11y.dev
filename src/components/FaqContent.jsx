@@ -44,6 +44,13 @@ export function FaqContent() {
 						the same fails. See <a href="/getting-started/standalone/#only-the-fails">Only the fails</a>{" "}
 						in Standalone.
 					</dd>
+					<dt>Core as a peer dependency from the bindings at 2.0.0</dt>
+					<dd>
+						The bindings and test-matchers at 2.0.0 take <code>@surea11y/core</code> as a peer
+						dependency, <code>^1.18.0</code>: they scan with the core your project installs. A{" "}
+						<code>package.json</code> that lists core, as every install line here does, needs no
+						change. npm and pnpm install a missing peer; Yarn only warns, so list core there.
+					</dd>
 					<dt>Baselines from 1.17</dt>
 					<dd>
 						1.19 drops the two reason-code moves of 1.18. See{" "}
