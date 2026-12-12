@@ -75,6 +75,11 @@ export function HtmlReportContent() {
 					<ul>
 						<li>den Schweregrad der Regel und Chip(s) für das WCAG-Erfolgskriterium;</li>
 						<li>
+							wo die Regel ihre Befunde einstuft, den eigenen Schweregrad des repräsentativen
+							Befunds und warum er ihn hat (seine{" "}
+							<a href="/results-reports/output-schema/#severity-per-finding"><code>severityBasis</code></a>);
+						</li>
+						<li>
 							in einem Scan mehrerer Profile, was jedes Profil daraus macht, seine{" "}
 							<code>verdicts</code> („wai-aria-1.2: Nicht bestanden“ neben „wcag22-aa: Prüfung
 							nötig“);

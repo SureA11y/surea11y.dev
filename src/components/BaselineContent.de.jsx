@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves120 = [
+	{
+		id: "radiogroup",
+		rules: <code>aria-prohibited-children</code>,
+		from: <><code>ARIA_PROHIBITED_CHILD</code>, <code>ARIA_PROHIBITED_CHILD_ROLELESS</code></>,
+		to: <><code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code> (ein Kind einer <code>role="radiogroup"</code>, das kein Radio ist, jetzt <code>cantTell</code>)</>,
+	},
+];
+
 const baselineMoves118 = [
 	{
 		id: "marquee",
@@ -333,8 +342,23 @@ export function BaselineContent() {
 			<p>
 				Die Tabelle gilt für ein Minor-Release: Eine Verschiebung steht darin ab dem Release, mit
 				dem sie kam, bis zum nächsten Minor-Release, das sie entfernt. 1.15, 1.16, 1.17 und 1.19
-				haben keinen Befund verschoben. 1.18 verschiebt diese, gegenüber 1.17, und 1.19 entfernt sie:
+				haben keinen Befund verschoben. 1.20 verschiebt diese, gegenüber 1.19:
 			</p>
+			<DataTable
+				label="In 1.20 verschobene Reason-Codes"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Regel", wrap: true, width: "30%" },
+					{ key: "from", label: "Alter Code", wrap: true },
+					{ key: "to", label: "Neuer Code", wrap: true },
+				]}
+				rows={baselineMoves120}
+			/>
+			<p>
+				Beide sind Teilungen: Die alten Codes bleiben für die Kinder jedes anderen Containers. Eine
+				von 1.19 geschriebene Baseline passt unter 1.20.x weiter auf diese, nicht aber unter 1.21.
+			</p>
+			<p>1.18 hat diese verschoben, gegenüber 1.17, und 1.19 hat sie entfernt:</p>
 			<DataTable
 				label="In 1.18 verschobene Reason-Codes"
 				rowKey="id"

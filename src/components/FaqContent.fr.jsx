@@ -7,158 +7,117 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
-				<h2 id="results-changed-1-19">« Mes résultats ont changé après la mise à jour vers core 1.19 »</h2>
+				<h2 id="results-changed-1-20">« Mes résultats ont changé après la mise à jour vers core 1.20 »</h2>
 				<p>
-					La 1.19.0 ne change aucun résultat. Elle accélère les analyses grâce aux bindings et ajoute
-					un moyen de bloquer sur les seuls échecs. La 1.19.1 et la 1.19.2 corrigent la façon dont quelques règles lisent une
-					page. Ce que vous pourriez remarquer :
+					La 1.20.0 attribue à chaque constat une gravité selon son impact sur une personne, et
+					change la gravité par défaut de 59 règles. Les résultats restent les mêmes, sauf pour une
+					règle ARIA. Ce que vous pourriez remarquer :
 				</p>
 				<dl>
-					<dt>Plus de clés à <code>undefined</code></dt>
+					<dt>Une gravité par constat</dt>
 					<dd>
-						Les résultats portaient quelques clés sans valeur : <code>summaryKey</code> et{" "}
-						<code>i18nKey</code> d’un contrôle sur trois règles, et{" "}
-						<code>data.details.backgroundFillType</code> ou <code>data.details.attr</code> sur
-						certains constats. Ces clés sont désormais omises, si bien que chaque pilote renvoie le
-						même résultat.
+						Chaque constat en échec ou non tranché porte sa propre <code>severity</code>, et un{" "}
+						<code>severityBasis</code> qui dit pourquoi. La gravité d’un résultat est la plus haute
+						de ses constats ; sur une page, elle peut donc être inférieure à la gravité par défaut
+						de sa règle. Chaque page de règle liste ses niveaux. Voir{" "}
+						<a href="/results-reports/output-schema/#severity-per-finding">Une gravité par constat</a>.
+					</dd>
+					<dt>Nouvelles gravités par défaut pour 59 règles</dt>
+					<dd>
+						Chacune est désormais le niveau le plus haut que donnent ses critères. Vérifiez votre
+						seuil de CI. Sur 1 737 pages de test, un seuil à <code>critical</code> fait échouer 75
+						pages de plus, surtout pour des liens, des boutons et des éléments de menu sans nom.
 					</dd>
 					<dd>
-						La sortie JSON dans Node ne change pas. Selenium et WebdriverIO renvoyaient ces valeurs
-						comme <code>null</code> ; un test <code>=== null</code> sur elles ne correspond donc
-						plus. Un test qui fait un snapshot d’un résultat d’analyse voit ces clés disparaître.
-					</dd>
-					<dt>Des analyses plus rapides avec les bindings 1.8.0</dt>
-					<dd>
-						Les bindings envoient le moteur de core à une page une fois par document, et avec la
-						1.19 ils envoient sa version plus légère destinée aux pilotes. Les analyses suivantes
-						d’un document n’envoient que leurs arguments. Le moteur reste dans la page dans une
-						globale non énumérable, <code>__surea11yEngine</code>. Les analyses{" "}
-						<code>--browser</code> de la CLI sont aussi plus rapides à partir de la 1.7.1.
+						Un seuil à <code>serious</code> en fait échouer 243 de moins, surtout pour un titre de
+						page manquant, désormais <code>moderate</code>. Un seuil à <code>moderate</code> en fait
+						échouer 18 de moins. Quelques-uns des changements :
 					</dd>
 					<dd>
-						Les bindings en 1.8.1 vérifient les feuilles de style que la page ne peut pas lire dans
-						l’appel même de l’analyse, soit un aller-retour de moins par analyse et par frame. La CLI
-						démarre plus vite à partir de la 1.7.2. Core 1.19.1 mesure moins pour la taille des
-						cibles et l’espacement du texte dans une analyse à portée restreinte, avec les mêmes
-						résultats.
+						<ul>
+							<li>
+								<code>button-name-present</code>, <code>link-name-present</code> et{" "}
+								<code>menuitem-name-present</code> : de <code>serious</code> à{" "}
+								<code>critical</code> ;
+							</li>
+							<li>
+								<code>img-alt-quality</code> et <code>link-name-quality</code> : de{" "}
+								<code>minor</code> à <code>serious</code> ;
+							</li>
+							<li>
+								<code>page-title-present</code> et <code>iframe-name-present</code> : de{" "}
+								<code>serious</code> à <code>moderate</code> ;
+							</li>
+							<li>
+								<code>heading-order</code> : de <code>minor</code> à <code>moderate</code>.
+							</li>
+						</ul>
 					</dd>
-					<dt>Un seuil sur les seuls échecs</dt>
+					<dt>Le contraste évalué selon les rapports de WCAG</dt>
 					<dd>
-						Le <code>.failGate()</code> des bindings et le <code>{"{ failGate: true }"}</code> de
-						test-matchers (1.8.0) laissent de côté les règles qui ne peuvent jamais échouer, avec les
-						mêmes échecs. Voir{" "}
-						<a href="/getting-started/standalone/#only-the-fails">Uniquement les échecs</a> dans
-						Autonome.
+						Un texte de 3:1 jusqu’à son seuil est <code>moderate</code>, sous 3:1{" "}
+						<code>serious</code>. Un texte de <code>contrast-enhanced</code> qui atteint le rapport
+						AA est <code>minor</code>. <code>contrast-minimum</code> et{" "}
+						<code>contrast-enhanced</code> listent 50 constats au plus, et leur gravité prend le pire
+						de tout ce qu’elles ont trouvé.
 					</dd>
-					<dt>Core en dépendance peer à partir des bindings 2.0.0</dt>
-					<dd>
-						Les bindings et test-matchers en 2.0.0 prennent <code>@surea11y/core</code> en
-						dépendance peer, <code>^1.18.0</code> : ils analysent avec le core que votre projet
-						installe. Un <code>package.json</code> qui liste core, comme chaque ligne d’installation de
-						ce site, n’a rien à changer. npm et pnpm installent une dépendance peer manquante ; Yarn ne
-						fait qu’avertir, listez donc core vous-même.
-					</dd>
-					<dt>Baselines de la 1.17</dt>
-					<dd>
-						La 1.19 retire les deux déplacements de codes de raison de la 1.18. Voir{" "}
-						<a href="#baseline-after-upgrade">
-							« Après une mise à jour, ma baseline signale des constats connus comme nouveaux »
-						</a>
-						.
-					</dd>
-					<dt>Packs construits sur des packs</dt>
-					<dd>
-						Le <code>uses</code> d’un pack est stable, donc un pack dérivé peut déclarer une plage{" "}
-						<code>^</code>. Celui qui déclarait <code>~1.17.0</code> ou <code>~1.18.0</code> est
-						ignoré jusqu’à ce qu’il l’élargisse. Voir{" "}
-						<a href="/configuration/packs/#experimental">API expérimentales</a> dans Packs.
-					</dd>
-
-					<dt>La 1.19.1 juge dans son ensemble un texte limité par line-clamp</dt>
-					<dd>
-						<a href="/rules/text-spacing-content-loss/">
-							<code>text-spacing-content-loss</code>
-						</a>{" "}
-						ne donne plus un autre résultat à une boîte limitée quand son texte est réparti sur
-						plusieurs nœuds, comme dans du code surligné. Un clamp qui coupait déjà son texte est un
-						extrait et réussit, sauf si sa propre limite de hauteur montre moins de lignes avec
-						l’espacement, ce qui donne lieu à une question. Celui qui montrait tout son texte échoue
-						quand l’espacement en coupe une partie.
-					</dd>
-					<dd>
-						La règle mesure au plus 3 000 textes. Une page qui en a davantage donne lieu à une
-						question (<code>TEXT_LIMIT_REACHED</code>) au lieu de réussir, et une analyse à portée
-						restreinte mesure d’abord son propre texte.
-					</dd>
-
-					<dt>La 1.19.1 écarte les glyphes d’icônes et les placeholders masqués</dt>
-					<dd>
-						Un mot qu’une police d’icônes dessine en un seul glyphe, comme <code>lightbulb</code>,
-						n’est plus mesuré par les règles de contraste, et{" "}
-						<a href="/rules/label-in-name/">
-							<code>label-in-name</code>
-						</a>{" "}
-						ne le prend plus pour des mots du libellé. Cela vaut aussi pour la police d’icônes propre
-						à un design system. Là où la police ne s’est pas chargée, le mot s’affiche et est mesuré.
-					</dd>
-					<dd>
-						Un placeholder que son style <code>::placeholder</code> masque n’est plus signalé à 1:1. Un
-						placeholder visible dans un champ dont le texte propre est transparent est mesuré.
-					</dd>
-
 					<dt>
-						La 1.19.1 suit <code>aria-owns</code> comme les navigateurs
+						<code>text-spacing-content-loss</code> dit ce qu’elle a coupé
 					</dt>
 					<dd>
-						Un élément que nomme l’<code>aria-owns</code> d’un autre appartient à ce propriétaire,
-						avec ce qu’il contient.{" "}
-						<a href="/rules/aria-prohibited-children/">
-							<code>aria-prohibited-children</code>
-						</a>{" "}
-						ne signale plus un champ de recherche qu’une surcouche sort d’une listbox.{" "}
-						<a href="/rules/aria-required-parent/">
-							<code>aria-required-parent</code>
-						</a>{" "}
-						et{" "}
-						<a href="/rules/aria-required-children/">
-							<code>aria-required-children</code>
-						</a>{" "}
-						trouvent un élément déplacé hors de sa liste.
-					</dd>
-
-					<dt>La 1.19.2 mesure le texte défilé hors de la vue</dt>
-					<dd>
-						Les règles de contraste mesurent le texte qu’un conteneur à défilement garde hors de la
-						vue, quelle que soit la position de défilement. Cela comprend une coquille
-						d’application : <code>overflow: hidden</code> sur <code>&lt;html&gt;</code> ou{" "}
-						<code>&lt;body&gt;</code>, ou une coquille de <code>100vh</code> autour d’un{" "}
-						<code>&lt;main&gt;</code> qui défile. Ce texte était laissé de côté sans aucun constat, si
-						bien qu’une analyse peut montrer de nouveaux échecs de contraste.
+						Un constat <code>TEXT_CLIPPED</code> porte <code>data.details.hiddenText</code>. Celui
+						qui ne masque que la fin de son dernier mot est <code>moderate</code>. Un mot entier ou
+						plus, un chiffre ou un symbole, ou tout le texte est <code>serious</code>.
 					</dd>
 					<dd>
+						Un seuil à <code>serious</code> n’échoue donc plus sur une page dont les seuls échecs
+						d’espacement du texte coupent des fins de mots. La règle y échoue toujours. Voir{" "}
 						<a href="/rules/text-spacing-content-loss/">
 							<code>text-spacing-content-loss</code>
-						</a>{" "}
-						trouve le texte que l’espacement fait se chevaucher n’importe où dans son conteneur à
-						défilement, pas seulement dans la partie visible. Le texte qu’une boîte coupe sans
-						conteneur à défilement pour le ramener reste laissé de côté.
-					</dd>
-
-					<dt>La 1.19.2 laisse de côté davantage de libellés de contrôles désactivés</dt>
-					<dd>
-						Les règles de contraste laissent de côté le texte par lequel <code>aria-labelledby</code>{" "}
-						ne nomme que des contrôles désactivés, ainsi que le libellé d’un groupe dont tous les
-						contrôles sont désactivés, comme un <code>&lt;fieldset&gt;</code> de champs désactivés. Un
-						libellé partagé avec un contrôle activé est mesuré, tout comme le titre d’une boîte de
-						dialogue, d’un formulaire ou d’une région. Voir{" "}
-						<a href="/rules/contrast-minimum/">
-							<code>contrast-minimum</code>
 						</a>
 						.
+					</dd>
+					<dt>Le reste du contenu d’un radiogroup est une question</dt>
+					<dd>
+						Une image, un titre ou un lien à côté des boutons radio d’un{" "}
+						<code>role="radiogroup"</code>, comme dans des cartes sélectionnables, échouait à{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
+						</a>
+						. WAI-ARIA 1.3 permet d’autres contenus dans un radiogroup ; c’est donc désormais{" "}
+						<code>cantTell</code>, sous <code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>.
+					</dd>
+					<dd>
+						Ses étapes vérifient que chaque bouton radio est toujours annoncé avec son libellé et sa
+						place dans le groupe. Un radiogroup sans bouton radio échoue toujours à{" "}
+						<code>aria-required-children</code>. Une baseline écrite par la 1.19 correspond toujours
+						aux constats déplacés.
+					</dd>
+					<dt>Des seuils qui lisent chaque constat</dt>
+					<dd>
+						Avec la CLI 1.8.0, un nouvel échec sous <code>--baseline</code> et un échec probable sous{" "}
+						<code>--fail-on-lean</code> comptent à leur propre gravité. Le résumé donne la gravité de
+						chaque constat qui en a une propre, et sa raison. Voir{" "}
+						<a href="/getting-started/cli/#failing-only-on-serious-problems">
+							N’échouer que sur les problèmes graves
+						</a>{" "}
+						dans CLI.
+					</dd>
+					<dd>
+						Les bindings et test-matchers en 2.1.0 marquent chaque constat d’un message d’échec selon
+						sa propre gravité. C’est toujours la gravité de la règle qui décide si un test échoue.
+					</dd>
+					<dt>Packs</dt>
+					<dd>
+						Les <code>laws</code> d’une exigence sont stables : un pack qui les utilise peut donc
+						déclarer une plage <code>^</code>. Une règle d’un pack peut donner à chacun de ses constats sa propre gravité, avec
+						core 1.20 ou ultérieur. Le pack WAI-ARIA 1.2.0 requiert core 1.20. Voir{" "}
+						<a href="/configuration/packs/#severity-levels">La gravité de chaque constat</a> dans
+						Packs.
 					</dd>
 				</dl>
 				<p>
-					La liste complète se trouve dans le{" "}
+					La liste complète, avec chaque règle dont la gravité a changé, se trouve dans le{" "}
 					<a href={`${core}/CHANGELOG.md`}>
 						<code>CHANGELOG.md</code>
 					</a>{" "}
@@ -1038,6 +997,14 @@ export function FaqContent() {
 						La 1.19 n’a déplacé aucun code. Une baseline écrite par la 1.18 continue de correspondre
 						avec la 1.19.
 					</dd>
+					<dt>Depuis la 1.19</dt>
+					<dd>
+						La 1.20 scinde deux codes de <code>aria-prohibited-children</code> : un enfant d’un
+						radiogroup qui n’est pas un bouton radio est <code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>.
+						Une baseline écrite par la 1.19 continue de correspondre à ces constats avec la 1.20.x.
+						La 1.21 retire ce déplacement : réécrivez-la ou régénérez-la donc avec la 1.20 avant
+						d’aller plus loin.
+					</dd>
 				</dl>
 				<p>
 					Un constat dont le résultat a changé avec la mise à jour est nouveau ou disparaît malgré
@@ -1079,366 +1046,158 @@ export function FaqContent() {
 			</article>
 
 			<article>
-				<h2 id="results-changed-1-18">« Mes résultats ont changé après la mise à jour vers core 1.18 »</h2>
+				<h2 id="results-changed-1-19">« Mes résultats ont changé après la mise à jour vers core 1.19 »</h2>
 				<p>
-					La 1.18 ajoute cinq règles qui posent des questions, transforme quelques échecs en
-					questions là où les éléments de la page ne permettent pas de trancher, et mesure davantage
-					de ce que dessine un navigateur. Les changements les plus susceptibles de se voir dans un
-					pipeline :
+					La 1.19.0 ne change aucun résultat. Elle accélère les analyses grâce aux bindings et ajoute
+					un moyen de bloquer sur les seuls échecs. La 1.19.1 et la 1.19.2 corrigent la façon dont quelques règles lisent une
+					page. Ce que vous pourriez remarquer :
 				</p>
 				<dl>
-					<dt>De nouvelles questions, jamais de nouveaux échecs</dt>
+					<dt>Plus de clés à <code>undefined</code></dt>
 					<dd>
-						Les cinq nouvelles règles renvoient <code>cantTell</code>, certaines avec une tendance
-						vers l’échec.
+						Les résultats portaient quelques clés sans valeur : <code>summaryKey</code> et{" "}
+						<code>i18nKey</code> d’un contrôle sur trois règles, et{" "}
+						<code>data.details.backgroundFillType</code> ou <code>data.details.attr</code> sur
+						certains constats. Ces clés sont désormais omises, si bien que chaque pilote renvoie le
+						même résultat.
 					</dd>
 					<dd>
-						<a href="/rules/form-group-name-present/">
-							<code>form-group-name-present</code>
-						</a>{" "}
-						(1.3.1) pose une question sur les boutons radio et les cases à cocher qui partagent un nom
-						sans se trouver dans un groupe nommé. Elle s’exécute dans une analyse WCAG 2.2 AA.
+						La sortie JSON dans Node ne change pas. Selenium et WebdriverIO renvoyaient ces valeurs
+						comme <code>null</code> ; un test <code>=== null</code> sur elles ne correspond donc
+						plus. Un test qui fait un snapshot d’un résultat d’analyse voit ces clés disparaître.
+					</dd>
+					<dt>Des analyses plus rapides avec les bindings 1.8.0</dt>
+					<dd>
+						Les bindings envoient le moteur de core à une page une fois par document, et avec la
+						1.19 ils envoient sa version plus légère destinée aux pilotes. Les analyses suivantes
+						d’un document n’envoient que leurs arguments. Le moteur reste dans la page dans une
+						globale non énumérable, <code>__surea11yEngine</code>. Les analyses{" "}
+						<code>--browser</code> de la CLI sont aussi plus rapides à partir de la 1.7.1.
 					</dd>
 					<dd>
-						<a href="/rules/symbol-graphic-contrast/">
-							<code>symbol-graphic-contrast</code>
-						</a>{" "}
-						(1.4.11) pose une question sur les symboles comme ★ en dessous de 3:1. Elle s’exécute
-						dans une analyse WCAG 2.2 AA.
+						Les bindings en 1.8.1 vérifient les feuilles de style que la page ne peut pas lire dans
+						l’appel même de l’analyse, soit un aller-retour de moins par analyse et par frame. La CLI
+						démarre plus vite à partir de la 1.7.2. Core 1.19.1 mesure moins pour la taille des
+						cibles et l’espacement du texte dans une analyse à portée restreinte, avec les mêmes
+						résultats.
 					</dd>
+					<dt>Un seuil sur les seuls échecs</dt>
 					<dd>
-						<a href="/rules/reflow-horizontal-scroll/">
-							<code>reflow-horizontal-scroll</code>
-						</a>{" "}
-						(1.4.10) et{" "}
-						<a href="/rules/resize-text-content-loss/">
-							<code>resize-text-content-loss</code>
-						</a>{" "}
-						(1.4.4) ne s’appliquent qu’à une page mise en page à 320 ou 640 pixels CSS de large ou
-						moins, dans un navigateur. Une analyse à une largeur habituelle ne change pas. Voir{" "}
-						<a href="/help/known-limitations/">Limites connues</a>.
+						Le <code>.failGate()</code> des bindings et le <code>{"{ failGate: true }"}</code> de
+						test-matchers (1.8.0) laissent de côté les règles qui ne peuvent jamais échouer, avec les
+						mêmes échecs. Voir{" "}
+						<a href="/getting-started/standalone/#only-the-fails">Uniquement les échecs</a> dans
+						Autonome.
 					</dd>
+					<dt>Core en dépendance peer à partir des bindings 2.0.0</dt>
 					<dd>
-						<a href="/rules/link-name-quality-link-only/">
-							<code>link-name-quality-link-only</code>
-						</a>{" "}
-						(2.4.9) ne s’exécute que dans une analyse qui vise AAA.
+						Les bindings et test-matchers en 2.0.0 prennent <code>@surea11y/core</code> en
+						dépendance peer, <code>^1.18.0</code> : ils analysent avec le core que votre projet
+						installe. Un <code>package.json</code> qui liste core, comme chaque ligne d’installation de
+						ce site, n’a rien à changer. npm et pnpm installent une dépendance peer manquante ; Yarn ne
+						fait qu’avertir, listez donc core vous-même.
 					</dd>
-
-					<dt>Quelques échecs deviennent des questions</dt>
+					<dt>Baselines de la 1.17</dt>
 					<dd>
-						Les deux penchent vers l’échec :
-						<ul>
-							<li>
-								Une vidéo sans nom avec une image de présentation (
-								<a href="/rules/video-poster-text-alternative-present/">
-									<code>video-poster-text-alternative-present</code>
-								</a>
-								). Ses clés de message passent de <code>_fail</code> à <code>_cantTell</code>.
-							</li>
-							<li>
-								Un élément de liste dont la liste a un rôle de landmark ou de structure qui remplace
-								list, comme <code>&lt;ul role="navigation"&gt;</code> (
-								<a href="/rules/listitem-parent-valid/">
-									<code>listitem-parent-valid</code>
-								</a>
-								). Sous un rôle de widget comme <code>tablist</code> ou <code>menu</code>, c’est
-								toujours un échec.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>
-						La taille des cibles mesure davantage, et exempte les contrôles natifs tels que les
-						navigateurs les dessinent
-					</dt>
-					<dd>
-						<a href="/rules/target-size-minimum/">
-							<code>target-size-minimum</code>
-						</a>{" "}
-						et{" "}
-						<a href="/rules/target-size-enhanced/">
-							<code>target-size-enhanced</code>
-						</a>{" "}
-						mesurent chaque widget interactif (case à cocher, combobox, option, curseur, onglet et
-						autres), pas seulement les boutons et les liens. De nouveaux échecs peuvent apparaître.
-					</dd>
-					<dd>
-						Un contrôle natif sans style bénéficie de l’exception de l’agent utilisateur. Les
-						réinitialisations courantes (normalize.css, <code>{"* { padding: 0 }"}</code>, Bootstrap
-						Reboot) ne font plus échouer les listes de cases à cocher et de boutons radio. Un champ
-						de texte doté de sa propre hauteur, ou une case à cocher redimensionnée hors de 12 à 16
-						pixels, le peut encore.
-					</dd>
-					<dd>
-						Une cible fixe ou sticky n’est espacée que par rapport aux cibles qui se déplacent avec
-						elle.
-					</dd>
-
-					<dt>Le contraste change à trois endroits</dt>
-					<dd>
-						Un symbole monétaire à côté de ses chiffres (<code>&lt;span&gt;€&lt;/span&gt;45,00</code>)
-						est jugé comme du texte, à 4,5:1, par <code>contrast-minimum</code>.
-					</dd>
-					<dd>
-						<code>aria-disabled</code> n’exempte le texte que sur un contrôle, un rôle de widget ou un
-						élément focalisable, ou à l’intérieur de l’un d’eux. Sur un simple{" "}
-						<code>&lt;span&gt;</code> ou <code>&lt;div&gt;</code>, il n’exempte rien.
-					</dd>
-					<dd>
-						Sous jsdom, un texte SVG placé après une forme dessinée, et un texte sous un{" "}
-						<code>::before</code> ou un <code>::after</code> positionné doté d’un arrière-plan, font
-						l’objet d’une question (<code>contrast-computable</code>, <code>BACKGROUND_OVERLAP</code>).
-						Ils ne sont plus mesurés d’après une géométrie devinée. Chromium ne change pas.
-					</dd>
-
-					<dt>Les petits tableaux sont vérifiés</dt>
-					<dd>
-						<a href="/rules/td-has-header/">
-							<code>td-has-header</code>
-						</a>{" "}
-						vérifie les tableaux à partir de 2 cellules sur 2, là où elle ne regardait que ceux de 4
-						sur 4 ou plus. Un petit tableau sans cellule d’en-tête fait l’objet d’une question. Une
-						cellule de données laissée sans en-tête, dans un tableau qui en a, échoue.
-					</dd>
-
-					<dt>Certains constats passent à une autre règle ou à un autre code</dt>
-					<dd>
-						<code>button-name-present</code> laisse un <code>&lt;button role="tab"&gt;</code>, ou un
-						autre rôle nommé, à la règle de ce rôle, qui est donc signalé une seule fois.
-					</dd>
-					<dd>
-						<code>aria-prohibited-attr</code> nomme le rôle d’un <code>&lt;p&gt;</code>, d’un{" "}
-						<code>&lt;strong&gt;</code> et d’éléments semblables (<code>ARIA_ATTR_PROHIBITED</code>,
-						sans tendance). Une entrée de baseline écrite avec <code>leanFail: true</code> pour
-						l’ancien code est périmée.
-					</dd>
-					<dd>
-						Deux codes sont scindés selon la cause : <code>MARQUEE_STOPS_ONLY_ON_HOVER</code> de{" "}
-						<code>deprecated-elements-not-used</code> et <code>placeholderTitle</code> de{" "}
-						<code>page-title-patterns</code>. Une baseline de la 1.17 correspond toujours aux constats
-						déplacés. Voir{" "}
+						La 1.19 retire les deux déplacements de codes de raison de la 1.18. Voir{" "}
 						<a href="#baseline-after-upgrade">
 							« Après une mise à jour, ma baseline signale des constats connus comme nouveaux »
 						</a>
 						.
 					</dd>
-
-					<dt>Les zones exclues servent de contexte</dt>
+					<dt>Packs construits sur des packs</dt>
 					<dd>
-						<code>heading-order</code>, <code>page-has-heading-one</code>,{" "}
-						<code>landmark-one-main</code> et <code>bypass-blocks-present</code> lisent les titres et
-						le landmark principal d’une zone écartée avec <code>excludeSelectors</code>. Exclure
-						l’en-tête d’un site n’invente plus un <code>&lt;h1&gt;</code> manquant ni un niveau sauté.
+						Le <code>uses</code> d’un pack est stable, donc un pack dérivé peut déclarer une plage{" "}
+						<code>^</code>. Celui qui déclarait <code>~1.17.0</code> ou <code>~1.18.0</code> est
+						ignoré jusqu’à ce qu’il l’élargisse. Voir{" "}
+						<a href="/configuration/packs/#experimental">API expérimentales</a> dans Packs.
+					</dd>
+
+					<dt>La 1.19.1 juge dans son ensemble un texte limité par line-clamp</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						ne donne plus un autre résultat à une boîte limitée quand son texte est réparti sur
+						plusieurs nœuds, comme dans du code surligné. Un clamp qui coupait déjà son texte est un
+						extrait et réussit, sauf si sa propre limite de hauteur montre moins de lignes avec
+						l’espacement, ce qui donne lieu à une question. Celui qui montrait tout son texte échoue
+						quand l’espacement en coupe une partie.
+					</dd>
+					<dd>
+						La règle mesure au plus 3 000 textes. Une page qui en a davantage donne lieu à une
+						question (<code>TEXT_LIMIT_REACHED</code>) au lieu de réussir, et une analyse à portée
+						restreinte mesure d’abord son propre texte.
+					</dd>
+
+					<dt>La 1.19.1 écarte les glyphes d’icônes et les placeholders masqués</dt>
+					<dd>
+						Un mot qu’une police d’icônes dessine en un seul glyphe, comme <code>lightbulb</code>,
+						n’est plus mesuré par les règles de contraste, et{" "}
+						<a href="/rules/label-in-name/">
+							<code>label-in-name</code>
+						</a>{" "}
+						ne le prend plus pour des mots du libellé. Cela vaut aussi pour la police d’icônes propre
+						à un design system. Là où la police ne s’est pas chargée, le mot s’affiche et est mesuré.
+					</dd>
+					<dd>
+						Un placeholder que son style <code>::placeholder</code> masque n’est plus signalé à 1:1. Un
+						placeholder visible dans un champ dont le texte propre est transparent est mesuré.
 					</dd>
 
 					<dt>
-						Une occurrence marquée <code>pass</code> compte comme telle
+						La 1.19.1 suit <code>aria-owns</code> comme les navigateurs
 					</dt>
 					<dd>
-						<code>occurrenceOutcome()</code> renvoie <code>'pass'</code> pour elle, y compris dans une
-						vérification en échec. SARIF, JUnit, le rapport HTML et les baselines ne la comptent plus
-						comme un échec. Un <code>switch</code> exhaustif sur cette valeur a besoin d’un cas{" "}
-						<code>'pass'</code>.
-					</dd>
-
-					<dt>Des packs conçus pour la 1.17 peuvent être ignorés</dt>
-					<dd>
-						Un pack dont la plage <code>core</code> exclut la 1.18, comme <code>~1.17.0</code>, est
-						ignoré, et <code>skippedPacks</code> dit pourquoi. Voir{" "}
-						<a href="#pack-did-not-run">« Un pack ne s’est pas exécuté »</a>. Le{" "}
-						<a href="/configuration/packs/#en-301-549-pack">pack EN 301 549</a> a besoin de la 1.5.0.
-					</dd>
-					<dd>
-						Les API de pack expérimentales depuis la 1.16 sont désormais stables : un pack peut donc
-						élargir sa plage à <code>^1.18.0</code>.
-					</dd>
-
-					<dt>Les frames ont plus de temps pour répondre</dt>
-					<dd>
-						<code>runa11yCoreAcrossFrames</code> attend 2 secondes la réponse d’un frame enfant à son
-						ping, et non plus 500 ms : un frame occupé n’est donc plus ignoré comme injoignable. Une
-						page avec un contenu intégré qui ne répond jamais prend jusqu’à 1,5 s de plus par niveau
-						de frames. Définissez <code>engineOptions.pingWaitTime</code> pour garder l’ancienne
-						attente.
-					</dd>
-
-					<dt>Les messages écrivent les décimales comme leur langue</dt>
-					<dd>
-						« 2,85:1 » en français, en allemand et en espagnol, « 2.85:1 » en anglais et en japonais.
-						Un test qui compare le texte des messages doit être mis à jour. <code>data.details</code>{" "}
-						et <code>i18n.params</code> gardent les nombres tels qu’ils étaient. Voir{" "}
-						<a href="/configuration/locales/">Langues</a>.
-					</dd>
-
-					<dt>Les options sont vérifiées de plus près</dt>
-					<dd>
-						Ces cas donnent lieu à un avertissement, et sont refusés sous <code>strictOptions</code> :
-						<ul>
-							<li>
-								une liste <code>runOnly</code> vide ;
-							</li>
-							<li>
-								un filtre <code>rules</code> ou <code>tags</code> à côté de <code>runOnly</code> ;
-							</li>
-							<li>
-								un <code>timestamp</code> qui n’est pas une date ISO 8601.
-							</li>
-						</ul>
-						Les valeurs que la 1.17 acceptait fonctionnent toujours. Voir{" "}
-						<a href="#invalid-engine-options">« engineOptions: unknown option »</a>.
-					</dd>
-
-					<dt>La 1.18.1 modifie deux règles</dt>
-					<dd>
-						<a href="/rules/p-as-heading/">
-							<code>p-as-heading</code>
+						Un élément que nomme l’<code>aria-owns</code> d’un autre appartient à ce propriétaire,
+						avec ce qu’il contient.{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
 						</a>{" "}
-						pose aussi une question sur une ligne en gras dans une page dont le corps de texte fait
-						18px ou plus. Elle la pose quand la ligne n’est pas plus grande que le texte qui la suit,
-						seulement plus grasse, comme certains thèmes composent <code>&lt;strong&gt;</code>. La
-						1.18.0 ne posait la question qu’en dessous de 18px.
-					</dd>
-					<dd>
-						<a href="/rules/link-in-text-block/">
-							<code>link-in-text-block</code>
+						ne signale plus un champ de recherche qu’une surcouche sort d’une listbox.{" "}
+						<a href="/rules/aria-required-parent/">
+							<code>aria-required-parent</code>
 						</a>{" "}
-						compare un lien à son bloc de texte, l’ancêtre le plus proche disposé en bloc, et non à un
-						élément en ligne placé à côté. Un lien souligné à côté d’un <code>&lt;abbr&gt;</code>{" "}
-						souligné n’échoue plus.
-					</dd>
-					<dd>
-						Un lien sans style à côté d’un libellé en gras ou d’un span d’une autre couleur n’en est
-						plus distingué. Là où c’était la seule différence, il échoue désormais, ou donne lieu à
-						une question à 3:1 ou plus, là où il réussissait avant.
+						et{" "}
+						<a href="/rules/aria-required-children/">
+							<code>aria-required-children</code>
+						</a>{" "}
+						trouvent un élément déplacé hors de sa liste.
 					</dd>
 
-					<dt>La 1.18.2 lit le rognage par dépassement comme les navigateurs</dt>
+					<dt>La 1.19.2 mesure le texte défilé hors de la vue</dt>
 					<dd>
-						Une boîte qui masque son dépassement ne rogne que ce qui est disposé à l’intérieur :
-						<ul>
-							<li>
-								une boîte en position absolue par rapport à une boîte extérieure, une boîte fixe et
-								une boîte de dialogue modale y échappent ;
-							</li>
-							<li>le dépassement sur une boîte en ligne ne rogne rien ;</li>
-							<li>
-								un <code>&lt;svg&gt;</code> rogne ce qu’il dessine ;
-							</li>
-							<li>une boîte sans hauteur dessine toujours ce qui la dépasse.</li>
-						</ul>
+						Les règles de contraste mesurent le texte qu’un conteneur à défilement garde hors de la
+						vue, quelle que soit la position de défilement. Cela comprend une coquille
+						d’application : <code>overflow: hidden</code> sur <code>&lt;html&gt;</code> ou{" "}
+						<code>&lt;body&gt;</code>, ou une coquille de <code>100vh</code> autour d’un{" "}
+						<code>&lt;main&gt;</code> qui défile. Ce texte était laissé de côté sans aucun constat, si
+						bien qu’une analyse peut montrer de nouveaux échecs de contraste.
 					</dd>
 					<dd>
-						Cela touche la taille des cibles, le contraste, le reflow, l’espacement du texte, le
-						redimensionnement du texte, le focus masqué et huit autres règles. Les effets visibles :
-						<ul>
-							<li>
-								Le contenu qu’une cible masque par son propre dépassement ne compte plus. Un
-								bouton à icône est mesuré comme l’icône ; certains échouent à{" "}
-								<a href="/rules/target-size-minimum/">
-									<code>target-size-minimum</code>
-								</a>{" "}
-								désormais.
-							</li>
-							<li>Un texte qui dépasse d’une boîte sans hauteur est vérifié au contraste.</li>
-							<li>
-								Un paragraphe dans une boîte à défilement vertical seul échoue à{" "}
-								<a href="/rules/avoid-inline-spacing/">
-									<code>avoid-inline-spacing</code>
-								</a>{" "}
-								au lieu d’une question.
-							</li>
-						</ul>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						trouve le texte que l’espacement fait se chevaucher n’importe où dans son conteneur à
+						défilement, pas seulement dans la partie visible. Le texte qu’une boîte coupe sans
+						conteneur à défilement pour le ramener reste laissé de côté.
 					</dd>
 
-					<dt>La 1.18.3 juge la couche supérieure comme les navigateurs la dessinent</dt>
+					<dt>La 1.19.2 laisse de côté davantage de libellés de contrôles désactivés</dt>
 					<dd>
-						Une boîte de dialogue modale ou un popover ouvert est dessiné à part de ses ancêtres.
-						Leur opacité, filtre, masque, mode de fusion, clip, clip-path et transformation ne
-						s’appliquent plus à lui ; seul <code>display: none</code> le masque encore. Une boîte de
-						dialogue modale dans un conteneur estompé, filtré ou rogné est donc vérifiée, et son
-						contenu peut échouer.
-					</dd>
-
-					<dt>La 1.18.3 rogne là où rognent les navigateurs</dt>
-					<dd>
-						<ul>
-							<li>Une boîte rogne à sa boîte de remplissage, pas à sa boîte de bordure.</li>
-							<li>
-								<code>overflow-clip-margin</code> n’affiche du contenu qu’avec{" "}
-								<code>overflow: clip</code> sur les deux axes, ou avec un confinement de peinture.
-							</li>
-							<li>
-								Une boîte en <code>overflow: clip</code> ne défile jamais : ce qu’elle coupe est
-								jugé là où il se trouve. Une cible qu’elle coupe est mesurée par sa partie visible,
-								et certaines échouent à{" "}
-								<a href="/rules/target-size-minimum/">
-									<code>target-size-minimum</code>
-								</a>
-								.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>La 1.18.3 corrige deux cas de contraste et un indice de lien</dt>
-					<dd>
-						<ul>
-							<li>
-								Un texte blanc sur blanc dans un conteneur semi-transparent est écarté comme
-								invisible, au lieu d’échouer à 1:1.
-							</li>
-							<li>
-								Un texte qui entre dans la bordure d’une boîte se trouve sur deux couleurs.{" "}
-								<a href="/rules/contrast-computable/">
-									<code>contrast-computable</code>
-								</a>{" "}
-								pose une question (<code>BACKGROUND_OVERLAP</code>).
-							</li>
-							<li>
-								<a href="/rules/link-in-text-block/">
-									<code>link-in-text-block</code>
-								</a>{" "}
-								ne prend plus pour indice d’un lien un anneau de focus présent pendant l’analyse,
-								comme au premier focus d’une boîte de dialogue modale.
-							</li>
-						</ul>
-					</dd>
-					<dt>La 1.18.4 rend aux analyses leur rapidité</dt>
-					<dd>
-						La 1.18.3 rendait les analyses de 6 à 50 % plus lentes que la 1.18.2, avec les mêmes
-						résultats. La 1.18.4 rétablit la durée et ne change aucun résultat. Voir{" "}
-						<a href="#scan-time">« Une analyse prend plus de temps après une mise à jour »</a>.
+						Les règles de contraste laissent de côté le texte par lequel <code>aria-labelledby</code>{" "}
+						ne nomme que des contrôles désactivés, ainsi que le libellé d’un groupe dont tous les
+						contrôles sont désactivés, comme un <code>&lt;fieldset&gt;</code> de champs désactivés. Un
+						libellé partagé avec un contrôle activé est mesuré, tout comme le titre d’une boîte de
+						dialogue, d’un formulaire ou d’une région. Voir{" "}
+						<a href="/rules/contrast-minimum/">
+							<code>contrast-minimum</code>
+						</a>
+						.
 					</dd>
 				</dl>
-				<p>Nouveau, et sans rien changer tant que vous ne l’utilisez pas :</p>
-				<ul>
-					<li>
-						Un budget de temps pour une analyse (<code>engineOptions.timeBudgetMs</code>). Il liste
-						ce qu’il n’a pas exécuté dans <code>notRun</code> et ne se lit jamais comme un succès.
-					</li>
-					<li>
-						Un plafond sur les occurrences gardées par règle (
-						<code>engineOptions.output.maxOccurrencesPerRule</code>). Il ne change aucun résultat.
-					</li>
-				</ul>
 				<p>
-					Les deux se trouvent dans{" "}
-					<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Options du moteur</a>.
-					Les bindings, la CLI (
-					<a href="/getting-started/cli/#time-budget">
-						<code>--time-budget</code>
-					</a>
-					) et test-matchers les prennent en charge depuis la 1.7.0.
-				</p>
-				<p>
-					Une page qui place des valeurs sur <code>Object.prototype</code> ne change plus une
-					analyse. Voir{" "}
-					<a href="#page-builtins-broken">« Une analyse a levé PAGE_BUILTINS_BROKEN »</a>.
-				</p>
-				<p>
-					Une analyse complète dans Chromium est environ 9 % plus lente qu’avec la 1.17.0, le coût
-					des nouvelles vérifications. Le bundle pour navigateur passe de 1 829 à 2 088 Ko. La liste
-					complète se trouve dans le{" "}
+					La liste complète se trouve dans le{" "}
 					<a href={`${core}/CHANGELOG.md`}>
 						<code>CHANGELOG.md</code>
 					</a>{" "}

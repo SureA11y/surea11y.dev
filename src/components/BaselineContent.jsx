@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves120 = [
+	{
+		id: "radiogroup",
+		rules: <code>aria-prohibited-children</code>,
+		from: <><code>ARIA_PROHIBITED_CHILD</code>, <code>ARIA_PROHIBITED_CHILD_ROLELESS</code></>,
+		to: <><code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code> (a child of a <code>role="radiogroup"</code> that is not a radio, now <code>cantTell</code>)</>,
+	},
+];
+
 const baselineMoves118 = [
 	{
 		id: "marquee",
@@ -311,9 +320,24 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Moves by release</h3>
 			<p>
 				The table covers one minor release: a move is listed from the release it shipped in until
-				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.18
-				moves these, from 1.17, and 1.19 drops them:
+				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.20
+				moves these, from 1.19:
 			</p>
+			<DataTable
+				label="Reason codes moved in 1.20"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Rule", wrap: true, width: "30%" },
+					{ key: "from", label: "Old code", wrap: true },
+					{ key: "to", label: "New code", wrap: true },
+				]}
+				rows={baselineMoves120}
+			/>
+			<p>
+				Both are splits: the old codes stay for the children of every other container. A baseline
+				written by 1.19 keeps matching these under 1.20.x, not under 1.21.
+			</p>
+			<p>1.18 moved these, from 1.17, and 1.19 dropped them:</p>
 			<DataTable
 				label="Reason codes moved in 1.18"
 				rowKey="id"

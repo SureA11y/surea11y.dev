@@ -161,12 +161,30 @@
   <div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
+        <span class="card-title"><strong>click-handler-keyboard-operable</strong> (Fail, critical severity)</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.1</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.3</span></div>
+        <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>#pay</code></div>
+        <div class="card-snippet">This element has role=&quot;button&quot; and a click handler, and takes keyboard focus, but no key listener is on it, an ancestor, the document or the window, so Enter and Space do nothing. — Use the native element (&lt;button&gt;, &lt;a href&gt; or &lt;input type=&quot;checkbox&quot;&gt;), or handle keydown so that the keys a button answers to do what a click does.</div>
+        <p class="card-note">Severity critical: A person using only a keyboard can&#39;t trigger this action on the element.</p>
+        
+        
+        
+        
+        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Understanding 2.1.1 Keyboard</a></p>
+      </div>
+    </div>
+<div class="card">
+      <div class="card-head">
+        <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
         <span class="card-title"><strong>contrast-enhanced</strong> (Fail, serious severity) <span class="card-count">× 2</span></span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.4.6</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; p:nth-of-type(1)</code></div>
         <div class="card-snippet">Element has insufficient color contrast (AAA) of 2.61:1 (foreground: #a0a0a0, background: #ffffff, font size: 16px, font weight: normal). Expected contrast ratio of 7:1 (normal text). — Change the text color, the background color, or both, so the contrast ratio reaches at least 7:1.</div>
+        <p class="card-note">Severity serious: Many people with low vision can&#39;t read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text.</p>
         
         
         <p class="card-note">Selector/summary above are from one representative occurrence; 2 total on this rule.</p>
@@ -183,27 +201,12 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.4.3</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; p:nth-of-type(1)</code></div>
         <div class="card-snippet">Element has insufficient color contrast of 2.61:1 (foreground: #a0a0a0, background: #ffffff, font size: 16px, font weight: normal). Expected contrast ratio of 4.5:1 (normal text). — Change the text color, the background color, or both, so the contrast ratio reaches at least 4.5:1.</div>
+        <p class="card-note">Severity serious: Many people with low vision can&#39;t read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text.</p>
         
         
         <p class="card-note">Selector/summary above are from one representative occurrence; 2 total on this rule.</p>
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding 1.4.3 Contrast (Minimum)</a></p>
-      </div>
-    </div>
-<div class="card">
-      <div class="card-head">
-        <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
-        <span class="card-title"><strong>click-handler-keyboard-operable</strong> (Fail, serious severity)</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.1</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.3</span></div>
-        <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>#pay</code></div>
-        <div class="card-snippet">This element has role=&quot;button&quot; and a click handler, and takes keyboard focus, but no key listener is on it, an ancestor, the document or the window, so Enter and Space do nothing. — Use the native element (&lt;button&gt;, &lt;a href&gt; or &lt;input type=&quot;checkbox&quot;&gt;), or handle keydown so that the keys a button answers to do what a click does.</div>
-        
-        
-        
-        
-        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Understanding 2.1.1 Keyboard</a></p>
       </div>
     </div>
 <div class="card">
@@ -215,6 +218,7 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.1.1</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(1)</code></div>
         <div class="card-snippet">This &lt;img&gt; has no alt attribute. — Add an alt attribute that says what the image shows, or alt=&quot;&quot; if the image is purely decorative.</div>
+        <p class="card-note">Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.</p>
         
         
         
@@ -231,6 +235,7 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.5.5</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; header &gt; a</code></div>
         <div class="card-snippet">Target is 37.6×18 CSS px at a 1280px-wide viewport, under 44×44. — Make the target at least 44×44 CSS px.</div>
+        <p class="card-note">Severity moderate: People with a tremor or limited precision often need several tries to hit it, though they can use it in the end.</p>
         
         
         <p class="card-note">Selector/summary above are from one representative occurrence; 3 total on this rule.</p>
@@ -241,44 +246,47 @@
 <h3 class="cards-group">Likely fails: confirm</h3><div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>invalid-field-error-message</strong> (Needs review, serious severity)</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 3.3.1</span></div>
-        <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>#email</code></div>
-        <div class="card-snippet">This field is marked invalid, but the error message aria-errormessage names (&quot;Enter an email address such as name@exa…&quot;) is hidden by display: none on &lt;p id=&quot;email-error&quot;&gt;. — Show the error message while the field is invalid.</div>
-        <p class="card-lean">Likely fails: The error message tied to the field is hidden, so the error is probably not told.</p>
-        <details class="card-how"><summary>How to check</summary><ol><li>Make the field invalid the way a user would (submit the form empty, or type a wrong value).</li><li>Look for the error message the field points to (its aria-errormessage), and check whether it appears on screen.</li><li>If it doesn&#39;t, look for any text that tells you what is wrong: in the label, next to the field, or in a summary at the top of the form.</li><li>With a screen reader, move to the field and listen for the error.</li></ol><p>Passes: The error is shown in text, and announced, somewhere tied to the field, even if not in the message aria-errormessage names.</p><p>Fails: No text tells you which field is wrong and why, or a screen reader user isn&#39;t told, which fails WCAG 3.3.1.</p></details>
-        
-        
-        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">Understanding 3.3.1 Error Identification</a></p>
-      </div>
-    </div>
-<div class="card">
-      <div class="card-head">
-        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>img-alt-quality</strong> (Needs review, minor severity)</span>
+        <span class="card-title"><strong>img-alt-quality</strong> (Needs review, serious severity)</span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.1.1</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(2)</code></div>
         <div class="card-snippet">The text alternative of this &lt;img&gt;, &quot;IMG_2041.jpg&quot;, looks like a file name. — A file name tells someone who can’t see the image nothing about it. Replace it with text that says what the image shows or, on a link or button, where it leads or what it does. Keep it only if the file name is itself what the image shows, such as a screenshot of a file list.</div>
+        <p class="card-note">Severity serious: A screen reader user does not get what the image conveys, unless nearby text says the same.</p>
         <p class="card-lean">Likely fails: A file name, a web address or a generic word does not say what the image shows. Caution: The word may be all the image shows, such as an image of that word.</p>
         <details class="card-how"><summary>How to check</summary><ol><li>Find the image the report names and read its alt text (the report gives the reason it looked suspect, if any).</li><li>Look at the image and its context, and ask what it shows that matters to the page.</li><li>If the text alternative only names the image, as is common for charts and diagrams, the details may be given elsewhere: in a caption, text or a table next to it, or a link beside it. That counts only if a screen reader user can find it from the image and it gives everything the image shows.</li><li>Decide whether the alt says what matters, or names the image while that description gives the rest; a file name, web address or generic word such as &quot;image&quot; does neither.</li></ol><p>Passes: The alt text conveys what the image shows that a user needs, or it names the image and a description a screen reader user can reach from it gives the rest.</p><p>Fails: Neither the alt text nor a description reachable from the image conveys the image&#39;s content (for example the alt is a file name, address or generic word), which fails WCAG 1.1.1 (F30).</p></details>
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">Understanding 1.1.1 Non-text Content</a></p>
       </div>
+    </div>
+<div class="card">
+      <div class="card-head">
+        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
+        <span class="card-title"><strong>invalid-field-error-message</strong> (Needs review, serious severity)</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 3.3.1</span></div>
+        <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>#email</code></div>
+        <div class="card-snippet">This field is marked invalid, but the error message aria-errormessage names (&quot;Enter an email address such as name@exa…&quot;) is hidden by display: none on &lt;p id=&quot;email-error&quot;&gt;. — Show the error message while the field is invalid.</div>
+        <p class="card-note">Severity serious: A person the error doesn&#39;t reach, a screen reader user at least, must guess what is wrong with the field before they can correct it and go on.</p>
+        <p class="card-lean">Likely fails: The error message tied to the field is hidden, so the error is probably not told.</p>
+        <details class="card-how"><summary>How to check</summary><ol><li>Make the field invalid the way a user would (submit the form empty, or type a wrong value).</li><li>Look for the error message the field points to (its aria-errormessage), and check whether it appears on screen.</li><li>If it doesn&#39;t, look for any text that tells you what is wrong: in the label, next to the field, or in a summary at the top of the form.</li><li>With a screen reader, move to the field and listen for the error.</li></ol><p>Passes: The error is shown in text, and announced, somewhere tied to the field, even if not in the message aria-errormessage names.</p><p>Fails: No text tells you which field is wrong and why, or a screen reader user isn&#39;t told, which fails WCAG 3.3.1.</p></details>
+        
+        
+        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">Understanding 3.3.1 Error Identification</a></p>
+      </div>
     </div></div>
 <h3 class="cards-group">Likely passes: confirm</h3><div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>duplicate-id</strong> (Needs review, moderate severity) <span class="card-count">× 2</span></span>
+        <span class="card-title"><strong>duplicate-id</strong> (Needs review, minor severity) <span class="card-count">× 2</span></span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 4.1.1</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; form &gt; input:nth-of-type(2)</code></div>
         <div class="card-snippet">The id &quot;code&quot; is used on 2 elements in the same tree. — Give each element its own id. A duplicate breaks &lt;label for&gt;, fragment links, getElementById and every ID-reference attribute, all of which resolve to the first match only.</div>
+        <p class="card-note">Severity minor: Most uses of an id don&#39;t affect access; an in-page link to it may land on the first element, not the one meant.</p>
         <p class="card-lean">Likely passes: WCAG 2.2 removed the criterion this was found against. Caution: The defect itself still breaks what relies on it, and a standard that keeps the criterion fails it.</p>
         <details class="card-how"><summary>How to check</summary><ol><li>Inspect the elements the report names and note the shared id.</li><li>Check whether anything refers to that id: a label&#39;s for, an aria-* attribute such as aria-labelledby, or a link to #the-id.</li><li>If something refers to it, follow the reference (click the label or link, or read the name in the Accessibility pane) and check that it reaches the intended element.</li><li>Check which WCAG version and standard the audit applies; under WCAG 2.2 or 2.0/2.1 with the 2023 errata, 4.1.1 is satisfied for HTML.</li></ol><p>Passes: Nothing breaks because of the duplicate (references reach the intended element) and the audit uses WCAG 2.2 or 2.0/2.1 with the errata, under which 4.1.1 is satisfied.</p><p>Fails: A label, ARIA reference or link reaches the wrong element (WCAG 1.3.1 or 4.1.2), or the audit follows a standard that keeps 4.1.1&#39;s text, such as EN 301 549 V3.2.1, where duplicate ids fail 4.1.1 (F77).</p></details>
         <p class="card-note">Selector/summary above are from one representative occurrence; 2 total on this rule.</p>
@@ -289,17 +297,35 @@
 <h3 class="cards-group">Needs a person</h3><div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>manual-review</strong> (Needs review, moderate severity)</span>
+        <span class="card-title"><strong>manual-review</strong> (Needs review, critical severity)</span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.1</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.3</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.7</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html</code></div>
         <div class="card-snippet">Check keyboard navigation and focus order by hand. — Tab through the page and check that every interactive element can be reached and used with the keyboard, and that focus can always leave it again; that the focus order follows the reading order, also after a script opens or adds content; and that the focus is always visible.</div>
+        <p class="card-note">Severity critical: A keyboard user may be unable to reach or operate part of the page at all, lose track of focus, or meet controls out of reading order.</p>
         
         <details class="card-how"><summary>How to check</summary><ol><li>Click the browser&#39;s address bar, then press Tab repeatedly to move through every link and control on the page.</li><li>At each stop, check that you can see where focus is, and that the order follows the reading order of the page.</li><li>Operate each control with the keyboard (Enter, Space, arrow keys) and open and close menus and dialogs.</li><li>Where something cannot be reached or used with the keyboard, check whether the page offers another way to do the same with the keyboard alone, such as previous and next buttons for a carousel, or move up and move down buttons for a list you can drag. It only counts if it does everything the mouse can.</li><li>Check that focus never gets stuck inside a component and that Escape or Tab lets you move on.</li></ol><p>Passes: Everything works with the keyboard, directly or through another way that does the same job, focus moves in a sensible order and is always visible, and it never gets stuck.</p><p>Fails: Something cannot be reached or used with the keyboard in any way, focus traps the user, the order is confusing, or focus is invisible, which fails WCAG 2.1.1, 2.1.2, 2.4.3 or 2.4.7.</p></details>
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Understanding 2.1.1 Keyboard</a></p>
+      </div>
+    </div>
+<div class="card">
+      <div class="card-head">
+        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
+        <span class="card-title"><strong>page-title-patterns</strong> (Needs review, moderate severity)</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.2</span></div>
+        <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; head &gt; title</code></div>
+        <div class="card-snippet">Check that the page title, “Checkout”, says what the page is about. — Check that the title says what the page is about or what it is for, and sets it apart from the site&#39;s other pages.</div>
+        <p class="card-note">Severity moderate: Users who move between tabs or windows, or hear the title first with a screen reader, can&#39;t tell which page they are on without reading it.</p>
+        
+        <details class="card-how"><summary>How to check</summary><ol><li>Read the page title the report gives; the browser shows it in the tab.</li><li>Look at the page&#39;s main heading and content and note what the page is about.</li><li>Decide whether the title says that topic or purpose.</li></ol><p>Passes: The title says what the page is about or what it is for.</p><p>Fails: The title does not say what the page is about or what it is for, which fails WCAG 2.4.2.</p></details>
+        
+        
+        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">Understanding 2.4.2 Page Titled</a></p>
       </div>
     </div>
 <div class="card">
@@ -311,27 +337,12 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.9</span></div>
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; p:nth-of-type(2) &gt; a</code></div>
         <div class="card-snippet">This link&#39;s name (&quot;Read more&quot;) is a generic phrase: only the text around it says where it leads. — Make the link text itself say where it leads or what it does, such as &quot;Download the 2026 pricing guide&quot; rather than &quot;Click here&quot;, so it is clear when read on its own, as in a list of links.</div>
+        <p class="card-note">Severity minor: Screen reader users who browse a list of links, out of context, can&#39;t tell where this one leads.</p>
         
         <details class="card-how"><summary>How to check</summary><ol><li>Find the link the report names, &quot;Read more&quot;, and read its text on its own, without the sentence, list item or cell around it.</li><li>Decide whether that text alone says where the link leads or what it does, as it would read in a list of the page&#39;s links.</li><li>If it doesn&#39;t, look for a control on the page that makes link text descriptive on its own, such as a setting that expands links like this one.</li></ol><p>Passes: The link text says where it leads on its own, or the page offers a control that makes it do so.</p><p>Fails: The link&#39;s purpose is clear only from the text around it, and the page offers no way to make the link text descriptive, which fails WCAG 2.4.9 (F84).</p></details>
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">Understanding 2.4.9 Link Purpose (Link Only)</a></p>
-      </div>
-    </div>
-<div class="card">
-      <div class="card-head">
-        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>page-title-patterns</strong> (Needs review, minor severity)</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.2</span></div>
-        <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; head &gt; title</code></div>
-        <div class="card-snippet">Check that the page title, “Checkout”, says what the page is about. — Check that the title says what the page is about or what it is for, and sets it apart from the site&#39;s other pages.</div>
-        
-        <details class="card-how"><summary>How to check</summary><ol><li>Read the page title the report gives; the browser shows it in the tab.</li><li>Look at the page&#39;s main heading and content and note what the page is about.</li><li>Decide whether the title says that topic or purpose.</li></ol><p>Passes: The title says what the page is about or what it is for.</p><p>Fails: The title does not say what the page is about or what it is for, which fails WCAG 2.4.2.</p></details>
-        
-        
-        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">Understanding 2.4.2 Page Titled</a></p>
       </div>
     </div></div>
   
@@ -1209,7 +1220,7 @@
   </details>
 </main>
 
-<script type="application/json" id="report-data">[{"ruleId":"click-handler-keyboard-operable","outcome":"fail","severity":"serious","severityLabel":"serious","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"This element has role=\"button\" and a click handler, and takes keyboard focus, but no key listener is on it, an ancestor, the document or the window, so Enter and Space do nothing.","summaryLang":"","hint":"Use the native element (\u003cbutton>, \u003ca href> or \u003cinput type=\"checkbox\">), or handle keydown so that the keys a button answers to do what a click does.","lean":""},{"ruleId":"contrast-computable","outcome":"pass","severity":"serious","severityLabel":"serious","selector":"","html":"","summary":"Contrast is computable for all eligible text (11 text node(s)).","summaryLang":"","hint":"Nothing to change. Whether this text reaches its ratio is for the minimum (AA) and enhanced (AAA) contrast rules to say.","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"serious","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"Element has insufficient color contrast (AAA) of 2.61:1 (foreground: #a0a0a0, background: #ffffff, font size: 16px, font weight: normal). Expected contrast ratio of 7:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 7:1.","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"serious","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"Element has insufficient color contrast (AAA) of 2.55:1 (foreground: #ffffff, background: #00bb55, font size: 16px, font weight: normal). Expected contrast ratio of 7:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 7:1.","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"serious","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"Element has insufficient color contrast of 2.61:1 (foreground: #a0a0a0, background: #ffffff, font size: 16px, font weight: normal). Expected contrast ratio of 4.5:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 4.5:1.","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"serious","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"Element has insufficient color contrast of 2.55:1 (foreground: #ffffff, background: #00bb55, font size: 16px, font weight: normal). Expected contrast ratio of 4.5:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 4.5:1.","lean":""},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"moderate","severityLabel":"moderate","selector":"html > body > main > form > input:nth-of-type(2)","html":"\u003cinput id=\"code\" type=\"text\">","summary":"The id \"code\" is used on 2 elements in the same tree.","summaryLang":"","hint":"Give each element its own id. A duplicate breaks \u003clabel for>, fragment links, getElementById and every ID-reference attribute, all of which resolve to the first match only.","lean":"Likely passes: WCAG 2.2 removed the criterion this was found against."},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"moderate","severityLabel":"moderate","selector":"html > body > footer > p","html":"\u003cp id=\"code\">© Shop\u003c/p>","summary":"The id \"code\" is used on 2 elements in the same tree.","summaryLang":"","hint":"Give each element its own id. A duplicate breaks \u003clabel for>, fragment links, getElementById and every ID-reference attribute, all of which resolve to the first match only.","lean":"Likely passes: WCAG 2.2 removed the criterion this was found against."},{"ruleId":"img-alt-present","outcome":"fail","severity":"serious","severityLabel":"serious","selector":"html > body > main > img:nth-of-type(1)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\">","summary":"This \u003cimg> has no alt attribute.","summaryLang":"","hint":"Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.","lean":""},{"ruleId":"img-alt-quality","outcome":"cantTell","severity":"minor","severityLabel":"minor","selector":"html > body > main > img:nth-of-type(2)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\" alt=\"IMG_2041.jpg\">","summary":"The text alternative of this \u003cimg>, \"IMG_2041.jpg\", looks like a file name.","summaryLang":"","hint":"A file name tells someone who can’t see the image nothing about it. Replace it with text that says what the image shows or, on a link or button, where it leads or what it does. Keep it only if the file name is itself what the image shows, such as a screenshot of a file list.","lean":"Likely fails: A file name, a web address or a generic word does not say what the image shows."},{"ruleId":"invalid-field-error-message","outcome":"cantTell","severity":"serious","severityLabel":"serious","selector":"#email","html":"\u003cinput id=\"email\" type=\"email\" aria-invalid=\"true\" aria-errormessage=\"email-error\">","summary":"This field is marked invalid, but the error message aria-errormessage names (\"Enter an email address such as name@exa…\") is hidden by display: none on \u003cp id=\"email-error\">.","summaryLang":"","hint":"Show the error message while the field is invalid.","lean":"Likely fails: The error message tied to the field is hidden, so the error is probably not told."},{"ruleId":"link-name-quality-link-only","outcome":"cantTell","severity":"minor","severityLabel":"minor","selector":"html > body > main > p:nth-of-type(2) > a","html":"\u003ca href=\"/help\">Read more\u003c/a>","summary":"This link's name (\"Read more\") is a generic phrase: only the text around it says where it leads.","summaryLang":"","hint":"Make the link text itself say where it leads or what it does, such as \"Download the 2026 pricing guide\" rather than \"Click here\", so it is clear when read on its own, as in a list of links.","lean":""},{"ruleId":"manual-review","outcome":"cantTell","severity":"moderate","severityLabel":"moderate","selector":"html","html":"","summary":"Check keyboard navigation and focus order by hand.","summaryLang":"","hint":"Tab through the page and check that every interactive element can be reached and used with the keyboard, and that focus can always leave it again; that the focus order follows the reading order, also after a script opens or adds content; and that the focus is always visible.","lean":""},{"ruleId":"page-title-patterns","outcome":"cantTell","severity":"minor","severityLabel":"minor","selector":"html > head > title","html":"\u003ctitle>Checkout\u003c/title>","summary":"Check that the page title, “Checkout”, says what the page is about.","summaryLang":"","hint":"Check that the title says what the page is about or what it is for, and sets it apart from the site's other pages.","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"moderate","selector":"html > body > header > a","html":"\u003ca href=\"/\">Shop\u003c/a>","summary":"Target is 37.6×18 CSS px at a 1280px-wide viewport, under 44×44.","summaryLang":"","hint":"Make the target at least 44×44 CSS px.","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"moderate","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(1)","html":"\u003ca href=\"/cart\">Cart\u003c/a>","summary":"Target is 31.1×18 CSS px at a 1280px-wide viewport, under 44×44.","summaryLang":"","hint":"Make the target at least 44×44 CSS px.","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"moderate","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(2)","html":"\u003ca href=\"/account\">Account\u003c/a>","summary":"Target is 60×18 CSS px at a 1280px-wide viewport, under 44×44.","summaryLang":"","hint":"Make the target at least 44×44 CSS px.","lean":""}]</script>
+<script type="application/json" id="report-data">[{"ruleId":"click-handler-keyboard-operable","outcome":"fail","severity":"critical","severityLabel":"critical","severityWhy":"A person using only a keyboard can't trigger this action on the element.","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"This element has role=\"button\" and a click handler, and takes keyboard focus, but no key listener is on it, an ancestor, the document or the window, so Enter and Space do nothing.","summaryLang":"","hint":"Use the native element (\u003cbutton>, \u003ca href> or \u003cinput type=\"checkbox\">), or handle keydown so that the keys a button answers to do what a click does.","lean":""},{"ruleId":"contrast-computable","outcome":"pass","severity":"serious","severityLabel":"serious","severityWhy":"","selector":"","html":"","summary":"Contrast is computable for all eligible text (11 text node(s)).","summaryLang":"","hint":"Nothing to change. Whether this text reaches its ratio is for the minimum (AA) and enhanced (AAA) contrast rules to say.","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"serious","severityWhy":"Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text.","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"Element has insufficient color contrast (AAA) of 2.61:1 (foreground: #a0a0a0, background: #ffffff, font size: 16px, font weight: normal). Expected contrast ratio of 7:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 7:1.","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"serious","severityWhy":"Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text.","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"Element has insufficient color contrast (AAA) of 2.55:1 (foreground: #ffffff, background: #00bb55, font size: 16px, font weight: normal). Expected contrast ratio of 7:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 7:1.","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"serious","severityWhy":"Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text.","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"Element has insufficient color contrast of 2.61:1 (foreground: #a0a0a0, background: #ffffff, font size: 16px, font weight: normal). Expected contrast ratio of 4.5:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 4.5:1.","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"serious","severityWhy":"Many people with low vision can't read it without zooming in or changing its colors: it is below 3:1, the lowest contrast required of any text.","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"Element has insufficient color contrast of 2.55:1 (foreground: #ffffff, background: #00bb55, font size: 16px, font weight: normal). Expected contrast ratio of 4.5:1 (normal text).","summaryLang":"","hint":"Change the text color, the background color, or both, so the contrast ratio reaches at least 4.5:1.","lean":""},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"minor","severityLabel":"minor","severityWhy":"Most uses of an id don't affect access; an in-page link to it may land on the first element, not the one meant.","selector":"html > body > main > form > input:nth-of-type(2)","html":"\u003cinput id=\"code\" type=\"text\">","summary":"The id \"code\" is used on 2 elements in the same tree.","summaryLang":"","hint":"Give each element its own id. A duplicate breaks \u003clabel for>, fragment links, getElementById and every ID-reference attribute, all of which resolve to the first match only.","lean":"Likely passes: WCAG 2.2 removed the criterion this was found against."},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"minor","severityLabel":"minor","severityWhy":"Most uses of an id don't affect access; an in-page link to it may land on the first element, not the one meant.","selector":"html > body > footer > p","html":"\u003cp id=\"code\">© Shop\u003c/p>","summary":"The id \"code\" is used on 2 elements in the same tree.","summaryLang":"","hint":"Give each element its own id. A duplicate breaks \u003clabel for>, fragment links, getElementById and every ID-reference attribute, all of which resolve to the first match only.","lean":"Likely passes: WCAG 2.2 removed the criterion this was found against."},{"ruleId":"img-alt-present","outcome":"fail","severity":"serious","severityLabel":"serious","severityWhy":"A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.","selector":"html > body > main > img:nth-of-type(1)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\">","summary":"This \u003cimg> has no alt attribute.","summaryLang":"","hint":"Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.","lean":""},{"ruleId":"img-alt-quality","outcome":"cantTell","severity":"serious","severityLabel":"serious","severityWhy":"A screen reader user does not get what the image conveys, unless nearby text says the same.","selector":"html > body > main > img:nth-of-type(2)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\" alt=\"IMG_2041.jpg\">","summary":"The text alternative of this \u003cimg>, \"IMG_2041.jpg\", looks like a file name.","summaryLang":"","hint":"A file name tells someone who can’t see the image nothing about it. Replace it with text that says what the image shows or, on a link or button, where it leads or what it does. Keep it only if the file name is itself what the image shows, such as a screenshot of a file list.","lean":"Likely fails: A file name, a web address or a generic word does not say what the image shows."},{"ruleId":"invalid-field-error-message","outcome":"cantTell","severity":"serious","severityLabel":"serious","severityWhy":"A person the error doesn't reach, a screen reader user at least, must guess what is wrong with the field before they can correct it and go on.","selector":"#email","html":"\u003cinput id=\"email\" type=\"email\" aria-invalid=\"true\" aria-errormessage=\"email-error\">","summary":"This field is marked invalid, but the error message aria-errormessage names (\"Enter an email address such as name@exa…\") is hidden by display: none on \u003cp id=\"email-error\">.","summaryLang":"","hint":"Show the error message while the field is invalid.","lean":"Likely fails: The error message tied to the field is hidden, so the error is probably not told."},{"ruleId":"link-name-quality-link-only","outcome":"cantTell","severity":"minor","severityLabel":"minor","severityWhy":"Screen reader users who browse a list of links, out of context, can't tell where this one leads.","selector":"html > body > main > p:nth-of-type(2) > a","html":"\u003ca href=\"/help\">Read more\u003c/a>","summary":"This link's name (\"Read more\") is a generic phrase: only the text around it says where it leads.","summaryLang":"","hint":"Make the link text itself say where it leads or what it does, such as \"Download the 2026 pricing guide\" rather than \"Click here\", so it is clear when read on its own, as in a list of links.","lean":""},{"ruleId":"manual-review","outcome":"cantTell","severity":"critical","severityLabel":"critical","severityWhy":"A keyboard user may be unable to reach or operate part of the page at all, lose track of focus, or meet controls out of reading order.","selector":"html","html":"","summary":"Check keyboard navigation and focus order by hand.","summaryLang":"","hint":"Tab through the page and check that every interactive element can be reached and used with the keyboard, and that focus can always leave it again; that the focus order follows the reading order, also after a script opens or adds content; and that the focus is always visible.","lean":""},{"ruleId":"page-title-patterns","outcome":"cantTell","severity":"moderate","severityLabel":"moderate","severityWhy":"Users who move between tabs or windows, or hear the title first with a screen reader, can't tell which page they are on without reading it.","selector":"html > head > title","html":"\u003ctitle>Checkout\u003c/title>","summary":"Check that the page title, “Checkout”, says what the page is about.","summaryLang":"","hint":"Check that the title says what the page is about or what it is for, and sets it apart from the site's other pages.","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"moderate","severityWhy":"People with a tremor or limited precision often need several tries to hit it, though they can use it in the end.","selector":"html > body > header > a","html":"\u003ca href=\"/\">Shop\u003c/a>","summary":"Target is 37.6×18 CSS px at a 1280px-wide viewport, under 44×44.","summaryLang":"","hint":"Make the target at least 44×44 CSS px.","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"moderate","severityWhy":"People with a tremor or limited precision often need several tries to hit it, though they can use it in the end.","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(1)","html":"\u003ca href=\"/cart\">Cart\u003c/a>","summary":"Target is 31.1×18 CSS px at a 1280px-wide viewport, under 44×44.","summaryLang":"","hint":"Make the target at least 44×44 CSS px.","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"moderate","severityWhy":"People with a tremor or limited precision often need several tries to hit it, though they can use it in the end.","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(2)","html":"\u003ca href=\"/account\">Account\u003c/a>","summary":"Target is 60×18 CSS px at a 1280px-wide viewport, under 44×44.","summaryLang":"","hint":"Make the target at least 44×44 CSS px.","lean":""}]</script>
 <script>
 (function () {
   var OUTCOME_INFO = {"fail":{"label":"Fail","defaultOn":true,"color":"#b0441f","bg":"#fdece5","icon":"⚠"},"cantTell":{"label":"Needs review","defaultOn":true,"color":"#8a6400","bg":"#fdf3d9","icon":"ℹ"},"pass":{"label":"Pass","defaultOn":false,"color":"#0b7d0b","bg":"#e9f7e9","icon":"✓"},"notApplicable":{"label":"Not applicable","defaultOn":false,"color":"#5f6368","bg":"#f1f2f3","icon":"–"}};
@@ -1261,7 +1272,7 @@
   function matches(r, q) {
     if (!active[r.outcome]) return false;
     if (!q) return true;
-    var hay = (r.ruleId + ' ' + r.selector + ' ' + r.html + ' ' + r.summary + ' ' + (r.lean || '')).toLowerCase();
+    var hay = (r.ruleId + ' ' + r.selector + ' ' + r.html + ' ' + r.summary + ' ' + (r.lean || '') + ' ' + (r.severityWhy || '')).toLowerCase();
     return hay.indexOf(q) !== -1;
   }
 
@@ -1283,7 +1294,7 @@
       return '<tr>' +
         '<td class="snippet">' + esc(r.ruleId) + '</td>' +
         '<td>' + chip + '</td>' +
-        '<td>' + esc(r.severityLabel) + '</td>' +
+        '<td>' + esc(r.severityLabel) + (r.severityWhy ? '<span class="row-lean">' + esc(r.severityWhy) + '</span>' : '') + '</td>' +
         '<td class="snippet" title="' + esc(r.html) + '">' + esc(r.selector) + '</td>' +
         '<td class="snippet"' + (r.summaryLang ? ' lang="' + esc(r.summaryLang) + '"' : '') + '>' + esc(r.summary) + (r.lean ? '<span class="row-lean">' + esc(r.lean) + '</span>' : '') + '</td>' +
         '</tr>';

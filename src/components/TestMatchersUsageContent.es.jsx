@@ -570,6 +570,13 @@ export function TestMatchersUsageContent() {
 				umbral que <code>surea11y scan --fail-on-severity</code>.
 			</p>
 			<p>
+				Con core 1.20 y test-matchers 2.1.0 o posterior, cada hallazgo se marca y se cuenta según su
+				propia gravedad, con el motivo por el que la tiene (<code>Severity moderate: …</code>). Así,
+				un hallazgo <code>moderate</code> de una regla <code>serious</code> se lee como por debajo de
+				un nivel <code>serious</code>. Si la aserción falla lo sigue decidiendo la gravedad de la
+				regla.
+			</p>
+			<p>
 				Un análisis que dejó algo fuera (un ámbito que no coincidió con nada, una regla
 				personalizada o un pack que no se ejecutó) hace fallar la aserción sea cual sea el nivel.
 			</p>
@@ -858,14 +865,16 @@ export function TestMatchersUsageContent() {
 					"1) img-alt-present (serious): This <img> has no alt attribute.",
 					"   at body > main > img",
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
+					"   Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.",
 					"",
-					"Scanned with @surea11y/core 1.19.2.",
+					"Scanned with @surea11y/core 1.20.0.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
-					"1) heading-order (minor, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
+					"1) heading-order (moderate, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
 					"   at body > main > h3",
 					"   Go down one level at a time, so an <h2> is followed by an <h3> rather than an <h4>, and the outline of the page stays easy to follow.",
+					"   Severity moderate: A screen reader user moving by headings may think a section is missing or misread how the sections nest, though the content can still be read.",
 					"   Why it likely fails: The heading skips a level after the one before it.",
 					"",
 					"Open questions, which only a person can answer: manual-review.",
@@ -889,9 +898,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.19.2.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.20.0.",
 					"",
-					"Scanned with @surea11y/core 1.19.2.",
+					"Scanned with @surea11y/core 1.20.0.",
 				]}
 			/>
 

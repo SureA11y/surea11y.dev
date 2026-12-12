@@ -14,6 +14,11 @@ export function RulesIntroContent() {
 				<code>cantTell</code>). Cada una viene con pasos para responderla en la página de la regla.
 			</p>
 			<p>
+				La columna Gravedad da el nivel más alto de una regla. Una regla gradúa cada hallazgo, así
+				que en una página su resultado puede ser menor. Su página enumera todos los niveles, con su
+				motivo.
+			</p>
+			<p>
 				Para ver reglas automáticas frente a manuales, cómo se estructuran los ID de regla y las
 				facetas de WCAG, consulta{" "}
 				<a href="/rules/organization/">Cómo se organizan las reglas</a>.

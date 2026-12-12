@@ -67,6 +67,11 @@ export function HtmlReportContent() {
 					<ul>
 						<li>the rule's severity and WCAG SC chip(s);</li>
 						<li>
+							where the rule grades its findings, the representative finding's own severity and
+							why it has it (its{" "}
+							<a href="/results-reports/output-schema/#severity-per-finding"><code>severityBasis</code></a>);
+						</li>
+						<li>
 							in a scan of several profiles, what each profile makes of it, its{" "}
 							<code>verdicts</code> (“wai-aria-1.2: Fail” beside “wcag22-aa: Needs review”);
 						</li>

@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves120 = [
+	{
+		id: "radiogroup",
+		rules: <code>aria-prohibited-children</code>,
+		from: <><code>ARIA_PROHIBITED_CHILD</code>, <code>ARIA_PROHIBITED_CHILD_ROLELESS</code></>,
+		to: <><code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code> (un enfant d’un <code>role="radiogroup"</code> qui n’est pas un bouton radio, désormais <code>cantTell</code>)</>,
+	},
+];
+
 const baselineMoves118 = [
 	{
 		id: "marquee",
@@ -331,8 +340,24 @@ export function BaselineContent() {
 			<p>
 				Le tableau couvre une version mineure : un déplacement y figure depuis la version qui l’a
 				apporté jusqu’à la version mineure suivante, qui le retire. La 1.15, la 1.16, la 1.17 et
-				la 1.19 n’ont déplacé aucun constat. La 1.18 déplace ceux-ci, depuis la 1.17, et la 1.19
-				les retire :
+				la 1.19 n’ont déplacé aucun constat. La 1.20 déplace ceux-ci, depuis la 1.19 :
+			</p>
+			<DataTable
+				label="Codes de raison déplacés en 1.20"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Règle", wrap: true, width: "30%" },
+					{ key: "from", label: "Ancien code", wrap: true },
+					{ key: "to", label: "Nouveau code", wrap: true },
+				]}
+				rows={baselineMoves120}
+			/>
+			<p>
+				Ce sont deux scissions : les anciens codes restent pour les enfants de tout autre
+				conteneur. Une baseline écrite par la 1.19 continue de correspondre à ceux-ci avec la
+				1.20.x, mais pas avec la 1.21.
+			</p>
+			<p>La 1.18 a déplacé ceux-ci, depuis la 1.17, et la 1.19 les a retirés :
 			</p>
 			<DataTable
 				label="Codes de raison déplacés en 1.18"

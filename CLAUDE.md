@@ -79,6 +79,12 @@ Rules at `/rules/organization/`) — see "Where things come from" and
   review dictionary is written spaced, which `check:typography` rejects.
   Only the steps are shown, not the `@reason-codes` meanings (English-only
   in core) — a deliberate scope choice.
+  Since core 1.20.0 it also writes `src/data/rules.severities.generated.json`:
+  each rule's severity levels (`severities` from `getChecksCatalog({ locale })`:
+  severity, key, reason codes, and `when`/`why` in every locale core ships,
+  Japanese unspaced as above). Rule pages render them as "Severity"
+  (`#severity`, after "What a finding reports"), and the "Severity" fact links
+  there; no overlay translates them.
   `scripts/generate-locale-data.cjs` reads core's `getLocaleCoverage()`
   (a supported export since 1.10.0) from the same package. Both
   `docs:rules:check` and `docs:locales:check` run in CI, so a core bump
@@ -1687,3 +1693,38 @@ peer dependency; the lock now has one core. Every language:
   only warns about a missing peer.
 - Sample HTML reports regenerated with 2.0.0: unchanged. `check:a11y`: 0
   fail at both widths.
+
+## Core 1.20.0 update (2026-12-12)
+
+Pinned `@surea11y/core` 1.20.0 and `@surea11y/playwright` 2.1.0. Covers the
+bindings and `@surea11y/test-matchers` at 2.1.0 (binding-base 1.11.0),
+`@surea11y/cli` 1.8.0 and `@surea11y/pack-wai-aria` 1.2.0 (`^1.20.0`); the
+EN 301 549 pack is unchanged (1.5.0, `^1.18.0`). `@surea11y/pack-rgaa` 1.4.0
+is out too; the site still names RGAA only as core's example. 1.20 grades
+every finding (`severity`, `severityBasis` on each failing or undecided
+finding; a result takes the highest) and moves 59 rules' default severity.
+Only `text-spacing-content-loss`'s `reports` changed in rule text
+(`hiddenText`); every overlay follows. Every language:
+
+- Rule pages: the "Severity" section (see "Where things come from").
+- Output schema: `#severity-and-confidence-values` (explicit id, every
+  language) with `#severity-scale`, `#severity-per-finding` and
+  `#severity-and-confidence`; the occurrence fields; `profileExcludes`
+  requirements no longer experimental.
+- Packs: `#severity-levels` (a pack rule's `meta.severities`), variant and
+  override grading, `checkPack`'s reason-code check, requirement laws stable
+  (nothing experimental in 1.20), `^1.20.0` from `new`, WAI-ARIA 1.2.0.
+- Baseline: the 1.20 move (`ARIA_PROHIBITED_CHILD_RADIOGROUP`). HTML report
+  and SARIF: the finding's severity and `severityBasis`. CLI, test-matchers
+  and binding pages: gates and messages that read each finding. Rules intro:
+  the Severity column is a rule's highest level. Procedures: laws stable.
+- FAQ: `#results-changed-1-20` first, dated (move or drop it later);
+  `#results-changed-1-19` moved down; `#results-changed-1-18` dropped (nothing
+  linked to it); "From 1.19" under `#baseline-after-upgrade`.
+- Samples re-run with CLI 1.8.0 on core 1.20.0: each graded finding gets a
+  `severity: … — why` line (wrapped by hand at 80 columns, as the published
+  samples are; the CLI doesn't wrap), `page-title-present` is `moderate`,
+  `button-name-present` `critical`, `heading-order` `moderate`. The
+  test-matchers failure message was generated with test-matchers 2.1.0 under
+  jsdom (its README's sample still says core 1.17.0). Homepage terminal,
+  sample HTML reports and procedures follow.

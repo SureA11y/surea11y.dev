@@ -74,6 +74,11 @@ export function HtmlReportContent() {
 					<ul>
 						<li>la gravedad de la regla y su(s) chip(s) de SC de WCAG;</li>
 						<li>
+							cuando la regla gradúa sus hallazgos, la gravedad propia del hallazgo representativo y
+							por qué la tiene (su{" "}
+							<a href="/results-reports/output-schema/#severity-per-finding"><code>severityBasis</code></a>);
+						</li>
+						<li>
 							en un análisis de varios perfiles, lo que hace de ella cada perfil, sus{" "}
 							<code>verdicts</code> («wai-aria-1.2: No superada» junto a «wcag22-aa: Requiere
 							revisión»);

@@ -7,78 +7,70 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
-				<h2 id="results-changed-1-19">「core 1.19にアップグレードしたら、結果が変わった」</h2>
+				<h2 id="results-changed-1-20">「core 1.20にアップグレードしたら、結果が変わった」</h2>
 				<p>
-					1.19.0で変わる判定結果はありません。バインディングを通じてスキャンが速くなり、不合格だけでゲートする方法が加わります。1.19.1と1.19.2では、いくつかのルールのページの読み方が修正されます。気づく可能性があるのは次の点です。
+					1.20.0では、すべての検出結果を人への影響で段階づけ、59のルールのデフォルトの重大度が変わります。判定結果は、ARIAのルール1つを除いて変わりません。気づく可能性があるのは次の点です。
 				</p>
 				<dl>
-					<dt><code>undefined</code>のキーがなくなった</dt>
+					<dt>検出結果ごとの重大度</dt>
 					<dd>
-						結果には、値のないキーがいくつか含まれていました。3つのルールでのチェックの<code>summaryKey</code>と<code>i18nKey</code>、一部の検出結果の<code>data.details.backgroundFillType</code>や<code>data.details.attr</code>です。これらのキーは省かれるようになり、どのドライバーも同じ結果を返します。
+						不合格または未判定の検出結果は、それぞれ自身の<code>severity</code>と、その理由を示す<code>severityBasis</code>を持ちます。結果の重大度はその検出結果の中で最も高いものなので、ページによってはルールのデフォルトより低くなることがあります。各ルールのページにそのレベルが載っています。<a href="/results-reports/output-schema/#severity-per-finding">検出結果ごとの重大度</a>を参照してください。
+					</dd>
+					<dt>59のルールの新しいデフォルトの重大度</dt>
+					<dd>
+						それぞれ、その達成基準が与える最も高いレベルになります。CIのゲートを確認してください。1,737のテストページでは、<code>critical</code>でのゲートで不合格になるページが75増えます。主に名前のないリンク、ボタン、メニュー項目によるものです。
 					</dd>
 					<dd>
-						NodeでのJSON出力は変わりません。SeleniumとWebdriverIOはこれらの値を<code>null</code>として返していたため、それらに対する<code>=== null</code>のテストは一致しなくなります。スキャン結果のスナップショットを取るテストでは、これらのキーがなくなります。
-					</dd>
-					<dt>バインディング1.8.0でスキャンが速くなる</dt>
-					<dd>
-						バインディングは、coreのエンジンをドキュメントごとに一度だけページに送り、1.19ではドライバー向けの小さいビルドを送ります。同じドキュメントの以降のスキャンは引数だけを送ります。エンジンは、列挙できないグローバル<code>__surea11yEngine</code>としてページに残ります。CLIの<code>--browser</code>によるスキャンも、1.7.1から速くなります。
+						<code>serious</code>でのゲートでは不合格が243減ります。主な理由は、<code>moderate</code>になったページタイトルの欠落です。<code>moderate</code>でのゲートでは18減ります。移動の一部は次のとおりです。
 					</dd>
 					<dd>
-						1.8.1のバインディングは、ページが読めないスタイルシートの確認をスキャンそのものの呼び出しの中で行うため、スキャンとフレームごとに往復が1回減ります。CLIは1.7.2から起動が速くなります。core 1.19.1は、範囲を絞ったスキャンでターゲットサイズとテキストの間隔について測定する量が減り、結果は同じです。
+						<ul>
+							<li>
+								<code>button-name-present</code>、<code>link-name-present</code>、<code>menuitem-name-present</code>：<code>serious</code>から<code>critical</code>へ
+							</li>
+							<li>
+								<code>img-alt-quality</code>、<code>link-name-quality</code>：<code>minor</code>から<code>serious</code>へ
+							</li>
+							<li>
+								<code>page-title-present</code>、<code>iframe-name-present</code>：<code>serious</code>から<code>moderate</code>へ
+							</li>
+							<li>
+								<code>heading-order</code>：<code>minor</code>から<code>moderate</code>へ
+							</li>
+						</ul>
 					</dd>
-					<dt>不合格だけで止めるゲート</dt>
+					<dt>コントラストはWCAGの比で段階づける</dt>
 					<dd>
-						バインディングの<code>.failGate()</code>とtest-matchersの<code>{"{ failGate: true }"}</code>（1.8.0）は、決して不合格にならないルールを除外し、不合格は同じままです。スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
+						3:1以上でしきい値に届かないテキストは<code>moderate</code>、3:1未満は<code>serious</code>です。AAの比を満たす<code>contrast-enhanced</code>のテキストは<code>minor</code>です。<code>contrast-minimum</code>と<code>contrast-enhanced</code>が列挙する検出結果は最大50件で、その重大度は見つかったすべての中で最も悪いものになります。
 					</dd>
-					<dt>バインディング2.0.0からcoreは<span lang="en">peer dependency</span></dt>
+					<dt><code>text-spacing-content-loss</code>は何が切れたかを示す</dt>
 					<dd>
-						2.0.0のバインディングとtest-matchersは、<code>@surea11y/core</code>を<span lang="en">peer dependency</span>（<code>^1.18.0</code>）として扱い、プロジェクトがインストールしたcoreでスキャンします。このサイトのインストール行のようにcoreを記載した<code>package.json</code>は、変更不要です。npmとpnpmは足りない<span lang="en">peer dependency</span>をインストールしますが、Yarnは警告するだけなので、coreを自分で記載してください。
-					</dd>
-					<dt>1.17で書いたベースライン</dt>
-					<dd>
-						1.19は、1.18の2つの理由コードの移動を削除します。<a href="#baseline-after-upgrade">「アップグレード後、ベースラインが既知の検出結果を新規として、そのエントリーをstaleとして報告する」</a>を参照してください。
-					</dd>
-					<dt>パックの上に作るパック</dt>
-					<dd>
-						パックの<code>uses</code>が安定版になったため、派生パックは<code>^</code>の範囲を宣言できます。<code>~1.17.0</code>や<code>~1.18.0</code>を宣言したパックは、範囲を広げるまでスキップされます。パックの<a href="/configuration/packs/#experimental">実験的なAPI</a>を参照してください。
-					</dd>
-
-					<dt>1.19.1はline-clampのテキストを全体として判定する</dt>
-					<dd>
-						<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>は、ハイライトされたコードのようにテキストが多くのノードに分かれていても、クランプされたボックスに異なる判定結果を出さなくなります。すでにテキストを途中で切っていたクランプは、抜粋として合格になります。ただし、間隔を適用すると自身の高さの上限で表示される行が減る場合は、確認を求めます。すべてのテキストを表示していたクランプは、間隔の適用で一部が切れると不合格になります。
-					</dd>
-					<dd>
-						このルールが測定するテキストは最大3,000個です。それより多いページは、合格にせず確認を求めます（<code>TEXT_LIMIT_REACHED</code>）。範囲を絞ったスキャンは、その範囲のテキストを先に測定します。
-					</dd>
-
-					<dt>1.19.1はアイコンのグリフと隠れたプレースホルダーを除外する</dt>
-					<dd>
-						<code>lightbulb</code>のように、アイコンフォントが1つのグリフとして描画する単語は、コントラストのルールで測定されなくなり、<a href="/rules/label-in-name/"><code>label-in-name</code></a>もラベルの単語とみなさなくなります。デザインシステム独自のアイコンフォントも同じです。フォントが読み込まれなかった場合は単語が表示されるため、測定します。
+						<code>TEXT_CLIPPED</code>の検出結果は<code>data.details.hiddenText</code>を持ちます。最後の単語の末尾だけが隠れるものは<code>moderate</code>です。単語全体以上、数字や記号、テキスト全体が隠れるものは<code>serious</code>です。
 					</dd>
 					<dd>
-						<code>::placeholder</code>のスタイルで隠れたプレースホルダーは、1:1として報告されなくなります。フィールド自身のテキストが透明でも、表示されているプレースホルダーは測定します。
+						そのため、テキスト間隔の不合格が単語の末尾の切れだけのページでは、<code>serious</code>でのゲートは失敗しなくなります。そのページでもルール自体は不合格のままです。<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>を参照してください。
 					</dd>
-
-					<dt>1.19.1はブラウザーと同じように<code>aria-owns</code>をたどる</dt>
+					<dt>radiogroupのほかの内容は問いになる</dt>
 					<dd>
-						別の要素の<code>aria-owns</code>が指す要素は、その中身ごと、その所有者の子になります。<a href="/rules/aria-prohibited-children/"><code>aria-prohibited-children</code></a>は、オーバーレイがリストボックスの外へ移した検索フィールドを報告しなくなります。<a href="/rules/aria-required-parent/"><code>aria-required-parent</code></a>と<a href="/rules/aria-required-children/"><code>aria-required-children</code></a>は、リストの外へ移された項目を見つけます。
-					</dd>
-
-					<dt>1.19.2はスクロールで表示範囲の外にあるテキストを測定する</dt>
-					<dd>
-						コントラストのルールは、スクロールコンテナーが表示範囲の外に持つテキストを、どのスクロール位置でも測定します。アプリシェル（<code>&lt;html&gt;</code>や<code>&lt;body&gt;</code>の<code>overflow: hidden</code>、またはスクロールする<code>&lt;main&gt;</code>を囲む<code>100vh</code>のシェル）の場合も同じです。このようなテキストは、これまで何も報告されずに除外されていたため、スキャンで新しいコントラストの不合格が出ることがあります。
+						選択できるカードのように、<code>role="radiogroup"</code>のラジオボタンの横にある画像、見出し、リンクは、<a href="/rules/aria-prohibited-children/"><code>aria-prohibited-children</code></a>で不合格になっていました。WAI-ARIA 1.3はradiogroupにほかの内容を認めているため、<code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>のもとで<code>cantTell</code>になります。
 					</dd>
 					<dd>
-						<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>は、テキスト間隔によって重なるテキストを、表示されている部分だけでなく、スクロールコンテナーのどこにあっても見つけます。スクロールで戻せるコンテナーがなく、ボックスが切り取るテキストは、引き続き除外します。
+						その手順では、各ラジオボタンが引き続きラベルとグループ内の位置とともに読み上げられるかを確認します。ラジオボタンのないradiogroupは、引き続き<code>aria-required-children</code>で不合格になります。1.19で書いたベースラインは、移動した検出結果と引き続き一致します。
 					</dd>
-
-					<dt>1.19.2は無効なコントロールのラベルをより多く除外する</dt>
+					<dt>検出結果ごとに読むゲート</dt>
 					<dd>
-						コントラストのルールは、<code>aria-labelledby</code>で無効なコントロールだけを名付けるテキストと、コントロールがすべて無効なグループ（無効なフィールドを含む<code>&lt;fieldset&gt;</code>など）のラベルを除外します。有効なコントロールと共有するラベルは測定します。ダイアログ、フォーム、リージョンのタイトルも同様です。<a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a>を参照してください。
+						CLI 1.8.0では、<code>--baseline</code>での新しい不合格と、<code>--fail-on-lean</code>での不合格の可能性が高いものは、それぞれ自身の重大度で数えられます。サマリーには、段階づけられた各検出結果の重大度と理由が表示されます。CLIの<a href="/getting-started/cli/#failing-only-on-serious-problems">重大な問題でだけ失敗させる</a>を参照してください。
+					</dd>
+					<dd>
+						2.1.0のバインディングとtest-matchersは、失敗メッセージの各検出結果にそれ自身の重大度で印を付けます。テストが失敗するかどうかは、引き続きルールの重大度で決まります。
+					</dd>
+					<dt>パック</dt>
+					<dd>
+						要件の<code>laws</code>が安定版になったため、それを使うパックは<code>^</code>の範囲を宣言できます。core 1.20以降では、パックのルールが検出結果を段階づけることができます。WAI-ARIAパック1.2.0にはcore 1.20が必要です。パックの<a href="/configuration/packs/#severity-levels">ルールが重大度を段階づける方法</a>を参照してください。
 					</dd>
 				</dl>
 				<p>
-					変更の一覧は、coreの<a href={`${core}/CHANGELOG.md`}><code>CHANGELOG.md</code></a>にあります。
+					重大度が変わったすべてのルールを含む変更の一覧は、coreの<a href={`${core}/CHANGELOG.md`}><code>CHANGELOG.md</code></a>にあります。
 				</p>
 			</article>
 
@@ -669,6 +661,10 @@ export function FaqContent() {
 					</dd>
 					<dt>1.18から</dt>
 					<dd>1.19は理由コードを移動していません。1.18で書いたベースラインは1.19でも引き続き一致します。</dd>
+					<dt>1.19から</dt>
+					<dd>
+						1.20は<code>aria-prohibited-children</code>の2つのコードを分割します。radiogroupの子のうちradioでないものは<code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>になります。1.19で書いたベースラインは、1.20.xではそれらの検出結果と引き続き一致します。1.21はその移動を削除するので、その先に進む前に1.20のもとで書き換えるか再生成してください。
+					</dd>
 				</dl>
 				<p>
 					アップグレードで判定結果が変わった検出結果は、それでも新規になったり消えたりします。その理由は変更履歴に書かれています。<a href="/conformance/baseline/#upgrading">ベースライン／許可リスト</a>を参照してください。
@@ -695,212 +691,78 @@ export function FaqContent() {
 			</article>
 
 			<article>
-				<h2 id="results-changed-1-18">「core 1.18にアップグレードしたら、結果が変わった」</h2>
+				<h2 id="results-changed-1-19">「core 1.19にアップグレードしたら、結果が変わった」</h2>
 				<p>
-					1.18では、確認を求めるルールが5つ追加され、ページの証拠では決められない一部の不合格が問いに変わり、ブラウザーが描画するものをより多く測るようになります。パイプラインに表れやすい変更は次のとおりです。
+					1.19.0で変わる判定結果はありません。バインディングを通じてスキャンが速くなり、不合格だけでゲートする方法が加わります。1.19.1と1.19.2では、いくつかのルールのページの読み方が修正されます。気づく可能性があるのは次の点です。
 				</p>
 				<dl>
-					<dt>新しい問いが増えますが、新しい不合格は増えません</dt>
+					<dt><code>undefined</code>のキーがなくなった</dt>
 					<dd>
-						新しい5つのルールはどれも<code>cantTell</code>を報告し、一部はfail寄りの傾きを伴います。
+						結果には、値のないキーがいくつか含まれていました。3つのルールでのチェックの<code>summaryKey</code>と<code>i18nKey</code>、一部の検出結果の<code>data.details.backgroundFillType</code>や<code>data.details.attr</code>です。これらのキーは省かれるようになり、どのドライバーも同じ結果を返します。
 					</dd>
 					<dd>
-						<a href="/rules/form-group-name-present/"><code>form-group-name-present</code></a>（1.3.1）は、名前を共有しているのに名前付きのグループに入っていないラジオボタンとチェックボックスについて確認を求めます。WCAG 2.2 AAのスキャンで実行されます。
+						NodeでのJSON出力は変わりません。SeleniumとWebdriverIOはこれらの値を<code>null</code>として返していたため、それらに対する<code>=== null</code>のテストは一致しなくなります。スキャン結果のスナップショットを取るテストでは、これらのキーがなくなります。
+					</dd>
+					<dt>バインディング1.8.0でスキャンが速くなる</dt>
+					<dd>
+						バインディングは、coreのエンジンをドキュメントごとに一度だけページに送り、1.19ではドライバー向けの小さいビルドを送ります。同じドキュメントの以降のスキャンは引数だけを送ります。エンジンは、列挙できないグローバル<code>__surea11yEngine</code>としてページに残ります。CLIの<code>--browser</code>によるスキャンも、1.7.1から速くなります。
 					</dd>
 					<dd>
-						<a href="/rules/symbol-graphic-contrast/"><code>symbol-graphic-contrast</code></a>（1.4.11）は、3:1未満の★などの記号について確認を求めます。WCAG 2.2 AAのスキャンで実行されます。
+						1.8.1のバインディングは、ページが読めないスタイルシートの確認をスキャンそのものの呼び出しの中で行うため、スキャンとフレームごとに往復が1回減ります。CLIは1.7.2から起動が速くなります。core 1.19.1は、範囲を絞ったスキャンでターゲットサイズとテキストの間隔について測定する量が減り、結果は同じです。
 					</dd>
+					<dt>不合格だけで止めるゲート</dt>
 					<dd>
-						<a href="/rules/reflow-horizontal-scroll/"><code>reflow-horizontal-scroll</code></a>（1.4.10）と<a href="/rules/resize-text-content-loss/"><code>resize-text-content-loss</code></a>（1.4.4）は、ブラウザーで幅320または640 CSSピクセル以下にレイアウトされたページだけに適用されます。通常の幅でのスキャンは変わりません。<a href="/help/known-limitations/">既知の制限事項</a>を参照してください。
+						バインディングの<code>.failGate()</code>とtest-matchersの<code>{"{ failGate: true }"}</code>（1.8.0）は、決して不合格にならないルールを除外し、不合格は同じままです。スタンドアロンの<a href="/getting-started/standalone/#only-the-fails">不合格だけを見る</a>を参照してください。
 					</dd>
+					<dt>バインディング2.0.0からcoreは<span lang="en">peer dependency</span></dt>
 					<dd>
-						<a href="/rules/link-name-quality-link-only/"><code>link-name-quality-link-only</code></a>（2.4.9）は、AAAを対象とするスキャンでだけ実行されます。
+						2.0.0のバインディングとtest-matchersは、<code>@surea11y/core</code>を<span lang="en">peer dependency</span>（<code>^1.18.0</code>）として扱い、プロジェクトがインストールしたcoreでスキャンします。このサイトのインストール行のようにcoreを記載した<code>package.json</code>は、変更不要です。npmとpnpmは足りない<span lang="en">peer dependency</span>をインストールしますが、Yarnは警告するだけなので、coreを自分で記載してください。
 					</dd>
-
-					<dt>いくつかの不合格が、問いに変わります</dt>
+					<dt>1.17で書いたベースライン</dt>
 					<dd>
-						次の2つは、どちらもfail寄りです。
-						<ul>
-							<li>
-								名前のないポスター付きの動画（<a href="/rules/video-poster-text-alternative-present/"><code>video-poster-text-alternative-present</code></a>）。メッセージのキーは<code>_fail</code>から<code>_cantTell</code>に変わります。
-							</li>
-							<li>
-								<code>&lt;ul role="navigation"&gt;</code>のように、リストのロールをランドマークや構造のロールで置き換えたリストの中のリスト項目（<a href="/rules/listitem-parent-valid/"><code>listitem-parent-valid</code></a>）。<code>tablist</code>や<code>menu</code>などのウィジェットのロールの下では、引き続き不合格です。
-							</li>
-						</ul>
+						1.19は、1.18の2つの理由コードの移動を削除します。<a href="#baseline-after-upgrade">「アップグレード後、ベースラインが既知の検出結果を新規として、そのエントリーをstaleとして報告する」</a>を参照してください。
 					</dd>
-
-					<dt>ターゲットサイズは、より多くを測り、ネイティブのコントロールにはブラウザーの描画どおりに例外を適用します</dt>
+					<dt>パックの上に作るパック</dt>
 					<dd>
-						<a href="/rules/target-size-minimum/"><code>target-size-minimum</code></a>と<a href="/rules/target-size-enhanced/"><code>target-size-enhanced</code></a>は、ボタンとリンクだけでなく、すべてのインタラクティブなウィジェット（チェックボックス、コンボボックス、選択肢、スライダー、タブなど）を測ります。新しい不合格が出ることがあります。
-					</dd>
-					<dd>
-						スタイルを付けていないネイティブのコントロールには、ユーザーエージェントの例外が適用されます。一般的なリセット（normalize.css、<code>{"* { padding: 0 }"}</code>、Bootstrap Reboot）で、チェックボックスやラジオボタンのリストが不合格になることはなくなりました。独自の高さを指定したテキスト入力や、12〜16ピクセルの範囲外にサイズを変えたチェックボックスは、引き続き不合格になりえます。
-					</dd>
-					<dd>固定配置やstickyのターゲットは、一緒に動くターゲットとの間隔だけで判定されます。</dd>
-
-					<dt>コントラストは3つの点で変わります</dt>
-					<dd>
-						数字の隣の通貨記号（<code>&lt;span&gt;€&lt;/span&gt;45,00</code>）は、<code>contrast-minimum</code>がテキストとして4.5:1で判定します。
-					</dd>
-					<dd>
-						<code>aria-disabled</code>がテキストを対象外にするのは、コントロール、ウィジェットのロール、フォーカス可能な要素の上か、その中だけです。単なる<code>&lt;span&gt;</code>や<code>&lt;div&gt;</code>の上では何も対象外にしません。
-					</dd>
-					<dd>
-						jsdomでは、描画される図形の後にあるSVGのテキストと、背景を持つ位置指定された<code>::before</code>や<code>::after</code>の下にあるテキストについて、確認を求めます（<code>contrast-computable</code>、<code>BACKGROUND_OVERLAP</code>）。推測したジオメトリから測ることはなくなりました。Chromiumでは変わりません。
+						パックの<code>uses</code>が安定版になったため、派生パックは<code>^</code>の範囲を宣言できます。<code>~1.17.0</code>や<code>~1.18.0</code>を宣言したパックは、範囲を広げるまでスキップされます。パックの<a href="/configuration/packs/#experimental">実験的なAPI</a>を参照してください。
 					</dd>
 
-					<dt>小さな表もチェックされます</dt>
+					<dt>1.19.1はline-clampのテキストを全体として判定する</dt>
 					<dd>
-						<a href="/rules/td-has-header/"><code>td-has-header</code></a>は、4×4セル以上の表だけでなく、2×2セルからの表をチェックします。見出しセルのない小さな表については確認を求めます。見出しセルが一部ある表で、見出しのないデータセルは不合格になります。
+						<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>は、ハイライトされたコードのようにテキストが多くのノードに分かれていても、クランプされたボックスに異なる判定結果を出さなくなります。すでにテキストを途中で切っていたクランプは、抜粋として合格になります。ただし、間隔を適用すると自身の高さの上限で表示される行が減る場合は、確認を求めます。すべてのテキストを表示していたクランプは、間隔の適用で一部が切れると不合格になります。
+					</dd>
+					<dd>
+						このルールが測定するテキストは最大3,000個です。それより多いページは、合格にせず確認を求めます（<code>TEXT_LIMIT_REACHED</code>）。範囲を絞ったスキャンは、その範囲のテキストを先に測定します。
 					</dd>
 
-					<dt>一部の検出結果が、別のルールやコードに移ります</dt>
+					<dt>1.19.1はアイコンのグリフと隠れたプレースホルダーを除外する</dt>
 					<dd>
-						<code>button-name-present</code>は、<code>&lt;button role="tab"&gt;</code>など、名前のある別のロールを持つボタンをそのロールのルールに任せるので、報告は1回になります。
+						<code>lightbulb</code>のように、アイコンフォントが1つのグリフとして描画する単語は、コントラストのルールで測定されなくなり、<a href="/rules/label-in-name/"><code>label-in-name</code></a>もラベルの単語とみなさなくなります。デザインシステム独自のアイコンフォントも同じです。フォントが読み込まれなかった場合は単語が表示されるため、測定します。
 					</dd>
 					<dd>
-						<code>aria-prohibited-attr</code>は、<code>&lt;p&gt;</code>や<code>&lt;strong&gt;</code>などのロールを示します（<code>ARIA_ATTR_PROHIBITED</code>、傾きなし）。古いコードについて<code>leanFail: true</code>で書いたベースラインのエントリーは古くなります。
-					</dd>
-					<dd>
-						2つのコードが原因ごとに分割されます。<code>deprecated-elements-not-used</code>の<code>MARQUEE_STOPS_ONLY_ON_HOVER</code>と、<code>page-title-patterns</code>の<code>placeholderTitle</code>です。1.17のベースラインは、移った検出結果とも引き続き一致します。<a href="#baseline-after-upgrade">「アップグレード後、ベースラインが既知の検出結果を新規として報告する」</a>を参照してください。
+						<code>::placeholder</code>のスタイルで隠れたプレースホルダーは、1:1として報告されなくなります。フィールド自身のテキストが透明でも、表示されているプレースホルダーは測定します。
 					</dd>
 
-					<dt>除外した領域は文脈として読まれます</dt>
+					<dt>1.19.1はブラウザーと同じように<code>aria-owns</code>をたどる</dt>
 					<dd>
-						<code>heading-order</code>、<code>page-has-heading-one</code>、<code>landmark-one-main</code>、<code>bypass-blocks-present</code>は、<code>excludeSelectors</code>で除外した領域の見出しとメインランドマークを読みます。サイトのヘッダーを除外しても、<code>&lt;h1&gt;</code>がない、見出しレベルが飛んでいるという結果が作り出されることはなくなりました。
+						別の要素の<code>aria-owns</code>が指す要素は、その中身ごと、その所有者の子になります。<a href="/rules/aria-prohibited-children/"><code>aria-prohibited-children</code></a>は、オーバーレイがリストボックスの外へ移した検索フィールドを報告しなくなります。<a href="/rules/aria-required-parent/"><code>aria-required-parent</code></a>と<a href="/rules/aria-required-children/"><code>aria-required-children</code></a>は、リストの外へ移された項目を見つけます。
 					</dd>
 
-					<dt>
-						<code>pass</code>と示されたオカレンスは、合格として数えられます
-					</dt>
+					<dt>1.19.2はスクロールで表示範囲の外にあるテキストを測定する</dt>
 					<dd>
-						<code>occurrenceOutcome()</code>は、不合格のチェックの中でも、それに<code>'pass'</code>を返します。SARIF、JUnit、HTMLレポート、ベースラインは、それを不合格として数えなくなりました。それに対する網羅的な<code>switch</code>には、<code>'pass'</code>のケースが必要です。
+						コントラストのルールは、スクロールコンテナーが表示範囲の外に持つテキストを、どのスクロール位置でも測定します。アプリシェル（<code>&lt;html&gt;</code>や<code>&lt;body&gt;</code>の<code>overflow: hidden</code>、またはスクロールする<code>&lt;main&gt;</code>を囲む<code>100vh</code>のシェル）の場合も同じです。このようなテキストは、これまで何も報告されずに除外されていたため、スキャンで新しいコントラストの不合格が出ることがあります。
+					</dd>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/"><code>text-spacing-content-loss</code></a>は、テキスト間隔によって重なるテキストを、表示されている部分だけでなく、スクロールコンテナーのどこにあっても見つけます。スクロールで戻せるコンテナーがなく、ボックスが切り取るテキストは、引き続き除外します。
 					</dd>
 
-					<dt>1.17向けに作られたパックは、スキップされることがあります</dt>
+					<dt>1.19.2は無効なコントロールのラベルをより多く除外する</dt>
 					<dd>
-						<code>~1.17.0</code>のように、<code>core</code>の範囲に1.18が含まれないパックはスキップされ、<code>skippedPacks</code>がその理由を示します。<a href="#pack-did-not-run">「パックが実行されなかった」</a>を参照してください。<a href="/configuration/packs/#en-301-549-pack">EN 301 549パック</a>には1.5.0が必要です。
-					</dd>
-					<dd>
-						1.16から実験的だったパックのAPIは安定版になったので、パックは範囲を<code>^1.18.0</code>に広げられます。
-					</dd>
-
-					<dt>フレームの応答を長く待ちます</dt>
-					<dd>
-						<code>runa11yCoreAcrossFrames</code>は、子フレームのpingへの応答を500 msではなく2秒待つので、忙しいフレームが到達できないものとしてスキップされることはなくなりました。応答しない埋め込みのあるページでは、フレームの階層ごとに最大1.5秒長くかかります。以前の待ち時間に戻すには<code>engineOptions.pingWaitTime</code>を設定してください。
-					</dd>
-
-					<dt>メッセージは、その言語の書き方で小数を書きます</dt>
-					<dd>
-						フランス語、ドイツ語、スペイン語では「2,85:1」、英語と日本語では「2.85:1」です。メッセージのテキストを比較するテストは更新が必要です。<code>data.details</code>と<code>i18n.params</code>は、数値をこれまでどおりに保ちます。<a href="/configuration/locales/">ロケール</a>を参照してください。
-					</dd>
-
-					<dt>オプションがより細かくチェックされます</dt>
-					<dd>
-						次のものは警告され、<code>strictOptions</code>のもとでは拒否されます。
-						<ul>
-							<li>
-								空の<code>runOnly</code>リスト
-							</li>
-							<li>
-								<code>runOnly</code>と並べた<code>rules</code>や<code>tags</code>のフィルター
-							</li>
-							<li>
-								ISO 8601の日時でない<code>timestamp</code>
-							</li>
-						</ul>
-						1.17が受け付けた値は引き続き使えます。<a href="#invalid-engine-options">「<span lang="en">engineOptions: unknown option</span>」</a>を参照してください。
-					</dd>
-
-					<dt>1.18.1では2つのルールが変わります</dt>
-					<dd>
-						<a href="/rules/p-as-heading/"><code>p-as-heading</code></a>は、本文が18px以上のページの太字の行についても確認を求めます。その行が後に続くテキストより大きくなく、太いだけの場合で、一部のテーマが<code>&lt;strong&gt;</code>をそのように設定するためです。1.18.0が確認を求めたのは18px未満の場合だけでした。
-					</dd>
-					<dd>
-						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>は、リンクを隣のインライン要素ではなく、そのテキストブロック（ブロックとしてレイアウトされる最も近い祖先）と比べます。下線付きの<code>&lt;abbr&gt;</code>の隣にある下線付きのリンクは不合格にならなくなりました。
-					</dd>
-					<dd>
-						太字のラベルや別の色のspanの隣にある装飾のないリンクは、それによって区別されなくなります。それが唯一の違いだった場合、以前は合格していたところで不合格になるか、3:1以上なら確認を求めます。
-					</dd>
-
-					<dt>1.18.2では、オーバーフローによる切り取りをブラウザーと同じように読みます</dt>
-					<dd>
-						オーバーフローを隠すボックスが切り取るのは、その中にレイアウトされるものだけです。
-						<ul>
-							<li>外側のボックスを基準にした絶対配置のボックス、固定配置のボックス、モーダルダイアログはそこから外れます。</li>
-							<li>インラインボックスのオーバーフローは何も切り取りません。</li>
-							<li>
-								<code>&lt;svg&gt;</code>は自身が描くものを切り取ります。
-							</li>
-							<li>高さのないボックスも、はみ出したものを描きます。</li>
-						</ul>
-					</dd>
-					<dd>
-						これはターゲットサイズ、コントラスト、リフロー、テキストの間隔、テキストのサイズ変更、隠れたフォーカスのほか8つのルールに関わります。目に見える影響は次のとおりです。
-					</dd>
-					<dd>
-						ターゲット自身のオーバーフローで隠れる内容は、そのサイズに数えなくなりました。アイコンボタンはアイコンとして測られ、以前は合格していた一部が<a href="/rules/target-size-minimum/"><code>target-size-minimum</code></a>で不合格になります。
-					</dd>
-					<dd>
-						高さのないボックスからはみ出したテキストは、コントラストをチェックされます。
-					</dd>
-					<dd>
-						縦にだけスクロールするボックス内の段落は、確認を求められる代わりに<a href="/rules/avoid-inline-spacing/"><code>avoid-inline-spacing</code></a>で不合格になります。
-					</dd>
-
-					<dt>1.18.3では、最上位レイヤーをブラウザーが描くとおりに判定します</dt>
-					<dd>
-						モーダルダイアログや開いたポップオーバーは、祖先とは別に描かれます。祖先の不透明度、フィルター、マスク、ブレンドモード、clip、clip-path、変形はもう適用されず、隠すのは<code>display: none</code>だけです。そのため、薄くされたり、フィルターをかけられたり、切り取られたりしたラッパー内のモーダルダイアログもチェックされ、その内容が不合格になることがあります。
-					</dd>
-
-					<dt>1.18.3では、ブラウザーと同じ位置で切り取ります</dt>
-					<dd>
-						<ul>
-							<li>ボックスはボーダーボックスではなく、パディングボックスで切り取ります。</li>
-							<li>
-								<code>overflow-clip-margin</code>が内容を表示するのは、両方の軸が<code>overflow: clip</code>のとき、またはペイント封じ込めがあるときだけです。
-							</li>
-							<li>
-								<code>overflow: clip</code>のボックスはスクロールしないので、切り取られたものはその位置で判定します。切り取られたターゲットは見えている部分で測られ、一部は<a href="/rules/target-size-minimum/"><code>target-size-minimum</code></a>で不合格になります。
-							</li>
-						</ul>
-					</dd>
-
-					<dt>1.18.3では、コントラストの2つのケースとリンクの手がかりを修正しました</dt>
-					<dd>
-						<ul>
-							<li>半透明のラッパー内の白地に白のテキストは、1:1で不合格にせず、見えないものとして除外します。</li>
-							<li>
-								ボックスのボーダーにかかるテキストは2つの色の上にあります。<a href="/rules/contrast-computable/"><code>contrast-computable</code></a>はこれについて確認を求めます（<code>BACKGROUND_OVERLAP</code>）。
-							</li>
-							<li>
-								<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>は、モーダルダイアログの最初のフォーカスのようにスキャン時に保たれているフォーカスリングを、リンクの手がかりとみなさなくなりました。
-							</li>
-						</ul>
-					</dd>
-					<dt>1.18.4では、スキャンの速さが戻りました</dt>
-					<dd>
-						1.18.3では、結果は同じまま、スキャンが1.18.2より6〜50%遅くなっていました。1.18.4は時間を元に戻し、結果は何も変えません。<a href="#scan-time">「アップデート後にスキャンが遅くなった」</a>を参照してください。
+						コントラストのルールは、<code>aria-labelledby</code>で無効なコントロールだけを名付けるテキストと、コントロールがすべて無効なグループ（無効なフィールドを含む<code>&lt;fieldset&gt;</code>など）のラベルを除外します。有効なコントロールと共有するラベルは測定します。ダイアログ、フォーム、リージョンのタイトルも同様です。<a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a>を参照してください。
 					</dd>
 				</dl>
-				<p>新しく追加され、使わない限り何も変えないもの：</p>
-				<ul>
-					<li>
-						スキャンの時間予算（<code>engineOptions.timeBudgetMs</code>）。実行しなかったものを<code>notRun</code>に挙げ、合格とは読まれません。
-					</li>
-					<li>
-						ルールごとに保持するオカレンスの上限（<code>engineOptions.output.maxOccurrencesPerRule</code>）。判定結果は変えません。
-					</li>
-				</ul>
 				<p>
-					どちらも<a href="/configuration/engine-options/#a-time-budget-timebudgetms">エンジンオプション</a>にあります。バインディング、CLI（<a href="/getting-started/cli/#time-budget"><code>--time-budget</code></a>）、test-matchersは1.7.0から両方に対応しています。
-				</p>
-				<p>
-					<code>Object.prototype</code>に値を置くページが、スキャンを変えることはなくなりました。<a href="#page-builtins-broken">「スキャンがPAGE_BUILTINS_BROKENを投げた」</a>を参照してください。
-				</p>
-				<p>
-					Chromiumでの全体のスキャンは、新しいチェックの分だけ1.17.0より約9%遅くなります。ブラウザーバンドルは1,829 KBから2,088 KBに増えます。変更の全一覧は、coreの<a href={`${core}/CHANGELOG.md`}><code>CHANGELOG.md</code></a>にあります。
+					変更の一覧は、coreの<a href={`${core}/CHANGELOG.md`}><code>CHANGELOG.md</code></a>にあります。
 				</p>
 			</article>
 

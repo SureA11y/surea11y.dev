@@ -34,7 +34,7 @@ const sarifFieldRows = [
 			</>
 		),
 	},
-	{ id: "props", field: <><code>results[].properties.severity</code>／<code>.confidence</code>／<code>.reasonCode</code>／<code>.html</code></>, source: <>結果自身の<code>severity</code>と<code>confidence</code>、そして上のフィンガープリントのキーになっている<code>reasonCode</code>と<code>html</code>の断片です。参考情報であり、SARIF自体のスキーマには含まれません。</> },
+	{ id: "props", field: <><code>results[].properties.severity</code>／<code>.severityBasis</code>／<code>.confidence</code>／<code>.reasonCode</code>／<code>.html</code></>, source: <>ルールが検出結果を段階づける場合はその検出結果自身の<code>severity</code>、そうでなければルールの<code>severity</code>で、<code>severityBasis</code>（<code>key</code>と<code>why</code>）がある場合はそれも含みます。続いてルールの<code>confidence</code>、そして上のフィンガープリントのキーになっている<code>reasonCode</code>と<code>html</code>の断片です。参考情報であり、SARIF自体のスキーマには含まれません。</> },
 	{ id: "tags", field: <code>tool.driver.rules[].properties.tags</code>, source: <><code>accessibility</code>、<code>automatic</code>または<code>manual</code>、達成基準ごとの<code>wcag-&lt;SC&gt;</code>タグ、条項ごとの<code>en301549-&lt;条項&gt;</code>タグ、続いてルール自身の<code>meta.tags</code>です。<a href="#rule-tags">ルールのタグ</a>を参照してください。</> },
 	{ id: "helpUri", field: <code>tool.driver.rules[].helpUri</code>, source: <>ルールのヘルプリンクである<code>meta.helpUrl</code>が絶対<code>http(s)</code> URLならその値です。そうでなければ、ルールが対応する最初のWCAG達成基準のUnderstanding文書です。どちらもないルールでは含まれません。組み込みルールにそうしたものはなく、どの達成基準にも対応しない組み込みルールは、ルールカタログにある自身の節にリンクします。</> },
 	{ id: "toolVersion", field: <code>tool.driver.version</code>, source: <><code>toolVersion</code>オプションが指定されていればその値です（エンジンを組み込んだツールは自身のバージョンを渡します）。なければ、結果を生成したエンジンのリリースである<code>engine.version</code>です。<code>"0.0.0"</code>になるのは、この値を持たない結果（1.10.0より前のリリースのもの）か、<code>engine.version</code>が文字列でない結果の場合だけです。</> },

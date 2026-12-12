@@ -216,6 +216,12 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			critiques, pendant que les autres restent signalés. <code>formatFailures()</code> accepte la
 			même option.
 		</p>
+		<p>
+			Avec core 1.20 et les bindings 2.1.0 ou ultérieur, <code>formatFailures()</code> lit chaque
+			constat selon sa propre gravité. Un constat <code>moderate</code> d’une règle{" "}
+			<code>serious</code> est marqué comme sous un seuil <code>serious</code>, avec une ligne qui
+			dit pourquoi (<code>Severity moderate: …</code>). Le seuil lui-même reste celui de la règle.
+		</p>
 
 		<h3>Des questions qui penchent, avec des étapes</h3>
 		<p>

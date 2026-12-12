@@ -161,12 +161,30 @@
   <div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
+        <span class="card-title"><strong>click-handler-keyboard-operable</strong> (不合格、重大度: 致命的)</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.1</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.3</span></div>
+        <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>#pay</code></div>
+        <div class="card-snippet">この要素は role=&quot;button&quot; とクリック ハンドラーを持ち、キーボード フォーカスを受け取りますが、要素自体にも祖先にも document にも window にもキー リスナーがないため、Enter や Space では何も起きません。 — ネイティブの要素(&lt;button&gt;、&lt;a href&gt;、&lt;input type=&quot;checkbox&quot;&gt;)を使うか、keydown を処理して、button が応答するキーでクリックと同じことが起きるようにしてください。</div>
+        <p class="card-note">重大度 致命的: キーボードだけを使う人は、この要素でこの動作を起動できません。</p>
+        
+        
+        
+        
+        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">2.1.1 キーボード の解説</a></p>
+      </div>
+    </div>
+<div class="card">
+      <div class="card-head">
+        <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
         <span class="card-title"><strong>contrast-enhanced</strong> (不合格、重大度: 重大) <span class="card-count">× 2</span></span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.4.6</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; p:nth-of-type(1)</code></div>
         <div class="card-snippet">要素の色のコントラスト比 (AAA) が 2.61:1 で不十分です (前景: #a0a0a0、背景: #ffffff、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 7:1 です (通常のテキスト)。 — コントラスト比が 7:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。</div>
+        <p class="card-note">重大度 重大: 多くのロービジョンの人は、拡大するか色を変えなければ読めません。どのテキストにも求められる最も低いコントラストである 3:1 を下回っています。</p>
         
         
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 2 件です。</p>
@@ -183,27 +201,12 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.4.3</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; p:nth-of-type(1)</code></div>
         <div class="card-snippet">要素の色のコントラスト比が 2.61:1 で不十分です (前景: #a0a0a0、背景: #ffffff、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 4.5:1 です (通常のテキスト)。 — コントラスト比が 4.5:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。</div>
+        <p class="card-note">重大度 重大: 多くのロービジョンの人は、拡大するか色を変えなければ読めません。どのテキストにも求められる最も低いコントラストである 3:1 を下回っています。</p>
         
         
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 2 件です。</p>
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">1.4.3 コントラスト (最低限) の解説</a></p>
-      </div>
-    </div>
-<div class="card">
-      <div class="card-head">
-        <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
-        <span class="card-title"><strong>click-handler-keyboard-operable</strong> (不合格、重大度: 重大)</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.1</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.3</span></div>
-        <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>#pay</code></div>
-        <div class="card-snippet">この要素は role=&quot;button&quot; とクリック ハンドラーを持ち、キーボード フォーカスを受け取りますが、要素自体にも祖先にも document にも window にもキー リスナーがないため、Enter や Space では何も起きません。 — ネイティブの要素(&lt;button&gt;、&lt;a href&gt;、&lt;input type=&quot;checkbox&quot;&gt;)を使うか、keydown を処理して、button が応答するキーでクリックと同じことが起きるようにしてください。</div>
-        
-        
-        
-        
-        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">2.1.1 キーボード の解説</a></p>
       </div>
     </div>
 <div class="card">
@@ -215,6 +218,7 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.1.1</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(1)</code></div>
         <div class="card-snippet">この &lt;img&gt; には alt 属性がありません。 — 画像の内容を伝える alt 属性を追加してください。画像が純粋に装飾目的であれば alt=&quot;&quot; にしてください。</div>
+        <p class="card-note">重大度 重大: スクリーンリーダーの利用者には画像が示す内容のテキストが届かず、近くのテキストが同じことを伝えていない限り、その内容は失われます。</p>
         
         
         
@@ -231,6 +235,7 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.5.5</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; header &gt; a</code></div>
         <div class="card-snippet">幅 1280px のビューポートで、このターゲットは 37.6×18 CSS px と 44×44 未満です。 — ターゲットを 44×44 CSS px 以上にしてください。</div>
+        <p class="card-note">重大度 中程度: 震えがある人や細かい操作が難しい人は、押せるまでに何度も試すことがよくありますが、最終的には使えます。</p>
         
         
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 3 件です。</p>
@@ -241,44 +246,47 @@
 <h3 class="cards-group">不適合の可能性が高い: 確認してください</h3><div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>invalid-field-error-message</strong> (要確認、重大度: 重大)</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 3.3.1</span></div>
-        <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>#email</code></div>
-        <div class="card-snippet">このフィールドは無効とマークされていますが、aria-errormessage が指すエラーメッセージ (「Enter an email address such as name@exa…」)は、&lt;p id=&quot;email-error&quot;&gt; の display: none によって隠れています。 — フィールドが無効な間は、エラーメッセージを表示してください。</div>
-        <p class="card-lean">不適合の可能性が高い: フィールドに結び付けられたエラーメッセージが非表示のため、エラーはおそらく伝えられていません。</p>
-        <details class="card-how"><summary>確認方法</summary><ol><li>利用者と同じ方法でフィールドを無効な状態にしてください (フォームを空のまま送信するか、誤った値を入力します)。</li><li>フィールドが指すエラーメッセージ (aria-errormessage によるもの) を探し、画面上に表示されるか確認してください。</li><li>表示されない場合は、ラベル内、フィールドの隣、またはフォーム上部の概要に、何が誤っているかを伝えるテキストがないか探してください。</li><li>スクリーンリーダーでフィールドに移動し、エラーが読み上げられるか聞いてください。</li></ol><p>適合: aria-errormessage が示すメッセージでなくても、フィールドに結び付いたどこかでエラーがテキストで表示され、読み上げられます。</p><p>不適合: どのフィールドがなぜ誤っているかを伝えるテキストがないか、スクリーンリーダーの利用者に伝わらないため、WCAG 3.3.1 を満たしません。</p></details>
-        
-        
-        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">3.3.1 エラーの特定 の解説</a></p>
-      </div>
-    </div>
-<div class="card">
-      <div class="card-head">
-        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>img-alt-quality</strong> (要確認、重大度: 軽微)</span>
+        <span class="card-title"><strong>img-alt-quality</strong> (要確認、重大度: 重大)</span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 1.1.1</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(2)</code></div>
         <div class="card-snippet">この &lt;img&gt; のテキストによる代替「IMG_2041.jpg」はファイル名のように見えます。 — ファイル名は、画像を見られない人にとって画像について何も伝えません。画像が何を示しているか、リンクやボタンであればどこへ移動し何をするのかを伝えるテキストに置き換えてください。ファイル一覧のスクリーンショットのように、ファイル名そのものが画像に写っている内容である場合に限り、そのままで構いません。</div>
+        <p class="card-note">重大度 重大: スクリーンリーダー利用者は、近くのテキストが同じことを伝えていない限り、画像が伝える内容を得られません。</p>
         <p class="card-lean">不適合の可能性が高い: ファイル名、Web アドレス、汎用的な語では、画像が何を示しているかは伝わりません。 注意: その語の画像のように、その語が画像の示すすべてである場合もあります。</p>
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示された画像を見つけ、その代替テキストを読んでください (疑わしいと判断された理由があれば、レポートに示されています)。</li><li>画像とその文脈を見て、ページにとって重要な何を示しているかを検討してください。</li><li>テキストによる代替が、グラフや図によくあるように画像の名前を示すだけの場合、詳細は別の場所 (隣のキャプション、テキスト、表、またはすぐ横のリンク) にあるかもしれません。スクリーンリーダーの利用者が画像からそれを見つけられ、画像が示すすべてを伝えている場合にだけ、それを認めます。</li><li>alt が重要な内容を伝えているか、画像の名前を示し残りをその説明が伝えているかを判断してください。ファイル名、ウェブアドレス、「画像」のような一般的な語はどちらにもなりません。</li></ol><p>適合: alt テキストが、画像が示す利用者に必要な内容を伝えているか、画像の名前を示し、スクリーンリーダーの利用者が画像からたどれる説明が残りを伝えています。</p><p>不適合: alt テキストも画像からたどれる説明も画像の内容を伝えていない (alt がファイル名、アドレス、一般的な語であるなど) ため、WCAG 1.1.1 を満たしません (F30)。</p></details>
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">1.1.1 非テキストコンテンツ の解説</a></p>
       </div>
+    </div>
+<div class="card">
+      <div class="card-head">
+        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
+        <span class="card-title"><strong>invalid-field-error-message</strong> (要確認、重大度: 重大)</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 3.3.1</span></div>
+        <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>#email</code></div>
+        <div class="card-snippet">このフィールドは無効とマークされていますが、aria-errormessage が指すエラーメッセージ (「Enter an email address such as name@exa…」)は、&lt;p id=&quot;email-error&quot;&gt; の display: none によって隠れています。 — フィールドが無効な間は、エラーメッセージを表示してください。</div>
+        <p class="card-note">重大度 重大: エラーが伝わらない人 (少なくともスクリーンリーダー利用者) は、フィールドの何が問題かを推測しなければ、修正して先に進めません。</p>
+        <p class="card-lean">不適合の可能性が高い: フィールドに結び付けられたエラーメッセージが非表示のため、エラーはおそらく伝えられていません。</p>
+        <details class="card-how"><summary>確認方法</summary><ol><li>利用者と同じ方法でフィールドを無効な状態にしてください (フォームを空のまま送信するか、誤った値を入力します)。</li><li>フィールドが指すエラーメッセージ (aria-errormessage によるもの) を探し、画面上に表示されるか確認してください。</li><li>表示されない場合は、ラベル内、フィールドの隣、またはフォーム上部の概要に、何が誤っているかを伝えるテキストがないか探してください。</li><li>スクリーンリーダーでフィールドに移動し、エラーが読み上げられるか聞いてください。</li></ol><p>適合: aria-errormessage が示すメッセージでなくても、フィールドに結び付いたどこかでエラーがテキストで表示され、読み上げられます。</p><p>不適合: どのフィールドがなぜ誤っているかを伝えるテキストがないか、スクリーンリーダーの利用者に伝わらないため、WCAG 3.3.1 を満たしません。</p></details>
+        
+        
+        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">3.3.1 エラーの特定 の解説</a></p>
+      </div>
     </div></div>
 <h3 class="cards-group">適合の可能性が高い: 確認してください</h3><div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>duplicate-id</strong> (要確認、重大度: 中程度) <span class="card-count">× 2</span></span>
+        <span class="card-title"><strong>duplicate-id</strong> (要確認、重大度: 軽微) <span class="card-count">× 2</span></span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 4.1.1</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; form &gt; input:nth-of-type(2)</code></div>
         <div class="card-snippet">id「code」が、同じツリー内の 2 個の要素で使われています。 — 要素ごとに固有の id を付けてください。id が重複すると、&lt;label for&gt;、フラグメントリンク、getElementById、ID を参照するすべての属性が、最初に一致した要素しか参照しなくなり、正しく機能しません。</div>
+        <p class="card-note">重大度 軽微: id の多くの用途はアクセシビリティに影響しません。その id へのページ内リンクが、意図した要素ではなく最初の要素に移動することがあります。</p>
         <p class="card-lean">適合の可能性が高い: WCAG 2.2 では、これを検出した達成基準が削除されています。 注意: 欠陥そのものは、それに依存する機能を引き続き損ない、この達成基準を維持する規格では不適合となります。</p>
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示された要素を調べ、共有されている id を控えてください。</li><li>その id を参照しているもの (label の for、aria-labelledby などの aria-* 属性、#the-id へのリンク) があるか確認してください。</li><li>参照しているものがあれば、その参照をたどり (ラベルやリンクをクリックするか、アクセシビリティ ペインで名前を読み)、意図された要素に届くことを確認してください。</li><li>監査が適用する WCAG のバージョンと規格を確認してください。WCAG 2.2、または 2023 年の正誤表を適用した 2.0/2.1 では、HTML について 4.1.1 は満たされます。</li></ol><p>適合: 重複によって壊れるものはなく (参照は意図された要素に届き)、監査は WCAG 2.2 または正誤表を適用した 2.0/2.1 を使っているため、4.1.1 は満たされます。</p><p>不適合: ラベル、ARIA の参照、またはリンクが誤った要素に届く (WCAG 1.3.1 または 4.1.2) か、EN 301 549 V3.2.1 のように 4.1.1 の文言を維持する規格に基づく監査であり、その場合 id の重複は 4.1.1 を満たしません (F77)。</p></details>
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 2 件です。</p>
@@ -289,17 +297,35 @@
 <h3 class="cards-group">人による確認が必要</h3><div class="cards"><div class="card">
       <div class="card-head">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>manual-review</strong> (要確認、重大度: 中程度)</span>
+        <span class="card-title"><strong>manual-review</strong> (要確認、重大度: 致命的)</span>
       </div>
       <div class="card-body">
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.1.1</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.3</span><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.7</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html</code></div>
         <div class="card-snippet">キーボード操作とフォーカス順序を手作業で確認してください。 — Tab キーでページを移動し、すべての操作可能な要素にキーボードで到達して操作でき、そこからフォーカスを必ず外せること、フォーカス順序が読み上げ順序に沿っていること（スクリプトがコンテンツを開いたり追加したりした後も含む）、フォーカスが常に見えることを確認してください。</div>
+        <p class="card-note">重大度 致命的: キーボード利用者は、ページの一部にまったく到達できないか操作できない、フォーカスを見失う、または読む順序に沿わないコントロールに出会うことがあります。</p>
         
         <details class="card-how"><summary>確認方法</summary><ol><li>ブラウザーのアドレスバーをクリックし、Tab キーを繰り返し押してページ上のすべてのリンクとコントロールを移動してください。</li><li>各停止位置で、フォーカスの位置が見えること、また順序がページの読み上げ順序に沿っていることを確認してください。</li><li>各コントロールをキーボード (Enter、Space、矢印キー) で操作し、メニューやダイアログを開閉してください。</li><li>キーボードで到達や操作ができないものがある場合は、カルーセルの「前へ」「次へ」ボタンや、ドラッグで並べ替えるリストの「上へ」「下へ」ボタンのように、同じことをキーボードだけで行える別の方法がページにあるか確認してください。マウスでできることをすべて行える場合にだけ、それを認めます。</li><li>フォーカスがコンポーネント内から出られなくならないこと、Escape や Tab キーで先へ進めることを確認してください。</li></ol><p>適合: すべてがキーボードで、直接または同じことができる別の方法で動作し、フォーカスは意味のある順序で移動し、常に見え、閉じ込められることはありません。</p><p>不適合: キーボードでどうしても到達や操作ができないものがある、フォーカスが閉じ込められる、順序が分かりにくい、またはフォーカスが見えないため、WCAG 2.1.1、2.1.2、2.4.3、または 2.4.7 を満たしません。</p></details>
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">2.1.1 キーボード の解説</a></p>
+      </div>
+    </div>
+<div class="card">
+      <div class="card-head">
+        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
+        <span class="card-title"><strong>page-title-patterns</strong> (要確認、重大度: 中程度)</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.2</span></div>
+        <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; head &gt; title</code></div>
+        <div class="card-snippet">ページタイトル「Checkout」が、ページの内容を表しているか確認してください。 — タイトルがページの内容や目的を伝え、サイト内の他のページと区別できるものになっているか確認してください。</div>
+        <p class="card-note">重大度 中程度: タブやウィンドウを切り替える利用者や、スクリーンリーダーで最初にタイトルを聞く利用者は、ページを読まないとどのページにいるのかわかりません。</p>
+        
+        <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示されたページタイトルを読んでください。ブラウザーのタブにも表示されます。</li><li>ページの主見出しと内容を見て、ページが何についてのものかを控えてください。</li><li>タイトルがその主題や目的を伝えているかを判断してください。</li></ol><p>適合: タイトルは、ページが何についてのものか、または何のためのものかを伝えています。</p><p>不適合: タイトルはページが何についてのものかも何のためのものかも伝えておらず、WCAG 2.4.2 を満たしません。</p></details>
+        
+        
+        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">2.4.2 ページタイトル の解説</a></p>
       </div>
     </div>
 <div class="card">
@@ -311,27 +337,12 @@
         <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.9</span></div>
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; p:nth-of-type(2) &gt; a</code></div>
         <div class="card-snippet">このリンクの名前 (&quot;Read more&quot;) は一般的な語句です。リンク先を示しているのは周囲のテキストだけです。 — リンクの一覧のように単独で読んでもわかるよう、「こちらをクリック」ではなく「2026 年版料金ガイドをダウンロード」のように、リンクテキスト自体でリンク先や動作を示してください。</div>
+        <p class="card-note">重大度 軽微: リンクの一覧を文脈から離れて確認するスクリーンリーダー利用者には、このリンクの行き先がわかりません。</p>
         
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示されたリンク「Read more」を見つけ、周囲の文、リスト項目、セルを除いて、そのテキストだけを読んでください。</li><li>ページのリンク一覧で読まれるときのように、そのテキストだけでリンク先やリンクの動作がわかるかを判断してください。</li><li>わからない場合は、このようなリンクを展開する設定など、リンクテキストを単独で説明的にする操作がページにあるかを探してください。</li></ol><p>適合: リンクテキストが単独でリンク先を示しているか、ページにそうさせる操作があります。</p><p>不適合: リンクの目的は周囲のテキストからしかわからず、ページにリンクテキストを説明的にする方法もないため、WCAG 2.4.9 (F84) を満たしません。</p></details>
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">2.4.9 リンクの目的 (リンクだけ) の解説</a></p>
-      </div>
-    </div>
-<div class="card">
-      <div class="card-head">
-        <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
-        <span class="card-title"><strong>page-title-patterns</strong> (要確認、重大度: 軽微)</span>
-      </div>
-      <div class="card-body">
-        <div class="card-meta"><span class="chip" style="background:#f1f2f3;color:#5f6368">WCAG 2.4.2</span></div>
-        <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; head &gt; title</code></div>
-        <div class="card-snippet">ページタイトル「Checkout」が、ページの内容を表しているか確認してください。 — タイトルがページの内容や目的を伝え、サイト内の他のページと区別できるものになっているか確認してください。</div>
-        
-        <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示されたページタイトルを読んでください。ブラウザーのタブにも表示されます。</li><li>ページの主見出しと内容を見て、ページが何についてのものかを控えてください。</li><li>タイトルがその主題や目的を伝えているかを判断してください。</li></ol><p>適合: タイトルは、ページが何についてのものか、または何のためのものかを伝えています。</p><p>不適合: タイトルはページが何についてのものかも何のためのものかも伝えておらず、WCAG 2.4.2 を満たしません。</p></details>
-        
-        
-        <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">2.4.2 ページタイトル の解説</a></p>
       </div>
     </div></div>
   
@@ -1209,7 +1220,7 @@
   </details>
 </main>
 
-<script type="application/json" id="report-data">[{"ruleId":"click-handler-keyboard-operable","outcome":"fail","severity":"serious","severityLabel":"重大","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"この要素は role=\"button\" とクリック ハンドラーを持ち、キーボード フォーカスを受け取りますが、要素自体にも祖先にも document にも window にもキー リスナーがないため、Enter や Space では何も起きません。","summaryLang":"","hint":"ネイティブの要素(\u003cbutton>、\u003ca href>、\u003cinput type=\"checkbox\">)を使うか、keydown を処理して、button が応答するキーでクリックと同じことが起きるようにしてください。","lean":""},{"ruleId":"contrast-computable","outcome":"pass","severity":"serious","severityLabel":"重大","selector":"","html":"","summary":"対象となるすべてのテキスト (11 個のテキストノード) でコントラストを計算できます。","summaryLang":"","hint":"変更は不要です。このテキストがコントラスト比を満たすかどうかは、最低限 (AA) と高度 (AAA) のコントラストのルールが判定します。","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"重大","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"要素の色のコントラスト比 (AAA) が 2.61:1 で不十分です (前景: #a0a0a0、背景: #ffffff、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 7:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 7:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"重大","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"要素の色のコントラスト比 (AAA) が 2.55:1 で不十分です (前景: #ffffff、背景: #00bb55、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 7:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 7:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"重大","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"要素の色のコントラスト比が 2.61:1 で不十分です (前景: #a0a0a0、背景: #ffffff、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 4.5:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 4.5:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"重大","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"要素の色のコントラスト比が 2.55:1 で不十分です (前景: #ffffff、背景: #00bb55、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 4.5:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 4.5:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"moderate","severityLabel":"中程度","selector":"html > body > main > form > input:nth-of-type(2)","html":"\u003cinput id=\"code\" type=\"text\">","summary":"id「code」が、同じツリー内の 2 個の要素で使われています。","summaryLang":"","hint":"要素ごとに固有の id を付けてください。id が重複すると、\u003clabel for>、フラグメントリンク、getElementById、ID を参照するすべての属性が、最初に一致した要素しか参照しなくなり、正しく機能しません。","lean":"適合の可能性が高い: WCAG 2.2 では、これを検出した達成基準が削除されています。"},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"moderate","severityLabel":"中程度","selector":"html > body > footer > p","html":"\u003cp id=\"code\">© Shop\u003c/p>","summary":"id「code」が、同じツリー内の 2 個の要素で使われています。","summaryLang":"","hint":"要素ごとに固有の id を付けてください。id が重複すると、\u003clabel for>、フラグメントリンク、getElementById、ID を参照するすべての属性が、最初に一致した要素しか参照しなくなり、正しく機能しません。","lean":"適合の可能性が高い: WCAG 2.2 では、これを検出した達成基準が削除されています。"},{"ruleId":"img-alt-present","outcome":"fail","severity":"serious","severityLabel":"重大","selector":"html > body > main > img:nth-of-type(1)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\">","summary":"この \u003cimg> には alt 属性がありません。","summaryLang":"","hint":"画像の内容を伝える alt 属性を追加してください。画像が純粋に装飾目的であれば alt=\"\" にしてください。","lean":""},{"ruleId":"img-alt-quality","outcome":"cantTell","severity":"minor","severityLabel":"軽微","selector":"html > body > main > img:nth-of-type(2)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\" alt=\"IMG_2041.jpg\">","summary":"この \u003cimg> のテキストによる代替「IMG_2041.jpg」はファイル名のように見えます。","summaryLang":"","hint":"ファイル名は、画像を見られない人にとって画像について何も伝えません。画像が何を示しているか、リンクやボタンであればどこへ移動し何をするのかを伝えるテキストに置き換えてください。ファイル一覧のスクリーンショットのように、ファイル名そのものが画像に写っている内容である場合に限り、そのままで構いません。","lean":"不適合の可能性が高い: ファイル名、Web アドレス、汎用的な語では、画像が何を示しているかは伝わりません。"},{"ruleId":"invalid-field-error-message","outcome":"cantTell","severity":"serious","severityLabel":"重大","selector":"#email","html":"\u003cinput id=\"email\" type=\"email\" aria-invalid=\"true\" aria-errormessage=\"email-error\">","summary":"このフィールドは無効とマークされていますが、aria-errormessage が指すエラーメッセージ (「Enter an email address such as name@exa…」)は、\u003cp id=\"email-error\"> の display: none によって隠れています。","summaryLang":"","hint":"フィールドが無効な間は、エラーメッセージを表示してください。","lean":"不適合の可能性が高い: フィールドに結び付けられたエラーメッセージが非表示のため、エラーはおそらく伝えられていません。"},{"ruleId":"link-name-quality-link-only","outcome":"cantTell","severity":"minor","severityLabel":"軽微","selector":"html > body > main > p:nth-of-type(2) > a","html":"\u003ca href=\"/help\">Read more\u003c/a>","summary":"このリンクの名前 (\"Read more\") は一般的な語句です。リンク先を示しているのは周囲のテキストだけです。","summaryLang":"","hint":"リンクの一覧のように単独で読んでもわかるよう、「こちらをクリック」ではなく「2026 年版料金ガイドをダウンロード」のように、リンクテキスト自体でリンク先や動作を示してください。","lean":""},{"ruleId":"manual-review","outcome":"cantTell","severity":"moderate","severityLabel":"中程度","selector":"html","html":"","summary":"キーボード操作とフォーカス順序を手作業で確認してください。","summaryLang":"","hint":"Tab キーでページを移動し、すべての操作可能な要素にキーボードで到達して操作でき、そこからフォーカスを必ず外せること、フォーカス順序が読み上げ順序に沿っていること（スクリプトがコンテンツを開いたり追加したりした後も含む）、フォーカスが常に見えることを確認してください。","lean":""},{"ruleId":"page-title-patterns","outcome":"cantTell","severity":"minor","severityLabel":"軽微","selector":"html > head > title","html":"\u003ctitle>Checkout\u003c/title>","summary":"ページタイトル「Checkout」が、ページの内容を表しているか確認してください。","summaryLang":"","hint":"タイトルがページの内容や目的を伝え、サイト内の他のページと区別できるものになっているか確認してください。","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"中程度","selector":"html > body > header > a","html":"\u003ca href=\"/\">Shop\u003c/a>","summary":"幅 1280px のビューポートで、このターゲットは 37.6×18 CSS px と 44×44 未満です。","summaryLang":"","hint":"ターゲットを 44×44 CSS px 以上にしてください。","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"中程度","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(1)","html":"\u003ca href=\"/cart\">Cart\u003c/a>","summary":"幅 1280px のビューポートで、このターゲットは 31.1×18 CSS px と 44×44 未満です。","summaryLang":"","hint":"ターゲットを 44×44 CSS px 以上にしてください。","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"中程度","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(2)","html":"\u003ca href=\"/account\">Account\u003c/a>","summary":"幅 1280px のビューポートで、このターゲットは 60×18 CSS px と 44×44 未満です。","summaryLang":"","hint":"ターゲットを 44×44 CSS px 以上にしてください。","lean":""}]</script>
+<script type="application/json" id="report-data">[{"ruleId":"click-handler-keyboard-operable","outcome":"fail","severity":"critical","severityLabel":"致命的","severityWhy":"キーボードだけを使う人は、この要素でこの動作を起動できません。","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"この要素は role=\"button\" とクリック ハンドラーを持ち、キーボード フォーカスを受け取りますが、要素自体にも祖先にも document にも window にもキー リスナーがないため、Enter や Space では何も起きません。","summaryLang":"","hint":"ネイティブの要素(\u003cbutton>、\u003ca href>、\u003cinput type=\"checkbox\">)を使うか、keydown を処理して、button が応答するキーでクリックと同じことが起きるようにしてください。","lean":""},{"ruleId":"contrast-computable","outcome":"pass","severity":"serious","severityLabel":"重大","severityWhy":"","selector":"","html":"","summary":"対象となるすべてのテキスト (11 個のテキストノード) でコントラストを計算できます。","summaryLang":"","hint":"変更は不要です。このテキストがコントラスト比を満たすかどうかは、最低限 (AA) と高度 (AAA) のコントラストのルールが判定します。","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"重大","severityWhy":"多くのロービジョンの人は、拡大するか色を変えなければ読めません。どのテキストにも求められる最も低いコントラストである 3:1 を下回っています。","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"要素の色のコントラスト比 (AAA) が 2.61:1 で不十分です (前景: #a0a0a0、背景: #ffffff、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 7:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 7:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"contrast-enhanced","outcome":"fail","severity":"serious","severityLabel":"重大","severityWhy":"多くのロービジョンの人は、拡大するか色を変えなければ読めません。どのテキストにも求められる最も低いコントラストである 3:1 を下回っています。","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"要素の色のコントラスト比 (AAA) が 2.55:1 で不十分です (前景: #ffffff、背景: #00bb55、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 7:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 7:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"重大","severityWhy":"多くのロービジョンの人は、拡大するか色を変えなければ読めません。どのテキストにも求められる最も低いコントラストである 3:1 を下回っています。","selector":"html > body > main > p:nth-of-type(1)","html":"\u003cp class=\"hint\">Delivery takes three to five working days.\u003c/p>","summary":"要素の色のコントラスト比が 2.61:1 で不十分です (前景: #a0a0a0、背景: #ffffff、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 4.5:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 4.5:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"contrast-minimum","outcome":"fail","severity":"serious","severityLabel":"重大","severityWhy":"多くのロービジョンの人は、拡大するか色を変えなければ読めません。どのテキストにも求められる最も低いコントラストである 3:1 を下回っています。","selector":"#pay","html":"\u003cdiv class=\"pay\" role=\"button\" tabindex=\"0\" id=\"pay\">Pay now\u003c/div>","summary":"要素の色のコントラスト比が 2.55:1 で不十分です (前景: #ffffff、背景: #00bb55、フォントサイズ: 16px、フォントの太さ: normal)。必要なコントラスト比は 4.5:1 です (通常のテキスト)。","summaryLang":"","hint":"コントラスト比が 4.5:1 以上になるよう、テキストの色、背景色、またはその両方を変更してください。","lean":""},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"minor","severityLabel":"軽微","severityWhy":"id の多くの用途はアクセシビリティに影響しません。その id へのページ内リンクが、意図した要素ではなく最初の要素に移動することがあります。","selector":"html > body > main > form > input:nth-of-type(2)","html":"\u003cinput id=\"code\" type=\"text\">","summary":"id「code」が、同じツリー内の 2 個の要素で使われています。","summaryLang":"","hint":"要素ごとに固有の id を付けてください。id が重複すると、\u003clabel for>、フラグメントリンク、getElementById、ID を参照するすべての属性が、最初に一致した要素しか参照しなくなり、正しく機能しません。","lean":"適合の可能性が高い: WCAG 2.2 では、これを検出した達成基準が削除されています。"},{"ruleId":"duplicate-id","outcome":"cantTell","severity":"minor","severityLabel":"軽微","severityWhy":"id の多くの用途はアクセシビリティに影響しません。その id へのページ内リンクが、意図した要素ではなく最初の要素に移動することがあります。","selector":"html > body > footer > p","html":"\u003cp id=\"code\">© Shop\u003c/p>","summary":"id「code」が、同じツリー内の 2 個の要素で使われています。","summaryLang":"","hint":"要素ごとに固有の id を付けてください。id が重複すると、\u003clabel for>、フラグメントリンク、getElementById、ID を参照するすべての属性が、最初に一致した要素しか参照しなくなり、正しく機能しません。","lean":"適合の可能性が高い: WCAG 2.2 では、これを検出した達成基準が削除されています。"},{"ruleId":"img-alt-present","outcome":"fail","severity":"serious","severityLabel":"重大","severityWhy":"スクリーンリーダーの利用者には画像が示す内容のテキストが届かず、近くのテキストが同じことを伝えていない限り、その内容は失われます。","selector":"html > body > main > img:nth-of-type(1)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\">","summary":"この \u003cimg> には alt 属性がありません。","summaryLang":"","hint":"画像の内容を伝える alt 属性を追加してください。画像が純粋に装飾目的であれば alt=\"\" にしてください。","lean":""},{"ruleId":"img-alt-quality","outcome":"cantTell","severity":"serious","severityLabel":"重大","severityWhy":"スクリーンリーダー利用者は、近くのテキストが同じことを伝えていない限り、画像が伝える内容を得られません。","selector":"html > body > main > img:nth-of-type(2)","html":"\u003cimg src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"120\" height=\"80\" alt=\"IMG_2041.jpg\">","summary":"この \u003cimg> のテキストによる代替「IMG_2041.jpg」はファイル名のように見えます。","summaryLang":"","hint":"ファイル名は、画像を見られない人にとって画像について何も伝えません。画像が何を示しているか、リンクやボタンであればどこへ移動し何をするのかを伝えるテキストに置き換えてください。ファイル一覧のスクリーンショットのように、ファイル名そのものが画像に写っている内容である場合に限り、そのままで構いません。","lean":"不適合の可能性が高い: ファイル名、Web アドレス、汎用的な語では、画像が何を示しているかは伝わりません。"},{"ruleId":"invalid-field-error-message","outcome":"cantTell","severity":"serious","severityLabel":"重大","severityWhy":"エラーが伝わらない人 (少なくともスクリーンリーダー利用者) は、フィールドの何が問題かを推測しなければ、修正して先に進めません。","selector":"#email","html":"\u003cinput id=\"email\" type=\"email\" aria-invalid=\"true\" aria-errormessage=\"email-error\">","summary":"このフィールドは無効とマークされていますが、aria-errormessage が指すエラーメッセージ (「Enter an email address such as name@exa…」)は、\u003cp id=\"email-error\"> の display: none によって隠れています。","summaryLang":"","hint":"フィールドが無効な間は、エラーメッセージを表示してください。","lean":"不適合の可能性が高い: フィールドに結び付けられたエラーメッセージが非表示のため、エラーはおそらく伝えられていません。"},{"ruleId":"link-name-quality-link-only","outcome":"cantTell","severity":"minor","severityLabel":"軽微","severityWhy":"リンクの一覧を文脈から離れて確認するスクリーンリーダー利用者には、このリンクの行き先がわかりません。","selector":"html > body > main > p:nth-of-type(2) > a","html":"\u003ca href=\"/help\">Read more\u003c/a>","summary":"このリンクの名前 (\"Read more\") は一般的な語句です。リンク先を示しているのは周囲のテキストだけです。","summaryLang":"","hint":"リンクの一覧のように単独で読んでもわかるよう、「こちらをクリック」ではなく「2026 年版料金ガイドをダウンロード」のように、リンクテキスト自体でリンク先や動作を示してください。","lean":""},{"ruleId":"manual-review","outcome":"cantTell","severity":"critical","severityLabel":"致命的","severityWhy":"キーボード利用者は、ページの一部にまったく到達できないか操作できない、フォーカスを見失う、または読む順序に沿わないコントロールに出会うことがあります。","selector":"html","html":"","summary":"キーボード操作とフォーカス順序を手作業で確認してください。","summaryLang":"","hint":"Tab キーでページを移動し、すべての操作可能な要素にキーボードで到達して操作でき、そこからフォーカスを必ず外せること、フォーカス順序が読み上げ順序に沿っていること（スクリプトがコンテンツを開いたり追加したりした後も含む）、フォーカスが常に見えることを確認してください。","lean":""},{"ruleId":"page-title-patterns","outcome":"cantTell","severity":"moderate","severityLabel":"中程度","severityWhy":"タブやウィンドウを切り替える利用者や、スクリーンリーダーで最初にタイトルを聞く利用者は、ページを読まないとどのページにいるのかわかりません。","selector":"html > head > title","html":"\u003ctitle>Checkout\u003c/title>","summary":"ページタイトル「Checkout」が、ページの内容を表しているか確認してください。","summaryLang":"","hint":"タイトルがページの内容や目的を伝え、サイト内の他のページと区別できるものになっているか確認してください。","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"中程度","severityWhy":"震えがある人や細かい操作が難しい人は、押せるまでに何度も試すことがよくありますが、最終的には使えます。","selector":"html > body > header > a","html":"\u003ca href=\"/\">Shop\u003c/a>","summary":"幅 1280px のビューポートで、このターゲットは 37.6×18 CSS px と 44×44 未満です。","summaryLang":"","hint":"ターゲットを 44×44 CSS px 以上にしてください。","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"中程度","severityWhy":"震えがある人や細かい操作が難しい人は、押せるまでに何度も試すことがよくありますが、最終的には使えます。","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(1)","html":"\u003ca href=\"/cart\">Cart\u003c/a>","summary":"幅 1280px のビューポートで、このターゲットは 31.1×18 CSS px と 44×44 未満です。","summaryLang":"","hint":"ターゲットを 44×44 CSS px 以上にしてください。","lean":""},{"ruleId":"target-size-enhanced","outcome":"fail","severity":"moderate","severityLabel":"中程度","severityWhy":"震えがある人や細かい操作が難しい人は、押せるまでに何度も試すことがよくありますが、最終的には使えます。","selector":"nav[aria-label=\"Main\"] > a:nth-of-type(2)","html":"\u003ca href=\"/account\">Account\u003c/a>","summary":"幅 1280px のビューポートで、このターゲットは 60×18 CSS px と 44×44 未満です。","summaryLang":"","hint":"ターゲットを 44×44 CSS px 以上にしてください。","lean":""}]</script>
 <script>
 (function () {
   var OUTCOME_INFO = {"fail":{"label":"不合格","defaultOn":true,"color":"#b0441f","bg":"#fdece5","icon":"⚠"},"cantTell":{"label":"要確認","defaultOn":true,"color":"#8a6400","bg":"#fdf3d9","icon":"ℹ"},"pass":{"label":"合格","defaultOn":false,"color":"#0b7d0b","bg":"#e9f7e9","icon":"✓"},"notApplicable":{"label":"該当なし","defaultOn":false,"color":"#5f6368","bg":"#f1f2f3","icon":"–"}};
@@ -1261,7 +1272,7 @@
   function matches(r, q) {
     if (!active[r.outcome]) return false;
     if (!q) return true;
-    var hay = (r.ruleId + ' ' + r.selector + ' ' + r.html + ' ' + r.summary + ' ' + (r.lean || '')).toLowerCase();
+    var hay = (r.ruleId + ' ' + r.selector + ' ' + r.html + ' ' + r.summary + ' ' + (r.lean || '') + ' ' + (r.severityWhy || '')).toLowerCase();
     return hay.indexOf(q) !== -1;
   }
 
@@ -1283,7 +1294,7 @@
       return '<tr>' +
         '<td class="snippet">' + esc(r.ruleId) + '</td>' +
         '<td>' + chip + '</td>' +
-        '<td>' + esc(r.severityLabel) + '</td>' +
+        '<td>' + esc(r.severityLabel) + (r.severityWhy ? '<span class="row-lean">' + esc(r.severityWhy) + '</span>' : '') + '</td>' +
         '<td class="snippet" title="' + esc(r.html) + '">' + esc(r.selector) + '</td>' +
         '<td class="snippet"' + (r.summaryLang ? ' lang="' + esc(r.summaryLang) + '"' : '') + '>' + esc(r.summary) + (r.lean ? '<span class="row-lean">' + esc(r.lean) + '</span>' : '') + '</td>' +
         '</tr>';

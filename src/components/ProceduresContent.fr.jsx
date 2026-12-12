@@ -31,7 +31,7 @@ const listOptionRows = [
 	{ id: "automation", option: <code>automation</code>, what: <>Uniquement les facettes que les règles tranchent entièrement, en partie ou pas du tout : <code>['manual', 'partial']</code> correspond à ce qu’une analyse laisse à une personne.</> },
 	{ id: "rules", option: <code>rules</code>, what: <>Uniquement les facettes que revendique l’une de ces règles (<code>'img-alt-present'</code>).</> },
 	{ id: "packs", option: <code>packs</code>, what: "Les packs dont lire la norme ou les règles." },
-	{ id: "profile", option: <code>profile</code>, what: <>Le profil d’un pack qui nomme une loi : seules les exigences que cette loi demande, avec la loi nommée dans l’en-tête de la liste (core 1.16.0 et ultérieur ; voir <a href="/configuration/packs/#laws">Packs</a>). Stable depuis core 1.18.0 ; les lois d’exigence sur lesquelles il filtre (les <code>laws</code> propres d’une exigence) restent expérimentales jusqu’à la 1.20.0. Un nom qu’aucun profil ne porte donne <code>null</code>, là où la 1.17 listait tous les WCAG.</> },
+	{ id: "profile", option: <code>profile</code>, what: <>Le profil d’un pack qui nomme une loi : seules les exigences que cette loi demande, avec la loi nommée dans l’en-tête de la liste (core 1.16.0 et ultérieur ; voir <a href="/configuration/packs/#laws">Packs</a>). Les lois d’exigence sur lesquelles il filtre (les <code>laws</code> propres d’une exigence) nécessitent core 1.20.0 ou ultérieur pour être stables. Un nom qu’aucun profil ne porte donne <code>null</code>, là où la 1.17 listait tous les WCAG.</> },
 ];
 
 const renderOptionRows = [

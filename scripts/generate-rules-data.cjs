@@ -11,7 +11,9 @@
  * per cantTell reason code (core's procedures registry, since core 1.15;
  * meta.review in 1.14), in every locale
  * core translates them into, read through core's own howToCheckFor so the
- * site shows the same text a report does. Reading the
+ * site shows the same text a report does; and
+ * src/data/rules.severities.generated.json: each rule's severity levels
+ * (meta.severities, since core 1.20), in every locale, from the catalog. Reading the
  * pinned devDependency rather than a ../core checkout keeps the site's rule
  * text on a release, and lets CI check it (docs:rules:check).
  *
@@ -31,6 +33,7 @@ const CORE_DIR = path.dirname(require.resolve('@surea11y/core/package.json'));
 const OUT_PATH = path.join(__dirname, '..', 'src', 'data', 'rules.generated.json');
 const ENGINE_OUT_PATH = path.join(__dirname, '..', 'src', 'data', 'engine.generated.json');
 const REVIEW_OUT_PATH = path.join(__dirname, '..', 'src', 'data', 'rules.review.generated.json');
+const SEVERITIES_OUT_PATH = path.join(__dirname, '..', 'src', 'data', 'rules.severities.generated.json');
 
 function parseArgs(argv) {
   const out = {};
@@ -358,6 +361,26 @@ function main() {
   }
   const reviewJson = JSON.stringify(review, null, 2) + '\n';
 
+  // Each rule's severity levels, in catalog order, translated by core.
+  const severities = {};
+  for (const locale of reviewLocales) {
+    const fix = UNSPACED_LOCALES.has(locale) ? unspaceJa : (x) => x;
+    for (const r of core.getChecksCatalog({ locale })) {
+      if (!r.severities?.length) continue;
+      const levels = (severities[r.ruleId] ??= r.severities.map((s) => ({
+        severity: s.severity,
+        key: s.key,
+        reasonCodes: s.reasonCodes || [],
+        text: {},
+      })));
+      r.severities.forEach((s, i) => {
+        if (levels[i]?.key !== s.key) throw new Error(`generate-rules-data: severities of ${r.ruleId} differ in ${locale}`);
+        levels[i].text[locale] = { when: fix(s.when), why: fix(s.why) };
+      });
+    }
+  }
+  const severitiesJson = JSON.stringify(Object.fromEntries(Object.entries(severities).sort()), null, 2) + '\n';
+
   const corePkg = require(path.join(CORE_DIR, 'package.json'));
   // The composite WCAG rollups aren't in getChecksCatalog(); pages quote
   // their count, and RULE_CATALOG.md's heading anchor carries it.
@@ -429,6 +452,11 @@ function main() {
       console.error(`[generate-rules-data] ${REVIEW_OUT_PATH} is stale. Run: npm run docs:rules`);
       stale = true;
     }
+    const severitiesCurrent = fs.existsSync(SEVERITIES_OUT_PATH) ? fs.readFileSync(SEVERITIES_OUT_PATH, 'utf8') : null;
+    if (severitiesCurrent !== severitiesJson) {
+      console.error(`[generate-rules-data] ${SEVERITIES_OUT_PATH} is stale. Run: npm run docs:rules`);
+      stale = true;
+    }
     if (engineCurrent !== engineJson) {
       console.error(`[generate-rules-data] ${ENGINE_OUT_PATH} is stale. Run: npm run docs:rules`);
       stale = true;
@@ -442,8 +470,10 @@ function main() {
   fs.writeFileSync(OUT_PATH, json);
   fs.writeFileSync(ENGINE_OUT_PATH, engineJson);
   fs.writeFileSync(REVIEW_OUT_PATH, reviewJson);
+  fs.writeFileSync(SEVERITIES_OUT_PATH, severitiesJson);
   console.log(`[generate-rules-data] wrote ${OUT_PATH} (${rules.length} rules)`);
   console.log(`[generate-rules-data] wrote ${REVIEW_OUT_PATH} (${Object.keys(review).length} rules)`);
+  console.log(`[generate-rules-data] wrote ${SEVERITIES_OUT_PATH} (${Object.keys(severities).length} rules)`);
   console.log(`[generate-rules-data] wrote ${ENGINE_OUT_PATH} (v${engine.version}, ${engine.license})`);
 }
 

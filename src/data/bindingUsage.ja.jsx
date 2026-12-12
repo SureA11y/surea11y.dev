@@ -225,6 +225,9 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			<code>formatFailures()</code>
 			も同じオプションを受け取ります。
 		</p>
+		<p>
+			core 1.20と2.1.0以降のバインディングでは、<code>formatFailures()</code>は各検出結果をそれ自身の重大度で読みます。<code>serious</code>のルールの<code>moderate</code>の検出結果は、<code>serious</code>のゲート未満として印が付き、その理由を示す行（<code>Severity moderate: …</code>）が添えられます。ゲート自体は引き続きルールの重大度です。
+		</p>
 
 		<h3>傾きと確認手順のある問い</h3>
 		<p>

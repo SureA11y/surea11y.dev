@@ -57,7 +57,7 @@ function Section({ title, id, children }) {
 /* The rule at a glance. Engine vocabulary (type, confidence, severity, WCAG
    principle) stays English in every language, marked so screen readers read
    it as English. */
-function RuleFacts({ rule, questions, locale }) {
+function RuleFacts({ rule, questions, levels, locale }) {
 	const fail = <code>fail</code>;
 	return (
 		<dl className="rule-facts">
@@ -133,6 +133,13 @@ function RuleFacts({ rule, questions, locale }) {
 					<span className="fact-value" lang="en">
 						{rule.severity}
 					</span>
+					{levels ? (
+						<a className="fact-hint" href="#severity">
+							{levels > 1
+								? t("rulePage.severityHint.many", locale, { n: levels })
+								: t("rulePage.severityHint.one", locale)}
+						</a>
+					) : null}
 				</dd>
 			</div>
 			{questions ? (
@@ -257,6 +264,63 @@ function ReviewQuestions({ review, locale }) {
 	);
 }
 
+// Core translates each rule's severity levels; a locale it doesn't ship falls
+// back to English, marked as such.
+function SeverityLevels({ levels, locale }) {
+	const codeSeparator = wordSeparator(locale) ? ", " : "、";
+	return (
+		<Section title={t("rulePage.severityLevels", locale)} id="severity">
+			<p>
+				<Trans
+					k={levels.length > 1 ? "rulePage.severityIntro.many" : "rulePage.severityIntro.one"}
+					locale={locale}
+					values={{
+						severity: <code>severity</code>,
+						basis: <code>severityBasis</code>,
+						schema: (
+							<a href="/results-reports/output-schema/#severity-and-confidence-values">
+								{tOr("nav:/results-reports/output-schema/", locale, "Output schema")}
+							</a>
+						),
+					}}
+				/>
+			</p>
+			<dl className="severity-levels">
+				{levels.map(({ severity, key, reasonCodes, text }) => {
+					const textLang = text[locale] ? locale : "en";
+					return (
+						<div className="severity-level" key={key}>
+							<dt>
+								<code lang="en">{severity}</code>
+							</dt>
+							<dd lang={textLang === locale ? undefined : textLang}>
+								<p className="severity-when">{text[textLang].when}</p>
+								<p className="severity-why">
+									<strong>{t("rulePage.severityWhy", textLang)}</strong>
+									{wordSeparator(textLang)}
+									{text[textLang].why}
+								</p>
+								{reasonCodes.length ? (
+									<p className="severity-codes">
+										{t("rulePage.severityCodes", textLang)}
+										{wordSeparator(textLang)}
+										{reasonCodes.map((code, i) => (
+											<React.Fragment key={code}>
+												{i ? codeSeparator : null}
+												<code translate="no">{code}</code>
+											</React.Fragment>
+										))}
+									</p>
+								) : null}
+							</dd>
+						</div>
+					);
+				})}
+			</dl>
+		</Section>
+	);
+}
+
 function Deprecation({ rule, locale }) {
 	return (
 		<Callout tone="note" title={t("rulePage.deprecatedTitle", locale)}>
@@ -301,7 +365,7 @@ function Deprecation({ rule, locale }) {
  * `related`: the related rules' ids and (localized) titles, in
  * `rule.relatedRuleIds` order.
  */
-export function RulePage({ rule, review, related = [], locale = "en" }) {
+export function RulePage({ rule, review, severities, related = [], locale = "en" }) {
 	const schemaLink = (anchor) => (
 		<a href={`/results-reports/output-schema/#${anchor}`}>
 			{tOr("nav:/results-reports/output-schema/", locale, "Output schema")}
@@ -318,7 +382,7 @@ export function RulePage({ rule, review, related = [], locale = "en" }) {
 				</p>
 			) : null}
 
-			<RuleFacts rule={rule} questions={review?.length ?? 0} locale={locale} />
+			<RuleFacts rule={rule} questions={review?.length ?? 0} levels={severities?.length ?? 0} locale={locale} />
 
 			{rule.deprecated ? <Deprecation rule={rule} locale={locale} /> : null}
 
@@ -372,6 +436,8 @@ export function RulePage({ rule, review, related = [], locale = "en" }) {
 					</p>
 				</Section>
 			) : null}
+
+			{severities?.length ? <SeverityLevels levels={severities} locale={locale} /> : null}
 
 			<Examples rule={rule} locale={locale} />
 

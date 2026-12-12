@@ -572,6 +572,13 @@ export function TestMatchersUsageContent() {
 				dieselbe Schwelle wie bei <code>surea11y scan --fail-on-severity</code>.
 			</p>
 			<p>
+				Mit core 1.20 und test-matchers ab 2.1.0 wird jeder Befund nach seinem eigenen Schweregrad
+				markiert und gezählt, mit dem Grund dafür (<code>Severity moderate: …</code>). Ein Befund{" "}
+				<code>moderate</code> einer Regel <code>serious</code> gilt also als unterhalb einer Stufe{" "}
+				<code>serious</code>. Ob die Assertion scheitert, entscheidet weiterhin der Schweregrad der
+				Regel.
+			</p>
+			<p>
 				Ein Scan, der etwas ausgelassen hat (ein Bereich, der auf nichts passte, eine eigene Regel
 				oder ein Pack, die nicht gelaufen sind), lässt die Assertion unabhängig von der Stufe
 				scheitern.
@@ -870,14 +877,16 @@ export function TestMatchersUsageContent() {
 					"1) img-alt-present (serious): This <img> has no alt attribute.",
 					"   at body > main > img",
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
+					"   Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.",
 					"",
-					"Scanned with @surea11y/core 1.19.2.",
+					"Scanned with @surea11y/core 1.20.0.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
-					"1) heading-order (minor, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
+					"1) heading-order (moderate, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
 					"   at body > main > h3",
 					"   Go down one level at a time, so an <h2> is followed by an <h3> rather than an <h4>, and the outline of the page stays easy to follow.",
+					"   Severity moderate: A screen reader user moving by headings may think a section is missing or misread how the sections nest, though the content can still be read.",
 					"   Why it likely fails: The heading skips a level after the one before it.",
 					"",
 					"Open questions, which only a person can answer: manual-review.",
@@ -903,9 +912,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.19.2.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.20.0.",
 					"",
-					"Scanned with @surea11y/core 1.19.2.",
+					"Scanned with @surea11y/core 1.20.0.",
 				]}
 			/>
 

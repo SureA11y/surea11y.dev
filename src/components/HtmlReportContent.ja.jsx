@@ -70,6 +70,9 @@ export function HtmlReportContent() {
 					<ul>
 						<li>ルールの重大度とWCAG達成基準のチップ</li>
 						<li>
+							ルールが検出結果を段階づける場合は、代表となる検出結果自身の重大度とその理由（その<a href="/results-reports/output-schema/#severity-per-finding"><code>severityBasis</code></a>）
+						</li>
+						<li>
 							複数のプロファイルでのスキャンでは、それぞれのプロファイルがその検出結果をどう判定するか（「<span lang="en">wcag22-aa</span>: 要確認」と並ぶ「<span lang="en">wai-aria-1.2</span>: 不合格」。その
 							<code>verdicts</code>
 							）

@@ -4,6 +4,7 @@ import { RulePage } from "../../../../components/RulePage.jsx";
 import { plainRuleText } from "../../../../components/RuleText.jsx";
 import rules from "../../../../data/rules.generated.json";
 import reviews from "../../../../data/rules.review.generated.json";
+import severities from "../../../../data/rules.severities.generated.json";
 import { isRuleTranslated, localizeRule } from "../../../../data/localizeRule";
 import { DEFAULT_LOCALE, localeCodes } from "../../../../i18n/locales";
 import { localeParam } from "../../../../i18n/paths";
@@ -38,7 +39,8 @@ const related = rule.relatedRuleIds
 	contentLocale={locale}
 	translatedLocales={available}
 >
-	<RulePage rule={rule} review={(reviews as Record<string, any>)[ruleId]} related={related} locale={locale} />
+	<RulePage rule={rule} review={(reviews as Record<string, any>)[ruleId]}
+		severities={(severities as Record<string, any>)[ruleId]} related={related} locale={locale} />
 	<script>
 		import "../../../../scripts/rule-page";
 	</script>
@@ -276,6 +278,58 @@ const related = rule.relatedRuleIds
 		margin: 0;
 		padding: var(--space-3) var(--space-4) var(--space-4);
 		font-size: var(--text-base);
+	}
+
+	/* ---- Severity -------------------------------------------------------- */
+	:global(.prose article.rule .severity-levels) {
+		display: grid;
+		gap: var(--space-3);
+		margin: var(--space-4) 0 0;
+	}
+
+	:global(.prose article.rule .severity-level) {
+		display: grid;
+		gap: var(--space-1) var(--space-4);
+		padding: var(--space-3) var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		background: var(--surface-raised);
+	}
+
+	@media (min-width: 40rem) {
+		:global(.prose article.rule .severity-level) {
+			grid-template-columns: 7rem minmax(0, 1fr);
+		}
+	}
+
+	:global(.prose article.rule .severity-level dt) {
+		padding-top: 0.15em;
+	}
+
+	:global(.prose article.rule .severity-level dt code) {
+		padding: 0;
+		background: none;
+		border: 0;
+		font-weight: 600;
+		color: var(--text-strong);
+	}
+
+	:global(.prose article.rule .severity-level dd) {
+		margin: 0;
+	}
+
+	:global(.prose article.rule .severity-level dd p) {
+		margin: 0 0 var(--space-2);
+	}
+
+	:global(.prose article.rule .severity-level dd p:last-child) {
+		margin-bottom: 0;
+	}
+
+	:global(.prose article.rule .severity-why),
+	:global(.prose article.rule .severity-codes) {
+		color: var(--text-muted);
+		font-size: var(--text-sm);
 	}
 
 	/* ---- How to check --------------------------------------------------- */

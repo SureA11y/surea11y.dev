@@ -15,6 +15,11 @@ export function RulesIntroContent() {
 				beantworten.
 			</p>
 			<p>
+				Die Spalte „Schweregrad“ nennt die höchste Stufe einer Regel. Eine Regel stuft jeden Befund
+				ein, auf einer Seite kann ihr Ergebnis also niedriger sein. Ihre Seite führt jede Stufe auf,
+				mit Grund.
+			</p>
+			<p>
 				Um automatische und manuelle Regeln, den Aufbau der Regel-IDs und WCAG-Facetten geht es
 				unter <a href="/rules/organization/">Wie die Regeln aufgebaut sind</a>.
 			</p>

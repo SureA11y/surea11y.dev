@@ -72,7 +72,12 @@ export function HtmlReportContent() {
 					nombreuses occurrences identiques est un seul point d’attention, pas plusieurs. Chaque
 					carte indique :
 					<ul>
-						<li>la sévérité de la règle et le ou les critères de succès WCAG ;</li>
+						<li>la gravité de la règle et le ou les critères de succès WCAG ;</li>
+						<li>
+							si la règle attribue une gravité à chacun de ses constats, la gravité propre du constat
+							représentatif et sa raison (son{" "}
+							<a href="/results-reports/output-schema/#severity-per-finding"><code>severityBasis</code></a>) ;
+						</li>
 						<li>
 							dans une analyse de plusieurs profils, ce que chaque profil en conclut, ses{" "}
 							<code>verdicts</code> (« wai-aria-1.2 : Échec » à côté de « wcag22-aa : À

@@ -25,6 +25,13 @@ const rollupReasonRows = [
 	{ id: "otherwise", code: <code>composite.rollup.pass.otherwise</code>, outcome: <code>pass</code>, when: "Dans tous les autres cas." },
 ];
 
+const severityRows = [
+	{ id: "critical", severity: <code>critical</code>, impact: "Une personne ne peut pas du tout percevoir le contenu ni accomplir la tâche, sans solution de contournement à sa portée : un contrôle qui ne peut pas être utilisé au clavier, un contenu masqué aux technologies d’assistance, un lien ou un bouton sans nom accessible." },
+	{ id: "serious", severity: <code>serious</code>, impact: "Une personne ne peut pas utiliser le contenu ou la fonction comme prévu sans un effort considérable ou une aide extérieure : un champ de formulaire sans libellé, un texte nettement sous son seuil de contraste, des mots entiers perdus quand l’espacement du texte augmente." },
+	{ id: "moderate", severity: <code>moderate</code>, impact: "Le contenu ou la fonction reste utilisable, avec une gêne ou une perte partielle que le contexte permet en général de compenser : la fin d’un mot coupée, un contraste sous son seuil mais qui atteint le seuil plus bas que WCAG fixe ailleurs, un niveau de titre sauté." },
+	{ id: "minor", severity: <code>minor</code>, impact: "Un désagrément ou un écart aux bonnes pratiques, avec peu d’effet concret sur l’accès : un rôle obsolète mais encore pris en charge, des alternatives textuelles redondantes." },
+];
+
 const outcomeRows = [
 	{ id: "fail", outcome: <code>fail</code>, meaning: "La règle signale que l’exigence qu’elle vérifie n’est pas satisfaite. Lisez sa correspondance, sa confiance et ses occurrences pour interpréter le constat.", manual: "Non, sous la politique par défaut (converti en cantTell)" },
 	{ id: "pass", outcome: <code>pass</code>, meaning: "La ou les cibles applicables de la règle existent et aucune n’a été signalée.", manual: "Oui" },
@@ -268,7 +275,7 @@ export function OutputSchemaContent() {
 					<code>{"{ rules, criteria, requirements }"}</code>. <code>rules</code> sont les règles
 					qu’il nomme, et <code>criteria</code> les critères WCAG qu’il écarte.{" "}
 					<code>requirements</code> sont les exigences de sa norme que la loi qu’il sert ne demande
-					pas : expérimental jusqu’à la 1.20.0, et présent seulement quand il y en a (voir{" "}
+					pas, présent seulement quand il y en a (voir{" "}
 					<a href="/configuration/packs/#laws">La loi pour laquelle un profil est utilisé</a>).
 				</dd>
 				<dd>
@@ -1486,6 +1493,13 @@ export function OutputSchemaContent() {
 					"    passWhen: string,      // localized: what they see if it passes",
 					"    failWhen: string       // localized: what they see if it fails",
 					"  },",
+					'  severity?: "minor" | "moderate" | "serious" | "critical",  // a fail- or cantTell-tier finding of a rule that grades them',
+					'  ruleSeverity?: "minor" | "moderate" | "serious" | "critical",  // its rule\'s, when the applied profile gave another',
+					"  severityBasis?: {        // with severity: which of the rule's severities the finding meets",
+					"    key: string,",
+					"    why: string,           // localized: why it has that severity",
+					"    i18n?: { whyKey: string }",
+					"  },",
 					"  data?: {               // absent on manual-review's page-level finding",
 					"    visibilityFilter?: { eligible?: boolean, targetSet: string, accEligible: boolean | null, reasons: string[] },",
 					"    details?: object   // rule-specific, non-normative — see below",
@@ -1708,6 +1722,16 @@ export function OutputSchemaContent() {
 				<dd>
 					Comment une personne tranche ce constat. Voir{" "}
 					<a href="#how-to-check">Comment vérifier</a> ci-dessous.
+				</dd>
+
+				<dt><code>severity</code>, <code>severityBasis</code>, <code>ruleSeverity</code></dt>
+				<dd>
+					La gravité propre du constat, sur un constat en échec ou non tranché d’une règle qui
+					attribue une gravité à chacun de ses constats, et le niveau de sa règle qu’il atteint,
+					avec la raison. Absents ailleurs : la <code>severity</code> du résultat est alors celle
+					du constat. Voir{" "}
+					<a href="#severity-and-confidence-values">Valeurs de gravité et de confiance</a>{" "}
+					ci-dessous.
 				</dd>
 			</dl>
 
@@ -2154,19 +2178,90 @@ export function OutputSchemaContent() {
 				<strong>la recherche de couverture ne doit jamais le diluer</strong>.
 			</p>
 
-			<h2>Valeurs de sévérité et de confiance</h2>
+			<h2 id="severity-and-confidence-values">Valeurs de gravité et de confiance</h2>
+			<h3 id="severity-scale">L’échelle de gravité</h3>
+			<p>
+				Une seule échelle sert à toutes les règles, si bien que les constats de règles différentes
+				peuvent être classés les uns par rapport aux autres. La gravité d’un constat est son impact
+				sur une personne qui dépend de ce que la règle vérifie, si le constat est réel.
+			</p>
+			<p>
+				Ce n’est ni le degré de certitude de la règle (c’est <code>confidence</code>), ni l’effort
+				pour le corriger, ni le nombre d’éléments qui le partagent, ni le niveau WCAG du critère.
+			</p>
+			<DataTable
+				label="L’échelle de gravité"
+				rowKey="id"
+				columns={[
+					{ key: "severity", label: "Gravité", width: "18%" },
+					{ key: "impact", label: "Impact", wrap: true },
+				]}
+				rows={severityRows}
+			/>
+			<p>
+				Une même perte a la même gravité dans toutes les règles. Quand deux niveaux sont proches,
+				on retient celui qui correspond au groupe d’utilisateurs le plus touché : lecteur d’écran,
+				clavier, basse vision ou cognitif.
+			</p>
+			<p>
+				Un constat dont la règle n’a pas pu mesurer la perte, comme un texte qu’elle n’a pas lu,
+				prend le pire niveau de la règle. Savoir si une perte est réelle, c’est ce que dit{" "}
+				<code>cantTell</code>, pas la gravité.
+			</p>
+
+			<h3 id="severity-per-finding">Une gravité par constat</h3>
+			<p>
+				Chaque règle de core attribue une gravité à chacun de ses constats, et une règle de pack ou
+				personnalisée peut le faire. Chaque constat en échec ou non tranché porte alors sa propre{" "}
+				<code>severity</code> et un <code>severityBasis</code> : le niveau qu’il atteint (
+				<code>key</code>) et la raison de la gravité de ce niveau (<code>why</code>, dans la langue
+				de l’analyse). Chaque page de règle liste les niveaux de sa règle sous « Gravité ».
+			</p>
+			<p>
+				La <code>severity</code> du résultat est la plus haute parmi les constats de son propre
+				niveau : ses échecs, ou ses questions quand aucun n’échoue. Un composite prend la plus
+				haute de ses règles. Sur une page, la gravité d’un résultat peut donc être inférieure à la
+				gravité par défaut de sa règle.
+			</p>
+			<ul>
+				<li>
+					<code>text-spacing-content-loss</code> classe <code>moderate</code> une ligne coupée
+					seulement à la fin de son dernier mot, et <code>serious</code> tout autre texte perdu.
+				</li>
+				<li>
+					<code>contrast-minimum</code> classe <code>moderate</code> un texte de 3:1 jusqu’à son
+					seuil, et <code>serious</code> sous 3:1.
+				</li>
+			</ul>
+			<p>
+				Une règle qui liste au plus un certain nombre de constats compte aussi ceux qu’elle a
+				laissés de côté dans la gravité du résultat.{" "}
+				<code>occurrenceSeverity(check, occurrence)</code>, de <code>@surea11y/core</code>, lit la
+				gravité d’un constat, que sa règle attribue ou non une gravité à chacun de ses constats.{" "}
+				<code>leaningFailures</code> donne à chacun sa <code>severity</code>.
+			</p>
+			<p>
+				Le catalogue des règles liste les niveaux de chaque règle (<code>severities</code> de{" "}
+				<code>getChecksCatalog()</code>), pour qu’un outil puisse les afficher sans analyse. Quelles
+				règles attribuent une gravité à leurs constats, et selon quoi, peut changer dans une version
+				mineure. La <code>key</code> d’un niveau garde son sens ; la formulation de{" "}
+				<code>why</code> peut s’améliorer dans n’importe quelle version.
+			</p>
+
+			<h3 id="severity-and-confidence">Les deux champs</h3>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>
 					<code>minor</code> &lt; <code>moderate</code> &lt; <code>serious</code> &lt;{" "}
-					<code>critical</code> : l’évaluation par l’auteur de la règle de l’impact sur les
-					utilisateurs, indépendante de <code>confidence</code>.
+					<code>critical</code> : l’impact sur une personne, selon l’échelle ci-dessus, indépendant
+					de <code>confidence</code>.
 				</dd>
 				<dd>
 					Un profil peut donner une autre gravité à une règle (le <code>severity</code> d’un profil
 					dans une norme ou dans la liste de contrôle d’un pack). Sous ce profil, le résultat
-					affiche celle du profil, garde celle de la règle dans <code>ruleSeverity</code> (présent
-					seulement dans ce cas), et les agrégations prennent celle du profil.
+					et chaque constat affichent celle du profil, et gardent celle de la règle dans{" "}
+					<code>ruleSeverity</code> (présent seulement dans ce cas), que le{" "}
+					<code>severityBasis</code> du constat explique. Les agrégations prennent celle du profil.
 				</dd>
 				<dd>
 					Dans une analyse de plusieurs profils, c’est la gravité la plus élevée que lui donne un
@@ -2240,7 +2335,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.19.2",',
+					'    "version": "1.20.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

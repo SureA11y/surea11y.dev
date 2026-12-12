@@ -31,7 +31,7 @@ const listOptionRows = [
 	{ id: "automation", option: <code>automation</code>, what: <>Only facets rules decide in full, in part or not at all: <code>['manual', 'partial']</code> is what a scan leaves to a person.</> },
 	{ id: "rules", option: <code>rules</code>, what: <>Only facets one of these rules claims (<code>'img-alt-present'</code>).</> },
 	{ id: "packs", option: <code>packs</code>, what: "The packs whose standard or rules to read." },
-	{ id: "profile", option: <code>profile</code>, what: <>A pack's profile that names a law: only the requirements that law asks for, with the law named in the list's head (core 1.16.0 and later; see <a href="/configuration/packs/#laws">Packs</a>). Stable since core 1.18.0; the requirement laws it filters by (a requirement's own <code>laws</code>) stay experimental until 1.20.0. A name no profile has gives <code>null</code>, where 1.17 listed all of WCAG.</> },
+	{ id: "profile", option: <code>profile</code>, what: <>A pack's profile that names a law: only the requirements that law asks for, with the law named in the list's head (core 1.16.0 and later; see <a href="/configuration/packs/#laws">Packs</a>). Requirement laws, which it filters by (a requirement's own <code>laws</code>), need core 1.20.0 or later to be stable. A name no profile has gives <code>null</code>, where 1.17 listed all of WCAG.</> },
 ];
 
 const renderOptionRows = [

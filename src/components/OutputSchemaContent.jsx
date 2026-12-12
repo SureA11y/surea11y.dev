@@ -25,6 +25,13 @@ const rollupReasonRows = [
 	{ id: "otherwise", code: <code>composite.rollup.pass.otherwise</code>, outcome: <code>pass</code>, when: "Otherwise." },
 ];
 
+const severityRows = [
+	{ id: "critical", severity: <code>critical</code>, impact: "A person cannot perceive the content or complete the task at all, with no workaround in reach: a control that can't be operated by keyboard, content hidden from assistive technology, a link or button with no accessible name." },
+	{ id: "serious", severity: <code>serious</code>, impact: "A person can't use the content or function as intended without considerable effort or outside help: a form field with no label, text clearly below its contrast threshold, whole words lost when text spacing is increased." },
+	{ id: "moderate", severity: <code>moderate</code>, impact: "The content or function stays usable, with friction or a partial loss that context usually recovers: the end of one word cut off, contrast below its threshold but meeting the lower one WCAG sets elsewhere, a heading level skipped." },
+	{ id: "minor", severity: <code>minor</code>, impact: "An inconvenience or a departure from good practice with little practical effect on access: a deprecated but still supported role, redundant text alternatives." },
+];
+
 const outcomeRows = [
 	{ id: "fail", outcome: <code>fail</code>, meaning: "The rule reports that the requirement it checks is not met. Read its mapping, confidence and occurrences to interpret the finding.", manual: "No, under the default policy (coerced to cantTell)" },
 	{ id: "pass", outcome: <code>pass</code>, meaning: "The rule's applicable target(s) exist and none were flagged.", manual: "Yes" },
@@ -253,7 +260,7 @@ export function OutputSchemaContent() {
 					<code>{"{ rules, criteria, requirements }"}</code>. <code>rules</code> are the rules it
 					names, and <code>criteria</code> the WCAG criteria it leaves out.{" "}
 					<code>requirements</code> are the requirements of its standard that the law it serves
-					doesn't ask for: experimental until 1.20.0, and present only when there are some (see{" "}
+					doesn't ask for, present only when there are some (see{" "}
 					<a href="/configuration/packs/#laws">The law a profile is used for</a>).
 				</dd>
 				<dd>
@@ -1402,6 +1409,13 @@ export function OutputSchemaContent() {
 					"    passWhen: string,      // localized: what they see if it passes",
 					"    failWhen: string       // localized: what they see if it fails",
 					"  },",
+					'  severity?: "minor" | "moderate" | "serious" | "critical",  // a fail- or cantTell-tier finding of a rule that grades them',
+					'  ruleSeverity?: "minor" | "moderate" | "serious" | "critical",  // its rule\'s, when the applied profile gave another',
+					"  severityBasis?: {        // with severity: which of the rule's severities the finding meets",
+					"    key: string,",
+					"    why: string,           // localized: why it has that severity",
+					"    i18n?: { whyKey: string }",
+					"  },",
 					"  data?: {               // absent on manual-review's page-level finding",
 					"    visibilityFilter?: { eligible?: boolean, targetSet: string, accEligible: boolean | null, reasons: string[] },",
 					"    details?: object   // rule-specific, non-normative — see below",
@@ -1612,6 +1626,14 @@ export function OutputSchemaContent() {
 				<dd>
 					How a person answers this undecided finding. See{" "}
 					<a href="#how-to-check">How to check</a> below.
+				</dd>
+
+				<dt><code>severity</code>, <code>severityBasis</code>, <code>ruleSeverity</code></dt>
+				<dd>
+					The finding's own severity, on a failing or undecided finding of a rule that grades its
+					findings, and which of its rule's levels it meets, with why. Absent elsewhere: the result's{" "}
+					<code>severity</code> is then the finding's. See{" "}
+					<a href="#severity-and-confidence-values">Severity and confidence values</a> below.
 				</dd>
 			</dl>
 
@@ -2027,18 +2049,86 @@ export function OutputSchemaContent() {
 				<strong>chasing rule coverage must never dilute this</strong>.
 			</p>
 
-			<h2>Severity and confidence values</h2>
+			<h2 id="severity-and-confidence-values">Severity and confidence values</h2>
+			<h3 id="severity-scale">The severity scale</h3>
+			<p>
+				One scale serves every rule, so findings of different rules can be ranked against each
+				other. A finding's severity is its impact on a person who relies on what the rule checks, if
+				the finding is real.
+			</p>
+			<p>
+				It is not how sure the rule is (that is <code>confidence</code>), the effort to fix it, how
+				many elements share it, or the WCAG level of the criterion.
+			</p>
+			<DataTable
+				label="The severity scale"
+				rowKey="id"
+				columns={[
+					{ key: "severity", label: "Severity", width: "18%" },
+					{ key: "impact", label: "Impact", wrap: true },
+				]}
+				rows={severityRows}
+			/>
+			<p>
+				The same loss has the same severity in every rule. Where two levels are close, the one that
+				fits the most affected group of users is chosen: screen reader, keyboard, low vision or
+				cognitive.
+			</p>
+			<p>
+				A finding whose loss the rule could not measure, such as text it did not read, takes the
+				rule's worst level. Whether a loss is real at all is what <code>cantTell</code> says, not the
+				severity.
+			</p>
+
+			<h3 id="severity-per-finding">A severity per finding</h3>
+			<p>
+				Every core rule grades its findings, and a pack's or custom rule may. Each failing or
+				undecided finding then carries its own <code>severity</code> and a{" "}
+				<code>severityBasis</code>: the level it meets (<code>key</code>) and why that level has that
+				severity (<code>why</code>, in the scan's language). Each rule page lists its rule's levels
+				under “Severity”.
+			</p>
+			<p>
+				The result's <code>severity</code> is the highest among the findings of its own tier: its
+				failures, or its questions when none fails. A composite takes the highest of its rules. So on
+				a page, a result's severity can be lower than its rule's default.
+			</p>
+			<ul>
+				<li>
+					<code>text-spacing-content-loss</code> grades a line cut off only at the end of its last
+					word <code>moderate</code>, other lost text <code>serious</code>.
+				</li>
+				<li>
+					<code>contrast-minimum</code> grades text from 3:1 up to its threshold{" "}
+					<code>moderate</code>, below 3:1 <code>serious</code>.
+				</li>
+			</ul>
+			<p>
+				A rule that lists at most so many findings counts those it left out in the result's severity
+				too. <code>occurrenceSeverity(check, occurrence)</code>, from <code>@surea11y/core</code>,
+				reads a finding's severity whether or not its rule grades them. <code>leaningFailures</code>{" "}
+				gives each its <code>severity</code>.
+			</p>
+			<p>
+				The rule catalog lists each rule's levels (<code>getChecksCatalog()</code>'s{" "}
+				<code>severities</code>), so a tool can show them without a scan. Which rules grade their
+				findings, and by what, may change in a minor release. A level's <code>key</code> keeps its
+				meaning; the wording of <code>why</code> may improve in any release.
+			</p>
+
+			<h3 id="severity-and-confidence">The two fields</h3>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>
 					<code>minor</code> &lt; <code>moderate</code> &lt; <code>serious</code> &lt;{" "}
-					<code>critical</code>: the rule author's assessment of user impact, independent of{" "}
+					<code>critical</code>: the impact on a person, on the scale above, independent of{" "}
 					<code>confidence</code>.
 				</dd>
 				<dd>
 					A profile can give a rule another severity (a profile's <code>severity</code> in a
-					standard or a pack's checklist). Under it the result shows the profile's, keeps the rule's
-					own as <code>ruleSeverity</code> (present only then), and the rollups take the profile's.
+					standard or a pack's checklist). Under it the result and each finding show the profile's,
+					and keep the rule's own as <code>ruleSeverity</code> (present only then), which the
+					finding's <code>severityBasis</code> explains. The rollups take the profile's.
 				</dd>
 				<dd>
 					In a scan of several profiles, it is the highest severity any profile that fails or asks
@@ -2110,7 +2200,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.19.2",',
+					'    "version": "1.20.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',
