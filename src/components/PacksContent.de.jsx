@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "Die Lint-Regeln von core für Regeln." },
 	{ id: "standard", file: <><code>requirements.js</code>, <code>rule-map.js</code></>, what: "Nur bei einer Norm: die Anforderungen und die Regeln, die jede prüfen." },
 	{ id: "procedures", file: <><code>procedures.js</code>, <code>tests/procedures.test.js</code></>, what: "Nur bei einer Norm: wie eine Person jede Anforderung von Hand bewertet, und ein Test, dass jede Anforderung für jede ihrer Facetten ein Prüfverfahren hat." },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, mit <code>@surea11y/core</code> als Peer-Dependency in der Version, die es geschrieben hat (<code>^1.19.2</code>), und eslint, jsdom und Playwright als Entwicklungsabhängigkeiten.</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, mit <code>@surea11y/core</code> als Peer-Dependency in der Version, die es geschrieben hat (<code>^1.20.0</code>), und eslint, jsdom und Playwright als Entwicklungsabhängigkeiten.</> },
 	{ id: "derived", file: <><code>standard-data.js</code>, <code>tests/standard.test.js</code></>, what: <>Nur bei einem abgeleiteten Pack, und neben <code>index.js</code>, <code>README.md</code>, <code>package.json</code>, <code>eslint.config.js</code> und <code>.gitignore</code> seine einzigen Dateien: die aus den Daten der Basis abgeleitete Norm, die Basis unverändert, bis Sie sie ändern, und ihre Tests (<a href="#a-pack-built-on-another-pack">Ein Pack, das auf einem anderen aufbaut</a>).</> },
 	{ id: "readme", file: <><code>README.md</code>, <code>.gitignore</code></>, what: "Die eigene Anleitung des Packs zu diesen Dateien, und was git auslässt." },
 ];
@@ -306,8 +306,15 @@ export function PacksContent() {
 				Ergebnis pro Anforderung an Autorinnen und Autoren, die die Regeln prüfen können, aus den
 				ARIA-Regeln von core, beurteilt nach dem eigenen Wortlaut von WAI-ARIA. Sein Profil,{" "}
 				<code>wai-aria-1.2</code>, führt die ARIA-Regeln von core und die eigenen des Packs aus, und
-				sonst nichts. Es erfordert <code>@surea11y/core</code> 1.15.0 oder neuer; sein neuestes
-				Release, 1.1.1, ist mit core 1.17 und 1.18 getestet und nutzt keine experimentelle API.
+				sonst nichts. Sein neuestes Release, 1.2.0, erfordert <code>@surea11y/core</code> 1.20.0
+				oder neuer (<code>^1.20.0</code>). Für core 1.15 bis 1.19 verwenden Sie 1.1.
+			</p>
+			<p>
+				Mit 1.2.0 stuft jede Regel des Packs ihre Befunde auf der Schweregrad-Skala von core ein.
+				Eine Radiogroup, die ein anderes Element als ein Radio besitzt, ergibt bei{" "}
+				<code>owned-elements</code> <code>fail</code>: WAI-ARIA 1.2, das das Pack prüft, nennt
+				radio als einzige besessene Rolle. Die WCAG-Regeln von core fragen stattdessen nach einem
+				solchen Kind, da WAI-ARIA 1.3 einer Radiogroup weiteren Inhalt erlaubt.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -904,7 +911,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					<code>surea11y-pack new</code> schreibt die Version, die das Pack erzeugt hat (
-					<code>^1.19.2</code>). Behalten Sie einen Bereich, der bei 1.14 beginnt, wenn das Pack
+					<code>^1.20.0</code>). Behalten Sie einen Bereich, der bei 1.14 beginnt, wenn das Pack
 					nutzt, was 1.14 hinzugefügt hat: <code>meta.review</code>, Zeilen mit{" "}
 					<code>reasonCodes</code> und <code>findings</code>, <code>meta.contributions</code>,{" "}
 					<code>applicability</code>, <code>partial</code> oder <code>keepsParsing</code>. Lassen Sie
@@ -915,8 +922,13 @@ export function PacksContent() {
 					Übersetzungen einer Norm und ihre eigenen Prüfschritte.
 				</dd>
 				<dd>
+					Lassen Sie ihn bei 1.20 beginnen, wenn eine Regel ihre Befunde einstuft (
+					<code>meta.severities</code>): Ein älteres core gibt jedem Befund einer solchen Regel ihren{" "}
+					<code>defaultSeverity</code>.
+				</dd>
+				<dd>
 					Ein Pack, das eine API nutzt, die core als experimentell kennzeichnet, gibt einen Bereich an,
-					der kein späteres Minor zulässt (<code>'~1.19.0'</code>). Siehe{" "}
+					der kein späteres Minor zulässt (<code>'~1.20.0'</code>). Siehe{" "}
 					<a href="#experimental">Experimentelle APIs</a>.
 				</dd>
 				<dt><code>title</code></dt>
@@ -1328,7 +1340,7 @@ export function PacksContent() {
 					<code>index.js</code>, das die Basis nutzt.
 				</li>
 				<li>
-					Einen Bereich <code>^</code> für core (<code>^1.19.2</code>) und die Basis als
+					Einen Bereich <code>^</code> für core (<code>^1.20.0</code>) und die Basis als
 					Abhängigkeit in der installierten Version.
 				</li>
 				<li>
@@ -1374,10 +1386,20 @@ export function PacksContent() {
 					Ein Schwellenwert nimmt eine endliche Zahl über 0, eine Auswahl einen ihrer aufgeführten
 					Werte. <code>definePack</code> lehnt alles andere ab.
 				</dd>
+				<dd>
+					Sie stuft ihre Befunde ein wie ihre Regel von core, außer sie gibt einen anderen{" "}
+					<code>defaultSeverity</code>, der diesen einen Schweregrad beibehält, oder eigene{" "}
+					<code>severities</code>.
+				</dd>
 				<dt>Eine Überschreibung</dt>
 				<dd>
 					Ersetzt eine Regel von core. Sie steht in <code>overrides</code> und in{" "}
 					<code>overriddenBuiltinIds</code> der Ergebnisse.
+				</dd>
+				<dd>
+					Sie übernimmt die Einstufung der Regel von core nur, wo diese Regel eine einzige Stufe hat.
+					Sonst erhalten ihre Befunde den Schweregrad, den sie zurückgibt, oder ihren{" "}
+					<code>defaultSeverity</code>, außer sie deklariert eigene <code>meta.severities</code>.
 				</dd>
 				<dt>Eine Regel von core, wie sie ist</dt>
 				<dd>Braucht nur ihre ID in einem Profil oder einer Zusammenfassung.</dd>
@@ -1406,6 +1428,27 @@ export function PacksContent() {
 					jeden Sprachcode nach ISO 639 akzeptiert.
 				</li>
 			</ul>
+
+			<h3 id="severity-levels">Wie schwer jeder Befund wiegt</h3>
+			<p>
+				Eine Regel kann ihre Befunde einstufen, sodass jeder seinen eigenen <code>severity</code>{" "}
+				und eine <code>severityBasis</code> trägt, die sagt, warum. Deklarieren Sie die Stufen in{" "}
+				<code>meta.severities</code>, jede mit <code>when</code> und <code>why</code> und ihren
+				Nachrichtenschlüsseln, wie es die Regeln von core tun. Das Ergebnis übernimmt dann die
+				höchste Stufe unter seinen Befunden.
+			</p>
+			<p>
+				Eine Stufe führt die <code>reasonCodes</code> auf, die sie abdeckt. Jeder Code gehört zu
+				einer Stufe und ist einer der eigenen der Regel; <code>definePack</code> lehnt alles andere
+				ab. Eine Regel ohne <code>meta.severities</code> behält einen Schweregrad, den, den sie
+				zurückgibt, oder ihren <code>defaultSeverity</code>.
+			</p>
+			<p>
+				Ein Pack, das für core 1.19 geschrieben wurde, meldet die Schweregrade wie bisher. Die{" "}
+				<a href={`${core}/docs/RULE_AUTHORING.md#metaseverities`}>Anleitung zum Schreiben von Regeln</a>{" "}
+				von core auf GitHub beschreibt die Felder. Was ein Scan meldet, steht unter{" "}
+				<a href="/results-reports/output-schema/#severity-per-finding">Ein Schweregrad pro Befund</a>.
+			</p>
 
 			<h3 id="review-steps">Wie eine Person ein <code>cantTell</code> prüft</h3>
 			<p>
@@ -1716,8 +1759,8 @@ export function PacksContent() {
 			<p>
 				Eine Norm kann mehreren Gesetzen dienen, und eine Anforderung kann nur von einigen davon
 				verlangt werden. Die Anforderung nennt sie dann in <code>laws</code> in ihrem Eintrag in{" "}
-				<code>standard.procedures</code> (<a href="#experimental">experimentell</a> bis 1.20.0).
-				Eine Anforderung ohne <code>laws</code> verlangen alle.
+				<code>standard.procedures</code>, stabil ab core 1.20.0. Eine Anforderung ohne{" "}
+				<code>laws</code> verlangen alle.
 			</p>
 			<p>
 				Ab core 1.18.0 wird eine Anforderung unter einem Profil, dessen Gesetz nicht unter ihren{" "}
@@ -1728,9 +1771,12 @@ export function PacksContent() {
 			<h3 id="experimental">Experimentelle APIs</h3>
 			<p>
 				Core kennzeichnet einige APIs als experimentell. Sie können sich in einem Minor-Release ändern,
-				nie in einem Patch, und werden innerhalb von zwei Minors stabil oder entfernt. Eine ist
-				experimentell: <code>laws</code> einer Anforderung, bis 1.20.0, da der Scan sie ab 1.18.0
-				beachtet.
+				nie in einem Patch, und werden innerhalb von zwei Minors stabil oder entfernt. In core 1.20
+				ist keine experimentell.
+			</p>
+			<p>
+				Core 1.20.0 hat <code>laws</code> einer Anforderung stabil gemacht, die der Scan ab 1.18.0
+				beachtet. Ein Pack, das sie nutzt, kann einen Bereich mit <code>^</code> angeben.
 			</p>
 			<p>
 				Core 1.19.0 hat <code>uses</code> eines Packs und{" "}
@@ -1758,9 +1804,9 @@ export function PacksContent() {
 			<p>Was experimentell bedeutet, haben die Gesetze gezeigt: 1.17.0 hat vier ihrer Felder entfernt.</p>
 			<p>
 				Ein Pack, das eine experimentelle API nutzt, gibt einen <code>core</code>-Bereich an, der
-				kein späteres Minor zulässt (<code>'~1.19.0'</code>), da das nächste Minor sie ändern kann.{" "}
+				kein späteres Minor zulässt (<code>'~1.20.0'</code>), da das nächste Minor sie ändern kann.{" "}
 				<code>checkPack</code> meldet einen weiteren, auch einen, der zusätzlich das nächste Major
-				zulässt (<code>{"'~1.19.0 || ^2.0.0'"}</code>). <code>describePacks</code> listet auf, was
+				zulässt (<code>{"'~1.20.0 || ^2.0.0'"}</code>). <code>describePacks</code> listet auf, was
 				jedes Pack nutzt.
 			</p>
 			<p>
@@ -1823,6 +1869,10 @@ export function PacksContent() {
 				</li>
 				<li>
 					<code>checksIds</code> einer Zusammenfassung, die keine Regel nennen.
+				</li>
+				<li>
+					Eine Schweregrad-Stufe, deren Reason-Code auch in einer anderen Stufe steht oder nicht unter
+					den <code>meta.reasonCodes</code> der Regel ist.
 				</li>
 				<li>Eine Norm, die als eine von core benannt ist.</li>
 			</ul>

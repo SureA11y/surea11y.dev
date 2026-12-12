@@ -31,7 +31,7 @@ const listOptionRows = [
 	{ id: "automation", option: <code>automation</code>, what: <>ルールが完全に、一部だけ、またはまったく判定しないファセットだけ。<code>['manual', 'partial']</code>は、スキャンが人に任せるものです。</> },
 	{ id: "rules", option: <code>rules</code>, what: <>これらのルールのいずれかが対象とするファセットだけ（<code>'img-alt-present'</code>）。</> },
 	{ id: "packs", option: <code>packs</code>, what: "規格やルールを読むパック。" },
-	{ id: "profile", option: <code>profile</code>, what: <>法律を示すパックのプロファイル。その法律が求める要件だけを、一覧の見出しにその法律の名前を添えて返します（core 1.16.0以降。<a href="/configuration/packs/#laws">パック</a>を参照）。core 1.18.0から安定していますが、絞り込みに使う要件の法律（要件自身の<code>laws</code>）は1.20.0まで実験的です。どのプロファイルにもない名前を指定すると<code>null</code>を返します。1.17ではWCAG全体を挙げていました。</> },
+	{ id: "profile", option: <code>profile</code>, what: <>法律を示すパックのプロファイル。その法律が求める要件だけを、一覧の見出しにその法律の名前を添えて返します（core 1.16.0以降。<a href="/configuration/packs/#laws">パック</a>を参照）。絞り込みに使う要件の法律（要件自身の<code>laws</code>）が安定版なのは、core 1.20.0以降です。どのプロファイルにもない名前を指定すると<code>null</code>を返します。1.17ではWCAG全体を挙げていました。</> },
 ];
 
 const renderOptionRows = [

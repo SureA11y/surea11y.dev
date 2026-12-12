@@ -25,6 +25,13 @@ const rollupReasonRows = [
 	{ id: "otherwise", code: <code>composite.rollup.pass.otherwise</code>, outcome: <code>pass</code>, when: "上記以外の場合。" },
 ];
 
+const severityRows = [
+	{ id: "critical", severity: <code>critical</code>, impact: "人がコンテンツを知覚することもタスクを完了することもまったくできず、手の届く回避策もありません。例：キーボードで操作できないコントロール、支援技術から隠されたコンテンツ、アクセシブルな名前のないリンクやボタン。" },
+	{ id: "serious", severity: <code>serious</code>, impact: "かなりの手間や外部の助けなしには、人がコンテンツや機能を意図どおりに使えません。例：ラベルのないフォームフィールド、コントラストのしきい値を明らかに下回るテキスト、テキスト間隔を広げると失われる単語全体。" },
+	{ id: "moderate", severity: <code>moderate</code>, impact: "コンテンツや機能は使えますが、手間がかかるか、文脈からたいてい取り戻せる部分的な損失があります。例：1つの単語の末尾の切れ、しきい値を下回るもののWCAGがほかで定めるより低いしきい値は満たすコントラスト、飛ばされた見出しレベル。" },
+	{ id: "minor", severity: <code>minor</code>, impact: "アクセスへの実際の影響がほとんどない、不便さや良い慣行からの逸脱です。例：非推奨だがまだサポートされているロール、重複した代替テキスト。" },
+];
+
 const outcomeRows = [
 	{ id: "fail", outcome: <code>fail</code>, meaning: "ルールが、チェックする要件を満たしていないと報告しています。検出結果を解釈するには、その対応、確度、検出箇所を読んでください。", manual: "デフォルトのポリシーでは、いいえ（cantTellに強制変換）" },
 	{ id: "pass", outcome: <code>pass</code>, meaning: "ルールの適用対象が存在し、どれにもフラグが立ちませんでした。", manual: "はい" },
@@ -197,7 +204,7 @@ export function OutputSchemaContent() {
 
 				<dt><code>engine.profileExcludes</code></dt>
 				<dd>
-					適用されたプロファイルがルールを除外する場合にだけ含まれます：<code>{"{ rules, criteria, requirements }"}</code>。<code>rules</code>は指定されたルール、<code>criteria</code>は除外されるWCAGの達成基準です。<code>requirements</code>は、プロファイルが従う法律が求めない、その規格の要件です。これは1.20.0まで実験的で、ある場合にだけ含まれます（<a href="/configuration/packs/#laws">プロファイルが対象とする法律</a>を参照）。
+					適用されたプロファイルがルールを除外する場合にだけ含まれます：<code>{"{ rules, criteria, requirements }"}</code>。<code>rules</code>は指定されたルール、<code>criteria</code>は除外されるWCAGの達成基準です。<code>requirements</code>は、プロファイルが従う法律が求めない、その規格の要件です。ある場合にだけ含まれます（<a href="/configuration/packs/#laws">プロファイルが対象とする法律</a>を参照）。
 				</dd>
 				<dd>
 					指定されたルール、すべての達成基準が除外されるルール、除外される達成基準のWCAGの集約、それらの要件の集約は実行されていません。プロファイルが残す達成基準もチェックするルールは実行され、その達成基準に数えられます。
@@ -966,6 +973,13 @@ export function OutputSchemaContent() {
 					"    passWhen: string,      // localized: what they see if it passes",
 					"    failWhen: string       // localized: what they see if it fails",
 					"  },",
+					'  severity?: "minor" | "moderate" | "serious" | "critical",  // a fail- or cantTell-tier finding of a rule that grades them',
+					'  ruleSeverity?: "minor" | "moderate" | "serious" | "critical",  // its rule\'s, when the applied profile gave another',
+					"  severityBasis?: {        // with severity: which of the rule's severities the finding meets",
+					"    key: string,",
+					"    why: string,           // localized: why it has that severity",
+					"    i18n?: { whyKey: string }",
+					"  },",
 					"  data?: {               // absent on manual-review's page-level finding",
 					"    visibilityFilter?: { eligible?: boolean, targetSet: string, accEligible: boolean | null, reasons: string[] },",
 					"    details?: object   // rule-specific, non-normative — see below",
@@ -1095,6 +1109,11 @@ export function OutputSchemaContent() {
 				<dt><code>howToCheck</code></dt>
 				<dd>
 					この未判定の検出結果に人がどう答えるかです。後述の<a href="#how-to-check">確認方法</a>を参照してください。
+				</dd>
+
+				<dt><code>severity</code>、<code>severityBasis</code>、<code>ruleSeverity</code></dt>
+				<dd>
+					検出結果を段階づけるルールの、不合格または未判定の検出結果に付く、その検出結果自身の重大度と、ルールのどのレベルに当たるかとその理由です。それ以外では含まれず、結果の<code>severity</code>がその検出結果の重大度になります。後述の<a href="#severity-and-confidence-values">重大度と確度の値</a>を参照してください。
 				</dd>
 			</dl>
 
@@ -1364,14 +1383,60 @@ export function OutputSchemaContent() {
 				コアの組み込みルールでは、<code>fail</code>は意図的に最も範囲が狭く、最も基準の高い判定結果にしてあります。決定論的で規範的な違反のためだけにあり、<strong>ルールのカバー範囲を広げるためにこれを薄めてはなりません</strong>。
 			</p>
 
-			<h2>重大度と確度の値</h2>
+			<h2 id="severity-and-confidence-values">重大度と確度の値</h2>
+			<h3 id="severity-scale">重大度の尺度</h3>
+			<p>
+				すべてのルールに1つの尺度を使うので、異なるルールの検出結果を互いに比べて順位を付けられます。検出結果の重大度は、その検出結果が本物だった場合に、ルールがチェックするものに頼る人への影響です。
+			</p>
+			<p>
+				ルールがどれだけ確信しているか（それは<code>confidence</code>です）、修正の手間、同じ問題を持つ要素の数、達成基準のWCAGレベルではありません。
+			</p>
+			<DataTable
+				label="重大度の尺度"
+				rowKey="id"
+				columns={[
+					{ key: "severity", label: "重大度", width: "18%" },
+					{ key: "impact", label: "影響", wrap: true },
+				]}
+				rows={severityRows}
+			/>
+			<p>
+				同じ損失は、どのルールでも同じ重大度になります。2つのレベルが近い場合は、最も影響を受けるユーザーのグループ（スクリーンリーダー、キーボード、ロービジョン、認知）に合うほうを選びます。
+			</p>
+			<p>
+				読めなかったテキストのように、ルールが損失を測定できなかった検出結果は、ルールの最も悪いレベルになります。損失がそもそも本物かどうかを示すのは<code>cantTell</code>で、重大度ではありません。
+			</p>
+
+			<h3 id="severity-per-finding">検出結果ごとの重大度</h3>
+			<p>
+				coreのルールはすべて検出結果を段階づけ、パックのルールやカスタムルールも段階づけることができます。そのとき、不合格または未判定の検出結果はそれぞれ自身の<code>severity</code>と<code>severityBasis</code>を持ちます。<code>severityBasis</code>は、当たるレベル（<code>key</code>）と、そのレベルがその重大度である理由（<code>why</code>、スキャンの言語）です。各ルールのページには、そのルールのレベルが「重大度」の下に載っています。
+			</p>
+			<p>
+				結果の<code>severity</code>は、その結果自身の段階にある検出結果、つまり不合格、または不合格がない場合は問いの中で最も高いものです。複合ルールは、その構成ルールの中で最も高いものを使います。そのため、ページによっては結果の重大度がルールのデフォルトより低くなることがあります。
+			</p>
+			<ul>
+				<li>
+					<code>text-spacing-content-loss</code>は、最後の単語の末尾だけが切れた行を<code>moderate</code>、それ以外の失われたテキストを<code>serious</code>と段階づけます。
+				</li>
+				<li>
+					<code>contrast-minimum</code>は、3:1以上でしきい値に届かないテキストを<code>moderate</code>、3:1未満を<code>serious</code>と段階づけます。
+				</li>
+			</ul>
+			<p>
+				列挙する検出結果の数に上限があるルールは、列挙しなかったものも結果の重大度に数えます。<code>@surea11y/core</code>の<code>occurrenceSeverity(check, occurrence)</code>は、ルールが段階づけるかどうかにかかわらず、検出結果の重大度を読みます。<code>leaningFailures</code>は、それぞれに<code>severity</code>を付けます。
+			</p>
+			<p>
+				ルールカタログには各ルールのレベル（<code>getChecksCatalog()</code>の<code>severities</code>）が載っているので、ツールはスキャンなしでそれを表示できます。どのルールが何によって段階づけるかは、マイナーリリースで変わることがあります。レベルの<code>key</code>の意味は変わりませんが、<code>why</code>の文言はどのリリースでも改善されることがあります。
+			</p>
+
+			<h3 id="severity-and-confidence">2つのフィールド</h3>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>
-					<code>minor</code> &lt; <code>moderate</code> &lt; <code>serious</code> &lt; <code>critical</code>。ユーザーへの影響についてのルール作成者の評価で、<code>confidence</code>とは独立しています。
+					<code>minor</code> &lt; <code>moderate</code> &lt; <code>serious</code> &lt; <code>critical</code>。上の尺度による人への影響で、<code>confidence</code>とは独立しています。
 				</dd>
 				<dd>
-					プロファイルはルールに別の重大度を与えることができます（規格やパックのチェックリストにあるプロファイルの<code>severity</code>）。その場合、結果にはプロファイルの重大度が表示され、ルール自身の重大度は<code>ruleSeverity</code>として保持され（このときだけ含まれます）、集約はプロファイルの重大度を使います。
+					プロファイルはルールに別の重大度を与えることができます（規格やパックのチェックリストにあるプロファイルの<code>severity</code>）。その場合、結果と各検出結果にはプロファイルの重大度が表示され、ルール自身の重大度は<code>ruleSeverity</code>として保持されます（このときだけ含まれます）。それは検出結果の<code>severityBasis</code>が説明します。集約はプロファイルの重大度を使います。
 				</dd>
 				<dd>
 					複数のプロファイルでのスキャンでは、プロファイルの列挙順にかかわらず、そのルールを不合格にするか問いにするプロファイルが与える重大度のうち最も高いもの（どれもそうしない場合はすべてのうち最も高いもの）になります。
@@ -1427,7 +1492,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.19.2",',
+					'    "version": "1.20.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "ルールに対するコアのlintルールです。" },
 	{ id: "standard", file: <><code>requirements.js</code>、<code>rule-map.js</code></>, what: "規格の場合のみ：要件と、それぞれを検査するルールです。" },
 	{ id: "procedures", file: <><code>procedures.js</code>、<code>tests/procedures.test.js</code></>, what: "規格の場合のみ：人が各要件を手作業でどう評価するかと、すべての要件がその各ファセットについて手順を持つことを確かめるテストです。" },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>で、<code>@surea11y/core</code>を、それを書き出したバージョン（<code>^1.19.2</code>）でpeer依存関係に、eslint、jsdom、Playwrightを開発用の依存関係に持ちます。</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>で、<code>@surea11y/core</code>を、それを書き出したバージョン（<code>^1.20.0</code>）でpeer依存関係に、eslint、jsdom、Playwrightを開発用の依存関係に持ちます。</> },
 	{ id: "derived", file: <><code>standard-data.js</code>、<code>tests/standard.test.js</code></>, what: <>派生パックだけのファイルで、<code>index.js</code>、<code>README.md</code>、<code>package.json</code>、<code>eslint.config.js</code>、<code>.gitignore</code>のほかにはこれだけです。基のデータから派生した規格（変更するまでは基そのもの）と、そのテストです（<a href="#a-pack-built-on-another-pack">別のパックを基にしたパック</a>）。</> },
 	{ id: "readme", file: <><code>README.md</code>、<code>.gitignore</code></>, what: "これらのファイルについてのパック自身のガイドと、gitが対象外にするものです。" },
 ];
@@ -245,7 +245,10 @@ export function PacksContent() {
 				<a href={ariaPack}><code>@surea11y/pack-wai-aria</code></a>は、WAI-ARIA 1.2を規格として扱います。ルールが確認できる作成者要件ごとに結果を1つ、コアのARIAのルールをWAI-ARIA自身の文言で判定して報告します。そのプロファイル<code>wai-aria-1.2</code>は、コアのARIAのルールとパック独自のルールを実行し、それ以外は実行しません。
 			</p>
 			<p>
-				<code>@surea11y/core</code> 1.15.0以降が必要です。最新のリリース1.1.1はcore 1.17と1.18でテストされており、実験的なAPIは使いません。
+				最新のリリース1.2.0には<code>@surea11y/core</code> 1.20.0以降（<code>^1.20.0</code>）が必要です。core 1.15から1.19には1.1を使ってください。
+			</p>
+			<p>
+				1.2.0では、パックのすべてのルールがコアの重大度の尺度で検出結果を段階づけます。radio以外の要素を所有するradiogroupは<code>owned-elements</code>で不合格になります。パックがチェックするWAI-ARIA 1.2は、radiogroupが所有するロールをradioだけとしているからです。WAI-ARIA 1.3はradiogroupにほかの内容を認めているため、コアのWCAGのルールはそうした子について確認を求めます。
 			</p>
 			<CodeBlock
 				lang="js"
@@ -674,13 +677,16 @@ export function PacksContent() {
 					パックが動作するコアのバージョンの範囲（<code>'^1.11.1'</code>）で、npmと同じように範囲として読まれます。範囲外のコアでのスキャンはパックをスキップし、理由を<code>skippedPacks</code>に示します。新しいパックは1.11.1から始めてください。1.11.0のパッケージには、Nodeでパックに必要なファイルが含まれていませんでした。
 				</dd>
 				<dd>
-					<code>surea11y-pack new</code>は、パックを生成したバージョン（<code>^1.19.2</code>）を書き出します。1.14で追加されたもの（<code>meta.review</code>、<code>reasonCodes</code>や<code>findings</code>の行、<code>meta.contributions</code>、<code>applicability</code>、<code>partial</code>、<code>keepsParsing</code>）をパックが使う場合は、1.14から始まる範囲のままにしてください。<code>outcome: 'fail'</code>を使う場合は1.15から始まる範囲にしてください。
+					<code>surea11y-pack new</code>は、パックを生成したバージョン（<code>^1.20.0</code>）を書き出します。1.14で追加されたもの（<code>meta.review</code>、<code>reasonCodes</code>や<code>findings</code>の行、<code>meta.contributions</code>、<code>applicability</code>、<code>partial</code>、<code>keepsParsing</code>）をパックが使う場合は、1.14から始まる範囲のままにしてください。<code>outcome: 'fail'</code>を使う場合は1.15から始まる範囲にしてください。
 				</dd>
 				<dd>
 					1.15が読むそのほかのもの（規格のテスト手順、グループ、翻訳、独自の確認手順）は、古いコアでは無視されます。
 				</dd>
 				<dd>
-					コアが実験的とするAPIを使うパックは、それ以降のマイナーを含まない範囲（<code>'~1.19.0'</code>）を宣言します。<a href="#experimental">実験的なAPI</a>を参照してください。
+					ルールが検出結果を段階づける（<code>meta.severities</code>）場合は1.20から始まる範囲にしてください。古いコアは、そのようなルールのすべての検出結果に<code>defaultSeverity</code>を与えます。
+				</dd>
+				<dd>
+					コアが実験的とするAPIを使うパックは、それ以降のマイナーを含まない範囲（<code>'~1.20.0'</code>）を宣言します。<a href="#experimental">実験的なAPI</a>を参照してください。
 				</dd>
 				<dt><code>title</code></dt>
 				<dd>結果やレポートでのチェックリストの呼び名です。</dd>
@@ -985,7 +991,7 @@ export function PacksContent() {
 					<code>index.js</code>：基を使います。
 				</li>
 				<li>
-					コアの<code>^</code>の範囲（<code>^1.19.2</code>）。基は、インストールされたバージョンで依存関係になります。
+					コアの<code>^</code>の範囲（<code>^1.20.0</code>）。基は、インストールされたバージョンで依存関係になります。
 				</li>
 				<li>
 					テスト：データが妥当であること、変更しないすべての行が基のものであること、そのプロファイルが基と一緒なら実行され、基がなければスキップされることを確認します。
@@ -1014,9 +1020,15 @@ export function PacksContent() {
 				<dd>
 					コアのルールを別の設定で実行します（<code>{"{ id, from: 'contrast-minimum', config: { normalTextRatio: 7 }, meta }"}</code>）。しきい値は0より大きい有限の数を、選択肢は列挙された値のいずれかを取ります。<code>definePack</code>はそれ以外を拒否します。
 				</dd>
+				<dd>
+					別の<code>defaultSeverity</code>（その1つの重大度を保ちます）や独自の<code>severities</code>を与えない限り、コアのルールと同じように検出結果を段階づけます。
+				</dd>
 				<dt>上書き</dt>
 				<dd>
 					コアのルールを置き換えます。<code>overrides</code>に列挙し、結果の<code>overriddenBuiltinIds</code>にも示されます。
+				</dd>
+				<dd>
+					コアのルールの段階づけを保つのは、そのルールのレベルが1つだけの場合です。それ以外では、独自の<code>meta.severities</code>を宣言しない限り、検出結果は上書きが返す重大度か、その<code>defaultSeverity</code>になります。
 				</dd>
 				<dt>そのままのコアのルール</dt>
 				<dd>プロファイルや集約にIDを書くだけで済みます。</dd>
@@ -1035,6 +1047,17 @@ export function PacksContent() {
 					<code>valid-lang</code>は、RGAAのようにISO 639のあらゆる言語コードを認める規格のために<code>codes: 'iso639'</code>を提供します。
 				</li>
 			</ul>
+
+			<h3 id="severity-levels">ルールが重大度を段階づける方法</h3>
+			<p>
+				ルールは検出結果を段階づけることができ、そのとき各検出結果は自身の<code>severity</code>と、その理由を示す<code>severityBasis</code>を持ちます。レベルは、コアのルールと同じように<code>meta.severities</code>で宣言し、それぞれに<code>when</code>と<code>why</code>とそのメッセージキーを付けます。結果は、検出結果の中で最も高いレベルになります。
+			</p>
+			<p>
+				レベルは、それが対象とする<code>reasonCodes</code>を列挙します。各コードは1つのレベルにだけ属し、ルール自身のコードの1つでなければなりません。<code>definePack</code>はそれ以外を拒否します。<code>meta.severities</code>のないルールは、返す重大度か<code>defaultSeverity</code>の1つの重大度を保ちます。
+			</p>
+			<p>
+				core 1.19向けに書いたパックは、これまでどおりの重大度を報告します。フィールドは、GitHub上のコアの<a href={`${core}/docs/RULE_AUTHORING.md#metaseverities`}>ルール作成ガイド</a>が説明しています。スキャンが報告する内容は、<a href="/results-reports/output-schema/#severity-per-finding">検出結果ごとの重大度</a>を参照してください。
+			</p>
 
 			<h3 id="review-steps">人が<code>cantTell</code>を確認する方法</h3>
 			<p>
@@ -1253,7 +1276,7 @@ export function PacksContent() {
 			</ul>
 			<p>ほかの規格から派生した規格は独自の法律を指定し、それを受け継ぎません。</p>
 			<p>
-				規格が複数の法律に対応し、ある要件をそのうち一部だけが求めることがあります。その場合、要件はそれらの法律を、<code>standard.procedures</code>のエントリーの<code>laws</code>に列挙します（1.20.0まで<a href="#experimental">実験的</a>）。<code>laws</code>のない要件は、すべての法律が求めます。
+				規格が複数の法律に対応し、ある要件をそのうち一部だけが求めることがあります。その場合、要件はそれらの法律を、<code>standard.procedures</code>のエントリーの<code>laws</code>に列挙します。これはcore 1.20.0以降で安定版です。<code>laws</code>のない要件は、すべての法律が求めます。
 			</p>
 			<p>
 				core 1.18.0以降、法律が要件の<code>laws</code>に含まれないプロファイルや、どの法律にも対応しないプロファイルのもとでは、その要件は列挙も判定もされません。スキャンはその集約を除外し、<code>engine.profileExcludes.requirements</code>に示します。
@@ -1261,7 +1284,10 @@ export function PacksContent() {
 
 			<h3 id="experimental">実験的なAPI</h3>
 			<p>
-				コアは一部のAPIを実験的としています。それらはマイナーリリースで変わることがありますが、パッチリリースで変わることはなく、2つのマイナーリリースのうちに安定版になるか削除されます。実験的なものは1つで、要件の<code>laws</code>です。スキャンが従うようになったのが1.18.0からなので、1.20.0まで実験的です。
+				コアは一部のAPIを実験的としています。それらはマイナーリリースで変わることがありますが、パッチリリースで変わることはなく、2つのマイナーリリースのうちに安定版になるか削除されます。core 1.20で実験的なものはありません。
+			</p>
+			<p>
+				core 1.20.0は、1.18.0からスキャンが従っている要件の<code>laws</code>を安定版にしました。それを使うパックは<code>^</code>の範囲を宣言できます。
 			</p>
 			<p>
 				core 1.19.0は、1.17.0から実験的だったパックの<code>uses</code>と<code>surea11y-pack new --kind derived</code>を安定版にしました。
@@ -1286,7 +1312,7 @@ export function PacksContent() {
 			</ul>
 			<p>実験的とは何を意味するかは法律が示しました。1.17.0では、法律のフィールドが4つ削除されました。</p>
 			<p>
-				実験的なAPIを使うパックは、次のマイナーで変わる可能性があるため、それ以降のマイナーを含まない<code>core</code>の範囲（<code>'~1.19.0'</code>）を宣言します。<code>checkPack</code>はそれより広い範囲を報告し、次のメジャーも含む範囲（<code>{"'~1.19.0 || ^2.0.0'"}</code>）も報告します。<code>describePacks</code>は各パックが何を使っているかを列挙します。
+				実験的なAPIを使うパックは、次のマイナーで変わる可能性があるため、それ以降のマイナーを含まない<code>core</code>の範囲（<code>'~1.20.0'</code>）を宣言します。<code>checkPack</code>はそれより広い範囲を報告し、次のメジャーも含む範囲（<code>{"'~1.20.0 || ^2.0.0'"}</code>）も報告します。<code>describePacks</code>は各パックが何を使っているかを列挙します。
 			</p>
 			<p>
 				1.18.0が安定版にしたAPIのために<code>~1.16</code>や<code>~1.17</code>を宣言したパックは、core 1.18.0でスキップされ、理由は<code>skippedPacks</code>に示されます。範囲を<code>'^1.18.0'</code>に広げれば、再び実行されます。<a href="#en-301-549-pack">EN 301 549のパック</a>の1.5.0は、そのように範囲を広げました。
@@ -1327,6 +1353,9 @@ export function PacksContent() {
 				</li>
 				<li>
 					ルールを指定しない集約の<code>checksIds</code>。
+				</li>
+				<li>
+					理由コードがほかのレベルにも含まれる、またはルールの<code>meta.reasonCodes</code>にない重大度のレベル。
 				</li>
 				<li>コアの規格の名前を付けた規格。</li>
 			</ul>

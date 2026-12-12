@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves120 = [
+	{
+		id: "radiogroup",
+		rules: <code>aria-prohibited-children</code>,
+		from: <><code>ARIA_PROHIBITED_CHILD</code>、<code>ARIA_PROHIBITED_CHILD_ROLELESS</code></>,
+		to: <><code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>（<code>role="radiogroup"</code>の子のうちradioでないもの。<code>cantTell</code>になります）</>,
+	},
+];
+
 const baselineMoves118 = [
 	{
 		id: "marquee",
@@ -221,8 +230,22 @@ export function BaselineContent() {
 
 			<h3 id="moves-by-release">リリースごとの移動</h3>
 			<p>
-				この表が対象にするのは1つのマイナーリリースです。移動は、それが入ったリリースから次のマイナーリリースまで記録され、次のマイナーリリースで削除されます。1.15、1.16、1.17、1.19で移動した検出結果はありません。1.18では1.17から次のコードが移動し、1.19でそれらが削除されます。
+				この表が対象にするのは1つのマイナーリリースです。移動は、それが入ったリリースから次のマイナーリリースまで記録され、次のマイナーリリースで削除されます。1.15、1.16、1.17、1.19で移動した検出結果はありません。1.20では1.19から次のコードが移動します。
 			</p>
+			<DataTable
+				label="1.20で移動した理由コード"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "ルール", wrap: true, width: "30%" },
+					{ key: "from", label: "古いコード", wrap: true },
+					{ key: "to", label: "新しいコード", wrap: true },
+				]}
+				rows={baselineMoves120}
+			/>
+			<p>
+				どちらも分割で、古いコードはほかのすべてのコンテナーの子に残ります。1.19で書いたベースラインは、これらについて1.20.xでは引き続き一致しますが、1.21では一致しません。
+			</p>
+			<p>1.18では1.17から次のコードが移動し、1.19でそれらが削除されました。</p>
 			<DataTable
 				label="1.18で移動した理由コード"
 				rowKey="id"

@@ -7,147 +7,111 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
-				<h2 id="results-changed-1-19">"My results changed after upgrading to core 1.19"</h2>
+				<h2 id="results-changed-1-20">"My results changed after upgrading to core 1.20"</h2>
 				<p>
-					1.19.0 changes no outcome. It makes scans faster through the bindings, and adds a way to
-					gate on fails alone. 1.19.1 and 1.19.2 fix how a few rules read a page. What you may notice:
+					1.20.0 grades every finding by its impact on a person, and changes the default severity of
+					59 rules. Outcomes stay as they were, except for one ARIA rule. What you may notice:
 				</p>
 				<dl>
-					<dt>No keys set to <code>undefined</code></dt>
+					<dt>A severity per finding</dt>
 					<dd>
-						Results carried a few keys with no value: a check's <code>summaryKey</code> and{" "}
-						<code>i18nKey</code> on three rules, and some findings'{" "}
-						<code>data.details.backgroundFillType</code> or <code>data.details.attr</code>. Those
-						keys are left out now, so every driver returns the same result.
+						Each failing or undecided finding carries its own <code>severity</code>, and a{" "}
+						<code>severityBasis</code> saying why. A result's severity is the highest among its
+						findings, so on a page it can be lower than its rule's default. Each rule page lists its
+						levels. See{" "}
+						<a href="/results-reports/output-schema/#severity-per-finding">A severity per finding</a>.
+					</dd>
+					<dt>New default severities for 59 rules</dt>
+					<dd>
+						Each is now the highest level its criteria give. Check your CI gate. Across 1,737 test
+						pages, a gate on <code>critical</code> fails 75 more pages, mostly for links, buttons and
+						menu items without a name.
 					</dd>
 					<dd>
-						JSON output in Node is unchanged. Selenium and WebdriverIO returned these values as{" "}
-						<code>null</code>, so a test for <code>=== null</code> on them no longer matches. A test
-						that snapshots a scan result sees those keys go.
-					</dd>
-					<dt>Faster scans with the bindings at 1.8.0</dt>
-					<dd>
-						The bindings send core's engine to a page once per document, and with 1.19 they send its
-						smaller build for drivers. Later scans of a document send only their arguments. The
-						engine stays in the page in a non-enumerable global, <code>__surea11yEngine</code>. The
-						CLI's <code>--browser</code> scans are faster from 1.7.1 too.
+						A gate on <code>serious</code> fails 243 fewer, mostly for a missing page title, now{" "}
+						<code>moderate</code>. A gate on <code>moderate</code> fails 18 fewer. Some of the moves:
 					</dd>
 					<dd>
-						The bindings at 1.8.1 check the style sheets a page can't read in the scan's own call, one
-						round trip fewer per scan and frame. The CLI starts faster from 1.7.2. Core 1.19.1
-						measures less for target size and text spacing in a scoped scan, with the same results.
+						<ul>
+							<li>
+								<code>button-name-present</code>, <code>link-name-present</code> and{" "}
+								<code>menuitem-name-present</code>: <code>serious</code> to <code>critical</code>;
+							</li>
+							<li>
+								<code>img-alt-quality</code> and <code>link-name-quality</code>: <code>minor</code>{" "}
+								to <code>serious</code>;
+							</li>
+							<li>
+								<code>page-title-present</code> and <code>iframe-name-present</code>:{" "}
+								<code>serious</code> to <code>moderate</code>;
+							</li>
+							<li>
+								<code>heading-order</code>: <code>minor</code> to <code>moderate</code>.
+							</li>
+						</ul>
 					</dd>
-					<dt>A gate on fails alone</dt>
+					<dt>Contrast graded by WCAG's ratios</dt>
 					<dd>
-						The bindings' <code>.failGate()</code> and test-matchers'{" "}
-						<code>{"{ failGate: true }"}</code> (1.8.0) leave out the rules that can never fail, with
-						the same fails. See <a href="/getting-started/standalone/#only-the-fails">Only the fails</a>{" "}
-						in Standalone.
+						Text from 3:1 up to its threshold is <code>moderate</code>, below 3:1{" "}
+						<code>serious</code>. <code>contrast-enhanced</code> text that meets the AA ratio is{" "}
+						<code>minor</code>. <code>contrast-minimum</code> and <code>contrast-enhanced</code> list
+						50 findings at most, and their severity takes the worst of all they found.
 					</dd>
-					<dt>Core as a peer dependency from the bindings at 2.0.0</dt>
-					<dd>
-						The bindings and test-matchers at 2.0.0 take <code>@surea11y/core</code> as a peer
-						dependency, <code>^1.18.0</code>: they scan with the core your project installs. A{" "}
-						<code>package.json</code> that lists core, as every install line here does, needs no
-						change. npm and pnpm install a missing peer; Yarn only warns, so list core there.
-					</dd>
-					<dt>Baselines from 1.17</dt>
-					<dd>
-						1.19 drops the two reason-code moves of 1.18. See{" "}
-						<a href="#baseline-after-upgrade">
-							"After upgrading, my baseline reports known findings as new"
-						</a>
-						.
-					</dd>
-					<dt>Packs built on packs</dt>
-					<dd>
-						A pack's <code>uses</code> is stable, so a derived pack can declare a <code>^</code>{" "}
-						range. One that declared <code>~1.17.0</code> or <code>~1.18.0</code> is skipped until it
-						widens it. See <a href="/configuration/packs/#experimental">Experimental APIs</a> in
-						Packs.
-					</dd>
-
-					<dt>1.19.1 judges line-clamped text as a whole</dt>
-					<dd>
-						<a href="/rules/text-spacing-content-loss/">
-							<code>text-spacing-content-loss</code>
-						</a>{" "}
-						no longer gives a clamped box a different outcome when its text is split over many nodes,
-						as in highlighted code. A clamp that already cut its text short is an excerpt and passes,
-						unless its own height cap shows fewer lines with the spacing, which is asked about. One
-						that showed all its text fails when the spacing cuts some off.
-					</dd>
-					<dd>
-						The rule measures at most 3,000 texts. A page with more is asked about (
-						<code>TEXT_LIMIT_REACHED</code>) instead of passing, and a scoped scan measures its own
-						text first.
-					</dd>
-
-					<dt>1.19.1 leaves out icon glyphs and hidden placeholders</dt>
-					<dd>
-						A word an icon font draws as one glyph, such as <code>lightbulb</code>, is no longer
-						measured by the contrast rules, and{" "}
-						<a href="/rules/label-in-name/">
-							<code>label-in-name</code>
-						</a>{" "}
-						no longer takes it for label words. That includes a design system's own icon font. Where
-						the font didn't load, the word shows and is measured.
-					</dd>
-					<dd>
-						A placeholder its <code>::placeholder</code> style hides is no longer reported at 1:1. A
-						visible placeholder in a field whose own text is transparent is measured.
-					</dd>
-
 					<dt>
-						1.19.1 follows <code>aria-owns</code> as browsers do
+						<code>text-spacing-content-loss</code> says what it cut off
 					</dt>
 					<dd>
-						An element another element's <code>aria-owns</code> names belongs to that owner, with
-						what it holds.{" "}
-						<a href="/rules/aria-prohibited-children/">
-							<code>aria-prohibited-children</code>
-						</a>{" "}
-						no longer reports a search field an overlay moves out of a listbox.{" "}
-						<a href="/rules/aria-required-parent/">
-							<code>aria-required-parent</code>
-						</a>{" "}
-						and{" "}
-						<a href="/rules/aria-required-children/">
-							<code>aria-required-children</code>
-						</a>{" "}
-						find an item moved away from its list.
-					</dd>
-
-					<dt>1.19.2 measures text scrolled out of view</dt>
-					<dd>
-						The contrast rules measure text a scroll container holds out of view, at any scroll
-						position. That includes an app shell: <code>overflow: hidden</code> on{" "}
-						<code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>, or a <code>100vh</code> shell
-						around a scrolling <code>&lt;main&gt;</code>. Such text was left out with no finding, so a
-						scan may show new contrast fails.
+						A <code>TEXT_CLIPPED</code> finding carries <code>data.details.hiddenText</code>. One that
+						hides only the end of its last word is <code>moderate</code>. A whole word or more, a digit
+						or symbol, or all of the text is <code>serious</code>.
 					</dd>
 					<dd>
+						So a gate at <code>serious</code> no longer fails on a page whose only text-spacing
+						failures cut off word ends. The rule still fails there. See{" "}
 						<a href="/rules/text-spacing-content-loss/">
 							<code>text-spacing-content-loss</code>
-						</a>{" "}
-						finds text the spacing makes overlap anywhere in its scroll container, not only in the part
-						in view. Text a box cuts off with no scroll container to bring it back is still left out.
-					</dd>
-
-					<dt>1.19.2 leaves out more labels of disabled controls</dt>
-					<dd>
-						The contrast rules leave out text that <code>aria-labelledby</code> names only disabled
-						controls with, and the label of a group whose controls are all disabled, such as a{" "}
-						<code>&lt;fieldset&gt;</code> of disabled fields. A label shared with an enabled control
-						is measured, as is the title of a dialog, form or region. See{" "}
-						<a href="/rules/contrast-minimum/">
-							<code>contrast-minimum</code>
 						</a>
 						.
+					</dd>
+					<dt>A radiogroup's other content is a question</dt>
+					<dd>
+						An image, a heading or a link beside the radios of a <code>role="radiogroup"</code>, as in
+						selectable cards, failed{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
+						</a>
+						. WAI-ARIA 1.3 allows a radiogroup other content, so it is <code>cantTell</code> now,
+						under <code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>.
+					</dd>
+					<dd>
+						Its steps check that each radio is still announced with its label and its place in the
+						group. A radiogroup with no radio still fails <code>aria-required-children</code>. A
+						baseline written by 1.19 still matches the moved findings.
+					</dd>
+					<dt>Gates that read each finding</dt>
+					<dd>
+						With CLI 1.8.0, a new failure under <code>--baseline</code> and a likely failure under{" "}
+						<code>--fail-on-lean</code> count at their own severity. The summary gives each graded
+						finding's severity and why. See{" "}
+						<a href="/getting-started/cli/#failing-only-on-serious-problems">
+							Failing only on serious problems
+						</a>{" "}
+						in CLI.
+					</dd>
+					<dd>
+						The bindings and test-matchers at 2.1.0 mark each finding in a failure message by its own
+						severity. Whether a test fails is still decided by the rule's severity.
+					</dd>
+					<dt>Packs</dt>
+					<dd>
+						A requirement's <code>laws</code> are stable, so a pack that uses them can declare a{" "}
+						<code>^</code> range. A pack's rule can grade its findings, with core 1.20 or later. The
+						WAI-ARIA pack 1.2.0 needs core 1.20. See{" "}
+						<a href="/configuration/packs/#severity-levels">How severe each finding is</a> in Packs.
 					</dd>
 				</dl>
 				<p>
-					The full list is in core's{" "}
+					The full list, with every rule whose severity moved, is in core's{" "}
 					<a href={`${core}/CHANGELOG.md`}>
 						<code>CHANGELOG.md</code>
 					</a>
@@ -959,6 +923,13 @@ export function FaqContent() {
 					</dd>
 					<dt>From 1.18</dt>
 					<dd>1.19 moved no code. A baseline written by 1.18 keeps matching under 1.19.</dd>
+					<dt>From 1.19</dt>
+					<dd>
+						1.20 splits two codes of <code>aria-prohibited-children</code>: a radiogroup's child
+						that is not a radio is <code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>. A baseline written
+						by 1.19 keeps matching those findings under 1.20.x. 1.21 drops the move, so rewrite or
+						regenerate it under 1.20 before going further.
+					</dd>
 				</dl>
 				<p>
 					A finding whose outcome changed with the upgrade is new or gone all the same; the changelog
@@ -992,349 +963,147 @@ export function FaqContent() {
 			</article>
 
 			<article>
-				<h2 id="results-changed-1-18">"My results changed after upgrading to core 1.18"</h2>
+				<h2 id="results-changed-1-19">"My results changed after upgrading to core 1.19"</h2>
 				<p>
-					1.18 adds five rules that ask, turns a few failures into questions where the page's
-					evidence can't settle them, and measures more of what a browser draws. The changes most
-					likely to show in a pipeline:
+					1.19.0 changes no outcome. It makes scans faster through the bindings, and adds a way to
+					gate on fails alone. 1.19.1 and 1.19.2 fix how a few rules read a page. What you may notice:
 				</p>
 				<dl>
-					<dt>New questions, never new failures</dt>
+					<dt>No keys set to <code>undefined</code></dt>
 					<dd>
-						All five new rules report <code>cantTell</code>, some with a lean to fail.
+						Results carried a few keys with no value: a check's <code>summaryKey</code> and{" "}
+						<code>i18nKey</code> on three rules, and some findings'{" "}
+						<code>data.details.backgroundFillType</code> or <code>data.details.attr</code>. Those
+						keys are left out now, so every driver returns the same result.
 					</dd>
 					<dd>
-						<a href="/rules/form-group-name-present/">
-							<code>form-group-name-present</code>
-						</a>{" "}
-						(1.3.1) asks about radio buttons and checkboxes that share a name but sit in no
-						named group. It runs in a WCAG 2.2 AA scan.
+						JSON output in Node is unchanged. Selenium and WebdriverIO returned these values as{" "}
+						<code>null</code>, so a test for <code>=== null</code> on them no longer matches. A test
+						that snapshots a scan result sees those keys go.
+					</dd>
+					<dt>Faster scans with the bindings at 1.8.0</dt>
+					<dd>
+						The bindings send core's engine to a page once per document, and with 1.19 they send its
+						smaller build for drivers. Later scans of a document send only their arguments. The
+						engine stays in the page in a non-enumerable global, <code>__surea11yEngine</code>. The
+						CLI's <code>--browser</code> scans are faster from 1.7.1 too.
 					</dd>
 					<dd>
-						<a href="/rules/symbol-graphic-contrast/">
-							<code>symbol-graphic-contrast</code>
-						</a>{" "}
-						(1.4.11) asks about symbols such as ★ under 3:1. It runs in a WCAG 2.2 AA scan.
+						The bindings at 1.8.1 check the style sheets a page can't read in the scan's own call, one
+						round trip fewer per scan and frame. The CLI starts faster from 1.7.2. Core 1.19.1
+						measures less for target size and text spacing in a scoped scan, with the same results.
 					</dd>
+					<dt>A gate on fails alone</dt>
 					<dd>
-						<a href="/rules/reflow-horizontal-scroll/">
-							<code>reflow-horizontal-scroll</code>
-						</a>{" "}
-						(1.4.10) and{" "}
-						<a href="/rules/resize-text-content-loss/">
-							<code>resize-text-content-loss</code>
-						</a>{" "}
-						(1.4.4) apply only to a page laid out 320 or 640 CSS pixels wide or less, in a
-						browser. A scan at a usual width is unchanged. See{" "}
-						<a href="/help/known-limitations/">Known limitations</a>.
+						The bindings' <code>.failGate()</code> and test-matchers'{" "}
+						<code>{"{ failGate: true }"}</code> (1.8.0) leave out the rules that can never fail, with
+						the same fails. See <a href="/getting-started/standalone/#only-the-fails">Only the fails</a>{" "}
+						in Standalone.
 					</dd>
+					<dt>Core as a peer dependency from the bindings at 2.0.0</dt>
 					<dd>
-						<a href="/rules/link-name-quality-link-only/">
-							<code>link-name-quality-link-only</code>
-						</a>{" "}
-						(2.4.9) runs only in a scan that targets AAA.
+						The bindings and test-matchers at 2.0.0 take <code>@surea11y/core</code> as a peer
+						dependency, <code>^1.18.0</code>: they scan with the core your project installs. A{" "}
+						<code>package.json</code> that lists core, as every install line here does, needs no
+						change. npm and pnpm install a missing peer; Yarn only warns, so list core there.
 					</dd>
-
-					<dt>A few failures ask instead</dt>
+					<dt>Baselines from 1.17</dt>
 					<dd>
-						Both of these lean fail:
-						<ul>
-							<li>
-								An unnamed video with a poster (
-								<a href="/rules/video-poster-text-alternative-present/">
-									<code>video-poster-text-alternative-present</code>
-								</a>
-								). Its message keys move from <code>_fail</code> to <code>_cantTell</code>.
-							</li>
-							<li>
-								A list item whose list has a landmark or structure role that replaces list, such
-								as <code>&lt;ul role="navigation"&gt;</code> (
-								<a href="/rules/listitem-parent-valid/">
-									<code>listitem-parent-valid</code>
-								</a>
-								). Under a widget role such as <code>tablist</code> or <code>menu</code> it is
-								still a failure.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>Target size measures more, and exempts native controls as browsers draw them</dt>
-					<dd>
-						<a href="/rules/target-size-minimum/">
-							<code>target-size-minimum</code>
-						</a>{" "}
-						and{" "}
-						<a href="/rules/target-size-enhanced/">
-							<code>target-size-enhanced</code>
-						</a>{" "}
-						measure every interactive widget (checkbox, combobox, option, slider, tab and the like),
-						not only buttons and links. New failures can appear.
-					</dd>
-					<dd>
-						An unstyled native control has the user agent exception. Common resets (normalize.css,{" "}
-						<code>{"* { padding: 0 }"}</code>, Bootstrap Reboot) no longer fail checkbox and radio
-						lists. A text input given its own height, or a checkbox resized outside 12 to 16
-						pixels, still can.
-					</dd>
-					<dd>A fixed or sticky target is spaced only against the targets that move with it.</dd>
-
-					<dt>Contrast changes in three places</dt>
-					<dd>
-						A currency sign beside its digits (<code>&lt;span&gt;€&lt;/span&gt;45,00</code>) is
-						judged as text, at 4.5:1, by <code>contrast-minimum</code>.
-					</dd>
-					<dd>
-						<code>aria-disabled</code> exempts text only on a control, a widget role or a
-						focusable element, or inside one. On a plain <code>&lt;span&gt;</code> or{" "}
-						<code>&lt;div&gt;</code> it exempts nothing.
-					</dd>
-					<dd>
-						Under jsdom, SVG text after a drawn shape, and text under a positioned{" "}
-						<code>::before</code> or <code>::after</code> with a background, are asked about (
-						<code>contrast-computable</code>, <code>BACKGROUND_OVERLAP</code>). They are no
-						longer measured from a guessed geometry. Chromium is unchanged.
-					</dd>
-
-					<dt>Smaller tables are checked</dt>
-					<dd>
-						<a href="/rules/td-has-header/">
-							<code>td-has-header</code>
-						</a>{" "}
-						checks tables from 2 by 2 cells, where it looked only at 4 by 4 or more. A small table
-						with no header cell is asked about. A data cell left without a header, in a table that
-						has some, fails.
-					</dd>
-
-					<dt>Some findings move to another rule or code</dt>
-					<dd>
-						<code>button-name-present</code> leaves a <code>&lt;button role="tab"&gt;</code>,
-						or another named role, to that role's rule, so it is reported once.
-					</dd>
-					<dd>
-						<code>aria-prohibited-attr</code> names the role of a <code>&lt;p&gt;</code>,{" "}
-						<code>&lt;strong&gt;</code> and the like (<code>ARIA_ATTR_PROHIBITED</code>, with
-						no lean). A baseline entry written with <code>leanFail: true</code> for the old code
-						is stale.
-					</dd>
-					<dd>
-						Two codes are split by cause: <code>deprecated-elements-not-used</code>'s{" "}
-						<code>MARQUEE_STOPS_ONLY_ON_HOVER</code> and <code>page-title-patterns</code>'{" "}
-						<code>placeholderTitle</code>. A 1.17 baseline still matches the moved findings.
-						See{" "}
+						1.19 drops the two reason-code moves of 1.18. See{" "}
 						<a href="#baseline-after-upgrade">
 							"After upgrading, my baseline reports known findings as new"
 						</a>
 						.
 					</dd>
-
-					<dt>Excluded areas are context</dt>
+					<dt>Packs built on packs</dt>
 					<dd>
-						<code>heading-order</code>, <code>page-has-heading-one</code>,{" "}
-						<code>landmark-one-main</code> and <code>bypass-blocks-present</code> read the headings
-						and main landmark of an area left out with <code>excludeSelectors</code>. Excluding a
-						site header no longer invents a missing <code>&lt;h1&gt;</code> or a skipped level.
+						A pack's <code>uses</code> is stable, so a derived pack can declare a <code>^</code>{" "}
+						range. One that declared <code>~1.17.0</code> or <code>~1.18.0</code> is skipped until it
+						widens it. See <a href="/configuration/packs/#experimental">Experimental APIs</a> in
+						Packs.
+					</dd>
+
+					<dt>1.19.1 judges line-clamped text as a whole</dt>
+					<dd>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						no longer gives a clamped box a different outcome when its text is split over many nodes,
+						as in highlighted code. A clamp that already cut its text short is an excerpt and passes,
+						unless its own height cap shows fewer lines with the spacing, which is asked about. One
+						that showed all its text fails when the spacing cuts some off.
+					</dd>
+					<dd>
+						The rule measures at most 3,000 texts. A page with more is asked about (
+						<code>TEXT_LIMIT_REACHED</code>) instead of passing, and a scoped scan measures its own
+						text first.
+					</dd>
+
+					<dt>1.19.1 leaves out icon glyphs and hidden placeholders</dt>
+					<dd>
+						A word an icon font draws as one glyph, such as <code>lightbulb</code>, is no longer
+						measured by the contrast rules, and{" "}
+						<a href="/rules/label-in-name/">
+							<code>label-in-name</code>
+						</a>{" "}
+						no longer takes it for label words. That includes a design system's own icon font. Where
+						the font didn't load, the word shows and is measured.
+					</dd>
+					<dd>
+						A placeholder its <code>::placeholder</code> style hides is no longer reported at 1:1. A
+						visible placeholder in a field whose own text is transparent is measured.
 					</dd>
 
 					<dt>
-						An occurrence marked <code>pass</code> counts as one
+						1.19.1 follows <code>aria-owns</code> as browsers do
 					</dt>
 					<dd>
-						<code>occurrenceOutcome()</code> gives <code>'pass'</code> for it, also inside a failing
-						check. SARIF, JUnit, the HTML report and baselines no longer count it as a failure. An
-						exhaustive <code>switch</code> on it needs a <code>'pass'</code> case.
-					</dd>
-
-					<dt>Packs built for 1.17 may be skipped</dt>
-					<dd>
-						A pack whose <code>core</code> range leaves out 1.18, such as <code>~1.17.0</code>, is
-						skipped, and <code>skippedPacks</code> says why. See{" "}
-						<a href="#pack-did-not-run">"A pack did not run"</a>. The{" "}
-						<a href="/configuration/packs/#en-301-549-pack">EN 301 549 pack</a> needs 1.5.0.
-					</dd>
-					<dd>
-						The pack APIs that were experimental since 1.16 are stable now, so a pack can widen its
-						range to <code>^1.18.0</code>.
-					</dd>
-
-					<dt>Frames get longer to answer</dt>
-					<dd>
-						<code>runa11yCoreAcrossFrames</code> waits 2 seconds for a child frame's ping, not 500
-						ms, so a busy frame is no longer skipped as unreachable. A page with an embed that never
-						answers takes up to 1.5 s more per level of frames. Set{" "}
-						<code>engineOptions.pingWaitTime</code> to keep the old wait.
-					</dd>
-
-					<dt>Messages write decimals as their language does</dt>
-					<dd>
-						"2,85:1" in French, German and Spanish, "2.85:1" in English and Japanese. A test that
-						compares message text needs updating. <code>data.details</code> and{" "}
-						<code>i18n.params</code> keep the numbers as they were. See{" "}
-						<a href="/configuration/locales/">Locales</a>.
-					</dd>
-
-					<dt>Options are checked more closely</dt>
-					<dd>
-						These are warned about, and refused under <code>strictOptions</code>:
-						<ul>
-							<li>
-								an empty <code>runOnly</code> list;
-							</li>
-							<li>
-								a <code>rules</code> or <code>tags</code> filter beside <code>runOnly</code>;
-							</li>
-							<li>
-								a <code>timestamp</code> that isn't an ISO 8601 date.
-							</li>
-						</ul>
-						Values 1.17 accepted still work. See{" "}
-						<a href="#invalid-engine-options">"engineOptions: unknown option"</a>.
-					</dd>
-
-					<dt>1.18.1 changes two rules</dt>
-					<dd>
-						<a href="/rules/p-as-heading/">
-							<code>p-as-heading</code>
+						An element another element's <code>aria-owns</code> names belongs to that owner, with
+						what it holds.{" "}
+						<a href="/rules/aria-prohibited-children/">
+							<code>aria-prohibited-children</code>
 						</a>{" "}
-						also asks about a bold line on a page whose body text is 18px or more. It asks when the
-						line is no larger than the text after it, only heavier, as some themes set{" "}
-						<code>&lt;strong&gt;</code>. 1.18.0 asked only below 18px.
-					</dd>
-					<dd>
-						<a href="/rules/link-in-text-block/">
-							<code>link-in-text-block</code>
+						no longer reports a search field an overlay moves out of a listbox.{" "}
+						<a href="/rules/aria-required-parent/">
+							<code>aria-required-parent</code>
 						</a>{" "}
-						compares a link with its text block, the nearest ancestor laid out as a block, not with
-						an inline element beside it. An underlined link beside an underlined{" "}
-						<code>&lt;abbr&gt;</code> no longer fails.
-					</dd>
-					<dd>
-						A plain link beside a bold label or a span of another color is no longer set apart by
-						it. Where that was the only difference, the link now fails, or asks at 3:1 or more,
-						where it passed before.
+						and{" "}
+						<a href="/rules/aria-required-children/">
+							<code>aria-required-children</code>
+						</a>{" "}
+						find an item moved away from its list.
 					</dd>
 
-					<dt>1.18.2 reads overflow clipping as browsers do</dt>
+					<dt>1.19.2 measures text scrolled out of view</dt>
 					<dd>
-						A box that hides its overflow clips only what is laid out inside it:
-						<ul>
-							<li>
-								an absolutely positioned box set against an outer box, a fixed box and a modal
-								dialog escape it;
-							</li>
-							<li>overflow on an inline box clips nothing;</li>
-							<li>
-								an <code>&lt;svg&gt;</code> clips what it draws;
-							</li>
-							<li>a box of no height still draws what overflows it.</li>
-						</ul>
+						The contrast rules measure text a scroll container holds out of view, at any scroll
+						position. That includes an app shell: <code>overflow: hidden</code> on{" "}
+						<code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>, or a <code>100vh</code> shell
+						around a scrolling <code>&lt;main&gt;</code>. Such text was left out with no finding, so a
+						scan may show new contrast fails.
 					</dd>
 					<dd>
-						This touches target size, contrast, reflow, text spacing, resize text, hidden focus and
-						eight other rules. The visible effects:
-						<ul>
-							<li>
-								A target's content that its own overflow hides no longer counts toward its size.
-								An icon button is measured as the icon, and some fail{" "}
-								<a href="/rules/target-size-minimum/">
-									<code>target-size-minimum</code>
-								</a>{" "}
-								that passed.
-							</li>
-							<li>Text overflowing a box of no height is checked for contrast.</li>
-							<li>
-								A paragraph in a box that only scrolls vertically fails{" "}
-								<a href="/rules/avoid-inline-spacing/">
-									<code>avoid-inline-spacing</code>
-								</a>{" "}
-								instead of being asked about.
-							</li>
-						</ul>
+						<a href="/rules/text-spacing-content-loss/">
+							<code>text-spacing-content-loss</code>
+						</a>{" "}
+						finds text the spacing makes overlap anywhere in its scroll container, not only in the part
+						in view. Text a box cuts off with no scroll container to bring it back is still left out.
 					</dd>
 
-					<dt>1.18.3 judges the top layer as browsers draw it</dt>
+					<dt>1.19.2 leaves out more labels of disabled controls</dt>
 					<dd>
-						A modal dialog or an open popover is drawn apart from its ancestors. Their opacity,
-						filter, mask, blend mode, clip, clip-path and transform no longer apply to it; only{" "}
-						<code>display: none</code> still hides it. So a modal dialog inside a faded, filtered or
-						clipped wrapper is checked, and its content can fail.
-					</dd>
-
-					<dt>1.18.3 clips where browsers clip</dt>
-					<dd>
-						<ul>
-							<li>A box clips at its padding box, not its border box.</li>
-							<li>
-								<code>overflow-clip-margin</code> shows content only with{" "}
-								<code>overflow: clip</code> on both axes, or with paint containment.
-							</li>
-							<li>
-								A box with <code>overflow: clip</code> never scrolls, so what it cuts is judged where
-								it is. A target it cuts is measured as the part that shows, and some fail{" "}
-								<a href="/rules/target-size-minimum/">
-									<code>target-size-minimum</code>
-								</a>
-								.
-							</li>
-						</ul>
-					</dd>
-
-					<dt>1.18.3 fixes two contrast cases and a link cue</dt>
-					<dd>
-						<ul>
-							<li>
-								White text on white inside a semi-transparent wrapper is left out as invisible,
-								instead of failing at 1:1.
-							</li>
-							<li>
-								Text that reaches into a box's border lies over two colors.{" "}
-								<a href="/rules/contrast-computable/">
-									<code>contrast-computable</code>
-								</a>{" "}
-								asks about it (<code>BACKGROUND_OVERLAP</code>).
-							</li>
-							<li>
-								<a href="/rules/link-in-text-block/">
-									<code>link-in-text-block</code>
-								</a>{" "}
-								no longer takes a focus ring held at scan time, as on a modal dialog's first focus,
-								for a link's cue.
-							</li>
-						</ul>
-					</dd>
-					<dt>1.18.4 makes scans fast again</dt>
-					<dd>
-						1.18.3 made scans 6–50% slower than 1.18.2, with the same results. 1.18.4 brings the time
-						back and changes no result. See{" "}
-						<a href="#scan-time">"A scan takes longer after upgrading"</a>.
+						The contrast rules leave out text that <code>aria-labelledby</code> names only disabled
+						controls with, and the label of a group whose controls are all disabled, such as a{" "}
+						<code>&lt;fieldset&gt;</code> of disabled fields. A label shared with an enabled control
+						is measured, as is the title of a dialog, form or region. See{" "}
+						<a href="/rules/contrast-minimum/">
+							<code>contrast-minimum</code>
+						</a>
+						.
 					</dd>
 				</dl>
-				<p>New, and changing nothing unless you use it:</p>
-				<ul>
-					<li>
-						A time budget for a scan (<code>engineOptions.timeBudgetMs</code>). It lists what it
-						didn't run in <code>notRun</code> and never reads as a pass.
-					</li>
-					<li>
-						A cap on the occurrences kept per rule (
-						<code>engineOptions.output.maxOccurrencesPerRule</code>). It changes no outcome.
-					</li>
-				</ul>
 				<p>
-					Both are in{" "}
-					<a href="/configuration/engine-options/#a-time-budget-timebudgetms">Engine options</a>. The
-					bindings, the CLI (
-					<a href="/getting-started/cli/#time-budget">
-						<code>--time-budget</code>
-					</a>
-					) and test-matchers take both from 1.7.0.
-				</p>
-				<p>
-					A page that puts values on <code>Object.prototype</code> no longer changes a scan. See{" "}
-					<a href="#page-builtins-broken">"A scan threw PAGE_BUILTINS_BROKEN"</a>.
-				</p>
-				<p>
-					A full scan in Chromium is about 9% slower than with 1.17.0, the cost of the new checks.
-					The browser bundle grows from 1,829 to 2,088 KB. The full list is in core's{" "}
+					The full list is in core's{" "}
 					<a href={`${core}/CHANGELOG.md`}>
 						<code>CHANGELOG.md</code>
 					</a>

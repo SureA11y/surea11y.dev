@@ -209,6 +209,13 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			graves y críticos mientras el resto se sigue informando. <code>formatFailures()</code> admite
 			la misma opción.
 		</p>
+		<p>
+			Con core 1.20 y el binding 2.1.0 o posterior, <code>formatFailures()</code> lee cada
+			hallazgo según su propia gravedad. Un hallazgo <code>moderate</code> de una regla{" "}
+			<code>serious</code> se marca como por debajo de un umbral <code>serious</code>, con una línea
+			que dice por qué (<code>Severity moderate: …</code>). El umbral en sí sigue siendo el de la
+			regla.
+		</p>
 
 		<h3>Preguntas con tendencia, y sus pasos</h3>
 		<p>

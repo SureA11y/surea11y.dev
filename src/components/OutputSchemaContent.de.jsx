@@ -25,6 +25,13 @@ const rollupReasonRows = [
 	{ id: "otherwise", code: <code>composite.rollup.pass.otherwise</code>, outcome: <code>pass</code>, when: "Sonst." },
 ];
 
+const severityRows = [
+	{ id: "critical", severity: <code>critical</code>, impact: "Eine Person kann den Inhalt überhaupt nicht wahrnehmen oder die Aufgabe überhaupt nicht erledigen, ohne erreichbare Ausweichmöglichkeit: ein Steuerelement, das sich nicht per Tastatur bedienen lässt, Inhalt, der vor assistiven Technologien verborgen ist, ein Link oder eine Schaltfläche ohne zugänglichen Namen." },
+	{ id: "serious", severity: <code>serious</code>, impact: "Eine Person kann den Inhalt oder die Funktion nur mit erheblichem Aufwand oder fremder Hilfe wie vorgesehen nutzen: ein Formularfeld ohne Beschriftung, Text deutlich unter seinem Kontrast-Schwellenwert, ganze Wörter, die bei größeren Textabständen verloren gehen." },
+	{ id: "moderate", severity: <code>moderate</code>, impact: "Der Inhalt oder die Funktion bleibt nutzbar, mit Reibung oder einem teilweisen Verlust, den der Kontext meist ausgleicht: das abgeschnittene Ende eines Wortes, Kontrast unter seinem Schwellenwert, der aber den niedrigeren erreicht, den die WCAG an anderer Stelle setzen, eine übersprungene Überschriftenebene." },
+	{ id: "minor", severity: <code>minor</code>, impact: "Eine Unannehmlichkeit oder eine Abweichung von guter Praxis mit wenig praktischer Wirkung auf den Zugang: eine veraltete, aber noch unterstützte Rolle, redundante Textalternativen." },
+];
+
 const outcomeRows = [
 	{ id: "fail", outcome: <code>fail</code>, meaning: "Die Regel meldet, dass die geprüfte Anforderung nicht erfüllt ist. Zur Einordnung des Befunds lesen Sie seine Zuordnung, Konfidenz und Vorkommen.", manual: "Nein, unter der Standard-Policy (zu cantTell umgewandelt)" },
 	{ id: "pass", outcome: <code>pass</code>, meaning: "Die Ziele, auf die die Regel anwendbar ist, existieren, und keines wurde markiert.", manual: "Ja" },
@@ -264,7 +271,7 @@ export function OutputSchemaContent() {
 					<code>{"{ rules, criteria, requirements }"}</code>. <code>rules</code> sind die genannten
 					Regeln, <code>criteria</code> die WCAG-Kriterien, die es auslässt.{" "}
 					<code>requirements</code> sind die Anforderungen seiner Norm, die das Gesetz, dem es dient,
-					nicht verlangt: experimentell bis 1.20.0, und nur vorhanden, wenn es welche gibt (siehe{" "}
+					nicht verlangt, nur vorhanden, wenn es welche gibt (siehe{" "}
 					<a href="/configuration/packs/#laws">Das Gesetz, für das ein Profil verwendet wird</a>).
 				</dd>
 				<dd>
@@ -1475,6 +1482,13 @@ export function OutputSchemaContent() {
 					"    passWhen: string,      // localized: what they see if it passes",
 					"    failWhen: string       // localized: what they see if it fails",
 					"  },",
+					'  severity?: "minor" | "moderate" | "serious" | "critical",  // a fail- or cantTell-tier finding of a rule that grades them',
+					'  ruleSeverity?: "minor" | "moderate" | "serious" | "critical",  // its rule\'s, when the applied profile gave another',
+					"  severityBasis?: {        // with severity: which of the rule's severities the finding meets",
+					"    key: string,",
+					"    why: string,           // localized: why it has that severity",
+					"    i18n?: { whyKey: string }",
+					"  },",
 					"  data?: {               // absent on manual-review's page-level finding",
 					"    visibilityFilter?: { eligible?: boolean, targetSet: string, accEligible: boolean | null, reasons: string[] },",
 					"    details?: object   // rule-specific, non-normative — see below",
@@ -1699,6 +1713,15 @@ export function OutputSchemaContent() {
 				<dd>
 					Wie eine Person diesen offenen Befund beantwortet. Siehe{" "}
 					<a href="#how-to-check">So prüfen Sie es</a> unten.
+				</dd>
+
+				<dt><code>severity</code>, <code>severityBasis</code>, <code>ruleSeverity</code></dt>
+				<dd>
+					Der eigene Schweregrad des Befunds, bei einem Befund, der <code>fail</code> ergibt oder
+					offen bleibt, einer Regel, die ihre Befunde einstuft, und welche Stufe seiner Regel er
+					erfüllt, mit Grund. Sonst fehlt er: Der <code>severity</code> des Ergebnisses ist dann der
+					des Befunds. Siehe{" "}
+					<a href="#severity-and-confidence-values">Werte für Schweregrad und Konfidenz</a> unten.
 				</dd>
 			</dl>
 
@@ -2145,19 +2168,91 @@ export function OutputSchemaContent() {
 				<strong>das Streben nach mehr Regelabdeckung darf es nie verwässern</strong>.
 			</p>
 
-			<h2>Werte für Schweregrad und Konfidenz</h2>
+			<h2 id="severity-and-confidence-values">Werte für Schweregrad und Konfidenz</h2>
+			<h3 id="severity-scale">Die Schweregrad-Skala</h3>
+			<p>
+				Eine Skala gilt für jede Regel, sodass sich Befunde verschiedener Regeln gegeneinander
+				einordnen lassen. Der Schweregrad eines Befunds sind seine Auswirkungen auf eine Person, die
+				auf das angewiesen ist, was die Regel prüft, falls der Befund zutrifft.
+			</p>
+			<p>
+				Er ist weder, wie sicher sich die Regel ist (das ist <code>confidence</code>), noch der
+				Aufwand der Behebung, wie viele Elemente ihn teilen, oder die WCAG-Stufe des Kriteriums.
+			</p>
+			<DataTable
+				label="Die Schweregrad-Skala"
+				rowKey="id"
+				columns={[
+					{ key: "severity", label: "Schweregrad", width: "18%" },
+					{ key: "impact", label: "Auswirkung", wrap: true },
+				]}
+				rows={severityRows}
+			/>
+			<p>
+				Derselbe Verlust hat in jeder Regel denselben Schweregrad. Wo zwei Stufen nah beieinander
+				liegen, wird die gewählt, die zur am stärksten betroffenen Gruppe von Nutzenden passt:
+				Screenreader, Tastatur, Sehbehinderung oder kognitive Einschränkungen.
+			</p>
+			<p>
+				Ein Befund, dessen Verlust die Regel nicht messen konnte, etwa Text, den sie nicht gelesen
+				hat, erhält die schlimmste Stufe der Regel. Ob ein Verlust überhaupt besteht, sagt{" "}
+				<code>cantTell</code>, nicht der Schweregrad.
+			</p>
+
+			<h3 id="severity-per-finding">Ein Schweregrad pro Befund</h3>
+			<p>
+				Jede Regel von core stuft ihre Befunde ein, die Regel eines Packs oder eine eigene Regel
+				kann es. Jeder Befund, der <code>fail</code> ergibt oder offen bleibt, trägt dann seinen
+				eigenen <code>severity</code> und eine <code>severityBasis</code>: die Stufe, die er erfüllt
+				(<code>key</code>), und warum diese Stufe diesen Schweregrad hat (<code>why</code>, in der
+				Sprache des Scans). Jede Regelseite führt die Stufen ihrer Regel unter „Schweregrad“ auf.
+			</p>
+			<p>
+				Der <code>severity</code> des Ergebnisses ist der höchste unter den Befunden seiner eigenen
+				Ebene: seinen Fehlschlägen, oder seinen Fragen, wenn keiner fehlschlägt. Eine
+				zusammengesetzte Regel nimmt den höchsten ihrer Regeln. Auf einer Seite kann der
+				Schweregrad eines Ergebnisses also unter dem Standard seiner Regel liegen.
+			</p>
+			<ul>
+				<li>
+					<code>text-spacing-content-loss</code> stuft eine Zeile, die nur am Ende ihres letzten
+					Wortes abgeschnitten ist, als <code>moderate</code> ein, anderen verlorenen Text als{" "}
+					<code>serious</code>.
+				</li>
+				<li>
+					<code>contrast-minimum</code> stuft Text ab 3:1 bis zu seinem Schwellenwert als{" "}
+					<code>moderate</code> ein, unter 3:1 als <code>serious</code>.
+				</li>
+			</ul>
+			<p>
+				Eine Regel, die höchstens eine bestimmte Zahl von Befunden aufführt, rechnet die
+				ausgelassenen ebenfalls in den Schweregrad des Ergebnisses ein.{" "}
+				<code>occurrenceSeverity(check, occurrence)</code> aus <code>@surea11y/core</code> liest
+				den Schweregrad eines Befunds, ob seine Regel sie einstuft oder nicht.{" "}
+				<code>leaningFailures</code> gibt jedem seinen <code>severity</code>.
+			</p>
+			<p>
+				Der Regelkatalog führt die Stufen jeder Regel auf (<code>severities</code> von{" "}
+				<code>getChecksCatalog()</code>), sodass ein Werkzeug sie ohne Scan zeigen kann. Welche
+				Regeln ihre Befunde einstufen, und wonach, kann sich in einem Minor-Release ändern. Der{" "}
+				<code>key</code> einer Stufe behält seine Bedeutung; der Wortlaut von <code>why</code> kann
+				sich in jedem Release verbessern.
+			</p>
+
+			<h3 id="severity-and-confidence">Die beiden Felder</h3>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>
 					<code>minor</code> &lt; <code>moderate</code> &lt; <code>serious</code> &lt;{" "}
-					<code>critical</code>: die Einschätzung der Person, die die Regel geschrieben hat, zu den
-					Auswirkungen auf Nutzende, unabhängig von <code>confidence</code>.
+					<code>critical</code>: die Auswirkungen auf eine Person, auf der Skala oben, unabhängig
+					von <code>confidence</code>.
 				</dd>
 				<dd>
 					Ein Profil kann einer Regel einen anderen Schweregrad geben (die <code>severity</code>{" "}
-					eines Profils in einer Norm oder in der Checkliste eines Packs). Darunter zeigt das
-					Ergebnis den des Profils, behält den eigenen der Regel als <code>ruleSeverity</code> (nur
-					dann vorhanden), und die Zusammenfassungen übernehmen den des Profils.
+					eines Profils in einer Norm oder in der Checkliste eines Packs). Darunter zeigen das
+					Ergebnis und jeder Befund den des Profils und behalten den eigenen der Regel als{" "}
+					<code>ruleSeverity</code> (nur dann vorhanden), den die <code>severityBasis</code> des
+					Befunds erklärt. Die Zusammenfassungen übernehmen den des Profils.
 				</dd>
 				<dd>
 					In einem Scan mehrerer Profile ist es der höchste Schweregrad, den ein Profil, das die
@@ -2230,7 +2325,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.19.2",',
+					'    "version": "1.20.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

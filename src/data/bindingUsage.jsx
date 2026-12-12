@@ -199,6 +199,12 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			rules at that severity or above. A test can block on serious and critical problems first,
 			while the rest are still reported. <code>formatFailures()</code> takes the same option.
 		</p>
+		<p>
+			With core 1.20 and the bindings at 2.1.0 or later, <code>formatFailures()</code> reads each
+			finding by its own severity. A serious rule's moderate finding is marked as below a{" "}
+			<code>serious</code> gate, with a line saying why (<code>Severity moderate: …</code>). The
+			gate itself stays the rule's.
+		</p>
 
 		<h3>Questions that lean, with steps</h3>
 		<p>

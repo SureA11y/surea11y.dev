@@ -31,7 +31,7 @@ const listOptionRows = [
 	{ id: "automation", option: <code>automation</code>, what: <>Nur Facetten, die Regeln vollständig, teilweise oder gar nicht entscheiden: <code>['manual', 'partial']</code> ist das, was ein Scan einer Person überlässt.</> },
 	{ id: "rules", option: <code>rules</code>, what: <>Nur Facetten, die eine dieser Regeln beansprucht (<code>'img-alt-present'</code>).</> },
 	{ id: "packs", option: <code>packs</code>, what: "Die Packs, deren Standard oder Regeln gelesen werden." },
-	{ id: "profile", option: <code>profile</code>, what: <>Das Profil eines Packs, das ein Gesetz nennt: nur die Anforderungen, die dieses Gesetz verlangt, mit dem Gesetz im Kopf der Liste genannt (ab core 1.16.0; siehe <a href="/configuration/packs/#laws">Packs</a>). Stabil seit core 1.18.0; die Gesetze von Anforderungen, nach denen es filtert (die eigenen <code>laws</code> einer Anforderung), bleiben bis 1.20.0 experimentell. Ein Name, den kein Profil hat, ergibt <code>null</code>, wo 1.17 ganz WCAG aufführte.</> },
+	{ id: "profile", option: <code>profile</code>, what: <>Das Profil eines Packs, das ein Gesetz nennt: nur die Anforderungen, die dieses Gesetz verlangt, mit dem Gesetz im Kopf der Liste genannt (ab core 1.16.0; siehe <a href="/configuration/packs/#laws">Packs</a>). Die Gesetze von Anforderungen, nach denen es filtert (die eigenen <code>laws</code> einer Anforderung), sind ab core 1.20.0 stabil. Ein Name, den kein Profil hat, ergibt <code>null</code>, wo 1.17 ganz WCAG aufführte.</> },
 ];
 
 const renderOptionRows = [

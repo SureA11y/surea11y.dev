@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "Core's lint rules for rules." },
 	{ id: "standard", file: <><code>requirements.js</code>, <code>rule-map.js</code></>, what: "Standard only: the requirements and the rules that check each." },
 	{ id: "procedures", file: <><code>procedures.js</code>, <code>tests/procedures.test.js</code></>, what: "Standard only: how a person assesses each requirement by hand, and a test that every requirement has a procedure for each of its facets." },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, with <code>@surea11y/core</code> as a peer dependency at the version that wrote it (<code>^1.19.2</code>), and eslint, jsdom and Playwright as development dependencies.</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, with <code>@surea11y/core</code> as a peer dependency at the version that wrote it (<code>^1.20.0</code>), and eslint, jsdom and Playwright as development dependencies.</> },
 	{ id: "derived", file: <><code>standard-data.js</code>, <code>tests/standard.test.js</code></>, what: <>Derived only, and its only files besides <code>index.js</code>, <code>README.md</code>, <code>package.json</code>, <code>eslint.config.js</code> and <code>.gitignore</code>: the standard derived from the base's data, the base as it is until you change it, and its tests (<a href="#a-pack-built-on-another-pack">A pack built on another pack</a>).</> },
 	{ id: "readme", file: <><code>README.md</code>, <code>.gitignore</code></>, what: "The pack's own guide to these files, and what git leaves out." },
 ];
@@ -297,8 +297,15 @@ export function PacksContent() {
 				<a href={ariaPack}><code>@surea11y/pack-wai-aria</code></a> is WAI-ARIA 1.2 as a standard:
 				one result per author requirement the rules can check, from core's ARIA rules judged by
 				WAI-ARIA's own wording. Its profile, <code>wai-aria-1.2</code>, runs core's ARIA rules and
-				the pack's own, and nothing else. It needs <code>@surea11y/core</code> 1.15.0 or later; its
-				latest release, 1.1.1, is tested with core 1.17 and 1.18, and uses no experimental API.
+				the pack's own, and nothing else. Its latest release, 1.2.0, needs{" "}
+				<code>@surea11y/core</code> 1.20.0 or later (<code>^1.20.0</code>). For core 1.15 to 1.19,
+				use 1.1.
+			</p>
+			<p>
+				With 1.2.0, every rule of the pack grades its findings on core's severity scale. A
+				radiogroup that owns an element other than a radio fails <code>owned-elements</code>:
+				WAI-ARIA 1.2, which the pack checks, names radio as its only owned role. Core's WCAG rules
+				ask about such a child instead, since WAI-ARIA 1.3 allows a radiogroup other content.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -868,7 +875,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					<code>surea11y-pack new</code> writes the version that generated the pack (
-					<code>^1.19.2</code>). Keep a range that starts at 1.14 if the pack uses what 1.14 added:{" "}
+					<code>^1.20.0</code>). Keep a range that starts at 1.14 if the pack uses what 1.14 added:{" "}
 					<code>meta.review</code>, <code>reasonCodes</code> and <code>findings</code> rows,{" "}
 					<code>meta.contributions</code>, <code>applicability</code>, <code>partial</code> or{" "}
 					<code>keepsParsing</code>. Start it at 1.15 if the pack uses{" "}
@@ -879,8 +886,12 @@ export function PacksContent() {
 					translations, and its own review steps.
 				</dd>
 				<dd>
+					Start it at 1.20 if a rule grades its findings (<code>meta.severities</code>): an older
+					core gives every finding of such a rule its <code>defaultSeverity</code>.
+				</dd>
+				<dd>
 					A pack that uses an API core marks experimental declares a range that takes no later minor
-					(<code>'~1.19.0'</code>). See <a href="#experimental">Experimental APIs</a>.
+					(<code>'~1.20.0'</code>). See <a href="#experimental">Experimental APIs</a>.
 				</dd>
 				<dt><code>title</code></dt>
 				<dd>What results and reports call a checklist.</dd>
@@ -1279,7 +1290,7 @@ export function PacksContent() {
 					<code>index.js</code>, which uses the base.
 				</li>
 				<li>
-					A <code>^</code> range for core (<code>^1.19.2</code>), and the base as a dependency at
+					A <code>^</code> range for core (<code>^1.20.0</code>), and the base as a dependency at
 					the version installed.
 				</li>
 				<li>
@@ -1321,10 +1332,20 @@ export function PacksContent() {
 					threshold takes a finite number above 0, and a choice one of its listed values.{" "}
 					<code>definePack</code> refuses anything else.
 				</dd>
+				<dd>
+					It grades its findings as its core rule does, unless it gives another{" "}
+					<code>defaultSeverity</code>, which keeps that one severity, or its own{" "}
+					<code>severities</code>.
+				</dd>
 				<dt>An override</dt>
 				<dd>
 					Replaces a core rule. It is listed in <code>overrides</code>, and in results'{" "}
 					<code>overriddenBuiltinIds</code>.
+				</dd>
+				<dd>
+					It keeps the core rule's grading only where that rule has a single level. Otherwise its
+					findings take the severity it returns or its <code>defaultSeverity</code>, unless it
+					declares its own <code>meta.severities</code>.
 				</dd>
 				<dt>A core rule as it is</dt>
 				<dd>Needs only its id in a profile or a rollup.</dd>
@@ -1352,6 +1373,27 @@ export function PacksContent() {
 					that accepts any ISO 639 language code.
 				</li>
 			</ul>
+
+			<h3 id="severity-levels">How severe each finding is</h3>
+			<p>
+				A rule may grade its findings, so each carries its own <code>severity</code> and a{" "}
+				<code>severityBasis</code> saying why. Declare the levels in <code>meta.severities</code>,
+				each with <code>when</code> and <code>why</code> and their message keys, as core's rules
+				do. The result then takes the highest level among its findings.
+			</p>
+			<p>
+				A level lists the <code>reasonCodes</code> it covers. Each code belongs to one level and
+				is among the rule's own; <code>definePack</code> refuses any other. A rule without{" "}
+				<code>meta.severities</code> keeps one severity, the one it returns or its{" "}
+				<code>defaultSeverity</code>.
+			</p>
+			<p>
+				A pack written for core 1.19 reports the severities it did. Core's{" "}
+				<a href={`${core}/docs/RULE_AUTHORING.md#metaseverities`}>rule-authoring guide</a> on
+				GitHub describes the fields. See{" "}
+				<a href="/results-reports/output-schema/#severity-per-finding">A severity per finding</a>{" "}
+				for what a scan reports.
+			</p>
 
 			<h3 id="review-steps">How a person checks a <code>cantTell</code></h3>
 			<p>
@@ -1650,8 +1692,8 @@ export function PacksContent() {
 			<p>
 				A standard may serve several laws, and a requirement may be asked for by only some of them.
 				The requirement then lists them, in <code>laws</code> in its{" "}
-				<code>standard.procedures</code> entry (<a href="#experimental">experimental</a> until
-				1.20.0). One without <code>laws</code> is asked for by all.
+				<code>standard.procedures</code> entry, stable with core 1.20.0 and later. One without{" "}
+				<code>laws</code> is asked for by all.
 			</p>
 			<p>
 				With core 1.18.0 and later, a requirement is neither listed nor judged under a profile whose
@@ -1662,8 +1704,11 @@ export function PacksContent() {
 			<h3 id="experimental">Experimental APIs</h3>
 			<p>
 				Core marks some APIs experimental. They may change in a minor release, never in a patch,
-				and become stable or are removed within two minors. One is experimental: a requirement's{" "}
-				<code>laws</code>, until 1.20.0, since the scan began honouring them in 1.18.0.
+				and become stable or are removed within two minors. None is experimental in core 1.20.
+			</p>
+			<p>
+				Core 1.20.0 made stable a requirement's <code>laws</code>, honoured by the scan from
+				1.18.0. A pack that uses them can declare a <code>^</code> range.
 			</p>
 			<p>
 				Core 1.19.0 made stable a pack's <code>uses</code> and{" "}
@@ -1690,9 +1735,9 @@ export function PacksContent() {
 			<p>Laws showed what experimental means: 1.17.0 removed four of their fields.</p>
 			<p>
 				A pack that uses an experimental API declares a <code>core</code> range that takes no later
-				minor (<code>'~1.19.0'</code>), since the next minor may change it. <code>checkPack</code>{" "}
+				minor (<code>'~1.20.0'</code>), since the next minor may change it. <code>checkPack</code>{" "}
 				reports a wider one, including a range that also takes the next major (
-				<code>{"'~1.19.0 || ^2.0.0'"}</code>). <code>describePacks</code> lists what each pack
+				<code>{"'~1.20.0 || ^2.0.0'"}</code>). <code>describePacks</code> lists what each pack
 				uses.
 			</p>
 			<p>
@@ -1753,6 +1798,10 @@ export function PacksContent() {
 				</li>
 				<li>
 					A rollup's <code>checksIds</code> naming no rule.
+				</li>
+				<li>
+					A severity level whose reason code is in another level too, or isn't among the rule's{" "}
+					<code>meta.reasonCodes</code>.
 				</li>
 				<li>A standard named as one of core's.</li>
 			</ul>

@@ -15,6 +15,11 @@ export function RulesIntroContent() {
 				répondre.
 			</p>
 			<p>
+				La colonne Gravité donne le niveau le plus haut d’une règle. Une règle attribue une gravité
+				à chacun de ses constats : sur une page, son résultat peut donc être plus bas. Sa page
+				liste chaque niveau, avec sa raison.
+			</p>
+			<p>
 				Pour la distinction entre automatique et manuel, la structure des identifiants de règle et
 				les facettes WCAG, consultez{" "}
 				<a href="/rules/organization/">Organisation des règles</a>.

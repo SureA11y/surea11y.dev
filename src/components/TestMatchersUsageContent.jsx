@@ -542,6 +542,12 @@ export function TestMatchersUsageContent() {
 				<code>surea11y scan --fail-on-severity</code>.
 			</p>
 			<p>
+				With core 1.20 and test-matchers 2.1.0 or later, each finding is marked and counted by its
+				own severity, with why it has it (<code>Severity moderate: …</code>). So a serious rule's
+				moderate finding reads as below a <code>serious</code> level. Whether the assertion fails is
+				still decided by the rule's severity.
+			</p>
+			<p>
 				A scan that left something out (a scope that matched nothing, a custom rule or pack that
 				didn't run) fails the assertion whatever the level.
 			</p>
@@ -824,14 +830,16 @@ export function TestMatchersUsageContent() {
 					"1) img-alt-present (serious): This <img> has no alt attribute.",
 					"   at body > main > img",
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
+					"   Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.",
 					"",
-					"Scanned with @surea11y/core 1.19.2.",
+					"Scanned with @surea11y/core 1.20.0.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
-					"1) heading-order (minor, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
+					"1) heading-order (moderate, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
 					"   at body > main > h3",
 					"   Go down one level at a time, so an <h2> is followed by an <h3> rather than an <h4>, and the outline of the page stays easy to follow.",
+					"   Severity moderate: A screen reader user moving by headings may think a section is missing or misread how the sections nest, though the content can still be read.",
 					"   Why it likely fails: The heading skips a level after the one before it.",
 					"",
 					"Open questions, which only a person can answer: manual-review.",
@@ -855,9 +863,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.19.2.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.20.0.",
 					"",
-					"Scanned with @surea11y/core 1.19.2.",
+					"Scanned with @surea11y/core 1.20.0.",
 				]}
 			/>
 

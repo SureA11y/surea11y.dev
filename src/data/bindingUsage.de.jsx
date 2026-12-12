@@ -216,6 +216,12 @@ const alsoAvailable = (repo, { logger = true, conditions = null, cypress = false
 			schwerwiegenden und kritischen Problemen blockieren, während der Rest weiter gemeldet wird.{" "}
 			<code>formatFailures()</code> nimmt dieselbe Option.
 		</p>
+		<p>
+			Mit core 1.20 und den Bindings ab 2.1.0 liest <code>formatFailures()</code> jeden Befund nach
+			seinem eigenen Schweregrad. Ein Befund <code>moderate</code> einer Regel <code>serious</code>{" "}
+			wird als unterhalb einer Schwelle <code>serious</code> markiert, mit einer Zeile, die sagt,
+			warum (<code>Severity moderate: …</code>). Die Schwelle selbst bleibt die der Regel.
+		</p>
 
 		<h3>Fragen mit Tendenz und Prüfschritten</h3>
 		<p>

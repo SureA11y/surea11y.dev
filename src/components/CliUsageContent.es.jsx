@@ -30,7 +30,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.19.2",
+					"  engine: @surea11y/core 1.20.0",
 					"  pass: 16   fail: 4   cantTell: 4   notApplicable: 130",
 					"",
 					"  occurrences by tier: fail: 4   cantTell: 4",
@@ -38,9 +38,12 @@ export function CliUsageContent() {
 					"",
 					"FAIL (4 rule(s)):",
 					"",
-					"  button-name-present  (serious, 1 fail occurrence(s))",
+					"  button-name-present  (critical, 1 fail occurrence(s))",
 					"    - html > body > main > button",
 					"      This button has no accessible name.",
+					"      severity: critical — The button has no name, so a screen reader user can't",
+					"      tell what it does before pressing it, and speech input users can't call it",
+					"      by name.",
 					"      hint: Give the button visible text, or name it with aria-label, so screen",
 					"      reader users know what it does.",
 					"",
@@ -49,6 +52,9 @@ export function CliUsageContent() {
 					"      Element has insufficient color contrast (AAA) of 2.85:1 (foreground:",
 					"      #999999, background: #ffffff, font size: 16px, font weight: normal).",
 					"      Expected contrast ratio of 7:1 (normal text).",
+					"      severity: serious — Many people with low vision can't read it without",
+					"      zooming in or changing its colors: it is below 3:1, the lowest contrast",
+					"      required of any text.",
 					"      hint: Change the text color, the background color, or both, so the",
 					"      contrast ratio reaches at least 7:1.",
 					"",
@@ -57,19 +63,27 @@ export function CliUsageContent() {
 					"      Element has insufficient color contrast of 2.85:1 (foreground: #999999,",
 					"      background: #ffffff, font size: 16px, font weight: normal). Expected",
 					"      contrast ratio of 4.5:1 (normal text).",
+					"      severity: serious — Many people with low vision can't read it without",
+					"      zooming in or changing its colors: it is below 3:1, the lowest contrast",
+					"      required of any text.",
 					"      hint: Change the text color, the background color, or both, so the",
 					"      contrast ratio reaches at least 4.5:1.",
 					"",
 					"  img-alt-present  (serious, 1 fail occurrence(s))",
 					"    - html > body > main > img",
 					"      This <img> has no alt attribute.",
+					"      severity: serious — A screen reader user gets no text for what the image",
+					"      shows, so its content is lost to them unless nearby text says the same.",
 					"      hint: Add an alt attribute that says what the image shows, or alt=\"\" if",
 					"      the image is purely decorative.",
 					"",
 					"LIKELY FAIL — confirm (1 occurrence(s)):",
-					"  - heading-order (minor): html > body > main > h3",
+					"  - heading-order (moderate): html > body > main > h3",
 					"    This level-3 heading \"Details\" follows the level-1 heading \"Welcome\",",
 					"    skipping a level.",
+					"    severity: moderate — A screen reader user moving by headings may think a",
+					"    section is missing or misread how the sections nest, though the content can",
+					"    still be read.",
 					"    why: The heading skips a level after the one before it.",
 					"",
 					"cantTell — needs human review (4 rule(s)): heading-order, link-name-quality,",
@@ -326,7 +340,7 @@ export function CliUsageContent() {
 					"$ surea11y scan ./index.html --rules contrast-computable --wcag-level AA",
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.19.2",
+					"  engine: @surea11y/core 1.20.0",
 					"  WCAG level reported: AA",
 					"  pass: 1   fail: 0   cantTell: 0   notApplicable: 0",
 					"",
@@ -431,6 +445,18 @@ export function CliUsageContent() {
 				medida que se reduce lo pendiente.
 			</p>
 			<CodeBlock lines={[{ text: "surea11y scan --urls pages.txt --fail-on-severity serious", command: true }]} />
+			<p>
+				Con core 1.20 y la CLI 1.8.0 o posterior, cada hallazgo que falla o queda sin decidir tiene
+				su propia gravedad, y el resultado de una regla, la más alta de ellas. El resumen da la
+				gravedad de un hallazgo y su motivo bajo su resumen (<code>severity: moderate — …</code>).
+			</p>
+			<p>
+				Un fallo nuevo con <code>--baseline</code>, y un probable fallo con{" "}
+				<code>--fail-on-lean</code>, cuentan con su propia gravedad. Así, un hallazgo <code>moderate</code> de una
+				regla cuyo resultado es <code>serious</code> no hace fallar una ejecución con{" "}
+				<code>--fail-on-severity serious</code>. Consulta{" "}
+				<a href="/results-reports/output-schema/#severity-per-finding">Una gravedad por hallazgo</a>.
+			</p>
 
 			<h2 id="questions-that-likely-fail">Preguntas que probablemente fallan</h2>
 			<dl>

@@ -105,7 +105,7 @@ const fileRows = [
 	{ id: "eslint", file: <code>eslint.config.js</code>, what: "Les règles de lint de core pour les règles." },
 	{ id: "standard", file: <><code>requirements.js</code>, <code>rule-map.js</code></>, what: "Norme seulement : les exigences et les règles qui vérifient chacune d’elles." },
 	{ id: "procedures", file: <><code>procedures.js</code>, <code>tests/procedures.test.js</code></>, what: "Norme seulement : comment une personne évalue chaque exigence à la main, et un test qui vérifie que chaque exigence a une procédure pour chacune de ses facettes." },
-	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, avec <code>@surea11y/core</code> en dépendance peer à la version qui l’a écrit (<code>^1.19.2</code>), et eslint, jsdom et Playwright en dépendances de développement.</> },
+	{ id: "package", file: <code>package.json</code>, what: <><code>private</code>, avec <code>@surea11y/core</code> en dépendance peer à la version qui l’a écrit (<code>^1.20.0</code>), et eslint, jsdom et Playwright en dépendances de développement.</> },
 	{ id: "derived", file: <><code>standard-data.js</code>, <code>tests/standard.test.js</code></>, what: <>Pack dérivé seulement, et ses seuls fichiers en dehors de <code>index.js</code>, <code>README.md</code>, <code>package.json</code>, <code>eslint.config.js</code> et <code>.gitignore</code> : la norme dérivée des données de la base, la base telle quelle tant que vous ne la changez pas, et ses tests (<a href="#a-pack-built-on-another-pack">Un pack fondé sur un autre pack</a>).</> },
 	{ id: "readme", file: <><code>README.md</code>, <code>.gitignore</code></>, what: "Le guide du pack lui-même sur ces fichiers, et ce que git laisse de côté." },
 ];
@@ -308,8 +308,15 @@ export function PacksContent() {
 				norme : un résultat par exigence d’auteur que les règles peuvent vérifier, à partir des
 				règles ARIA de core jugées selon la formulation propre à WAI-ARIA. Son profil,{" "}
 				<code>wai-aria-1.2</code>, exécute les règles ARIA de core et celles du pack, et rien
-				d’autre. Il nécessite <code>@surea11y/core</code> 1.15.0 ou ultérieur ; sa dernière
-				version, 1.1.1, est testée avec core 1.17 et 1.18, et n’utilise aucune API expérimentale.
+				d’autre. Sa dernière version, 1.2.0, nécessite <code>@surea11y/core</code> 1.20.0 ou
+				ultérieur (<code>^1.20.0</code>). Pour core 1.15 à 1.19, utilisez la 1.1.
+			</p>
+			<p>
+				Avec la 1.2.0, chaque règle du pack attribue une gravité à ses constats selon l’échelle de
+				gravité de core. Un radiogroup qui possède un élément autre qu’un bouton radio échoue à{" "}
+				<code>owned-elements</code> : WAI-ARIA 1.2, que le pack vérifie, ne nomme que radio comme
+				rôle possédé. Les règles WCAG de core posent plutôt une question sur un tel enfant, puisque
+				WAI-ARIA 1.3 permet d’autres contenus dans un radiogroup.
 			</p>
 			<CodeBlock
 				lang="js"
@@ -907,7 +914,7 @@ export function PacksContent() {
 				</dd>
 				<dd>
 					<code>surea11y-pack new</code> écrit la version qui a généré le pack (
-					<code>^1.19.2</code>). Gardez une plage qui commence à 1.14 si le pack utilise ce qu’a
+					<code>^1.20.0</code>). Gardez une plage qui commence à 1.14 si le pack utilise ce qu’a
 					ajouté la 1.14 : <code>meta.review</code>, des lignes <code>reasonCodes</code> et{" "}
 					<code>findings</code>, <code>meta.contributions</code>, <code>applicability</code>,{" "}
 					<code>partial</code> ou <code>keepsParsing</code>. Faites-la commencer à 1.15 si le pack
@@ -918,8 +925,13 @@ export function PacksContent() {
 					groupes et les traductions d’une norme, et ses propres étapes de revue.
 				</dd>
 				<dd>
+					Faites-la commencer à 1.20 si une règle attribue une gravité à chacun de ses constats (
+					<code>meta.severities</code>) : une version plus ancienne de core donne à chaque constat
+					d’une telle règle son <code>defaultSeverity</code>.
+				</dd>
+				<dd>
 					Un pack qui utilise une API que core marque comme expérimentale déclare une plage qui
-					n’accepte aucune version mineure ultérieure (<code>'~1.19.0'</code>). Voir{" "}
+					n’accepte aucune version mineure ultérieure (<code>'~1.20.0'</code>). Voir{" "}
 					<a href="#experimental">API expérimentales</a>.
 				</dd>
 				<dt><code>title</code></dt>
@@ -1338,7 +1350,7 @@ export function PacksContent() {
 					<code>index.js</code>, qui utilise la base.
 				</li>
 				<li>
-					Une plage de core en <code>^</code> (<code>^1.19.2</code>), et la base comme dépendance à
+					Une plage de core en <code>^</code> (<code>^1.20.0</code>), et la base comme dépendance à
 					la version installée.
 				</li>
 				<li>
@@ -1385,10 +1397,20 @@ export function PacksContent() {
 					Un seuil prend un nombre fini supérieur à 0, et un choix l’une de ses valeurs listées.{" "}
 					<code>definePack</code> refuse tout le reste.
 				</dd>
+				<dd>
+					Elle attribue une gravité à ses constats comme sa règle de core, sauf si elle donne un
+					autre <code>defaultSeverity</code>, qui garde cette seule gravité, ou ses propres{" "}
+					<code>severities</code>.
+				</dd>
 				<dt>Une surcharge</dt>
 				<dd>
 					Remplace une règle de core. Elle est listée dans <code>overrides</code>, et dans le{" "}
 					<code>overriddenBuiltinIds</code> des résultats.
+				</dd>
+				<dd>
+					Elle ne garde la gravité par constat de la règle de core que si cette règle n’a qu’un seul
+					niveau. Sinon, ses constats prennent la gravité qu’elle renvoie ou son{" "}
+					<code>defaultSeverity</code>, sauf si elle déclare ses propres <code>meta.severities</code>.
 				</dd>
 				<dt>Une règle de core telle quelle</dt>
 				<dd>Ne demande que son identifiant dans un profil ou une agrégation.</dd>
@@ -1417,6 +1439,28 @@ export function PacksContent() {
 					RGAA, qui accepte tout code de langue ISO 639.
 				</li>
 			</ul>
+
+			<h3 id="severity-levels">La gravité de chaque constat</h3>
+			<p>
+				Une règle peut attribuer une gravité à chacun de ses constats : chacun porte alors sa propre{" "}
+				<code>severity</code> et un <code>severityBasis</code> qui dit pourquoi. Déclarez les
+				niveaux dans <code>meta.severities</code>, chacun avec <code>when</code> et <code>why</code>{" "}
+				et leurs clés de message, comme le font les règles de core. Le résultat prend alors le
+				niveau le plus haut parmi ses constats.
+			</p>
+			<p>
+				Un niveau liste les <code>reasonCodes</code> qu’il couvre. Chaque code appartient à un seul
+				niveau et fait partie de ceux de la règle ; <code>definePack</code> refuse tout autre cas.
+				Une règle sans <code>meta.severities</code> garde une seule gravité, celle qu’elle renvoie
+				ou son <code>defaultSeverity</code>.
+			</p>
+			<p>
+				Un pack écrit pour core 1.19 signale les gravités qu’il signalait. Le{" "}
+				<a href={`${core}/docs/RULE_AUTHORING.md#metaseverities`}>guide d’écriture de règles</a> de
+				core sur GitHub décrit les champs. Voir{" "}
+				<a href="/results-reports/output-schema/#severity-per-finding">Une gravité par constat</a>{" "}
+				pour ce que signale une analyse.
+			</p>
 
 			<h3 id="review-steps">Comment une personne vérifie un <code>cantTell</code></h3>
 			<p>
@@ -1732,8 +1776,8 @@ export function PacksContent() {
 			<p>
 				Une norme peut servir plusieurs lois, et une exigence peut n’être demandée que par
 				certaines d’entre elles. L’exigence les liste alors, dans <code>laws</code> dans son entrée
-				de <code>standard.procedures</code> (<a href="#experimental">expérimental</a> jusqu’à la
-				1.20.0). Une exigence sans <code>laws</code> est demandée par toutes.
+				de <code>standard.procedures</code>, stable avec core 1.20.0 et ultérieur. Une exigence
+				sans <code>laws</code> est demandée par toutes.
 			</p>
 			<p>
 				Avec core 1.18.0 et ultérieur, une exigence n’est ni listée ni jugée sous un profil dont la
@@ -1745,8 +1789,11 @@ export function PacksContent() {
 			<p>
 				Core marque certaines API comme expérimentales. Elles peuvent changer dans une version
 				mineure, jamais dans un correctif, et deviennent stables ou sont retirées en deux versions
-				mineures au plus. Une seule est expérimentale : le <code>laws</code> d’une exigence,
-				jusqu’à la 1.20.0, puisque l’analyse a commencé à le respecter dans la 1.18.0.
+				mineures au plus. Aucune n’est expérimentale dans core 1.20.
+			</p>
+			<p>
+				Core 1.20.0 a rendu stable le <code>laws</code> d’une exigence, que l’analyse respecte
+				depuis la 1.18.0. Un pack qui l’utilise peut déclarer une plage <code>^</code>.
 			</p>
 			<p>
 				Core 1.19.0 a rendu stables le <code>uses</code> d’un pack et{" "}
@@ -1773,9 +1820,9 @@ export function PacksContent() {
 			<p>Les lois ont montré ce que signifie expérimental : la 1.17.0 a supprimé quatre de leurs champs.</p>
 			<p>
 				Un pack qui utilise une API expérimentale déclare une plage <code>core</code> qui n’accepte
-				aucune version mineure ultérieure (<code>'~1.19.0'</code>), puisque la version mineure
+				aucune version mineure ultérieure (<code>'~1.20.0'</code>), puisque la version mineure
 				suivante peut la changer. <code>checkPack</code> signale une plage plus large, y compris une
-				plage qui accepte aussi la version majeure suivante (<code>{"'~1.19.0 || ^2.0.0'"}</code>).{" "}
+				plage qui accepte aussi la version majeure suivante (<code>{"'~1.20.0 || ^2.0.0'"}</code>).{" "}
 				<code>describePacks</code> liste ce qu’utilise chaque pack.
 			</p>
 			<p>
@@ -1839,6 +1886,10 @@ export function PacksContent() {
 				</li>
 				<li>
 					Un <code>checksIds</code> d’agrégation qui ne nomme aucune règle.
+				</li>
+				<li>
+					Un niveau de gravité dont un code de raison figure aussi dans un autre niveau, ou ne fait
+					pas partie du <code>meta.reasonCodes</code> de la règle.
 				</li>
 				<li>Une norme nommée comme l’une de celles de core.</li>
 			</ul>
