@@ -107,5 +107,11 @@
 	"rulePage.typeHint.automatic": "Can return {fail}",
 	"rulePage.typeHint.manual": "Never returns {fail}",
 	"rulePage.copyId": "Copy ID",
-	"rulePage.exampleHeading": "Example {n}:"
+	"rulePage.exampleHeading": "Example {n}:",
+	"rulePage.severities": "Severity by finding",
+	"rulePage.severitiesIntro": "This rule grades its findings: a failing or undecided finding has the severity of the case it meets, and the result has the highest among its failures, or among its questions when none fails. The severity above is the rule’s default. See {schema}.",
+	"rulePage.severitiesCaption": "The cases this rule grades its findings by",
+	"rulePage.severityWhen": "When",
+	"rulePage.severityWhy": "Why",
+	"rulePage.severityHint": "Varies by finding"
 }

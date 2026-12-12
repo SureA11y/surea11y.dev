@@ -280,6 +280,27 @@ function main() {
   const examplesMd = fs.readFileSync(path.join(CORE_DIR, 'docs', 'RULE_EXAMPLES.md'), 'utf8');
   const examples = parseExamples(examplesMd);
 
+  // A graded rule's severities, with each case's text in every locale core
+  // ships a dictionary for.
+  const coverage = require(CORE_DIR).getLocaleCoverage();
+  const catalogLocales = [coverage.sourceLocale, ...coverage.locales.map((l) => l.locale)].sort();
+  const severitiesByRule = new Map(
+    catalog
+      .filter((r) => Array.isArray(r.severities))
+      .map((r) => [r.ruleId, r.severities.map((g) => ({ severity: g.severity, key: g.key, text: {} }))])
+  );
+  for (const locale of catalogLocales) {
+    const fix = UNSPACED_LOCALES.has(locale) ? unspaceJa : (x) => x;
+    for (const r of require(CORE_DIR).getChecksCatalog({ locale })) {
+      if (!Array.isArray(r.severities)) continue;
+      for (const g of r.severities) {
+        const entry = (severitiesByRule.get(r.ruleId) || []).find((e) => e.key === g.key);
+        if (!entry) throw new Error(`generate-rules-data: ${r.ruleId} has severity "${g.key}" only in ${locale}`);
+        entry.text[locale] = { when: fix(g.when), why: fix(g.why) };
+      }
+    }
+  }
+
   const ruleIds = catalog.map((r) => r.ruleId).sort();
   const related = computeRelated(ruleIds);
 
@@ -303,6 +324,7 @@ function main() {
         deprecated: !!r.deprecated,
         deprecation: r.deprecation || null,
         margin: r.margin || null,
+        ...(severitiesByRule.has(r.ruleId) ? { severities: severitiesByRule.get(r.ruleId) } : {}),
         applicability: m.applicability,
         expectation: m.expectation,
         reports: m.reports,

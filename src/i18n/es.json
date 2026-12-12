@@ -200,5 +200,11 @@
 	"rulePage.typeHint.automatic": "Puede devolver {fail}",
 	"rulePage.typeHint.manual": "Nunca devuelve {fail}",
 	"rulePage.copyId": "Copiar ID",
-	"rulePage.exampleHeading": "Ejemplo {n}:"
+	"rulePage.exampleHeading": "Ejemplo {n}:",
+	"rulePage.severities": "Gravedad por hallazgo",
+	"rulePage.severitiesIntro": "Esta regla gradúa sus hallazgos: un hallazgo que falla o que queda sin decidir tiene la gravedad del caso que cumple, y el resultado, la mayor entre sus fallos o, si ninguno falla, entre sus preguntas. La gravedad de arriba es la predeterminada de la regla. Consulta {schema}.",
+	"rulePage.severitiesCaption": "Los casos con los que esta regla gradúa sus hallazgos",
+	"rulePage.severityWhen": "Cuándo",
+	"rulePage.severityWhy": "Por qué",
+	"rulePage.severityHint": "Según el hallazgo"
 }

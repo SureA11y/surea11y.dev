@@ -1364,7 +1364,7 @@ export function OutputSchemaContent() {
 				コアの組み込みルールでは、<code>fail</code>は意図的に最も範囲が狭く、最も基準の高い判定結果にしてあります。決定論的で規範的な違反のためだけにあり、<strong>ルールのカバー範囲を広げるためにこれを薄めてはなりません</strong>。
 			</p>
 
-			<h2>重大度と確度の値</h2>
+			<h2 id="severity-and-confidence-values">重大度と確度の値</h2>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>

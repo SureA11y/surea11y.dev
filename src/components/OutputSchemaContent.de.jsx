@@ -2145,7 +2145,7 @@ export function OutputSchemaContent() {
 				<strong>das Streben nach mehr Regelabdeckung darf es nie verwässern</strong>.
 			</p>
 
-			<h2>Werte für Schweregrad und Konfidenz</h2>
+			<h2 id="severity-and-confidence-values">Werte für Schweregrad und Konfidenz</h2>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>

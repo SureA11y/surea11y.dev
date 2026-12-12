@@ -4,6 +4,7 @@ import { CodeBlock } from "./design-system/core/CodeBlock.jsx";
 import { ResultBadge, ResultGlyph } from "./design-system/results/ResultBadge.jsx";
 import { RESULT_STATES } from "./design-system/results/resultStates.js";
 import { Callout } from "./design-system/feedback/Callout.jsx";
+import { DataTable } from "./design-system/data/DataTable.jsx";
 import { RuleText } from "./RuleText.jsx";
 import { t, tOr } from "../i18n/t";
 import { Trans } from "../i18n/Trans.jsx";
@@ -133,6 +134,11 @@ function RuleFacts({ rule, questions, locale }) {
 					<span className="fact-value" lang="en">
 						{rule.severity}
 					</span>
+					{rule.severities ? (
+						<a className="fact-hint" href="#severity-by-finding">
+							{t("rulePage.severityHint", locale)}
+						</a>
+					) : null}
 				</dd>
 			</div>
 			{questions ? (
@@ -194,6 +200,35 @@ function Examples({ rule, locale }) {
 					</li>
 				))}
 			</ol>
+		</Section>
+	);
+}
+
+// The cases a graded rule's findings take their severity from, in core's own
+// words for the locale; severity values stay English, as in the facts above.
+function Severities({ rule, locale, schemaLink }) {
+	const rows = rule.severities.map(({ severity, key, text }) => {
+		const textLang = text[locale] ? locale : "en";
+		const lang = textLang === locale ? undefined : textLang;
+		return { key, severity, lang, ...text[textLang] };
+	});
+	const inLang = (value, row) => (row.lang ? <span lang={row.lang}>{value}</span> : value);
+	return (
+		<Section title={t("rulePage.severities", locale)} id="severity-by-finding">
+			<p>
+				<Trans k="rulePage.severitiesIntro" locale={locale} values={{ schema: schemaLink("severity-and-confidence-values") }} />
+			</p>
+			<DataTable
+				className="rule-severities"
+				caption={t("rulePage.severitiesCaption", locale)}
+				rowKey="key"
+				columns={[
+					{ key: "severity", label: t("rulesTable.severity", locale), width: "9rem", render: (value) => <span lang="en">{value}</span> },
+					{ key: "when", label: t("rulePage.severityWhen", locale), render: inLang },
+					{ key: "why", label: t("rulePage.severityWhy", locale), render: inLang },
+				]}
+				rows={rows}
+			/>
 		</Section>
 	);
 }
@@ -353,6 +388,8 @@ export function RulePage({ rule, review, related = [], locale = "en" }) {
 					) : null}
 				</Section>
 			) : null}
+
+			{rule.severities?.length ? <Severities rule={rule} locale={locale} schemaLink={schemaLink} /> : null}
 
 			{rule.reports ? (
 				<Section title={asHeading(t("rulePage.reports", locale))}>

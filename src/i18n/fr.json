@@ -200,5 +200,11 @@
 	"rulePage.typeHint.automatic": "Peut renvoyer {fail}",
 	"rulePage.typeHint.manual": "Ne renvoie jamais {fail}",
 	"rulePage.copyId": "Copier l’ID",
-	"rulePage.exampleHeading": "Exemple {n} :"
+	"rulePage.exampleHeading": "Exemple {n} :",
+	"rulePage.severities": "Gravité par constat",
+	"rulePage.severitiesIntro": "Cette règle gradue ses constats : un constat en échec ou non tranché a la gravité du cas qu’il remplit, et le résultat a la plus haute parmi ses échecs ou, si aucun n’échoue, parmi ses questions. La gravité ci-dessus est celle de la règle par défaut. Voir {schema}.",
+	"rulePage.severitiesCaption": "Les cas selon lesquels cette règle gradue ses constats",
+	"rulePage.severityWhen": "Quand",
+	"rulePage.severityWhy": "Pourquoi",
+	"rulePage.severityHint": "Selon le constat"
 }

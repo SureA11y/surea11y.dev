@@ -200,5 +200,11 @@
 	"rulePage.typeHint.automatic": "{fail}を返すことがあります",
 	"rulePage.typeHint.manual": "{fail}を返すことはありません",
 	"rulePage.copyId": "IDをコピー",
-	"rulePage.exampleHeading": "例{n}："
+	"rulePage.exampleHeading": "例{n}：",
+	"rulePage.severities": "検出結果ごとの重大度",
+	"rulePage.severitiesIntro": "このルールは検出結果を段階付けします。不合格または未判定の検出結果には、該当するケースの重大度が付き、結果には不合格の中で最も高い重大度が、不合格がなければ質問の中で最も高い重大度が付きます。上の重大度はルールの既定値です。{schema}を参照してください。",
+	"rulePage.severitiesCaption": "このルールが検出結果を段階付けるケース",
+	"rulePage.severityWhen": "条件",
+	"rulePage.severityWhy": "理由",
+	"rulePage.severityHint": "検出結果により異なります"
 }

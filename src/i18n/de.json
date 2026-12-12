@@ -200,5 +200,11 @@
 	"rulePage.typeHint.automatic": "Kann {fail} ergeben",
 	"rulePage.typeHint.manual": "Ergibt nie {fail}",
 	"rulePage.copyId": "ID kopieren",
-	"rulePage.exampleHeading": "Beispiel {n}:"
+	"rulePage.exampleHeading": "Beispiel {n}:",
+	"rulePage.severities": "Schweregrad je Befund",
+	"rulePage.severitiesIntro": "Diese Regel stuft ihre Befunde ab: Ein fehlschlagender oder unentschiedener Befund hat den Schweregrad des Falls, den er erfüllt, und das Ergebnis den höchsten unter seinen Fehlschlägen oder, wenn keiner fehlschlägt, unter seinen Fragen. Der Schweregrad oben ist der Standardwert der Regel. Siehe {schema}.",
+	"rulePage.severitiesCaption": "Die Fälle, nach denen diese Regel ihre Befunde abstuft",
+	"rulePage.severityWhen": "Wann",
+	"rulePage.severityWhy": "Warum",
+	"rulePage.severityHint": "Je nach Befund"
 }

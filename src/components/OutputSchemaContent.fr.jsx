@@ -2154,7 +2154,7 @@ export function OutputSchemaContent() {
 				<strong>la recherche de couverture ne doit jamais le diluer</strong>.
 			</p>
 
-			<h2>Valeurs de sévérité et de confiance</h2>
+			<h2 id="severity-and-confidence-values">Valeurs de sévérité et de confiance</h2>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>

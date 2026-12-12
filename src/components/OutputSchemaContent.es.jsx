@@ -2120,7 +2120,7 @@ export function OutputSchemaContent() {
 				<strong>la persecución de cobertura de reglas nunca debe diluir esto</strong>.
 			</p>
 
-			<h2>Valores de severity y confidence</h2>
+			<h2 id="severity-and-confidence-values">Valores de severity y confidence</h2>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>

@@ -2027,7 +2027,7 @@ export function OutputSchemaContent() {
 				<strong>chasing rule coverage must never dilute this</strong>.
 			</p>
 
-			<h2>Severity and confidence values</h2>
+			<h2 id="severity-and-confidence-values">Severity and confidence values</h2>
 			<dl>
 				<dt><code>severity</code></dt>
 				<dd>
