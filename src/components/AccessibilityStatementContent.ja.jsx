@@ -1,4 +1,5 @@
 import React from "react";
+import { formatDate, released } from "./statementDates.js";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -56,6 +57,9 @@ export function AccessibilityStatementContent() {
 				<li>スクリーンリーダーでの確認</li>
 				<li>自動ツールではまったく判断できない事柄の確認：見出しが続く内容を実際に説明しているか、フォーカス順序が見た目の順序と一致しているか、操作の後にだけ現れるコンテンツにも到達できるか</li>
 			</ul>
+			<p>
+				このバージョンのサイトは<time dateTime={released}>{formatDate(released, "ja")}</time>に公開されました。
+			</p>
 
 			<h2>既知の不足点</h2>
 			<ul>

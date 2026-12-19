@@ -1,4 +1,5 @@
 import React from "react";
+import { formatDate, released } from "./statementDates.js";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -62,6 +63,9 @@ export function AccessibilityStatementContent() {
 					erscheinen, trotzdem erreichbar sind.
 				</li>
 			</ul>
+			<p>
+				Diese Version der Website wurde am <time dateTime={released}>{formatDate(released, "de")}</time> veröffentlicht.
+			</p>
 
 			<h2>Bekannte Lücken</h2>
 			<ul>

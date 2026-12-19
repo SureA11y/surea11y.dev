@@ -1,4 +1,5 @@
 import React from "react";
+import { formatDate, released } from "./statementDates.js";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -56,6 +57,9 @@ export function AccessibilityStatementContent() {
 					that only appears after an interaction is still reachable.
 				</li>
 			</ul>
+			<p>
+				This version of the site was released on <time dateTime={released}>{formatDate(released, "en-GB")}</time>.
+			</p>
 
 			<h2>Known gaps</h2>
 			<ul>

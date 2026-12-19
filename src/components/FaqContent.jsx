@@ -10,7 +10,8 @@ export function FaqContent() {
 				<h2 id="results-changed-1-20">"My results changed after upgrading to core 1.20"</h2>
 				<p>
 					1.20.0 grades every finding by its impact on a person, and changes the default severity of
-					59 rules. Outcomes stay as they were, except for one ARIA rule. What you may notice:
+					59 rules. Outcomes stay as they were, except for one ARIA rule. 1.20.1 makes results under
+					jsdom 31 match a browser's. What you may notice:
 				</p>
 				<dl>
 					<dt>A severity per finding</dt>
@@ -108,6 +109,21 @@ export function FaqContent() {
 						<code>^</code> range. A pack's rule can grade its findings, with core 1.20 or later. The
 						WAI-ARIA pack 1.2.0 needs core 1.20. See{" "}
 						<a href="/configuration/packs/#severity-levels">How severe each finding is</a> in Packs.
+					</dd>
+					<dt>1.20.1 matches a browser under jsdom 31</dt>
+					<dd>
+						jsdom 31 computes <code>var()</code>, <code>em</code>, <code>calc()</code>, font-size keywords and flex items as a browser does, and applies <code>@layer</code>, <code>@supports</code> and <code>@media</code> itself. The engine leaves those to it, so Tailwind's <code>hidden md:block</code> is no longer taken as hidden. Under jsdom 29 nothing changes. See <a href="/help/known-limitations/">Known limitations</a>.
+					</dd>
+					<dd>
+						A scan under jsdom 31 also takes far less time: a large test page took 6.7 s instead of 56. In a jsdom setup file, <code>{"liveRegionHookScript({ early: true })"}</code> watches the document from the start, though jsdom 31 fires <code>load</code> later than jsdom 29.
+					</dd>
+					<dt>1.20.1's smaller fixes</dt>
+					<dd>
+						<ul>
+							<li><code>contrast.rootCanvasFallback</code> is accepted in a window that computes no style, such as a closed one.</li>
+							<li><code>engine.incomplete.timeBudgetMs</code> is the scan's whole budget when the rules run out of time after the page's style sheets were fetched.</li>
+							<li>The HTML report's closed “How to check” toggle is 24 px tall, and the procedures page doesn't scroll sideways at 320 px.</li>
+						</ul>
 					</dd>
 				</dl>
 				<p>

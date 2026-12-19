@@ -11,7 +11,8 @@ export function FaqContent() {
 				<p>
 					1.20.0 stuft jeden Befund nach seinen Auswirkungen auf eine Person ein und ändert den
 					Standard-Schweregrad von 59 Regeln. Die Ergebnisse bleiben, wie sie waren, außer bei einer
-					ARIA-Regel. Was Ihnen auffallen kann:
+					ARIA-Regel. Mit 1.20.1 stimmen die Ergebnisse unter jsdom 31 mit denen eines Browsers
+					überein. Was Ihnen auffallen kann:
 				</p>
 				<dl>
 					<dt>Ein Schweregrad pro Befund</dt>
@@ -117,6 +118,21 @@ export function FaqContent() {
 						ab core 1.20. Das WAI-ARIA-Pack 1.2.0 braucht core 1.20. Siehe{" "}
 						<a href="/configuration/packs/#severity-levels">Wie schwer jeder Befund wiegt</a> unter
 						Packs.
+					</dd>
+					<dt>1.20.1 stimmt unter jsdom 31 mit einem Browser überein</dt>
+					<dd>
+						jsdom 31 berechnet <code>var()</code>, <code>em</code>, <code>calc()</code>, Schlüsselwörter für Schriftgrößen und Flex-Elemente wie ein Browser und wendet <code>@layer</code>, <code>@supports</code> und <code>@media</code> selbst an. Die Engine überlässt sie ihm, daher gilt Tailwinds <code>hidden md:block</code> nicht mehr als verborgen. Unter jsdom 29 ändert sich nichts. Siehe <a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
+					</dd>
+					<dd>
+						Ein Scan unter jsdom 31 dauert außerdem viel kürzer: Eine große Testseite brauchte 6,7 s statt 56. In einer jsdom-Setup-Datei beobachtet <code>{"liveRegionHookScript({ early: true })"}</code> das Dokument von Anfang an, auch wenn jsdom 31 <code>load</code> später auslöst als jsdom 29.
+					</dd>
+					<dt>Kleinere Korrekturen in 1.20.1</dt>
+					<dd>
+						<ul>
+							<li><code>contrast.rootCanvasFallback</code> wird in einem Fenster akzeptiert, das keinen Stil berechnet, etwa einem geschlossenen.</li>
+							<li><code>engine.incomplete.timeBudgetMs</code> ist das ganze Zeitbudget des Scans, wenn den Regeln die Zeit ausgeht, nachdem die Stylesheets der Seite abgerufen wurden.</li>
+							<li>Der geschlossene Schalter „So prüfen Sie es“ im HTML-Bericht ist 24 px hoch, und die Seite mit den Prüfverfahren scrollt bei 320 px nicht mehr seitlich.</li>
+						</ul>
 					</dd>
 				</dl>
 				<p>

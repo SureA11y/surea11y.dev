@@ -505,9 +505,9 @@ export function KnownLimitationsContent() {
 				nombre lo hacen fallar. Analiza esas páginas en un navegador.
 			</p>
 
-			<h3>El tamaño de fuente se conserva tal como está escrito</h3>
+			<h3 id="jsdom-font-size">jsdom 29 y anteriores conservan el tamaño de fuente tal como está escrito</h3>
 			<p>
-				Un navegador informa de un tamaño de fuente calculado en px. jsdom conserva una palabra
+				Un navegador informa de un tamaño de fuente calculado en px, y jsdom 31 también. jsdom 29 conserva una palabra
 				clave o un <code>calc()</code> tal como está escrito.
 			</p>
 			<p>
@@ -517,8 +517,8 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>
 				<code>larger</code> y <code>smaller</code>, que dependen del tamaño del padre, no se
-				resuelven bajo jsdom. Ese texto se somete a la relación del texto normal, y su mensaje indica
-				su tamaño como 0px. Un navegador resuelve ambos.
+				resuelven bajo jsdom 29. Ese texto se somete a la relación del texto normal, y su mensaje indica
+				su tamaño como 0px. Un navegador y jsdom 31 resuelven ambos.
 			</p>
 
 			<h3>Se ignoran las hojas de estilo propias de un shadow root</h3>
@@ -705,7 +705,7 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>En un navegador se mide la caja del pseudoelemento.</p>
 
-			<h3>Un símbolo de moneda en un elemento flex o grid, un float o una caja posicionada se lee con el texto que tiene al lado</h3>
+			<h3 id="jsdom-currency-sign">Con jsdom 29 y anteriores, un símbolo de moneda en un elemento flex o grid, un float o una caja posicionada se lee con el texto que tiene al lado</h3>
 			<p>
 				Un navegador calcula el <code>display</code> de un elemento flex o grid, de un float y de una
 				caja con posicionamiento absoluto como un bloque. Así que un símbolo ahí no está en la misma
@@ -716,20 +716,21 @@ export function KnownLimitationsContent() {
 				lo juzga como un gráfico.
 			</p>
 			<p>
-				jsdom no calcula ese <code>display</code>, y el motor no deduce cajas a partir de{" "}
+				jsdom 29 no calcula ese <code>display</code>, y el motor no deduce cajas a partir de{" "}
 				<code>flex</code>, <code>grid</code>, <code>float</code> ni <code>position</code>. Solo los
 				elementos de bloque, <code>&lt;br&gt;</code> y el texto de un enlace (salvo que su carácter
 				más cercano sea una cifra) terminan un tramo.
 			</p>
 			<p>
 				Así que <code>{'<div style="display:flex"><span>$</span><span>45.00</span></div>'}</code> es
-				texto ahí, sujeto a la relación del texto en <code>contrast-minimum</code>. Analiza en un
-				navegador para obtener la respuesta de la maquetación.
+				texto ahí, sujeto a la relación del texto en <code>contrast-minimum</code>. jsdom 31 calcula
+				esas cajas como bloques, igual que un navegador. Analiza en un navegador, o con jsdom 31,
+				para obtener la respuesta de la maquetación.
 			</p>
 
-			<h3>El CSS en capas y condicional se aplica a lo que oculta un elemento, con los medios de jsdom</h3>
+			<h3 id="jsdom-layered-css">Con jsdom 29 y anteriores, el CSS en capas y condicional se aplica a lo que oculta un elemento, con los medios de jsdom</h3>
 			<p>
-				El <code>getComputedStyle</code> de jsdom no lee ninguna regla dentro de{" "}
+				El <code>getComputedStyle</code> de jsdom 29 no lee ninguna regla dentro de{" "}
 				<code>@layer</code>, <code>@supports</code> o <code>@container</code>. Así que{" "}
 				<code>hidden</code> y <code>sr-only</code> de una página con Tailwind v4 no ocultaban nada
 				ahí.
@@ -749,6 +750,11 @@ export function KnownLimitationsContent() {
 				<code>selector()</code> que se pueda analizar. <code>@container</code> no se aplica. Un valor{" "}
 				<code>revert</code>, <code>revert-layer</code> o <code>var()</code> deja el de jsdom. Las
 				demás propiedades, entre ellas los colores, siguen siendo las de jsdom.
+			</p>
+			<p>
+				jsdom 31 aplica él mismo <code>@layer</code>, <code>@supports</code> y <code>@media</code>, y
+				mide las consultas de ancho con su ventana (1024px de ancho por defecto). El motor se los
+				deja a él.
 			</p>
 			<p>Analiza en un navegador una página que cambia lo que muestra según el viewport.</p>
 

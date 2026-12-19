@@ -334,15 +334,15 @@ export function KnownLimitationsContent() {
 				そこでは<code>button-name-present</code>、<code>link-name-present</code>などの名前のルールで不合格になります。そうしたページはブラウザーでスキャンしてください。
 			</p>
 
-			<h3>フォントサイズは書かれたとおりに保持されます</h3>
+			<h3 id="jsdom-font-size">jsdom 29以前では、フォントサイズは書かれたとおりに保持されます</h3>
 			<p>
-				ブラウザーは計算済みのフォントサイズをpxで報告しますが、jsdomはキーワードや<code>calc()</code>を書かれたとおりに保持します。
+				ブラウザーとjsdom 31は計算済みのフォントサイズをpxで報告しますが、jsdom 29はキーワードや<code>calc()</code>を書かれたとおりに保持します。
 			</p>
 			<p>
 				エンジンは、キーワードをデフォルトが16pxのときのブラウザーのサイズで読み（<code>xx-large</code>は32px）、長さと数値の<code>calc()</code>も読みます。そのため、大きな文字はブラウザーと同じように区別されます。
 			</p>
 			<p>
-				親のサイズに依存する<code>larger</code>と<code>smaller</code>は、jsdomでは解決されません。そうしたテキストは通常のテキストの比率で判定され、メッセージにはサイズが0pxと示されます。ブラウザーはどちらも解決します。
+				親のサイズに依存する<code>larger</code>と<code>smaller</code>は、jsdom 29では解決されません。そうしたテキストは通常のテキストの比率で判定され、メッセージにはサイズが0pxと示されます。ブラウザーとjsdom 31はどちらも解決します。
 			</p>
 
 			<h3>シャドウルート自身のスタイルシートは無視されます</h3>
@@ -453,20 +453,20 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>ブラウザーでは、疑似要素のボックスを計測します。</p>
 
-			<h3>フレックスやグリッドの項目、フロート、位置指定されたボックスの中の通貨記号は、隣のテキストと一緒に読まれます</h3>
+			<h3 id="jsdom-currency-sign">jsdom 29以前では、フレックスやグリッドの項目、フロート、位置指定されたボックスの中の通貨記号は、隣のテキストと一緒に読まれます</h3>
 			<p>
 				ブラウザーは、フレックスやグリッドの項目、フロート、絶対配置のボックスの<code>display</code>をブロックとして計算します。そのため、そこにある記号は隣の数字と同じ行にはなく、<a href="/rules/symbol-graphic-contrast/"><code>symbol-graphic-contrast</code></a>がグラフィックとして判定します。
 			</p>
 			<p>
-				jsdomはそのような<code>display</code>を計算せず、エンジンも<code>flex</code>、<code>grid</code>、<code>float</code>、<code>position</code>からボックスを推測しません。テキストの並びを区切るのは、ブロック要素、<code>&lt;br&gt;</code>、リンクのテキスト（最も近い文字が数字の場合を除く）だけです。
+				jsdom 29はそのような<code>display</code>を計算せず、エンジンも<code>flex</code>、<code>grid</code>、<code>float</code>、<code>position</code>からボックスを推測しません。テキストの並びを区切るのは、ブロック要素、<code>&lt;br&gt;</code>、リンクのテキスト（最も近い文字が数字の場合を除く）だけです。
 			</p>
 			<p>
-				そのため<code>{'<div style="display:flex"><span>$</span><span>45.00</span></div>'}</code>はそこではテキストとなり、<code>contrast-minimum</code>がテキストの比率で判定します。レイアウトに基づく答えを得るには、ブラウザーでスキャンしてください。
+				そのため<code>{'<div style="display:flex"><span>$</span><span>45.00</span></div>'}</code>はそこではテキストとなり、<code>contrast-minimum</code>がテキストの比率で判定します。jsdom 31は、ブラウザーと同じようにこれらのボックスをブロックとして計算します。レイアウトに基づく答えを得るには、ブラウザーかjsdom 31でスキャンしてください。
 			</p>
 
-			<h3>要素を隠すものについて、レイヤーや条件付きのCSSをjsdomのメディアのもとで適用します</h3>
+			<h3 id="jsdom-layered-css">jsdom 29以前では、要素を隠すものについて、レイヤーや条件付きのCSSをjsdomのメディアのもとで適用します</h3>
 			<p>
-				jsdomの<code>getComputedStyle</code>は、<code>@layer</code>、<code>@supports</code>、<code>@container</code>の中のルールを読みません。そのため、Tailwind v4のページの<code>hidden</code>や<code>sr-only</code>は、そこでは何も隠していませんでした。
+				jsdom 29の<code>getComputedStyle</code>は、<code>@layer</code>、<code>@supports</code>、<code>@container</code>の中のルールを読みません。そのため、Tailwind v4のページの<code>hidden</code>や<code>sr-only</code>は、そこでは何も隠していませんでした。
 			</p>
 			<p>
 				エンジンは、要素が表示されているかどうかを判断するために読むプロパティについて、それらのルールを自分で適用します（core 1.16.0以降）。<code>@media</code>はjsdomと同じように扱い、適用されるのは<code>all</code>と<code>screen</code>だけです。
@@ -476,6 +476,9 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>
 				<code>@supports</code>はどのプロパティのテストでも、解析できる<code>selector()</code>でも成り立つものとします。<code>@container</code>は適用しません。<code>revert</code>、<code>revert-layer</code>、<code>var()</code>の値はjsdomの値のままにします。ほかのプロパティは、色も含めて引き続きjsdomの値です。
+			</p>
+			<p>
+				jsdom 31は<code>@layer</code>、<code>@supports</code>、<code>@media</code>を自分で適用し、幅のクエリーはそのウィンドウ（デフォルトで幅1024px）に対して判定します。エンジンはそれらをjsdomに任せます。
 			</p>
 			<p>ビューポートによって表示を変えるページは、ブラウザーでスキャンしてください。</p>
 

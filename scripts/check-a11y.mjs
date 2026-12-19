@@ -61,8 +61,8 @@ if (!fs.existsSync(DIST)) {
 	process.exit(2);
 }
 
-// Every built page except the referral redirects under /from/, which are a
-// meta refresh and nothing else.
+// Every built HTML page, including the sample reports and procedures pages,
+// except the referral redirects under /from/, which are a meta refresh and nothing else.
 function builtRoutes() {
 	const routes = [];
 	(function walk(dir) {
@@ -72,6 +72,8 @@ function builtRoutes() {
 			else if (entry.name === "index.html") {
 				const rel = path.relative(DIST, dir).split(path.sep).join("/");
 				routes.push(rel ? `/${rel}/` : "/");
+			} else if (entry.name.endsWith(".html")) {
+				routes.push(`/${path.relative(DIST, full).split(path.sep).join("/")}`);
 			}
 		}
 	})(DIST);

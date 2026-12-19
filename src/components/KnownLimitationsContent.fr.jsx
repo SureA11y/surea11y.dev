@@ -521,9 +521,9 @@ export function KnownLimitationsContent() {
 				nom le font échouer. Analysez ces pages dans un navigateur.
 			</p>
 
-			<h3>Une taille de police est conservée telle qu’elle est écrite</h3>
+			<h3 id="jsdom-font-size">jsdom 29 et les versions antérieures conservent une taille de police telle qu’elle est écrite</h3>
 			<p>
-				Un navigateur renvoie une taille de police calculée en px. jsdom conserve un mot-clé ou un{" "}
+				Un navigateur renvoie une taille de police calculée en px, jsdom 31 aussi. jsdom 29 conserve un mot-clé ou un{" "}
 				<code>calc()</code> tel qu’il est écrit.
 			</p>
 			<p>
@@ -533,8 +533,8 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>
 				<code>larger</code> et <code>smaller</code>, qui dépendent de la taille du parent, ne sont pas
-				résolus sous jsdom. Un tel texte est soumis au rapport du texte normal, et son message
-				indique une taille de 0px. Un navigateur résout les deux.
+				résolus sous jsdom 29. Un tel texte est soumis au rapport du texte normal, et son message
+				indique une taille de 0px. Un navigateur et jsdom 31 résolvent les deux.
 			</p>
 
 			<h3>Les feuilles de style propres à une shadow root sont ignorées</h3>
@@ -730,8 +730,8 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>Dans un navigateur, la boîte du pseudo-élément est mesurée.</p>
 
-			<h3>
-				Un symbole monétaire placé dans un élément flex ou grid, un flottant ou une boîte
+			<h3 id="jsdom-currency-sign">
+				Sous jsdom 29 et les versions antérieures, un symbole monétaire placé dans un élément flex ou grid, un flottant ou une boîte
 				positionnée est lu avec le texte voisin
 			</h3>
 			<p>
@@ -744,23 +744,24 @@ export function KnownLimitationsContent() {
 				le juge comme un graphique.
 			</p>
 			<p>
-				jsdom ne calcule pas ce <code>display</code>, et le moteur ne déduit pas de boîtes de{" "}
+				jsdom 29 ne calcule pas ce <code>display</code>, et le moteur ne déduit pas de boîtes de{" "}
 				<code>flex</code>, <code>grid</code>, <code>float</code> ou <code>position</code>. Seuls les
 				éléments de bloc, <code>&lt;br&gt;</code> et le texte d’un lien (sauf si son caractère le
 				plus proche est un chiffre) terminent une suite.
 			</p>
 			<p>
 				Ainsi, <code>{'<div style="display:flex"><span>$</span><span>45.00</span></div>'}</code> y
-				est du texte, soumis au rapport du texte par <code>contrast-minimum</code>. Analysez dans un
-				navigateur pour obtenir la réponse de la mise en page.
+				est du texte, soumis au rapport du texte par <code>contrast-minimum</code>. jsdom 31 calcule
+				ces boîtes comme des blocs, comme un navigateur. Analysez dans un navigateur, ou sous
+				jsdom 31, pour obtenir la réponse de la mise en page.
 			</p>
 
-			<h3>
-				Le CSS en couches et conditionnel est appliqué à ce qui masque un élément, avec les médias
+			<h3 id="jsdom-layered-css">
+				Sous jsdom 29 et les versions antérieures, le CSS en couches et conditionnel est appliqué à ce qui masque un élément, avec les médias
 				de jsdom
 			</h3>
 			<p>
-				Le <code>getComputedStyle</code> de jsdom ne lit aucune règle à l’intérieur de{" "}
+				Le <code>getComputedStyle</code> de jsdom 29 ne lit aucune règle à l’intérieur de{" "}
 				<code>@layer</code>, <code>@supports</code> ou <code>@container</code>. Sur une page
 				Tailwind v4, <code>hidden</code> et <code>sr-only</code> n’y masquaient donc rien.
 			</p>
@@ -779,6 +780,11 @@ export function KnownLimitationsContent() {
 				<code>selector()</code> qui s’analyse. <code>@container</code> ne s’applique pas. Une valeur{" "}
 				<code>revert</code>, <code>revert-layer</code> ou <code>var()</code> laisse celle de jsdom.
 				Les autres propriétés, dont les couleurs, restent celles de jsdom.
+			</p>
+			<p>
+				jsdom 31 applique lui-même <code>@layer</code>, <code>@supports</code> et <code>@media</code>,
+				en mesurant les requêtes de largeur sur sa fenêtre (1024px de large par défaut). Le moteur
+				les lui laisse.
 			</p>
 			<p>Analysez dans un navigateur une page qui change ce qu’elle affiche selon le viewport.</p>
 

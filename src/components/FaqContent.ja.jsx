@@ -9,7 +9,7 @@ export function FaqContent() {
 			<article>
 				<h2 id="results-changed-1-20">「core 1.20にアップグレードしたら、結果が変わった」</h2>
 				<p>
-					1.20.0では、すべての検出結果を人への影響で段階づけ、59のルールのデフォルトの重大度が変わります。判定結果は、ARIAのルール1つを除いて変わりません。気づく可能性があるのは次の点です。
+					1.20.0では、すべての検出結果を人への影響で段階づけ、59のルールのデフォルトの重大度が変わります。判定結果は、ARIAのルール1つを除いて変わりません。1.20.1では、jsdom 31での結果がブラウザーと一致します。気づく可能性があるのは次の点です。
 				</p>
 				<dl>
 					<dt>検出結果ごとの重大度</dt>
@@ -67,6 +67,21 @@ export function FaqContent() {
 					<dt>パック</dt>
 					<dd>
 						要件の<code>laws</code>が安定版になったため、それを使うパックは<code>^</code>の範囲を宣言できます。core 1.20以降では、パックのルールが検出結果を段階づけることができます。WAI-ARIAパック1.2.0にはcore 1.20が必要です。パックの<a href="/configuration/packs/#severity-levels">ルールが重大度を段階づける方法</a>を参照してください。
+					</dd>
+					<dt>1.20.1では、jsdom 31での結果がブラウザーと一致します</dt>
+					<dd>
+						jsdom 31は、<code>var()</code>、<code>em</code>、<code>calc()</code>、フォントサイズのキーワード、フレックスの項目をブラウザーと同じように計算し、<code>@layer</code>、<code>@supports</code>、<code>@media</code>を自分で適用します。エンジンはそれらをjsdomに任せるので、Tailwindの<code>hidden md:block</code>が隠れていると判断されることはなくなりました。jsdom 29では何も変わりません。<a href="/help/known-limitations/">既知の制限事項</a>を参照してください。
+					</dd>
+					<dd>
+						jsdom 31でのスキャンにかかる時間も大幅に短くなりました。大きなテストページで56秒が6.7秒になりました。jsdomのセットアップファイルでは、jsdom 31が<code>load</code>をjsdom 29より遅く発生させても、<code>{"liveRegionHookScript({ early: true })"}</code>は最初からドキュメントを監視します。
+					</dd>
+					<dt>1.20.1のそのほかの修正</dt>
+					<dd>
+						<ul>
+							<li>スタイルを計算しないウィンドウ（閉じたウィンドウなど）でも、<code>contrast.rootCanvasFallback</code>を受け付けます。</li>
+							<li>ページのスタイルシートを取得した後でルールの時間が足りなくなった場合、<code>engine.incomplete.timeBudgetMs</code>はスキャン全体の時間の上限を示します。</li>
+							<li>HTMLレポートの「確認方法」の切り替えは閉じた状態で高さ24pxになり、手順のページは320pxで横にスクロールしなくなりました。</li>
+						</ul>
 					</dd>
 				</dl>
 				<p>
