@@ -23,6 +23,8 @@
 	"breadcrumbs.home": "Inicio",
 	"toc.onThisPage": "En esta página",
 	"footer.copyright": "© {year} SureA11y",
+	"footer.documents": "Documenta @surea11y/core {version}",
+	"footer.released": "Publicado el {date}",
 	"footer.nav": "Pie de página",
 	"footer.about": "Sobre el proyecto",
 	"footer.reportIssue": "Informar de un problema",
