@@ -97,9 +97,10 @@ npm run i18n:mark -- --locale=fr content:components/FaqContent string:footer.abo
 `npm run i18n:check -- --strict` fails on outdated translations too, for
 use in CI.
 
-## Accessibility statement date
+## Release date
 
-The accessibility statement gives the release date of the build, in UTC
-(`released` in `src/components/statementDates.js`). CI deploys the build it
+The accessibility statement and the footer of every page give the release
+date of the build, in UTC (`released` in `src/components/statementDates.js`).
+The footer also names the `@surea11y/core` version the site documents. CI deploys the build it
 scanned, so each deploy updates it on its own. It doesn't make the
 translations outdated.
