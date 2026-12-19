@@ -1,5 +1,5 @@
 import React from "react";
-import { formatDate, released } from "./statementDates.js";
+import { formatDate, manualTest, released } from "./statementDates.js";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -30,7 +30,7 @@ export function AccessibilityStatementContent() {
 			<p>
 				このサイトは
 				<code>@surea11y/core</code>
-				を開発しているのと同じチームが作っています。そのサイトで自分たちのエンジンによるテストを省いては筋が通りません。
+				を開発しているのと同じチームが作っています。そのサイトで自分たちのエンジンによるテストを省いては筋が通りません。このサイトのアクセシビリティには、SureA11yチームが責任を持っています。
 			</p>
 			<p>
 				変更のたびに
@@ -40,6 +40,9 @@ export function AccessibilityStatementContent() {
 				を介したChromium）を使い、幅375pxと1280pxでWCAG 2.2 AAに対してスキャンします。そのスキャンが
 				<code>fail</code>
 				を報告している間はデプロイしません。実際の問題はすべて、言い訳で済ませずに修正しています。
+			</p>
+			<p>
+				すべての変更はプルリクエストを通ります。このスキャンを含め、いずれかのチェックが失敗している間は、プルリクエストをマージできません。
 			</p>
 			<p>
 				ただし、このスキャンにもそれ自体の制限があります。見えるのは各ページの1つの状態だけで、幅もその2つだけです。判断できないものは、人が確認するよう
@@ -69,7 +72,7 @@ export function AccessibilityStatementContent() {
 				<li>自動ツールではまったく判断できない事柄の確認：見出しが続く内容を実際に説明しているか、フォーカス順序が見た目の順序と一致しているか、操作の後にだけ現れるコンテンツにも到達できるか</li>
 			</ul>
 			<p>
-				このバージョンのサイトは<time dateTime={released}>{formatDate(released, "ja")}</time>に公開されました。
+				手動テストを最後に行ったのは<time dateTime={manualTest}>{formatDate(manualTest, "ja")}</time>です。このバージョンのサイトは<time dateTime={released}>{formatDate(released, "ja")}</time>に公開されました。
 			</p>
 
 			<h2>既知の不足点</h2>

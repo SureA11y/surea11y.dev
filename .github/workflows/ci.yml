@@ -2,9 +2,9 @@
 # main to surea11y.dev only when both pass. The site is built once; the scan
 # and the deploy use that same build, so what goes live is what was scanned.
 #
-# Deploying from here replaces Cloudflare's own git-triggered build: the
-# org's free plan can't require checks on a private repo, so the gate is the
-# deploy job's `needs`. Secrets: CLOUDFLARE_API_TOKEN (Workers edit) and
+# Deploying from here replaces Cloudflare's own git-triggered build, so the
+# deploy job's `needs` is the gate; the main ruleset requires "All checks" too,
+# so a pull request can't be merged while any job fails. Secrets: CLOUDFLARE_API_TOKEN (Workers edit) and
 # CLOUDFLARE_ACCOUNT_ID.
 name: CI
 
@@ -142,6 +142,21 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Interactive features, keyboard and without JavaScript
         run: npm run check:interactions
+
+  # The one check the main ruleset requires: it passes only when every job
+  # above passed, so a failing scan shard or interaction test blocks the merge.
+  all-checks:
+    name: All checks
+    if: always()
+    needs: [check, a11y, interactions]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
 
   deploy:
     name: Deploy to surea11y.dev

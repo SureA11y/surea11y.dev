@@ -1,5 +1,5 @@
 import React from "react";
-import { formatDate, released } from "./statementDates.js";
+import { formatDate, manualTest, released } from "./statementDates.js";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -30,13 +30,16 @@ export function AccessibilityStatementContent() {
 			<h2>Comment ce site est testé</h2>
 			<p>
 				Ce site est construit par l’équipe qui développe <code>@surea11y/core</code> : ce serait
-				un drôle d’endroit pour se passer de notre propre moteur.
+				un drôle d’endroit pour se passer de notre propre moteur. L’équipe SureA11y est responsable de l’accessibilité de ce site.
 			</p>
 			<p>
 				Chaque modification est analysée avec <code>@surea11y/core</code> lui-même, dans un vrai
 				navigateur (Chromium, via <code>@surea11y/playwright</code>), selon les WCAG 2.2 AA, à 375
 				et 1280 px de large. Rien n’est déployé tant que cette analyse signale un{" "}
 				<code>fail</code>. Chaque vrai problème relevé est corrigé, pas justifié.
+			</p>
+			<p>
+				Chaque modification passe par une <span lang="en">pull request</span>, et une <span lang="en">pull request</span> ne peut pas être fusionnée tant qu’une vérification échoue, cette analyse comprise.
 			</p>
 			<p>
 				Cette analyse a ses propres limites, assumées. Elle voit un seul état de chaque page, à ces
@@ -70,7 +73,7 @@ export function AccessibilityStatementContent() {
 				</li>
 			</ul>
 			<p>
-				Cette version du site a été publiée le <time dateTime={released}>{formatDate(released, "fr")}</time>.
+				Les derniers tests manuels datent du <time dateTime={manualTest}>{formatDate(manualTest, "fr")}</time>. Cette version du site a été publiée le <time dateTime={released}>{formatDate(released, "fr")}</time>.
 			</p>
 
 			<h2>Lacunes connues</h2>

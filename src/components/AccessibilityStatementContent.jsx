@@ -1,5 +1,5 @@
 import React from "react";
-import { formatDate, released } from "./statementDates.js";
+import { formatDate, manualTest, released } from "./statementDates.js";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -30,13 +30,16 @@ export function AccessibilityStatementContent() {
 			<h2>How this site is tested</h2>
 			<p>
 				This site is built by the same team that builds <code>@surea11y/core</code>, so it would
-				be a strange place to skip testing with our own engine.
+				be a strange place to skip testing with our own engine. The SureA11y team is responsible for this site's accessibility.
 			</p>
 			<p>
 				Every change is scanned with <code>@surea11y/core</code> itself, in a real browser
 				(Chromium, through <code>@surea11y/playwright</code>), against WCAG 2.2 AA at 375 and
 				1280 px wide. Nothing is deployed while that scan reports a <code>fail</code>. Every real
 				finding gets fixed, not explained away.
+			</p>
+			<p>
+				Every change goes through a pull request, and a pull request can't be merged while any check fails, this scan included.
 			</p>
 			<p>
 				That scan has honest limits of its own. It sees one state of each page, at those two
@@ -68,7 +71,7 @@ export function AccessibilityStatementContent() {
 				</li>
 			</ul>
 			<p>
-				This version of the site was released on <time dateTime={released}>{formatDate(released, "en-GB")}</time>.
+				Manual testing was last done on <time dateTime={manualTest}>{formatDate(manualTest, "en-GB")}</time>. This version of the site was released on <time dateTime={released}>{formatDate(released, "en-GB")}</time>.
 			</p>
 
 			<h2>Known gaps</h2>
