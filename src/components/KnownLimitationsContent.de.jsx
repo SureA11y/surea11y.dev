@@ -501,9 +501,9 @@ export function KnownLimitationsContent() {
 				Namensregeln ihn fehlschlagen. Scannen Sie solche Seiten im Browser.
 			</p>
 
-			<h3>Eine Schriftgröße bleibt so, wie sie geschrieben ist</h3>
+			<h3 id="jsdom-font-size">jsdom 29 und älter behalten eine Schriftgröße so, wie sie geschrieben ist</h3>
 			<p>
-				Ein Browser meldet eine berechnete Schriftgröße in px. jsdom behält ein Schlüsselwort oder ein{" "}
+				Ein Browser meldet eine berechnete Schriftgröße in px, jsdom 31 ebenso. jsdom 29 behält ein Schlüsselwort oder ein{" "}
 				<code>calc()</code> so, wie es geschrieben ist.
 			</p>
 			<p>
@@ -513,8 +513,8 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>
 				<code>larger</code> und <code>smaller</code>, die von der Größe des Elternelements abhängen,
-				werden unter jsdom nicht aufgelöst. Solcher Text wird am Verhältnis für normalen Text
-				gemessen, und seine Meldung gibt seine Größe mit 0px an. Ein Browser löst beide auf.
+				werden unter jsdom 29 nicht aufgelöst. Solcher Text wird am Verhältnis für normalen Text
+				gemessen, und seine Meldung gibt seine Größe mit 0px an. Ein Browser und jsdom 31 lösen beide auf.
 			</p>
 
 			<h3>Die eigenen Stylesheets eines Shadow Root werden ignoriert</h3>
@@ -701,7 +701,7 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>Im Browser wird die Box des Pseudo-Elements gemessen.</p>
 
-			<h3>Ein Währungszeichen in einem Flex- oder Grid-Element, einem Float oder einer positionierten Box wird mit dem Text daneben gelesen</h3>
+			<h3 id="jsdom-currency-sign">Unter jsdom 29 und älter wird ein Währungszeichen in einem Flex- oder Grid-Element, einem Float oder einer positionierten Box mit dem Text daneben gelesen</h3>
 			<p>
 				Ein Browser berechnet das <code>display</code> eines Flex- oder Grid-Elements, eines Floats
 				und einer absolut positionierten Box als Block. Ein Zeichen dort steht also nicht auf
@@ -712,20 +712,21 @@ export function KnownLimitationsContent() {
 				beurteilt es als Grafik.
 			</p>
 			<p>
-				jsdom berechnet kein solches <code>display</code>, und die Engine leitet keine Boxen aus{" "}
+				jsdom 29 berechnet kein solches <code>display</code>, und die Engine leitet keine Boxen aus{" "}
 				<code>flex</code>, <code>grid</code>, <code>float</code> oder <code>position</code> ab. Nur
 				Block-Elemente, <code>&lt;br&gt;</code> und der Text eines Links (außer wenn sein nächstes
 				Zeichen eine Ziffer ist) beenden einen Abschnitt.
 			</p>
 			<p>
 				Daher ist <code>{'<div style="display:flex"><span>$</span><span>45.00</span></div>'}</code>{" "}
-				dort Text und wird von <code>contrast-minimum</code> am Verhältnis für Text gemessen. Scannen
-				Sie im Browser, um die Antwort des Layouts zu erhalten.
+				dort Text und wird von <code>contrast-minimum</code> am Verhältnis für Text gemessen. jsdom 31
+				berechnet diese Boxen wie ein Browser als Block. Scannen Sie im Browser oder unter jsdom 31,
+				um die Antwort des Layouts zu erhalten.
 			</p>
 
-			<h3>Geschichtetes und bedingtes CSS wird darauf angewendet, was ein Element verbirgt, mit den Medien von jsdom</h3>
+			<h3 id="jsdom-layered-css">Unter jsdom 29 und älter wird geschichtetes und bedingtes CSS darauf angewendet, was ein Element verbirgt, mit den Medien von jsdom</h3>
 			<p>
-				<code>getComputedStyle</code> von jsdom liest keine Regel innerhalb von <code>@layer</code>,{" "}
+				<code>getComputedStyle</code> von jsdom 29 liest keine Regel innerhalb von <code>@layer</code>,{" "}
 				<code>@supports</code> oder <code>@container</code>. Daher verbargen <code>hidden</code> und{" "}
 				<code>sr-only</code> auf einer Seite mit Tailwind v4 dort nichts.
 			</p>
@@ -744,6 +745,11 @@ export function KnownLimitationsContent() {
 				das sich parsen lässt. <code>@container</code> gilt nicht. Ein Wert <code>revert</code>,{" "}
 				<code>revert-layer</code> oder <code>var()</code> belässt den von jsdom. Andere Eigenschaften,
 				darunter Farben, sind weiterhin die von jsdom.
+			</p>
+			<p>
+				jsdom 31 wendet <code>@layer</code>, <code>@supports</code> und <code>@media</code> selbst an
+				und misst Breitenabfragen an seinem Fenster (standardmäßig 1024px breit). Die Engine
+				überlässt sie ihm.
 			</p>
 			<p>Scannen Sie eine Seite, die je nach Viewport ändert, was sie zeigt, im Browser.</p>
 

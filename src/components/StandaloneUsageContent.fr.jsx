@@ -507,7 +507,7 @@ export function StandaloneUsageContent() {
 				</li>
 				<li>
 					dans un fichier de setup jsdom, avec <code>{"{ early: true }"}</code>. Ce fichier
-					s’exécute une fois le document chargé, mais avant la définition de tout composant.
+					s’exécute une fois le document analysé, mais avant la définition de tout composant.
 				</li>
 			</ul>
 			<CodeBlock

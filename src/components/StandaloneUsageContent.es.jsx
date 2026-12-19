@@ -490,7 +490,7 @@ export function StandaloneUsageContent() {
 				</li>
 				<li>
 					en un archivo de configuración de jsdom, con <code>{"{ early: true }"}</code>. Ese archivo
-					se ejecuta cuando el documento ya se ha cargado, pero antes de que se defina ningún
+					se ejecuta cuando el documento ya se ha analizado, pero antes de que se defina ningún
 					componente.
 				</li>
 			</ul>

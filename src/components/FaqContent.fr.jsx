@@ -11,7 +11,8 @@ export function FaqContent() {
 				<p>
 					La 1.20.0 attribue à chaque constat une gravité selon son impact sur une personne, et
 					change la gravité par défaut de 59 règles. Les résultats restent les mêmes, sauf pour une
-					règle ARIA. Ce que vous pourriez remarquer :
+					règle ARIA. Avec la 1.20.1, les résultats sous jsdom 31 sont ceux d’un navigateur. Ce que
+					vous pourriez remarquer :
 				</p>
 				<dl>
 					<dt>Une gravité par constat</dt>
@@ -114,6 +115,21 @@ export function FaqContent() {
 						core 1.20 ou ultérieur. Le pack WAI-ARIA 1.2.0 requiert core 1.20. Voir{" "}
 						<a href="/configuration/packs/#severity-levels">La gravité de chaque constat</a> dans
 						Packs.
+					</dd>
+					<dt>La 1.20.1 rejoint un navigateur sous jsdom 31</dt>
+					<dd>
+						jsdom 31 calcule <code>var()</code>, <code>em</code>, <code>calc()</code>, les mots-clés de taille de police et les éléments flex comme un navigateur, et applique lui-même <code>@layer</code>, <code>@supports</code> et <code>@media</code>. Le moteur les lui laisse, si bien que <code>hidden md:block</code> de Tailwind n’est plus pris pour masqué. Sous jsdom 29, rien ne change. Voir <a href="/help/known-limitations/">Limites connues</a>.
+					</dd>
+					<dd>
+						Une analyse sous jsdom 31 prend aussi beaucoup moins de temps. Une grande page de test est passée de 56 s à 6,7 s. Dans un fichier de setup jsdom, <code>{"liveRegionHookScript({ early: true })"}</code> observe le document dès le début, même si jsdom 31 déclenche <code>load</code> plus tard que jsdom 29.
+					</dd>
+					<dt>Les corrections mineures de la 1.20.1</dt>
+					<dd>
+						<ul>
+							<li><code>contrast.rootCanvasFallback</code> est accepté dans une fenêtre qui ne calcule aucun style, comme une fenêtre fermée.</li>
+							<li><code>engine.incomplete.timeBudgetMs</code> est le budget complet de l’analyse quand les règles manquent de temps après la récupération des feuilles de style de la page.</li>
+							<li>Le bouton « Comment vérifier » du rapport HTML, fermé, mesure 24 px de haut, et la page des procédures ne défile plus horizontalement à 320 px.</li>
+						</ul>
 					</dd>
 				</dl>
 				<p>

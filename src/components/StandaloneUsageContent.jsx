@@ -470,8 +470,8 @@ export function StandaloneUsageContent() {
 					<code>&lt;head&gt;</code>;
 				</li>
 				<li>
-					in a jsdom setup file, with <code>{"{ early: true }"}</code>. That file runs after the
-					document has loaded but before any component is defined.
+					in a jsdom setup file, with <code>{"{ early: true }"}</code>. That file runs once the
+					document is parsed, before any component is defined.
 				</li>
 			</ul>
 			<CodeBlock

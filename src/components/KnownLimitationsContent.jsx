@@ -481,10 +481,10 @@ export function KnownLimitationsContent() {
 				rules fail it. Scan such pages in a browser.
 			</p>
 
-			<h3>A font size is kept as written</h3>
+			<h3 id="jsdom-font-size">jsdom 29 and earlier keep a font size as written</h3>
 			<p>
-				A browser reports a computed font size in px. jsdom keeps a keyword or a <code>calc()</code>{" "}
-				as written.
+				A browser reports a computed font size in px, and so does jsdom 31. jsdom 29 keeps a keyword
+				or a <code>calc()</code> as written.
 			</p>
 			<p>
 				The engine reads the keywords at a browser's sizes for a 16px default (
@@ -493,8 +493,8 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>
 				<code>larger</code> and <code>smaller</code>, which depend on the parent's size, are not
-				resolved under jsdom. Such text is held to the normal-text ratio, and its message gives its
-				size as 0px. A browser resolves both.
+				resolved under jsdom 29. Such text is held to the normal-text ratio, and its message gives its
+				size as 0px. A browser and jsdom 31 resolve both.
 			</p>
 
 			<h3>A shadow root's own style sheets are ignored</h3>
@@ -669,7 +669,7 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>In a browser, the pseudo-element's box is measured.</p>
 
-			<h3>A currency sign in a flex or grid item, a float or a positioned box is read with the text beside it</h3>
+			<h3 id="jsdom-currency-sign">Under jsdom 29 and earlier, a currency sign in a flex or grid item, a float or a positioned box is read with the text beside it</h3>
 			<p>
 				A browser computes the <code>display</code> of a flex or grid item, a float and an absolutely
 				positioned box as a block. So a sign there is not on the same line as the digits beside it,
@@ -680,20 +680,20 @@ export function KnownLimitationsContent() {
 				judges it as a graphic.
 			</p>
 			<p>
-				jsdom computes no such <code>display</code>, and the engine doesn't infer boxes from{" "}
+				jsdom 29 computes no such <code>display</code>, and the engine doesn't infer boxes from{" "}
 				<code>flex</code>, <code>grid</code>, <code>float</code> or <code>position</code>. Only block
 				elements, <code>&lt;br&gt;</code> and a link's text (unless its nearest character is a
 				digit) end a run.
 			</p>
 			<p>
 				So <code>{'<div style="display:flex"><span>$</span><span>45.00</span></div>'}</code> is text
-				there, held to the text ratio by <code>contrast-minimum</code>. Scan in a browser for the
-				layout's answer.
+				there, held to the text ratio by <code>contrast-minimum</code>. jsdom 31 computes these boxes
+				as blocks, as a browser does. Scan in a browser, or under jsdom 31, for the layout's answer.
 			</p>
 
-			<h3>Layered and conditional CSS is applied to what hides an element, with jsdom's media</h3>
+			<h3 id="jsdom-layered-css">Under jsdom 29 and earlier, layered and conditional CSS is applied to what hides an element, with jsdom's media</h3>
 			<p>
-				jsdom's <code>getComputedStyle</code> reads no rule inside <code>@layer</code>,{" "}
+				jsdom 29's <code>getComputedStyle</code> reads no rule inside <code>@layer</code>,{" "}
 				<code>@supports</code> or <code>@container</code>. So a Tailwind v4 page's{" "}
 				<code>hidden</code> and <code>sr-only</code> hid nothing there.
 			</p>
@@ -712,6 +712,11 @@ export function KnownLimitationsContent() {
 				parses. <code>@container</code> doesn't apply. A <code>revert</code>,{" "}
 				<code>revert-layer</code> or <code>var()</code> value leaves jsdom's. Other properties,
 				colors among them, are still jsdom's.
+			</p>
+			<p>
+				jsdom 31 applies <code>@layer</code>, <code>@supports</code> and <code>@media</code> itself,
+				measuring width queries against its window (1024px wide by default). The engine leaves them
+				to it.
 			</p>
 			<p>Scan in a browser for a page that changes what it shows by viewport.</p>
 

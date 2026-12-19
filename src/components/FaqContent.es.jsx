@@ -10,8 +10,8 @@ export function FaqContent() {
 				<h2 id="results-changed-1-20">"Mis resultados cambiaron al actualizar a core 1.20"</h2>
 				<p>
 					La 1.20.0 gradúa cada hallazgo según su impacto en una persona, y cambia la gravedad
-					predeterminada de 59 reglas. Los resultados siguen igual, salvo en una regla ARIA. Lo que
-					puedes notar:
+					predeterminada de 59 reglas. Los resultados siguen igual, salvo en una regla ARIA. La 1.20.1
+					hace que los resultados con jsdom 31 coincidan con los de un navegador. Lo que puedes notar:
 				</p>
 				<dl>
 					<dt>Una gravedad por hallazgo</dt>
@@ -115,6 +115,21 @@ export function FaqContent() {
 						core 1.20 o posterior. El pack de WAI-ARIA 1.2.0 necesita core 1.20. Consulta{" "}
 						<a href="/configuration/packs/#severity-levels">Qué gravedad tiene cada hallazgo</a> en
 						Packs.
+					</dd>
+					<dt>La 1.20.1 coincide con un navegador con jsdom 31</dt>
+					<dd>
+						jsdom 31 calcula <code>var()</code>, <code>em</code>, <code>calc()</code>, las palabras clave de tamaño de fuente y los elementos flex como un navegador, y aplica él mismo <code>@layer</code>, <code>@supports</code> y <code>@media</code>. El motor se los deja a él, así que <code>hidden md:block</code> de Tailwind ya no se toma por oculto. Con jsdom 29 no cambia nada. Consulta <a href="/help/known-limitations/">Limitaciones conocidas</a>.
+					</dd>
+					<dd>
+						Un análisis con jsdom 31 también tarda mucho menos: una página de prueba grande pasó de 56 s a 6,7 s. En un archivo de configuración de jsdom, <code>{"liveRegionHookScript({ early: true })"}</code> observa el documento desde el principio, aunque jsdom 31 dispara <code>load</code> más tarde que jsdom 29.
+					</dd>
+					<dt>Correcciones menores de la 1.20.1</dt>
+					<dd>
+						<ul>
+							<li><code>contrast.rootCanvasFallback</code> se acepta en una ventana que no calcula estilos, como una ya cerrada.</li>
+							<li><code>engine.incomplete.timeBudgetMs</code> es el presupuesto completo del análisis cuando a las reglas se les acaba el tiempo después de obtener las hojas de estilo de la página.</li>
+							<li>El botón «Cómo comprobarlo» del informe HTML, cerrado, mide 24 px de alto, y la página de procedimientos ya no se desplaza en horizontal a 320 px.</li>
+						</ul>
 					</dd>
 				</dl>
 				<p>

@@ -383,7 +383,7 @@ export function StandaloneUsageContent() {
 			<ul>
 				<li>ドライバーの初期化スクリプト用APIを使う</li>
 				<li>自分で作るページなら、<code>&lt;head&gt;</code>の最初の<code>&lt;script&gt;</code>として置く</li>
-				<li>jsdomのセットアップファイルでは<code>{"{ early: true }"}</code>を渡す。このファイルは、ドキュメントの読み込み後、どのコンポーネントも定義される前に実行されます。</li>
+				<li>jsdomのセットアップファイルでは<code>{"{ early: true }"}</code>を渡す。このファイルは、ドキュメントの解析後、どのコンポーネントも定義される前に実行されます。</li>
 			</ul>
 			<CodeBlock
 				lang="js"
