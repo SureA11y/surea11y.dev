@@ -63,8 +63,10 @@ const moreHooksCaveat = (repo) => (
 		<p>
 			Wie der Internals-Hook sind beide für Test- und Audit-Läufe gedacht: Jedes Skript der Seite
 			kann lesen, was sie aufzeichnen. <code>announcements()</code> ist das, was die Seite zur
-			Ansage bereitgestellt hat, nicht das, was ein Screenreader gesagt hat. Ohne den
-			Live-Region-Hook ist es <code>null</code>.
+			Ansage bereitgestellt hat, nicht das, was ein Screenreader gesagt hat.
+		</p>
+		<p>
+			Die Hooks wirken ab der nächsten Navigation. Einer, der nach dem Laden der Seite installiert wurde, zeichnet also bis zum Neuladen nichts auf. <code>announcements()</code> gibt dann <code>null</code> zurück: Der Live-Region-Hook lief in diesem Dokument nicht. Eine leere Liste bedeutet, dass er lief und nichts angesagt wurde.
 		</p>
 		<p>
 			Fehlt einer der beiden Hooks, meldet <code>getScanNotes()</code>, wenn Befunde, die er
@@ -494,11 +496,16 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					Beide werden wie der Internals-Hook installiert, auf der Seite oder ihrem Browser-Kontext,
-					bevor sie navigiert. Mit <code>@playwright/test</code> installieren Sie sie in einem{" "}
-					<code>beforeEach</code> auf der Fixture <code>context</code>.
-				</p>
+				<>
+					<p>
+						Beide werden wie der Internals-Hook installiert, auf der Seite oder ihrem Browser-Kontext,
+						bevor sie navigiert. Mit <code>@playwright/test</code> installieren Sie sie in einem{" "}
+						<code>beforeEach</code> auf der Fixture <code>context</code>.
+					</p>
+					<p>
+						Um einen Browser zu scannen, mit dem Sie sich über <code>chromium.connectOverCDP()</code> verbinden, installieren Sie die Hooks in einem neuen Kontext und öffnen die Seite dort. Ein bereits geladener Tab erhält sie erst, wenn er erneut navigiert.
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("playwright"),
 		},
@@ -586,10 +593,15 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					Beide werden wie der Internals-Hook über <code>page.evaluateOnNewDocument()</code>{" "}
-					installiert, vor <code>page.goto()</code>.
-				</p>
+				<>
+					<p>
+						Beide werden wie der Internals-Hook über <code>page.evaluateOnNewDocument()</code>{" "}
+						installiert, vor <code>page.goto()</code>.
+					</p>
+					<p>
+						Um einen Browser zu scannen, mit dem Sie sich über <code>puppeteer.connect()</code> verbinden, öffnen Sie eine neue Seite, installieren die Hooks darauf und navigieren dort. Ein bereits geladener Tab erhält sie erst, wenn er erneut navigiert.
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("puppeteer"),
 		},

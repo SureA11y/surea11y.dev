@@ -52,9 +52,10 @@ const moreHooksCaveat = (repo) => (
 		<p>
 			internalsフックと同じく、どちらもテストや監査の実行のためのものです。記録した内容はページのどのスクリプトからも読めます。
 			<code>announcements()</code>
-			はページが読み上げ用に提供した内容で、スクリーンリーダーが実際に読み上げた内容ではありません。ライブリージョンフックがなければ
-			<code>null</code>
-			です。
+			はページが読み上げ用に提供した内容で、スクリーンリーダーが実際に読み上げた内容ではありません。
+		</p>
+		<p>
+			フックは次のナビゲーションから有効になるため、ページの読み込み後にインストールしたフックは、再読み込みするまで何も記録しません。その場合、<code>announcements()</code>は<code>null</code>を返します。そのドキュメントでライブリージョンフックが動作しなかったということです。空のリストは、フックが動作し、何も読み上げ用に提供されなかったことを意味します。
 		</p>
 		<p>
 			どちらかのフックがない場合、そのフックなら判断できた検出結果がフックなしで判定されたときに
@@ -522,15 +523,20 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					どちらもinternalsフックと同じように、ページまたはそのブラウザーコンテキストに、ナビゲーションの前にインストールします。
-					<code>@playwright/test</code>
-					では、
-					<code>context</code>
-					フィクスチャーの
-					<code>beforeEach</code>
-					でインストールしてください。
-				</p>
+				<>
+					<p>
+						どちらもinternalsフックと同じように、ページまたはそのブラウザーコンテキストに、ナビゲーションの前にインストールします。
+						<code>@playwright/test</code>
+						では、
+						<code>context</code>
+						フィクスチャーの
+						<code>beforeEach</code>
+						でインストールしてください。
+					</p>
+					<p>
+						<code>chromium.connectOverCDP()</code>で接続したブラウザーをスキャンするには、新しいコンテキストにフックをインストールし、そこでページを開いてください。読み込み済みのタブには、次にナビゲーションするまでフックが入りません。
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("playwright"),
 		},
@@ -616,13 +622,18 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					どちらもinternalsフックと同じように、
-					<code>page.goto()</code>
-					の前に
-					<code>page.evaluateOnNewDocument()</code>
-					でインストールします。
-				</p>
+				<>
+					<p>
+						どちらもinternalsフックと同じように、
+						<code>page.goto()</code>
+						の前に
+						<code>page.evaluateOnNewDocument()</code>
+						でインストールします。
+					</p>
+					<p>
+						<code>puppeteer.connect()</code>で接続したブラウザーをスキャンするには、新しいページを開いてフックをインストールし、そこでナビゲーションしてください。読み込み済みのタブには、次にナビゲーションするまでフックが入りません。
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("puppeteer"),
 		},

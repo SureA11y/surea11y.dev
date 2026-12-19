@@ -60,8 +60,10 @@ const moreHooksCaveat = (repo) => (
 		<p>
 			Como el hook de internals, ambos son para ejecuciones de pruebas y auditorías: cualquier
 			script de la página puede leer lo que registran. <code>announcements()</code> es lo que la
-			página puso a disposición para anunciar, no lo que dijo un lector de pantalla. Es{" "}
-			<code>null</code> sin el hook de regiones vivas.
+			página puso a disposición para anunciar, no lo que dijo un lector de pantalla.
+		</p>
+		<p>
+			Los hooks tienen efecto desde la siguiente navegación, así que uno instalado después de que la página cargara no registra nada hasta que se recarga. Entonces <code>announcements()</code> devuelve <code>null</code>: el hook de regiones vivas no se ejecutó en ese documento. Una lista vacía significa que se ejecutó y no se anunció nada.
 		</p>
 		<p>
 			Sin alguno de los dos hooks, <code>getScanNotes()</code> avisa cuando se juzgaron sin él
@@ -485,11 +487,16 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					Ambos se instalan como el hook de internals, en la página o en su contexto de navegador, antes
-					de que navegue. Con <code>@playwright/test</code>, instálalos en un <code>beforeEach</code>{" "}
-					sobre el fixture <code>context</code>.
-				</p>
+				<>
+					<p>
+						Ambos se instalan como el hook de internals, en la página o en su contexto de navegador, antes
+						de que navegue. Con <code>@playwright/test</code>, instálalos en un <code>beforeEach</code>{" "}
+						sobre el fixture <code>context</code>.
+					</p>
+					<p>
+						Para analizar un navegador al que te conectas con <code>chromium.connectOverCDP()</code>, instala los hooks en un contexto nuevo y abre la página en él. Una pestaña que ya ha cargado no los recibe hasta que vuelve a navegar.
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("playwright"),
 		},
@@ -576,10 +583,15 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					Ambos se instalan como el hook de internals, mediante{" "}
-					<code>page.evaluateOnNewDocument()</code>, antes de <code>page.goto()</code>.
-				</p>
+				<>
+					<p>
+						Ambos se instalan como el hook de internals, mediante{" "}
+						<code>page.evaluateOnNewDocument()</code>, antes de <code>page.goto()</code>.
+					</p>
+					<p>
+						Para analizar un navegador al que te conectas con <code>puppeteer.connect()</code>, abre una página nueva, instala los hooks en ella y navega allí. Una pestaña que ya ha cargado no los recibe hasta que vuelve a navegar.
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("puppeteer"),
 		},
