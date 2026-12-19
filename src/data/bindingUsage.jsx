@@ -56,7 +56,10 @@ const moreHooksCaveat = (repo) => (
 		<p>
 			Like the internals hook, both are for test and audit runs: any script on the page can read
 			what they record. <code>announcements()</code> is what the page made available to announce,
-			not what a screen reader said. It is <code>null</code> without the live-region hook.
+			not what a screen reader said.
+		</p>
+		<p>
+			The hooks take effect from the next navigation, so one installed after the page loaded records nothing until a reload. <code>announcements()</code> then returns <code>null</code>: the live-region hook didn't run in that document. An empty list means it ran and nothing was announced.
 		</p>
 		<p>
 			Without either hook, <code>getScanNotes()</code> says when findings it would have decided
@@ -467,11 +470,16 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					Both install as the internals hook does, on the page or on its browser context, before it
-					navigates. With <code>@playwright/test</code>, install them in a <code>beforeEach</code> on
-					the <code>context</code> fixture.
-				</p>
+				<>
+					<p>
+						Both install as the internals hook does, on the page or on its browser context, before it
+						navigates. With <code>@playwright/test</code>, install them in a <code>beforeEach</code> on
+						the <code>context</code> fixture.
+					</p>
+					<p>
+						To scan a browser you attach to with <code>chromium.connectOverCDP()</code>, install the hooks on a new context and open the page there. A tab that has already loaded doesn't get them until it navigates again.
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("playwright"),
 		},
@@ -558,10 +566,15 @@ export const bindingUsage = {
 				"// [{ text: 'Saved', politeness: 'polite', ..., selector: '#status' }]",
 			],
 			note: (
-				<p>
-					Both install as the internals hook does, through <code>page.evaluateOnNewDocument()</code>,
-					before <code>page.goto()</code>.
-				</p>
+				<>
+					<p>
+						Both install as the internals hook does, through <code>page.evaluateOnNewDocument()</code>,
+						before <code>page.goto()</code>.
+					</p>
+					<p>
+						To scan a browser you attach to with <code>puppeteer.connect()</code>, open a new page, install the hooks on it, and navigate there. A tab that has already loaded doesn't get them until it navigates again.
+					</p>
+				</>
 			),
 			caveat: moreHooksCaveat("puppeteer"),
 		},
