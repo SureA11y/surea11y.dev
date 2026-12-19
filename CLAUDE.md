@@ -1748,6 +1748,6 @@ Every language:
 - From the `tested-badge` branch: `check:a11y` scans every built `.html`
   page (sample reports and procedures included), and the accessibility
   statement gives the build's release date (`src/components/statementDates.js`,
-  README "Release date"). The footer's bottom row repeats it beside the core
+  README "Dates"). The footer's bottom row repeats it beside the core
   version the site documents (`footer.documents`, `footer.released`; from
   `engine.generated.json`), so every deploy changes every page's HTML.
