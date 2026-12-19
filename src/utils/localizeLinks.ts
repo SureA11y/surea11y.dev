@@ -1,9 +1,9 @@
 import { DEFAULT_LOCALE, localeCodes, type Locale } from "../i18n/locales";
 
 const prefixed = localeCodes.filter((code) => code !== DEFAULT_LOCALE).join("|");
-// Root-relative hrefs that aren't protocol-relative ("//…") and don't already
-// start with a locale prefix ("/es/…").
-const HREF_RE = new RegExp(`href="/(?!/|(?:${prefixed})(?:/|"))([^"]*)"`, "g");
+// Root-relative hrefs that aren't protocol-relative ("//…"), don't already
+// start with a locale prefix ("/es/…"), and aren't badge files, which exist once.
+const HREF_RE = new RegExp(`href="/(?!/|badge/|(?:${prefixed})(?:/|"))([^"]*)"`, "g");
 
 /**
  * Content components (and RulePage's related-rule/deprecation links) are
