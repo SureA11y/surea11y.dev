@@ -1728,3 +1728,24 @@ Only `text-spacing-content-loss`'s `reports` changed in rule text
   test-matchers failure message was generated with test-matchers 2.1.0 under
   jsdom (its README's sample still says core 1.17.0). Homepage terminal,
   sample HTML reports and procedures follow.
+
+## Core 1.20.1 update (2026-12-19)
+
+Pinned `@surea11y/core` 1.20.1 (bindings, CLI, test-matchers and packs
+unchanged). Fixes results under jsdom 31; the CLI uses jsdom 29.1.1, so its
+samples didn't change. No rule text, review step or locale count changed.
+Every language:
+
+- Known limitations: the font-size, currency-sign and layered-CSS entries say
+  "jsdom 29 and earlier" and what jsdom 31 does, with explicit ids
+  (`#jsdom-font-size`, `#jsdom-currency-sign`, `#jsdom-layered-css`).
+  Standalone: the jsdom setup file runs once the document is parsed.
+- FAQ: two 1.20.1 entries in `#results-changed-1-20`.
+- Samples re-run with CLI 1.8.0 on core 1.20.1: same output, version line
+  only; test-matchers, Output schema, the homepage terminal and Packs
+  (`^1.20.1` from `surea11y-pack new`) follow. Sample HTML reports and
+  procedures regenerated (core's 24 px toggles, procedures page reflow).
+- From the `tested-badge` branch: `check:a11y` scans every built `.html`
+  page (sample reports and procedures included), and the accessibility
+  statement gives the build's release date (`src/components/statementDates.js`,
+  README "Accessibility statement date").
