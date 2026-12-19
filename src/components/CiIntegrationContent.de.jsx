@@ -304,6 +304,9 @@ export function CiIntegrationContent() {
 				</a>{" "}
 				in der CLI-Dokumentation (auf GitHub).
 			</p>
+			<p>
+				Führen Sie SureA11y regelmäßig als Teil Ihrer Tests aus? Mit <a href="/tested/">SureA11y Tested</a> können Sie diese Praxis sichtbar machen.
+			</p>
 		</>
 	);
 }

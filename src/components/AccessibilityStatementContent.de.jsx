@@ -48,6 +48,17 @@ export function AccessibilityStatementContent() {
 				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
 			</p>
 			<p>
+				<a href="/tested/">
+					<img
+						src="/badge/surea11y-tested-light-32.svg"
+						alt="SureA11y tested"
+						lang="en"
+						width="204"
+						height="32"
+					/>
+				</a>
+			</p>
+			<p>
 				<strong>Automatisierte Scans sind immer nur eine Untergrenze, keine Obergrenze</strong>, deshalb sind sie
 				nicht die einzige Prüfung, die diese Website erhält. Auf dieser Haltung baut das ganze
 				Projekt auf: Automatisierte Werkzeuge können Ihnen nicht alles sagen. Änderungen werden

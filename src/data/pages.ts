@@ -208,7 +208,15 @@ export const contentPages: ContentPage[] = [
 		href: "/accessibility-statement/",
 		title: "Accessibility statement",
 		description:
-			"How surea11y.dev itself is tested for WCAG 2.2 AA conformance — automated scanning with @surea11y/core plus manual keyboard and screen-reader testing.",
+			"How surea11y.dev is tested for accessibility, using @surea11y/core alongside manual keyboard and screen-reader testing.",
 		content: "AccessibilityStatementContent",
+	},
+
+	{
+		href: "/tested/",
+		title: "surea11y · tested",
+		description:
+			"What the surea11y · tested badge means, what it doesn't, and how to add it to your project.",
+		content: "TestedContent",
 	},
 ];

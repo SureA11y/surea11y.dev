@@ -1,0 +1,6 @@
+# Official surea11y · tested badge files. The URLs are permanent: never rename
+# or remove a file here. Cached for a day (not immutable) so a corrected file
+# can still roll out.
+/badge/*
+  Cache-Control: public, max-age=86400
+  X-Content-Type-Options: nosniff

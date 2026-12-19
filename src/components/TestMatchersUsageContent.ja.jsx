@@ -734,6 +734,11 @@ export function TestMatchersUsageContent() {
 			<p>
 				<code>engineOptions</code>の全体（ロケール、コントラストのモード、Shadow DOM、カスタムルール、WCAGバージョンのタグの組み合わせ）については<a href={`${core}/docs/ENGINE_OPTIONS.md`}><code>ENGINE_OPTIONS.md</code></a>を参照してください。このパッケージは、そのリファレンスを重複して持つのではなく、渡されたものをそのまま転送します。
 			</p>
+			<p>
+				テストの一環としてSureA11yを日常的に実行していますか？
+				<a href="/tested/">SureA11y Tested</a>
+				で、その取り組みを見えるようにできます。
+			</p>
 		</>
 	);
 }

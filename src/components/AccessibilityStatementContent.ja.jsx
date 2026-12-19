@@ -49,6 +49,17 @@ export function AccessibilityStatementContent() {
 				を参照してください。
 			</p>
 			<p>
+				<a href="/tested/">
+					<img
+						src="/badge/surea11y-tested-light-32.svg"
+						alt="SureA11y tested"
+						lang="en"
+						width="204"
+						height="32"
+					/>
+				</a>
+			</p>
+			<p>
 				<strong>自動スキャンはあくまで最低ラインであり、上限ではありません</strong>
 				。そのため、このサイトのチェックは自動スキャンだけではありません。「自動ツールですべてがわかるわけではない」というのが、このプロジェクト全体の前提です。変更は手動のアクセシビリティテストの対象にもなります。
 			</p>

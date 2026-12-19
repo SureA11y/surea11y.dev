@@ -906,6 +906,10 @@ export function TestMatchersUsageContent() {
 				<a href={`${core}/docs/ENGINE_OPTIONS.md`}><code>ENGINE_OPTIONS.md</code></a>. This package
 				forwards whatever you pass rather than duplicating that reference.
 			</p>
+			<p>
+				Running SureA11y routinely as part of your testing? You can make that practice visible with{" "}
+				<a href="/tested/">SureA11y Tested</a>.
+			</p>
 		</>
 	);
 }

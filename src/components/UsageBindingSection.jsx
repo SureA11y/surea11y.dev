@@ -103,6 +103,9 @@ export function UsageBindingSection({
 			<p>
 				<Trans k="usageBinding.nextSteps" locale={locale} values={{ list: formatLinkList(nextSteps, locale) }} />
 			</p>
+			<p>
+				<Trans k="usageBinding.tested" locale={locale} values={{ link: <a href="/tested/">SureA11y Tested</a> }} />
+			</p>
 		</>
 	);
 }

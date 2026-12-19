@@ -334,6 +334,11 @@ export function CiIntegrationContent() {
 				</a>
 				を参照してください。
 			</p>
+			<p>
+				テストの一環としてSureA11yを日常的に実行していますか？
+				<a href="/tested/">SureA11y Tested</a>
+				で、その取り組みを見えるようにできます。
+			</p>
 		</>
 	);
 }

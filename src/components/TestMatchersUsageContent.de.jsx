@@ -955,6 +955,9 @@ export function TestMatchersUsageContent() {
 				<a href={`${core}/docs/ENGINE_OPTIONS.md`}><code>ENGINE_OPTIONS.md</code></a>. Dieses Paket
 				reicht weiter, was Sie übergeben, statt diese Referenz zu duplizieren.
 			</p>
+			<p>
+				Führen Sie SureA11y regelmäßig als Teil Ihrer Tests aus? Mit <a href="/tested/">SureA11y Tested</a> können Sie diese Praxis sichtbar machen.
+			</p>
 		</>
 	);
 }

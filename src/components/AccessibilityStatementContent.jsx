@@ -44,6 +44,16 @@ export function AccessibilityStatementContent() {
 				See <a href="/help/known-limitations/">Known limitations</a>.
 			</p>
 			<p>
+				<a href="/tested/">
+					<img
+						src="/badge/surea11y-tested-light-32.svg"
+						alt="SureA11y tested"
+						width="204"
+						height="32"
+					/>
+				</a>
+			</p>
+			<p>
 				<strong>Automated scanning is only ever a floor, not a ceiling</strong>, so it isn't the only check this
 				site gets. That's the position this whole project is built on: automated tools can't tell
 				you everything. Changes are also subject to manual accessibility testing:

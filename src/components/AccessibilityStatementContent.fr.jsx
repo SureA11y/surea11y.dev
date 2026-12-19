@@ -44,6 +44,17 @@ export function AccessibilityStatementContent() {
 				pour qu’une personne le vérifie. Voir <a href="/help/known-limitations/">Limites connues</a>.
 			</p>
 			<p>
+				<a href="/tested/">
+					<img
+						src="/badge/surea11y-tested-light-32.svg"
+						alt="SureA11y tested"
+						lang="en"
+						width="204"
+						height="32"
+					/>
+				</a>
+			</p>
+			<p>
 				<strong>L’analyse automatisée n’est qu’un plancher, jamais un plafond</strong> : ce n’est
 				donc pas la seule vérification que reçoit ce site. Tout ce projet repose sur cette position :
 				les outils automatisés ne peuvent pas tout vous dire. Les modifications font aussi l’objet

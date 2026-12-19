@@ -290,6 +290,10 @@ export function CiIntegrationContent() {
 				</a>{" "}
 				in the CLI docs (on GitHub).
 			</p>
+			<p>
+				Running SureA11y routinely as part of your testing? You can make that practice visible with{" "}
+				<a href="/tested/">SureA11y Tested</a>.
+			</p>
 		</>
 	);
 }
