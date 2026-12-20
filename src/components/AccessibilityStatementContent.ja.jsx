@@ -1,5 +1,6 @@
 import React from "react";
 import { formatDate, manualTest, released } from "./statementDates.js";
+import { TestedBadge } from "./TestedBadge.jsx";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -26,7 +27,7 @@ export function AccessibilityStatementContent() {
 				<li>純粋な装飾ではないアイコンには、すべてテキストの代替があります。</li>
 			</ul>
 
-			<h2>このサイトのテスト方法</h2>
+			<h2 id="how-this-site-is-tested">このサイトのテスト方法</h2>
 			<p>
 				このサイトは
 				<code>@surea11y/core</code>
@@ -52,15 +53,7 @@ export function AccessibilityStatementContent() {
 				を参照してください。
 			</p>
 			<p>
-				<a href="/tested/">
-					<img
-						src="/badge/surea11y-tested-light-32.svg"
-						alt="SureA11y tested"
-						lang="en"
-						width="204"
-						height="32"
-					/>
-				</a>
+				<TestedBadge href="/tested/" lang="en" />
 			</p>
 			<p>
 				<strong>自動スキャンはあくまで最低ラインであり、上限ではありません</strong>

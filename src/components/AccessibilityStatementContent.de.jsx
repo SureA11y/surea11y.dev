@@ -1,5 +1,6 @@
 import React from "react";
 import { formatDate, manualTest, released } from "./statementDates.js";
+import { TestedBadge } from "./TestedBadge.jsx";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -30,7 +31,7 @@ export function AccessibilityStatementContent() {
 				<li>Jedes Icon, das nicht rein dekorativ ist, hat eine Textalternative.</li>
 			</ul>
 
-			<h2>Wie diese Website getestet wird</h2>
+			<h2 id="how-this-site-is-tested">Wie diese Website getestet wird</h2>
 			<p>
 				Diese Website wird vom selben Team gebaut, das <code>@surea11y/core</code> entwickelt. Es
 				wäre seltsam, gerade hier auf Tests mit der eigenen Engine zu verzichten. Das SureA11y-Team ist für die Barrierefreiheit dieser Website verantwortlich.
@@ -51,15 +52,7 @@ export function AccessibilityStatementContent() {
 				<a href="/help/known-limitations/">Bekannte Einschränkungen</a>.
 			</p>
 			<p>
-				<a href="/tested/">
-					<img
-						src="/badge/surea11y-tested-light-32.svg"
-						alt="SureA11y tested"
-						lang="en"
-						width="204"
-						height="32"
-					/>
-				</a>
+				<TestedBadge href="/tested/" lang="en" />
 			</p>
 			<p>
 				<strong>Automatisierte Scans sind immer nur eine Untergrenze, keine Obergrenze</strong>, deshalb sind sie

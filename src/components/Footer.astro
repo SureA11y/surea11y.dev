@@ -6,6 +6,7 @@ import { t, type Locale } from "../i18n/t";
 import { localizePath } from "../i18n/paths";
 import engine from "../data/engine.generated.json";
 import { formatDate, released } from "./statementDates.js";
+import { TestedBadge } from "./TestedBadge.jsx";
 
 interface Props {
 	locale?: Locale;
@@ -60,6 +61,13 @@ const [beforeDate, afterDate] = t("footer.released", locale, { date: "\u0000" })
 		<p class="footer-meta">
 			<span>{t("footer.documents", locale, { version: engine.version })}</span>
 			<span>{beforeDate}<time datetime={released}>{formatDate(released, locale === "en" ? "en-GB" : locale)}</time>{afterDate}</span>
+		</p>
+		<p class="footer-badge">
+			<TestedBadge
+				href={`${localizePath("/accessibility-statement/", locale)}#how-this-site-is-tested`}
+				size={26}
+				lang={locale === "en" ? undefined : "en"}
+			/>
 		</p>
 	</div>
 </footer>
@@ -170,6 +178,16 @@ const [beforeDate, afterDate] = t("footer.released", locale, { date: "\u0000" })
 
 	.footer-base p {
 		margin: 0;
+	}
+
+	.footer-badge {
+		display: flex;
+		align-items: center;
+	}
+
+	.footer-badge :global(a) {
+		display: inline-flex;
+		border-radius: var(--radius-sm);
 	}
 
 	.footer-meta span + span::before {

@@ -1,5 +1,6 @@
 import React from "react";
 import { formatDate, manualTest, released } from "./statementDates.js";
+import { TestedBadge } from "./TestedBadge.jsx";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -27,7 +28,7 @@ export function AccessibilityStatementContent() {
 				<li>Every icon that isn't purely decorative carries a text alternative.</li>
 			</ul>
 
-			<h2>How this site is tested</h2>
+			<h2 id="how-this-site-is-tested">How this site is tested</h2>
 			<p>
 				This site is built by the same team that builds <code>@surea11y/core</code>, so it would
 				be a strange place to skip testing with our own engine. The SureA11y team is responsible for this site's accessibility.
@@ -47,14 +48,7 @@ export function AccessibilityStatementContent() {
 				See <a href="/help/known-limitations/">Known limitations</a>.
 			</p>
 			<p>
-				<a href="/tested/">
-					<img
-						src="/badge/surea11y-tested-light-32.svg"
-						alt="SureA11y tested"
-						width="204"
-						height="32"
-					/>
-				</a>
+				<TestedBadge href="/tested/" />
 			</p>
 			<p>
 				<strong>Automated scanning is only ever a floor, not a ceiling</strong>, so it isn't the only check this

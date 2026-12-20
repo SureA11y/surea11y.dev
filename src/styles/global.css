@@ -95,6 +95,16 @@ a:focus-visible {
 	color-scheme: dark;
 }
 
+/* The badge variant follows the page background, which the theme toggle sets. */
+.tested-badge-dark,
+[data-surface="dark"] .tested-badge-light {
+	display: none;
+}
+
+[data-surface="dark"] .tested-badge-dark {
+	display: inline;
+}
+
 /* The light theme is a step softer than the brand's paper (#F7F8F6) with
    pure-white cards, which glared on bright screens. Contrast holds against
    the darkest of these (#EAECE7): body text and links well above 7:1, the

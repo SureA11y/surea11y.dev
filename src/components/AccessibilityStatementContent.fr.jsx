@@ -1,5 +1,6 @@
 import React from "react";
 import { formatDate, manualTest, released } from "./statementDates.js";
+import { TestedBadge } from "./TestedBadge.jsx";
 
 const core = "https://github.com/SureA11y/core";
 
@@ -27,7 +28,7 @@ export function AccessibilityStatementContent() {
 				<li>Chaque icône qui n’est pas purement décorative a une alternative textuelle.</li>
 			</ul>
 
-			<h2>Comment ce site est testé</h2>
+			<h2 id="how-this-site-is-tested">Comment ce site est testé</h2>
 			<p>
 				Ce site est construit par l’équipe qui développe <code>@surea11y/core</code> : ce serait
 				un drôle d’endroit pour se passer de notre propre moteur. L’équipe SureA11y est responsable de l’accessibilité de ce site.
@@ -47,15 +48,7 @@ export function AccessibilityStatementContent() {
 				pour qu’une personne le vérifie. Voir <a href="/help/known-limitations/">Limites connues</a>.
 			</p>
 			<p>
-				<a href="/tested/">
-					<img
-						src="/badge/surea11y-tested-light-32.svg"
-						alt="SureA11y tested"
-						lang="en"
-						width="204"
-						height="32"
-					/>
-				</a>
+				<TestedBadge href="/tested/" lang="en" />
 			</p>
 			<p>
 				<strong>L’analyse automatisée n’est qu’un plancher, jamais un plafond</strong> : ce n’est
