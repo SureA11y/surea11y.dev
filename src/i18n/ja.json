@@ -23,6 +23,7 @@
 	"breadcrumbs.home": "ホーム",
 	"toc.onThisPage": "このページの内容",
 	"footer.copyright": "© {year} SureA11y",
+	"footer.trademark": "SureA11yおよびsurea11y · testedバッジは商標です。",
 	"footer.documents": "@surea11y/core {version}のドキュメント",
 	"footer.released": "{date}公開",
 	"footer.nav": "フッター",

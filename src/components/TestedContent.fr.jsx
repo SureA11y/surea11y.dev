@@ -194,7 +194,9 @@ export function TestedContent() {
 			<p>
 				Vous n’avez pas besoin de réussir toutes les vérifications, d’atteindre un score, de vous
 				inscrire ni de nous demander l’autorisation. Vous pouvez afficher le badge officiel{" "}
-				<code>surea11y · tested</code>, sans le modifier, conformément à ces règles.
+				<code>surea11y · tested</code>, sans le modifier, conformément à ces règles. L’autorisation ne couvre
+				aucun autre usage. Si un badge cesse de respecter les règles, l’autorisation pour ce badge
+				prend fin, et nous pouvons vous demander de le retirer.
 			</p>
 
 			<h3>L’ajouter</h3>

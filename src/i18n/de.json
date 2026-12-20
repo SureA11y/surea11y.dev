@@ -23,6 +23,7 @@
 	"breadcrumbs.home": "Startseite",
 	"toc.onThisPage": "Auf dieser Seite",
 	"footer.copyright": "© {year} SureA11y",
+	"footer.trademark": "SureA11y und das Badge surea11y · tested sind Marken.",
 	"footer.documents": "Dokumentiert @surea11y/core {version}",
 	"footer.released": "Veröffentlicht am {date}",
 	"footer.nav": "Fußzeile",

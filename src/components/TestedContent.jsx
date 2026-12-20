@@ -183,7 +183,8 @@ export function TestedContent() {
 			<p>
 				You don't need to pass every check, reach a score, register, or ask us first. You may
 				display the official <code>surea11y · tested</code> badge, unmodified, in line with these
-				rules.
+				rules. The permission covers no other use. If a badge stops meeting the rules, the
+				permission for it ends, and we may ask you to remove it.
 			</p>
 
 			<h3>Add it</h3>

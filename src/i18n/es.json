@@ -23,6 +23,7 @@
 	"breadcrumbs.home": "Inicio",
 	"toc.onThisPage": "En esta página",
 	"footer.copyright": "© {year} SureA11y",
+	"footer.trademark": "SureA11y y la insignia surea11y · tested son marcas.",
 	"footer.documents": "Documenta @surea11y/core {version}",
 	"footer.released": "Publicado el {date}",
 	"footer.nav": "Pie de página",

@@ -193,7 +193,9 @@ export function TestedContent() {
 			<p>
 				No necesitas superar todas las comprobaciones, alcanzar una puntuación, registrarte ni
 				pedirnos permiso. Puedes mostrar la insignia oficial <code>surea11y · tested</code>, sin
-				modificar, de acuerdo con estas reglas.
+				modificar, de acuerdo con estas reglas. El permiso no cubre ningún otro uso. Si una
+				insignia deja de cumplir las reglas, el permiso para ella termina y podemos pedirte que la
+				quites.
 			</p>
 
 			<h3>Añádela</h3>

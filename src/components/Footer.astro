@@ -57,7 +57,10 @@ const [beforeDate, afterDate] = t("footer.released", locale, { date: "\u0000" })
 		</nav>
 	</div>
 	<div class="footer-base">
-		<p>{t("footer.copyright", locale, { year })}</p>
+		<p>
+			{t("footer.copyright", locale, { year })}
+			<span class="footer-trademark">{t("footer.trademark", locale)}</span>
+		</p>
 		<p class="footer-meta">
 			<span>{t("footer.documents", locale, { version: engine.version })}</span>
 			<span>{beforeDate}<time datetime={released}>{formatDate(released, locale === "en" ? "en-GB" : locale)}</time>{afterDate}</span>
@@ -178,6 +181,10 @@ const [beforeDate, afterDate] = t("footer.released", locale, { date: "\u0000" })
 
 	.footer-base p {
 		margin: 0;
+	}
+
+	.footer-trademark {
+		display: block;
 	}
 
 	.footer-badge {

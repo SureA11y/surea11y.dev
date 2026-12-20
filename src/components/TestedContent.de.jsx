@@ -189,7 +189,9 @@ export function TestedContent() {
 			<p>
 				Sie müssen weder jeden Check bestehen noch eine Punktzahl erreichen, sich registrieren
 				oder uns vorher fragen. Sie dürfen das offizielle Badge <code>surea11y · tested</code>{" "}
-				unverändert und gemäß diesen Regeln zeigen.
+				unverändert und gemäß diesen Regeln zeigen. Die Erlaubnis gilt für keine andere Nutzung.
+				Erfüllt ein Badge die Regeln nicht mehr, erlischt die Erlaubnis dafür, und wir können Sie
+				bitten, es zu entfernen.
 			</p>
 
 			<h3>So fügen Sie es ein</h3>
