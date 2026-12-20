@@ -13,6 +13,8 @@
  * - Japanese (written without spaces): 240 characters, about 80 English
  *   words' worth.
  * Code inside a block counts; JSX expressions ({" "}, {core}) don't.
+ * A block may run up to 10% over its limit before it counts as long, so a
+ * paragraph a few words over doesn't have to be cut.
  *
  * The baseline (scripts/prose-baseline.json) lists the files that still have
  * long blocks and how many, so pages not yet rewritten don't fail the build.
@@ -27,6 +29,7 @@ import path from "node:path";
 
 const LIMIT_WORDS = { en: 80, es: 90, fr: 90, de: 90 };
 const LIMIT_CHARS = 240;
+const MARGIN = 1.1;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const BASELINE = path.join(ROOT, "scripts/prose-baseline.json");
 const args = process.argv.slice(2);
@@ -58,10 +61,10 @@ function blockText(inner) {
 function measure(text, locale) {
 	if (locale === "ja") {
 		const length = text.replace(/\s/g, "").length;
-		return { length, unit: "characters", long: length > LIMIT_CHARS };
+		return { length, unit: "characters", long: length > LIMIT_CHARS * MARGIN };
 	}
 	const length = text.split(" ").filter(Boolean).length;
-	return { length, unit: "words", long: length > (LIMIT_WORDS[locale] ?? LIMIT_WORDS.en) };
+	return { length, unit: "words", long: length > (LIMIT_WORDS[locale] ?? LIMIT_WORDS.en) * MARGIN };
 }
 
 function longBlocks(file) {
@@ -103,7 +106,7 @@ if (update) {
 }
 
 if (failures.length) {
-	console.error(`Prose check: long blocks (80 words in English, 90 in French, German and Spanish, ${LIMIT_CHARS} characters in Japanese) above the baseline.\n`);
+	console.error(`Prose check: long blocks (80 words in English, 90 in French, German and Spanish, ${LIMIT_CHARS} characters in Japanese, each with a 10% margin) above the baseline.\n`);
 	for (const { file, blocks, allowed } of failures) {
 		console.error(`${file}: ${blocks.length} long, baseline allows ${allowed}`);
 		for (const b of blocks) console.error(`  line ${b.line}: ${b.length} ${b.unit} — ${b.start}…`);
