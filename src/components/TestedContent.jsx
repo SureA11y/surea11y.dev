@@ -68,10 +68,13 @@ export function TestedContent() {
 			<p>
 				The people who run the project or site. They display it themselves, as their own statement
 				about how they work. SureA11y doesn't issue the badge, keep a list of who uses it, or check
-				each use. The badge applies only to what SureA11y actually tests. Anyone using it is asked
+				each use. The badge applies only to what SureA11y actually tests.
+			</p>
+			<p>
+				Anyone using it is asked
 				to follow <a href="#rules">the rules below</a>. Those
-				public rules, and the explanation on this page that every badge links to, are what keep the
-				badge's meaning clear.
+				public rules, and the explanation on this page, which every badge leads to directly or through
+				its site's accessibility statement, are what keep the badge's meaning clear.
 			</p>
 
 			<h2>If you saw this badge</h2>
@@ -274,8 +277,10 @@ export function TestedContent() {
 				</li>
 				<li>Don't call your product accessible, compliant, certified or passed because of the badge.</li>
 				<li>
-					Link the badge to this page wherever you can. Where you can't, as in print, add the
-					address <code>surea11y.dev/tested</code> as text if there's room.
+					Link the badge to this page, or to the part of your accessibility statement that says how
+					you use SureA11y. If you link to your statement, link to that part, not to the top of the
+					page, and make sure that part links to this page. Where you can't link, as in print, add
+					the address <code>surea11y.dev/tested</code> as text if there's room.
 				</li>
 			</ul>
 

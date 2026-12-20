@@ -71,9 +71,13 @@ export function TestedContent() {
 				Les personnes qui gèrent le projet ou le site. Elles l’affichent elles-mêmes, comme leur
 				propre déclaration sur leur façon de travailler. SureA11y ne délivre pas le badge, ne tient
 				pas de liste de ses utilisateurs et ne vérifie pas chaque usage. Le badge ne s’applique
-				qu’à ce que SureA11y teste réellement. Toute personne qui l’utilise est invitée à suivre{" "}
+				qu’à ce que SureA11y teste réellement.
+			</p>
+			<p>
+				Toute personne qui l’utilise est invitée à suivre{" "}
 				<a href="#rules">les règles ci-dessous</a>. Ces règles publiques, et l’explication de cette
-				page vers laquelle pointe chaque badge, sont ce qui garde son sens clair.
+				page, à laquelle mène chaque badge, directement ou par la déclaration d’accessibilité de son
+				site, sont ce qui garde son sens clair.
 			</p>
 
 			<h2>Si vous avez vu ce badge</h2>
@@ -292,9 +296,11 @@ export function TestedContent() {
 					badge.
 				</li>
 				<li>
-					Faites pointer le badge vers cette page chaque fois que possible. Là où ce n’est pas
-					possible, comme sur papier, ajoutez l’adresse <code>surea11y.dev/tested</code> en texte
-					s’il y a la place.
+					Faites pointer le badge vers cette page, ou vers la partie de votre déclaration
+					d’accessibilité qui explique comment vous utilisez SureA11y. Dans ce cas, pointez vers
+					cette partie, pas vers le haut de la page, et vérifiez qu’elle pointe vers cette page. Là
+					où vous ne pouvez pas mettre de lien, comme sur papier, ajoutez l’adresse{" "}
+					<code>surea11y.dev/tested</code> en texte s’il y a la place.
 				</li>
 			</ul>
 

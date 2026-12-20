@@ -71,9 +71,13 @@ export function TestedContent() {
 				Las personas que gestionan el proyecto o el sitio. La muestran ellas mismas, como una
 				declaración propia sobre su forma de trabajar. SureA11y no emite la insignia, no lleva una
 				lista de quién la usa y no revisa cada uso. La insignia se aplica solo a lo que SureA11y
-				prueba realmente. A quien la usa se le pide que siga <a href="#rules">las reglas de más
-				abajo</a>. Esas reglas públicas, y la explicación de esta página a la que enlaza cada
-				insignia, son lo que mantiene claro su significado.
+				prueba realmente.
+			</p>
+			<p>
+				A quien la usa se le pide que siga <a href="#rules">las reglas de más
+				abajo</a>. Esas reglas públicas, y la explicación de esta página, a la que lleva cada
+				insignia directamente o a través de la declaración de accesibilidad de su sitio, son lo que
+				mantiene claro su significado.
 			</p>
 
 			<h2>Si has visto esta insignia</h2>
@@ -291,8 +295,10 @@ export function TestedContent() {
 					insignia.
 				</li>
 				<li>
-					Enlaza la insignia a esta página siempre que puedas. Donde no puedas, como en papel,
-					añade la dirección <code>surea11y.dev/tested</code> como texto si hay espacio.
+					Enlaza la insignia a esta página, o a la parte de tu declaración de accesibilidad que explica
+					cómo usas SureA11y. Si la enlazas a tu declaración, enlaza esa parte, no el principio de la
+					página, y asegúrate de que esa parte enlace a esta página. Donde no puedas enlazar, como en
+					papel, añade la dirección <code>surea11y.dev/tested</code> como texto si hay espacio.
 				</li>
 			</ul>
 

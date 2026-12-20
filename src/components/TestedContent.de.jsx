@@ -70,9 +70,13 @@ export function TestedContent() {
 				Die Menschen, die das Projekt oder die Website betreiben. Sie zeigen es selbst, als eigene
 				Aussage darüber, wie sie arbeiten. SureA11y vergibt das Badge nicht, führt keine Liste
 				seiner Nutzer und prüft nicht jede Verwendung. Das Badge gilt nur für das, was SureA11y
-				tatsächlich testet. Wer es verwendet, wird gebeten, <a href="#rules">die Regeln weiter
-				unten</a> einzuhalten. Diese öffentlichen Regeln und die Erklärung auf dieser Seite, auf
-				die jedes Badge verlinkt, halten die Bedeutung des Badges klar.
+				tatsächlich testet.
+			</p>
+			<p>
+				Wer es verwendet, wird gebeten, <a href="#rules">die Regeln weiter
+				unten</a> einzuhalten. Diese öffentlichen Regeln und die Erklärung auf dieser Seite, zu
+				der jedes Badge direkt oder über die Erklärung zur Barrierefreiheit seiner Website führt,
+				halten die Bedeutung des Badges klar.
 			</p>
 
 			<h2>Wenn Sie dieses Badge gesehen haben</h2>
@@ -287,9 +291,11 @@ export function TestedContent() {
 					oder bestanden.
 				</li>
 				<li>
-					Verlinken Sie das Badge, wo immer möglich, auf diese Seite. Wo das nicht geht, etwa im
-					Druck, fügen Sie die Adresse <code>surea11y.dev/tested</code> als Text hinzu, wenn Platz
-					ist.
+					Verlinken Sie das Badge auf diese Seite oder auf den Teil Ihrer Erklärung zur
+					Barrierefreiheit, der beschreibt, wie Sie SureA11y einsetzen. Verlinken Sie dann genau
+					diesen Teil, nicht den Anfang der Seite, und sorgen Sie dafür, dass er auf diese Seite
+					verlinkt. Wo Sie nicht verlinken können, etwa im Druck, fügen Sie die Adresse{" "}
+					<code>surea11y.dev/tested</code> als Text hinzu, wenn Platz ist.
 				</li>
 			</ul>
 
