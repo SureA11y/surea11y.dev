@@ -27,8 +27,8 @@ export function HelpContent() {
 
 			<h2>Known limitations</h2>
 			<p>
-				The engine's known boundaries, named up front. Knowing them is what lets you trust the rest
-				of the results. Each comes with what to do about it:
+				The engine's known boundaries, named up front. Knowing where it can't be sure is what lets
+				you trust the rest of the results. Each comes with what to do about it:
 			</p>
 			<ul>
 				<li>what one scan of one page state can't see;</li>

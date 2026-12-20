@@ -37,7 +37,8 @@ export function CiIntegrationContent() {
 			</dl>
 			<p>
 				A green pipeline means no check failed, or no new one did. It is not a conformance claim,
-				and <code>cantTell</code> findings don't fail it.
+				and <code>cantTell</code> findings don't fail it. Make sure someone reads them: they are the
+				part a person has to check.
 			</p>
 
 			<h2>GitHub Actions</h2>

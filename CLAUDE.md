@@ -1425,6 +1425,17 @@ this, in every language:
   a link whose name would be a whole card goes on the card's heading,
   stretched over the card with `::after`.
 - Decorative separators are CSS (`content: "·" / ""`), not text.
+- "Sure" and "ally" echo the name ("sure ally"), a little more often than
+  plain writing would, only in its senses and only where literally true:
+  sure as certain about what is known and honest about what isn't (a pass
+  or fail only when the engine can be sure, `cantTell` when it can't);
+  "make sure" for a team's process; ally towards disabled people and
+  towards the people making things accessible, shown by what the texts
+  and tools do, never claimed. About once per section at most. Never in
+  rule text, result messages, statements, badge rules or regulatory
+  text, never next to "accessible" or "compliant", never as a stand-in
+  for the `confidence` field. Translations say what is natural in their
+  language and don't copy the echo.
 
 **Enforced in CI: `npm run check:prose`** (`scripts/check-prose.mjs`,
 source-only, no build). It counts the `<p>`, `<li>` and `<dd>` blocks in

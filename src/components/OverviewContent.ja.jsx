@@ -78,7 +78,7 @@ export function OverviewContent() {
 				<code>cantTell</code>
 				こそがこのプロジェクトの要です。判断できないものを黙って捨てるエンジンは、
 				<strong>短いレポートと、網羅できているという誤った感覚を生みます</strong>
-				。
+				。そのしわ寄せを受けるのは、見落とされた障壁に後で出会う人たちです。
 			</p>
 			<p>
 				結果の全体は
@@ -325,7 +325,7 @@ export function OverviewAbout() {
 				<a href="https://www.npmjs.com/org/surea11y">npm</a>
 				で公開しています。issue、議論、変更はすべて
 				<a href="https://github.com/SureA11y">GitHub</a>
-				上で公開の場で行っており、コントリビューションを歓迎します。コントリビューションのガイドラインは
+				上で公開の場で行っており、質問、障壁の報告、コントリビューションを歓迎します。コントリビューションのガイドラインは
 				<a href="https://github.com/SureA11y/core/blob/main/CONTRIBUTING.md">
 					<code>CONTRIBUTING.md</code>
 				</a>
@@ -342,7 +342,7 @@ export function OverviewAbout() {
 					<span className="stewardship-name">Jorge Rumoroso</span>
 				</p>
 				<p className="stewardship-role">
-					デジタルアクセシビリティの専門家。アクセシビリティの監査、標準、ガバナンスの分野で実務経験があります。
+					デジタルアクセシビリティの専門家。アクセシビリティの監査、標準、ガバナンスの分野で実務経験があります。surea11yは、自分の監査で使いたかったツールとして作りました。わかっていることと、わからないことを伝えるツールです。
 				</p>
 				<p className="stewardship-link">
 					<a href="https://www.linkedin.com/in/jorgerumoroso/">LinkedInプロフィール</a>

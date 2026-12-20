@@ -209,7 +209,8 @@ export function GettingStartedContent() {
 				beurteilen gab, werden nur gezählt.
 			</p>
 			<p>
-				Kein Kriterium steht unter <code>pass</code>. Ein Kriterium gilt nur dann als bestanden,
+				Kein Kriterium steht unter <code>pass</code>. Die Engine meldet ein Bestehen nur, wenn sie
+				sich sicher sein kann: Ein Kriterium gilt nur dann als bestanden,
 				wenn seine Regeln alles prüfen, was es verlangt, und das tut noch keines. Ergeben seine
 				Regeln alle <code>pass</code>, bleibt der Rest also Sache einer Person. Unter{" "}
 				<a href="/results-reports/output-schema/">Ergebnisse und Berichte</a> erfahren Sie, was

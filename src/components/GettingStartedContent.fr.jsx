@@ -209,7 +209,8 @@ export function GettingStartedContent() {
 				<code>cantTell</code>, laissés à une personne. Les 2 sans rien à juger sont seulement comptés.
 			</p>
 			<p>
-				Aucun critère n’apparaît en <code>pass</code>. Un critère ne réussit que si ses règles
+				Aucun critère n’apparaît en <code>pass</code>. Le moteur ne déclare une réussite que
+				lorsqu’il peut en être sûr : un critère ne réussit que si ses règles
 				vérifient tout ce qu’il demande, et aucun ne le fait encore. Là où ses règles réussissent
 				toutes, le reste revient donc toujours à une personne. Voir{" "}
 				<a href="/results-reports/output-schema/">Résultats et rapports</a> pour la signification de
