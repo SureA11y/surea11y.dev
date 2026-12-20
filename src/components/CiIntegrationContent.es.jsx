@@ -39,7 +39,7 @@ export function CiIntegrationContent() {
 			<p>
 				Un pipeline en verde significa que ninguna comprobación falló, o que no falló ninguna nueva.
 				No es una declaración de conformidad, y los hallazgos <code>cantTell</code> no lo hacen
-				fallar.
+				fallar. Asegúrate de que alguien los lea: son la parte que tiene que comprobar una persona.
 			</p>
 
 			<h2><span lang="en">GitHub Actions</span></h2>

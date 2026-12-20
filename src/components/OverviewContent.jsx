@@ -46,7 +46,7 @@ export function OverviewLead() {
 			<p>
 				It implements the W3C's{" "}
 				<a href="https://www.w3.org/TR/act-rules-format/">ACT Rules Format</a> and is checked
-				against ACT's own published test cases. When a case can't be settled automatically, it
+				against ACT's own published test cases. When it can't be sure of a case, it
 				says so, and tells you how to check it yourself.
 			</p>
 			<p>
@@ -74,7 +74,8 @@ export function OverviewContent() {
 				/>
 				<p className="home-statement">
 					<code>cantTell</code> is the point of the project. An engine that quietly drops what it
-					can't decide <strong>gives you a shorter report and a false sense of coverage</strong>.
+					can't decide <strong>gives you a shorter report and a false sense of coverage</strong>. The people who then meet
+					the barriers it skipped are the ones who pay for it.
 				</p>
 				<p>
 					See the <a href="/results-reports/output-schema/">Output schema</a> for the full result,
@@ -310,8 +311,8 @@ export function OverviewAbout() {
 			<p className="stewardship-body">
 				<code>@surea11y/core</code> and every integration package are published on{" "}
 				<a href="https://www.npmjs.com/org/surea11y">npm</a>. Issues, discussion, and changes all
-				happen publicly on <a href="https://github.com/SureA11y">GitHub</a>, and contributions are
-				welcome. See{" "}
+				happen publicly on <a href="https://github.com/SureA11y">GitHub</a>, and questions, barrier
+				reports and contributions are welcome. See{" "}
 				<a href="https://github.com/SureA11y/core/blob/main/CONTRIBUTING.md">
 					<code>CONTRIBUTING.md</code>
 				</a>{" "}
@@ -331,7 +332,8 @@ export function OverviewAbout() {
 				</p>
 				<p className="stewardship-role">
 					Digital accessibility specialist with professional experience in accessibility
-					auditing, standards, and governance.
+					auditing, standards, and governance. I built surea11y as the tool I wanted on my own
+					audits: one that says what it knows, and what it doesn't.
 				</p>
 				<p className="stewardship-link">
 					<a href="https://www.linkedin.com/in/jorgerumoroso/">LinkedIn profile</a>

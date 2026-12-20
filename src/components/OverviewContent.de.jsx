@@ -75,7 +75,8 @@ export function OverviewContent() {
 				/>
 			<p className="home-statement">
 				<code>cantTell</code> ist der Kern des Projekts. Eine Engine, die stillschweigend weglässt,
-				was sie nicht entscheiden kann, <strong>liefert Ihnen einen kürzeren Bericht und eine falsche Vorstellung von Abdeckung</strong>.
+				was sie nicht entscheiden kann, <strong>liefert Ihnen einen kürzeren Bericht und eine falsche Vorstellung von Abdeckung</strong>. Den Preis dafür zahlen die Menschen, die
+				später auf die übersprungenen Barrieren stoßen.
 			</p>
 			<p>
 				Das vollständige Ergebnis beschreibt das{" "}
@@ -308,7 +309,7 @@ export function OverviewAbout() {
 				<code>@surea11y/core</code> und jedes Integrationspaket sind auf{" "}
 				<a href="https://www.npmjs.com/org/surea11y">npm</a> veröffentlicht. Issues, Diskussionen
 				und Änderungen laufen öffentlich auf <a href="https://github.com/SureA11y">GitHub</a>, und
-				Beiträge sind willkommen. Die Richtlinien für Beiträge stehen in{" "}
+				Fragen, Meldungen von Barrieren und Beiträge sind willkommen. Die Richtlinien für Beiträge stehen in{" "}
 				<a href="https://github.com/SureA11y/core/blob/main/CONTRIBUTING.md">
 					<code>CONTRIBUTING.md</code>
 				</a>
@@ -330,7 +331,8 @@ export function OverviewAbout() {
 				</p>
 				<p className="stewardship-role">
 					Fachperson für digitale Barrierefreiheit mit Berufserfahrung in Barrierefreiheits-Audits,
-					Standards und Governance.
+					Standards und Governance. Ich habe surea11y als das Werkzeug gebaut, das ich mir für meine
+					eigenen Audits gewünscht habe: eines, das sagt, was es weiß, und was nicht.
 				</p>
 				<p className="stewardship-link">
 					<a href="https://www.linkedin.com/in/jorgerumoroso/">LinkedIn-Profil</a>

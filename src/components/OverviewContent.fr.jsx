@@ -75,7 +75,8 @@ export function OverviewContent() {
 				/>
 			<p className="home-statement">
 				<code>cantTell</code> est la raison d’être du projet. Un moteur qui écarte en silence ce
-				qu’il ne peut pas trancher <strong>vous donne un rapport plus court et un faux sentiment de couverture</strong>.
+				qu’il ne peut pas trancher <strong>vous donne un rapport plus court et un faux sentiment de couverture</strong>. Ce sont les personnes
+				qui rencontrent ensuite les obstacles qu’il a ignorés qui en paient le prix.
 			</p>
 			<p>
 				Voir le <a href="/results-reports/output-schema/">Schéma de sortie</a> pour le résultat
@@ -309,7 +310,7 @@ export function OverviewAbout() {
 				<code>@surea11y/core</code> et tous les paquets d’intégration sont publiés sur{" "}
 				<a href="https://www.npmjs.com/org/surea11y">npm</a>. Les tickets, les discussions et les
 				modifications se font publiquement sur <a href="https://github.com/SureA11y">GitHub</a>, et
-				les contributions sont bienvenues. Voir{" "}
+				les questions, les signalements d’obstacles et les contributions sont bienvenus. Voir{" "}
 				<a href="https://github.com/SureA11y/core/blob/main/CONTRIBUTING.md">
 					<code>CONTRIBUTING.md</code>
 				</a>{" "}
@@ -331,7 +332,8 @@ export function OverviewAbout() {
 				</p>
 				<p className="stewardship-role">
 					Spécialiste de l’accessibilité numérique, avec une expérience professionnelle de l’audit
-					d’accessibilité, des normes et de la gouvernance.
+					d’accessibilité, des normes et de la gouvernance. J’ai créé surea11y comme l’outil que je voulais pour mes
+					propres audits : un outil qui dit ce qu’il sait, et ce qu’il ne sait pas.
 				</p>
 				<p className="stewardship-link">
 					<a href="https://www.linkedin.com/in/jorgerumoroso/">Profil LinkedIn</a>

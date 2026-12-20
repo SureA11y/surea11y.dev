@@ -39,7 +39,8 @@ export function CiIntegrationContent() {
 			<p>
 				Un pipeline au vert signifie qu’aucune vérification n’a échoué, ou qu’aucune nouvelle n’a
 				échoué. Ce n’est pas une déclaration de conformité, et les constats <code>cantTell</code> ne
-				le font pas échouer.
+				le font pas échouer. Veillez à ce que quelqu’un les lise : c’est la partie qu’une personne
+				doit vérifier.
 			</p>
 
 			<h2><span lang="en">GitHub Actions</span></h2>

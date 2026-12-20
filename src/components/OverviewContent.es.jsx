@@ -74,7 +74,8 @@ export function OverviewContent() {
 				/>
 			<p className="home-statement">
 				<code>cantTell</code> es la razón de ser del proyecto. Un motor que descarta en silencio lo
-				que no puede decidir <strong>te da un informe más corto y una falsa sensación de cobertura</strong>.
+				que no puede decidir <strong>te da un informe más corto y una falsa sensación de cobertura</strong>. Quienes luego se
+				topan con las barreras que se saltó son quienes lo pagan.
 			</p>
 			<p>
 				Consulta el <a href="/results-reports/output-schema/">Esquema de salida</a> para ver el
@@ -308,7 +309,7 @@ export function OverviewAbout() {
 				<code>@surea11y/core</code> y todos los paquetes de integración están publicados en{" "}
 				<a href="https://www.npmjs.com/org/surea11y">npm</a>. Las incidencias, las conversaciones y
 				cada cambio son públicos en <a href="https://github.com/SureA11y">GitHub</a>, y las
-				contribuciones son bienvenidas. Consulta{" "}
+				preguntas, los avisos de barreras y las contribuciones son bienvenidos. Consulta{" "}
 				<a href="https://github.com/SureA11y/core/blob/main/CONTRIBUTING.md">
 					<code>CONTRIBUTING.md</code>
 				</a>{" "}
@@ -330,7 +331,8 @@ export function OverviewAbout() {
 				</p>
 				<p className="stewardship-role">
 					Especialista en accesibilidad digital, con experiencia profesional en auditoría,
-					estándares y gobernanza de la accesibilidad.
+					estándares y gobernanza de la accesibilidad. Creé surea11y como la herramienta que quería
+					para mis propias auditorías: una que dice lo que sabe, y lo que no.
 				</p>
 				<p className="stewardship-link">
 					<a href="https://www.linkedin.com/in/jorgerumoroso/">Perfil en LinkedIn</a>

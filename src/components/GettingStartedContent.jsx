@@ -206,8 +206,8 @@ export function GettingStartedContent() {
 				person. The 2 with nothing to judge are only counted.
 			</p>
 			<p>
-				No criterion is listed as <code>pass</code>. A criterion passes only when its rules check
-				everything it asks, and none does yet. So where its rules all pass, the rest is still a
+				No criterion is listed as <code>pass</code>. The engine reports a pass only when it can be
+				sure: a criterion passes only when its rules check everything it asks, and none does yet. So where its rules all pass, the rest is still a
 				person's to check. See <a href="/results-reports/output-schema/">Results &amp; Reports</a>{" "}
 				for what each field in a full result means.
 			</p>

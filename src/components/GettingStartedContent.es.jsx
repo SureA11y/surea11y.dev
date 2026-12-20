@@ -208,7 +208,8 @@ export function GettingStartedContent() {
 				<code>cantTell</code> y quedan para una persona. Los 2 sin nada que juzgar solo se cuentan.
 			</p>
 			<p>
-				Ningún criterio figura como <code>pass</code>. Un criterio solo pasa cuando sus reglas
+				Ningún criterio figura como <code>pass</code>. El motor solo da un criterio por superado
+				cuando puede estar seguro: un criterio solo pasa cuando sus reglas
 				comprueban todo lo que pide, y todavía no lo hace ninguno. Así que, cuando todas sus reglas
 				pasan, el resto sigue en manos de una persona. Consulta{" "}
 				<a href="/results-reports/output-schema/">Resultados e informes</a> para ver qué significa

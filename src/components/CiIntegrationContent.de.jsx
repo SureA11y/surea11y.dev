@@ -41,7 +41,8 @@ export function CiIntegrationContent() {
 			<p>
 				Eine grüne Pipeline bedeutet, dass keine Prüfung fehlgeschlagen ist, bzw. keine neue. Sie
 				ist keine Konformitätsaussage, und <code>cantTell</code>-Befunde lassen sie nicht
-				scheitern.
+				scheitern. Sorgen Sie dafür, dass jemand sie liest: Sie sind der Teil, den eine Person
+				prüfen muss.
 			</p>
 
 			<h2><span lang="en">GitHub Actions</span></h2>

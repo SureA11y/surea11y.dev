@@ -13,8 +13,8 @@ export function ConformanceContent() {
 			<h2>WCAG conformance mapping</h2>
 			<p>
 				See how rules, coverage facets and the rules that report each WCAG criterion fit together.
-				It answers the question that matters: what can an automated result tell you, and where does
-				it stop? It covers:
+				It answers the question that matters: what can an automated result be sure of, and where
+				does it stop? It covers:
 			</p>
 			<ul>
 				<li>why a criterion whose checks all passed reads <code>cantTell</code>, partly checked, not a vague "looks fine";</li>
