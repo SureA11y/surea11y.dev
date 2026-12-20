@@ -317,6 +317,13 @@ export function OverviewAbout() {
 				</a>{" "}
 				for contribution guidelines.
 			</p>
+			<p className="stewardship-body" id="about-the-name">
+				<strong>About the name.</strong> surea11y is read "sure ally". "a11y" is the usual
+				shorthand for accessibility: an a, the eleven letters in between, and a y. Written with 11,
+				it also looks like "ally". So the name says two things at once: a dependable ally for the
+				teams doing the work, and a reminder to make sure accessibility is part of the product
+				from the start, considered early and in design rather than added at the end.
+			</p>
 			<div className="stewardship-byline">
 				<p className="stewardship-credit">
 					<span className="stewardship-credit-label">Created and currently maintained by</span>{" "}

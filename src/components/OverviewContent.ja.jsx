@@ -331,6 +331,11 @@ export function OverviewAbout() {
 				</a>
 				を参照してください。
 			</p>
+			<p className="stewardship-body" id="about-the-name">
+				<strong>名前について。</strong>surea11yは「<span lang="en">sure ally</span>」（英語で「確かな味方」）と読みます。「a11y」は
+				<span lang="en">accessibility</span>
+				（アクセシビリティ）の一般的な略記で、aと、間の11文字と、yを表します。11と書くと「<span lang="en">ally</span>」にも見えます。つまりこの名前には二つの意味があります。実際に作業をするチームにとって頼れる味方であること、そしてアクセシビリティを最後に付け足すのではなく、早い段階から設計の中で考え、最初から製品の一部にするよう念を押すことです。
+			</p>
 			<div className="stewardship-byline">
 				<p className="stewardship-credit">
 					<span className="stewardship-credit-label">作成・現メンテナー</span>

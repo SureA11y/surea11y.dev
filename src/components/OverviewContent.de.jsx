@@ -314,6 +314,15 @@ export function OverviewAbout() {
 				</a>
 				.
 			</p>
+			<p className="stewardship-body" id="about-the-name">
+				<strong>Über den Namen.</strong> surea11y wird <span lang="en">„sure ally“</span> gelesen,
+				englisch für „verlässlicher Verbündeter“. „a11y“ ist die übliche Abkürzung für{" "}
+				<span lang="en">accessibility</span>, also Barrierefreiheit: ein a, die elf Buchstaben
+				dazwischen und ein y. Mit 11 geschrieben, sieht es auch wie <span lang="en">„ally“</span>{" "}
+				aus. So sagt der Name zweierlei: ein verlässlicher Verbündeter für die Teams, die die
+				Arbeit machen, und eine Erinnerung, dass Barrierefreiheit von Anfang an Teil des Produkts
+				sein soll, früh und schon im Design bedacht statt am Ende ergänzt.
+			</p>
 			<div className="stewardship-byline">
 				<p className="stewardship-credit">
 					<span className="stewardship-credit-label">Entwickelt und derzeit betreut von</span>{" "}
