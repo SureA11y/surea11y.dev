@@ -1429,7 +1429,8 @@ this, in every language:
 **Enforced in CI: `npm run check:prose`** (`scripts/check-prose.mjs`,
 source-only, no build). It counts the `<p>`, `<li>` and `<dd>` blocks in
 every content component over 80 words (90 in French, German and Spanish,
-240 characters in Japanese) and fails when a file has more than
+240 characters in Japanese, each with a 10% margin, so a block a few words
+over passes) and fails when a file has more than
 `scripts/prose-baseline.json` allows. The baseline holds the pages not yet
 rewritten; it only goes down (`--update` lowers counts and drops files at
 0, never raises one). A new file has none. Don't raise a count to get a
