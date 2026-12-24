@@ -51,7 +51,7 @@ export function RuleOrganizationContent() {
 					Die Regel entscheidet, dass eine Best Practice verletzt ist, beansprucht kein
 					Erfolgskriterium, und das Gefundene muss niemandem schaden: Die Rolle oder das Element
 					erreicht assistive Technologien so, wie es ist. Beispiele: <code>aria-allowed-role</code>,{" "}
-					<code>landmark-role-name-present</code>, als Best Practice getaggt.
+					<code>landmark-unique</code>, als Best Practice getaggt.
 				</li>
 				<li>
 					Die Regel kann nur bestätigen, dass ein Mechanismus <em>vorhanden</em> ist. Ob das
@@ -123,16 +123,10 @@ export function RuleOrganizationContent() {
 
 			<h3 id="best-practice-rules">Best-Practice-Regeln</h3>
 			<p>
-				Eine als Best Practice getaggte Regel beansprucht kein Erfolgskriterium. Sie meldet trotzdem{" "}
-				<code>fail</code>, wenn das, was sie entscheidet, selbst eine Barriere ist. Eine leere
-				Überschrift wird als Überschrift ohne Inhalt angesagt (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>, wie die ACT-Regel des W3C
-				dafür es meldet).
+				Eine als Best Practice getaggte Regel beansprucht kein Erfolgskriterium und läuft nur, wenn ein Scan sie anfordert (ab core 1.21). Sie meldet <code>fail</code>, wenn die Seite selbst es belegt: keine <code>main</code>-Landmark, zwei Banner, eine übersprungene Überschriftenebene (<a href="/rules/heading-order/"><code>heading-order</code></a>).
 			</p>
 			<p>
-				Ihr <code>fail</code> sagt, dass die eigene Erwartung der Regel nicht erfüllt ist, nicht die
-				eines Kriteriums: Keine zusammengesetzte WCAG-Regel zählt es mit. Wo der Befund niemandem
-				schaden muss, meldet sie stattdessen <code>cantTell</code>, wie oben.
+				Ihr <code>fail</code> sagt, dass die eigene Erwartung der Regel nicht erfüllt ist, nicht die eines Kriteriums: Keine zusammengesetzte WCAG-Regel zählt es mit. Wo eine Person urteilen muss oder der Befund niemandem schaden muss, meldet sie stattdessen <code>cantTell</code>, wie oben.
 			</p>
 
 			<h3 id="two-kinds-of-canttell">Zwei Arten von cantTell</h3>

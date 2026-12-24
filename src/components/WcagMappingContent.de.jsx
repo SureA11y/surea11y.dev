@@ -382,8 +382,7 @@ export function WcagMappingContent() {
 				<code>src/core/dom-runner.js</code>.
 			</p>
 			<p>
-				Lassen Sie <code>tags</code> ganz weg (der Standard), laufen alle Regeln auf allen Stufen,
-				ohne dass zusammengesetzte Regeln unterdrückt werden.
+				Lassen Sie <code>tags</code> ganz weg (der Standard), laufen alle WCAG-Regeln auf allen Stufen, ohne dass zusammengesetzte Regeln unterdrückt werden. Die Best-Practice-Regeln laufen nur auf Anforderung.
 			</p>
 
 			<h2 id="en-301-549">EN 301 549</h2>
@@ -602,9 +601,7 @@ export function WcagMappingContent() {
 				des Ziels aus, dazu die Best-Practice-Regeln, wenn Sie sie ergänzen.
 			</p>
 			<p>
-				Eine Best-Practice-Regel nennt kein Kriterium. Sie kann trotzdem <code>fail</code> melden, wo
-				das Gefundene selbst eine Barriere ist, etwa eine leere Überschrift (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>); keine zusammengesetzte
+				Eine Best-Practice-Regel nennt kein Kriterium. Sie meldet trotzdem <code>fail</code>, wenn die Seite selbst es belegt, etwa bei einer übersprungenen Überschriftenebene oder einer leeren Überschrift; keine zusammengesetzte
 				WCAG-Regel zählt sie mit.
 			</p>
 			<p>

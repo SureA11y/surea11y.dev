@@ -3,11 +3,11 @@
     "ruleId": "accesskeys",
     "title": "accesskey values must be unique",
     "description": "Checks that no two elements on the page share the same accesskey attribute value.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -15,7 +15,7 @@
     "applicability": "Applies whenever two or more elements carry a non-empty accesskey attribute: only then can two of them collide.",
     "expectation": "Every accesskey value on the page is unique. Duplicate accesskeys make keyboard-shortcut activation ambiguous: only one of the elements sharing the key can actually be reached by it, and which one is browser/platform-dependent.",
     "reports": "- `accesskey`: the shared key, in lower case.\n- `duplicateCount`: how many elements on the page share it, this one included.\n- `others`: the other elements with this key, the first three, as the message names them (`<button> \"Save\"`).",
-    "sourcePath": "src/checks/manual/accesskeys-manual.js",
+    "sourcePath": "src/checks/automatic/accesskeys.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -25,8 +25,8 @@
         "explanation": "Every `accesskey` value on the page is unique."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<a href=\"/s1\" accesskey=\"s\">S1</a>\n<a href=\"/s2\" accesskey=\"s\">S2</a>",
         "explanation": "Two elements share the same `accesskey` value (\"s\"), which most browsers resolve unpredictably."
       }
@@ -478,8 +478,8 @@
     "deprecated": false,
     "deprecation": null,
     "margin": null,
-    "applicability": "Applies to (a) elements whose explicit, valid role is one of the ARIA 1.2 roles with a documented \"Prohibited ARIA States and Properties\" list for naming attributes (pure text-semantics / non-naming structural roles: caption, code, deletion, emphasis, generic, insertion, mark, none, paragraph, presentation, strong, subscript, suggestion, superscript, time), plus a native element with no valid explicit role whose implicit role (HTML-AAM) is one of them: <caption> (caption), <p> (paragraph), <code> (code), <strong> (strong), <em> (emphasis), <time> (time), <del> and <s> (deletion), <ins> (insertion), <sub> (subscript), <sup> (superscript), <mark> (mark), and (b) elements with no role at all: native HTML tags verified to carry no implicit role other than generic (such as <div>, <span>, <b> and <small>), or any autonomous custom element (a hyphenated, author-defined tag per the Custom Elements spec). In both cases, only elements that also carry aria-label or aria-labelledby. A custom element whose ElementInternals give it a role (this.attachInternals().role) is judged by that role, its default role: one of the roles above puts it in (a), any other keeps it out of (b).",
-    "expectation": "Prohibited attributes must not be present on (a); for (b), the naming attribute is at best unreliable (nothing accessible-name-aware to hang it off) and at worst silently ignored by assistive technology. A roleless element whose own content already gives it a name is reported as CANTTELL, since the attribute may be a deliberate override; one with no other source for a name FAILs. The same holds for (a): an element whose own text already names it loses nothing WCAG requires for certain when the prohibited label is ignored, so the WAI-ARIA violation is reported at CANTTELL (ACT kb1m8s maps it to WAI-ARIA, with SC 1.3.1 only as a secondary requirement); without such text it FAILs. A role description on generic or on an element with no role refines no control, so it is a WAI-ARIA violation reported at CANTTELL whatever the content.",
+    "applicability": "Applies to (a) elements whose explicit, valid role is one of the ARIA 1.2 roles with a documented \"Prohibited ARIA States and Properties\" list for naming attributes (pure text-semantics / non-naming structural roles: caption, code, deletion, emphasis, generic, insertion, mark, none, paragraph, presentation, strong, subscript, suggestion, superscript, time), plus a native element with no valid explicit role whose implicit role (HTML-AAM) is one of them: <caption> (caption), <p> (paragraph), <code> (code), <strong> (strong), <em> (emphasis), <time> (time), <del> and <s> (deletion), <ins> (insertion), <sub> (subscript), <sup> (superscript), <mark> (mark), and (b) elements with no role at all: native HTML tags verified to carry no implicit role other than generic (such as <div>, <span>, <b> and <small>), or any autonomous custom element (a hyphenated, author-defined tag per the Custom Elements spec), or an <a> without href, which HTML-AAM maps to generic. In both cases, only elements that also carry aria-label or aria-labelledby, and that are in the accessibility tree: aria-hidden content has no name to lose. A custom element whose ElementInternals give it a role (this.attachInternals().role) is judged by that role, its default role: one of the roles above puts it in (a), any other keeps it out of (b). Where that role can't be known (the internals are private, or the element is not defined yet), it stays in (b) and is asked about.",
+    "expectation": "Prohibited attributes must not be present on (a); for (b), the naming attribute is at best unreliable (nothing accessible-name-aware to hang it off) and at worst silently ignored by assistive technology. A roleless element whose own content already gives it a name is reported as CANTTELL, since the attribute may be a deliberate override; one with no other source for a name FAILs where something shows it is a control, and is CANTTELL otherwise, or where it is a custom element whose role can't be known: WCAG 4.1.2 asks a role of a control, and what else the element is for, such as an icon (WCAG 1.1.1), a person has to see. A click handler that does something, a tabindex of 0 or more, or a misspelled role of a control shows it is one. The same holds for (a): an element whose own text already names it loses nothing WCAG requires for certain when the prohibited label is ignored, so the WAI-ARIA violation is reported at CANTTELL (ACT kb1m8s maps it to WAI-ARIA, with SC 1.3.1 only as a secondary requirement); without such text it FAILs where something shows it is a control, and is CANTTELL otherwise. A role description on generic or on an element with no role refines no control, so it is a WAI-ARIA violation reported at CANTTELL whatever the content. Inside a control named from its content (a link, a button, a tab...), the label may be part of that control's name: it is CANTTELL where the control has no aria-label or aria-labelledby and its text lacks a word of the label, and not reported otherwise.",
     "reports": "- `attr`: the naming attribute found, `aria-label` or `aria-labelledby`.\n- `role`: the role that prohibits it; `null` on an element with no role.",
     "sourcePath": "src/checks/automatic/aria-prohibited-attr.js",
     "relatedRuleIds": [
@@ -495,8 +495,14 @@
       {
         "outcome": "Failed",
         "state": "fail",
+        "html": "<div role=\"generic\" tabindex=\"0\" aria-label=\"Something\"></div>",
+        "explanation": "`aria-label` is set on a control whose role WAI-ARIA prohibits from being named, and nothing else names it."
+      },
+      {
+        "outcome": "Flagged (cantTell)",
+        "state": "unknown",
         "html": "<div role=\"generic\" aria-label=\"Something\"></div>",
-        "explanation": "`aria-label` is set on a role that WAI-ARIA prohibits from being named."
+        "explanation": "The role can't be named, but nothing shows that the element is a control or that its label is needed."
       }
     ]
   },
@@ -703,7 +709,7 @@
     "deprecation": null,
     "margin": null,
     "applicability": "Applies to any element with a non-empty role=\"\" attribute in the composed DOM.",
-    "expectation": "At least one role token names a concrete, non-abstract ARIA role. Graded by what the element falls back to when none does:\n\n- FAIL on a roleless host (div, span, custom element) that takes focus, which is left exposed as generic: a control whose role is not programmatically determinable (SC 4.1.2, F59).\n- CANTTELL on a roleless host that takes no focus. The WAI-ARIA violation is certain, but whether losing the role the author meant fails a criterion depends on the page: `<div role=\"heding\">` fails SC 1.3.1 only if it is shown as a heading. ACT 674b10 maps the rule to no WCAG requirement for conformance.\n- CANTTELL where the element has a native role (a <button>, <nav>, <a href>), which the accessibility tree keeps using. ACT 674b10 lists 4.1.2 as a secondary requirement only, \"satisfied through the implicit role,\" so the bad token is worth reporting but is not itself the criterion failing.",
+    "expectation": "At least one role token names a concrete, non-abstract ARIA role. Graded by what the element falls back to when none does:\n\n- FAIL on a roleless host (div, span, custom element) that takes focus or has a click handler that does something, which is left exposed as generic: a control whose role is not programmatically determinable (SC 4.1.2, F59).\n- CANTTELL on any other roleless host. The WAI-ARIA violation is certain, but whether losing the role the author meant fails a criterion depends on the page: `<div role=\"heding\">` fails SC 1.3.1 only if it is shown as a heading. ACT 674b10 maps the rule to no WCAG requirement for conformance.\n- CANTTELL where the element has a native role (a <button>, <nav>, <a href>), which the accessibility tree keeps using. ACT 674b10 lists 4.1.2 as a secondary requirement only, \"satisfied through the implicit role,\" so the bad token is worth reporting but is not itself the criterion failing.",
     "reports": "- `role`: the first token of the role attribute. No token in it is a known role, or the known ones are all abstract.\n- `nativeRole` (the CANTTELL case): the element's native role, which assistive technology keeps using.",
     "sourcePath": "src/checks/automatic/aria-roles-valid.js",
     "relatedRuleIds": [],
@@ -732,11 +738,11 @@
     "ruleId": "aria-text",
     "title": "role=\"text\" elements should have no focusable descendants",
     "description": "Checks that elements with role=\"text\" contain no focusable descendant (link, button, form control, tabindex, iframe, or contenteditable).",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "robust",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "moderate",
     "deprecated": false,
     "deprecation": null,
@@ -744,7 +750,7 @@
     "applicability": "Elements whose role attribute has the token `text`, matched in any case, before any token naming a WAI-ARIA role, so `role=\"foo text\"` and `role=\"TEXT\"` count while `role=\"link text\"` (a link) does not.",
     "expectation": "`role=\"text\"` names no WAI-ARIA role (neither WAI-ARIA 1.2 nor the 1.3 draft defines it; aria-roles-valid reports it), but some assistive technology has read it as asking to treat an element's whole subtree as a single unit of plain text (e.g. text visually split across multiple `<span>`s by styling). That only makes sense when the subtree contains no focusable content: a focusable descendant inside a \"this is just text\" region is unreachable or confusing for keyboard/AT users.",
     "reports": "- `focusableElement`, `focusableSelector`: the first focusable element inside, as the message names it (`<a> \"details\"`) and a selector.",
-    "sourcePath": "src/checks/manual/aria-text-manual.js",
+    "sourcePath": "src/checks/automatic/aria-text.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -754,8 +760,8 @@
         "explanation": "No focusable descendant exists inside the `role=\"text\"` element."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<span role=\"text\">Some text with <a href=\"#\">a link</a> inside it.</span>",
         "explanation": "`role=\"text\"` is meant to have the content read as a single flat string, but the nested link is still focusable and interactive underneath it."
       }
@@ -1229,7 +1235,7 @@
     },
     "applicability": "Applies to the visible text contrast-computable applies to, see that rule for the eligibility gates, narrowed to text whose background and foreground are actually computable. Eligible text that is not computable leaves this rule notApplicable rather than cantTell: reporting that uncertainty belongs to contrast-computable, so the two never report the same text twice. A currency sign or 〒 beside letters or digits on its line (\"€\" in <span>€</span>45,00) is text here, at the text ratio, and a failure on it says that it is read with the price beside it.",
     "expectation": "Every computable text node reaches the ratio SC 1.4.6 requires for its size: 4.5:1 for large text, 7:1 for everything else. Text is large at 24px or more, or at 14pt (about 18.667px) or more when the computed font weight is 700 or higher. Text drawn by a -webkit-text-stroke or a text-shadow is left to contrast-computable, except where every color it is drawn in, its fill among them unless the fill draws nothing (transparent, or the color of its background), is below the ratio against a flat background: no reading of it can then meet the criterion, and it fails, measured by the best of those colors (`drawnBy`: `textStroke` or `textShadow`). Margin (`contrast-ratio`): of the text that reaches its ratio, the element closest to it, with the ratio unrounded against the one its size requires; `context.largeText` says which. Only text within 10% of its ratio counts as close, so text further above it gives no margin. `measuredCount` counts the elements whose contrast was computed. Text part of which a ::first-line or ::first-letter paints in a color of its own is measured in both colors: where both reach their ratio it passes, where both fall short it fails (`pseudoElementColor` names the pseudo-element). Where they disagree, a color that falls short fails the text where it certainly paints some of it, measured in that color and its own font size (a drop cap may be large text): the pseudo-element's where the element's text starts with text of its own (there is a first letter, and a first line, whichever words it holds), the element's own past a ::first-letter where a second letter follows. Otherwise it is left to contrast-computable. Text with no opaque background behind it, up to the root, is measured on the canvas the browser paints under the page, in the color scheme the page is drawn in, and, on a page that supports light and dark, in the other where its colors can't change with the scheme, as contrast-minimum describes. Normal-size text whose background can't be worked out still fails when its color can't reach 7:1 on any background (`CONTRAST_UNREACHABLE_ANY_BACKGROUND`, `metrics.bestRatio`: its ratio against white or black, whichever is higher). A field's placeholder below its ratio (`PLACEHOLDER_BELOW_THRESHOLD`) fails when the page chose its colors: the placeholder's color, opacity or background, or the field's background, differ from the browser's own, read in a blank frame. A placeholder left in the browser's own colors is taken to meet the ratio (WCAG G148), and when that can't be told it is a `cantTell` occurrence.",
-    "reports": "- `metrics.ratio` (a FAIL): the text's contrast ratio, for example 4.5 for 4.5:1, unrounded, against `metrics.threshold` (7, or 4.5 for large text).\n- `colors.foregroundHex`, `colors.backgroundHex` (a FAIL): the text and background colors the ratio was computed from, as hex (the text in the -webkit-text-fill-color it is painted in, `color` unless set). A semi-transparent text color is first blended onto the background.\n- `selectField` (a drop-down select in the browser's own background): `backgroundHex`, its computed background, and `fieldHex`, the Field color Chromium paints it in. The text is measured against both and the lower ratio is reported.\n- `colors.foregroundRgba`, `colors.backgroundRgba` (a FAIL): the same colors as `rgba()` strings.\n- `typography.fontSizePx`, `typography.fontSizePt` (a FAIL): the font size as drawn (the computed size times CSS zoom, or for SVG text its viewBox and transform scale, and times what font-size-adjust scales the font by), in CSS pixels and in points.\n- `typography.declaredFontSizePx`, `typography.sizeScaledBy` (a FAIL drawn at another size): the computed font-size, and what drew it otherwise (`zoom`, `svg`, `font-size-adjust`). Where that puts the text on the other side of the large-text line, the hint says so (`contrast_hint_drawnSize`).\n- `typography.fontWeight`, `typography.fontWeightLabel`, `typography.isBold` (a FAIL): the computed font weight as a number, `bold` (700 or more) or `normal`, and whether it counts as bold.\n- `typography.isLargeText` (a FAIL): whether the text counts as large, which sets the threshold.\n- The ratio, threshold and typography fields above are a stable contract, unlike the rest of `data.details`.\n- `assumptionsApplied`, `assumedRootCanvasColor` (a FAIL): `null` unless the page background never became opaque and was taken to sit on a canvas color: one the scan names (`contrast.rootCanvasFallback`), or, with the `auditorAssist` mode where the page's own canvas can't be known (in a frame, under forced colors), the fallback. Then `assumptionsApplied` is `[\"ROOT_CANVAS_FALLBACK\"]` and `assumedRootCanvasColor` is that color. Text on the canvas the page's color scheme gives it is measured on that canvas, with neither.\n- `colorScheme` (a FAIL on the canvas of a page that supports light and dark): `'light'` or `'dark'`, the scheme in which the text falls short, where it passes in the other; absent where it falls short in every scheme measured.\n- `colorSchemesChecked` (a FAIL, and the pass): the schemes the text on the canvas was measured in, where the page supports both and one could not be measured.\n- `generatedBy` (a FAIL on generated text): `::before`, `::after` or `::marker`, the pseudo-element whose text is measured; the selector names its element, and the colors and font are the pseudo-element's.\n- `eligibleTextCount`, `computableTextCount` (the pass, and the result's own `data.details` when it is notApplicable because no text was computable, which lists no occurrence): how many text nodes were in scope, and how many of those had colors that could be worked out. The pass repeats both under `metrics`.\n- `forcedColors` (every occurrence, and that notApplicable result's details, when the colors measured were forced): `true`, and the hint says to check the page again with forced colors off. A scan under forced colors measures the page's own colors, so this is there only where it could not keep the page in them.",
+    "reports": "- `metrics.ratio` (a FAIL): the text's contrast ratio, for example 4.5 for 4.5:1, unrounded, against `metrics.threshold` (7, or 4.5 for large text).\n- `colors.foregroundHex`, `colors.backgroundHex` (a FAIL): the text and background colors the ratio was computed from, as hex (the text in the -webkit-text-fill-color it is painted in, `color` unless set). A semi-transparent text color is first blended onto the background.\n- `selectField` (a drop-down select in the browser's own background): `backgroundHex`, its computed background, and `fieldHex`, the Field color Chromium paints it in. The text is measured against both and the lower ratio is reported.\n- `colors.foregroundRgba`, `colors.backgroundRgba` (a FAIL): the same colors as `rgba()` strings.\n- `typography.fontSizePx`, `typography.fontSizePt` (a FAIL): the font size as drawn (the computed size times CSS zoom, or for SVG text its viewBox and transform scale, and times what font-size-adjust scales the font by), in CSS pixels and in points.\n- `typography.declaredFontSizePx`, `typography.sizeScaledBy` (a FAIL drawn at another size): the computed font-size, and what drew it otherwise (`zoom`, `svg`, `font-size-adjust`). Where that puts the text on the other side of the large-text line, the hint says so (`contrast_hint_drawnSize`).\n- `typography.fontWeight`, `typography.fontWeightLabel`, `typography.isBold` (a FAIL): the computed font weight as a number, `bold` (700 or more) or `normal`, and whether it counts as bold.\n- `typography.isLargeText` (a FAIL): whether the text counts as large, which sets the threshold.\n- `backgroundFillType` (a FAIL on a gradient every color of which falls short): `gradient`. `metrics.ratio` and `colors.backgroundHex` are then those of its color with the best contrast.\n- The ratio, threshold and typography fields above are a stable contract, unlike the rest of `data.details`.\n- `assumptionsApplied`, `assumedRootCanvasColor` (a FAIL): `null` unless the page background never became opaque and was taken to sit on a canvas color: one the scan names (`contrast.rootCanvasFallback`), or, with the `auditorAssist` mode where the page's own canvas can't be known (in a frame, under forced colors), the fallback. Then `assumptionsApplied` is `[\"ROOT_CANVAS_FALLBACK\"]` and `assumedRootCanvasColor` is that color. Text on the canvas the page's color scheme gives it is measured on that canvas, with neither.\n- `colorScheme` (a FAIL on the canvas of a page that supports light and dark): `'light'` or `'dark'`, the scheme in which the text falls short, where it passes in the other; absent where it falls short in every scheme measured.\n- `colorSchemesChecked` (a FAIL, and the pass): the schemes the text on the canvas was measured in, where the page supports both and one could not be measured.\n- `generatedBy` (a FAIL on generated text): `::before`, `::after` or `::marker`, the pseudo-element whose text is measured; the selector names its element, and the colors and font are the pseudo-element's.\n- `eligibleTextCount`, `computableTextCount` (the pass, and the result's own `data.details` when it is notApplicable because no text was computable, which lists no occurrence): how many text nodes were in scope, and how many of those had colors that could be worked out. The pass repeats both under `metrics`.\n- `forcedColors` (every occurrence, and that notApplicable result's details, when the colors measured were forced): `true`, and the hint says to check the page again with forced colors off. A scan under forced colors measures the page's own colors, so this is there only where it could not keep the page in them.",
     "sourcePath": "src/checks/automatic/contrast-enhanced.js",
     "relatedRuleIds": [],
     "examples": [
@@ -1271,7 +1277,7 @@
     },
     "applicability": "Applies to the visible text contrast-computable applies to, see that rule for the eligibility gates, narrowed to text whose background and foreground are actually computable. Eligible text that is not computable leaves this rule notApplicable rather than cantTell: reporting that uncertainty belongs to contrast-computable, so the two never report the same text twice. Without a layout (jsdom), text whose background needs one to place (SVG text after a drawn shape in its <svg>, text under a positioned ::before or ::after that paints) is not computable, and is left to contrast-computable: no geometry is guessed. A currency sign or 〒 beside letters or digits on its line (\"€\" in <span>€</span>45,00) is text here, at the text ratio, and a failure on it says that it is read with the price beside it; symbol-graphic-contrast leaves it out. Where the sign and its neighbour are separate flex or grid items, or one floats or is absolutely positioned, a browser computes a block boundary between them and the sign is a graphic; jsdom computes no such display, and reads them as one run.",
     "expectation": "Every computable text node reaches the ratio SC 1.4.3 requires for its size: 3:1 for large text, 4.5:1 for everything else. Text is large at 24px or more, or at 14pt (about 18.667px) or more when the computed font weight is 700 or higher. Text drawn by a -webkit-text-stroke or a text-shadow is left to contrast-computable, except where every color it is drawn in, its fill among them unless the fill draws nothing (transparent, or the color of its background), is below the ratio against a flat background: no reading of it can then meet the criterion, and it fails, measured by the best of those colors (`drawnBy`: `textStroke` or `textShadow`). Margin (`contrast-ratio`): of the text that reaches its ratio, the element closest to it, with the ratio unrounded against the one its size requires; `context.largeText` says which. Only text within 10% of its ratio counts as close, so text further above it gives no margin. `measuredCount` counts the elements whose contrast was computed. Text part of which a ::first-line or ::first-letter paints in a color of its own is measured in both colors: where both reach their ratio it passes, where both fall short it fails (`pseudoElementColor` names the pseudo-element). Where they disagree, a color that falls short fails the text where it certainly paints some of it, measured in that color and its own font size (a drop cap may be large text): the pseudo-element's where the element's text starts with text of its own (there is a first letter, and a first line, whichever words it holds), the element's own past a ::first-letter where a second letter follows. Otherwise it is left to contrast-computable. contrast-computable decides what to ask about at WCAG's ratios. At ratios of this rule's own (a variant's settings), text in two colors that disagree only at those ratios, and text drawn by an outline or a shadow whose best color reaches them but not WCAG's AA ratio, are asked about here (`PSEUDO_ELEMENT_COLOR`, `TEXT_STROKE`, `TEXT_SHADOW`), since no other rule would. Text drawn by an outline whose best color lies between WCAG's AA ratio and a higher ratio of the variant's fails here and is asked about by contrast-computable too: two answers to two requirements, the variant's and WCAG 1.4.3. A field's placeholder below its ratio (`PLACEHOLDER_BELOW_THRESHOLD`) fails when the page chose its colors: the placeholder's color, opacity or background, or the field's background, differ from the browser's own, read in a blank frame. A placeholder left in the browser's own colors is taken to meet the ratio (WCAG G148), and when that can't be told it is a `cantTell` occurrence. A placeholder its ::placeholder style hides, with visibility, an opacity that paints nothing or a transparent color, shows no text and is left out, as other text drawn nowhere is. A ligature name an icon font draws as one pictured glyph (\"lightbulb\" in Material Icons, or in a font of the page's own, told by what it draws: helpers.ligatureIconText) is no text either; where the font didn't load, the word shows and is measured. Text with no opaque background behind it, up to the root, is measured on the canvas the browser paints under the page, in either contrast mode: the Canvas color of the color scheme the page is drawn in, which the page's own color-scheme (on the root, or in <meta name=\"color-scheme\">) decides, as CSS Color Adjustment 1 defines it. A page that declares no scheme is drawn in light, on white, whatever the user prefers; one that declares only dark is drawn on the dark canvas. In a browser the colors are read from the page; an emulator (jsdom), which resolves no system color, takes Chromium's (#121212 for the dark canvas, #ffffff for the text a dark scheme gives). A canvas the scan names, when `contrast.rootCanvasFallback` gives one, is measured in its place. Where the canvas can't be known (in a frame, where the page around it may show through; under forced colors, where it is the user's palette) the text is left to contrast-computable, or measured on the fallback with the `auditorAssist` mode. A page that supports both schemes (`light dark`) is drawn in the one the user prefers. The scan sees that one (in a browser, as it is drawn; jsdom draws light), and its text is measured there and, where its colors can't change with the scheme, in the other too, on that scheme's canvas: not where a rule in a prefers-color-scheme query, a light-dark() value or a system color (other than the scheme's own text and link colors, where no rule colors the text) reaches the text's color or a background behind it. It fails where it fails in either scheme measured, and passes where it passes in each.",
-    "reports": "- `metrics.ratio` (text below the threshold): the text's contrast ratio against its background (4.5 for 4.5:1), against `metrics.threshold`, the ratio its size requires.\n- `colors.foregroundHex`, `colors.backgroundHex` (text below the threshold): the text color (the -webkit-text-fill-color it is painted in, `color` unless set) and the background color behind it, as hex, after any transparency is blended in. `colors.foregroundRgba` and `colors.backgroundRgba` give the same two colors in `rgba()` form.\n- `selectField` (a drop-down select in the browser's own background): `backgroundHex`, its computed background, and `fieldHex`, the Field color Chromium paints it in. The text is measured against both and the lower ratio is reported.\n- `typography.fontSizePx`, `typography.fontSizePt` (text below the threshold): the font size as drawn, in CSS pixels and in points: the computed size times CSS zoom, or for SVG text its viewBox and transform scale, and times what font-size-adjust scales the font by (its adjust value over the font's own aspect, read in a browser). This is the size the large-text threshold is judged on, as WCAG's \"size when the content is delivered\".\n- `typography.declaredFontSizePx`, `typography.sizeScaledBy` (text below the threshold, drawn at another size): the computed font-size, and what drew it otherwise (`zoom`, `svg`, `font-size-adjust`). Where that puts the text on the other side of the large-text line, the hint says so (`contrast_hint_drawnSize`).\n- `typography.fontWeight`, `typography.fontWeightLabel` (text below the threshold): the computed font weight as a number (400, 700) and as written.\n- `typography.isBold`, `typography.isLargeText` (text below the threshold): whether the text counts as bold, and as large text, the size that only needs 3:1.\n- The ratio, threshold and typography fields above are a stable contract, unlike the rest of `data.details`.\n- `assumptionsApplied`, `assumedRootCanvasColor` (text below the threshold): `null` unless the page sets no opaque background and the text was measured on a canvas color the scan names (`contrast.rootCanvasFallback`), or, with the `auditorAssist` mode where the page's own canvas can't be known (in a frame, under forced colors), on the fallback (white by default). Then `assumptionsApplied` is `['ROOT_CANVAS_FALLBACK']` and `assumedRootCanvasColor` is that color.\n- `colorScheme` (text below the threshold, on the canvas of a page that supports light and dark): `'light'` or `'dark'`, the scheme in which it falls short, where it passes in the other, and the hint names it; the ratio and colors are that scheme's. Absent where it falls short in every scheme measured (then reported in the scheme the page is drawn in) and on a page with one scheme.\n- `colorSchemesChecked` (text below the threshold, and the pass): the schemes the text on the canvas was measured in, `['light']` or `['dark']`, where the page supports both and one could not be measured. A binding can scan again with the browser in the other scheme. Absent where every scheme the page supports was measured.\n- `generatedBy` (generated text below the threshold): `::before`, `::after` or `::marker`, the pseudo-element whose text is measured; the selector names its element, and the colors and font are the pseudo-element's.\n- `eligibleTextCount`, `computableTextCount` (the pass, and the result's own `data.details` when it is notApplicable because no text was computable, which lists no occurrence): how many text nodes the rule looked at, and how many of them had colors it could compute. Repeated under `metrics` on a pass.\n- `forcedColors` (every occurrence, and that notApplicable result's details, when the colors measured were forced): `true`, and the hint says to check the page again with forced colors off. A scan under forced colors measures the page's own colors, so this is there only where it could not keep the page in them.",
+    "reports": "- `metrics.ratio` (text below the threshold): the text's contrast ratio against its background (4.5 for 4.5:1), against `metrics.threshold`, the ratio its size requires.\n- `colors.foregroundHex`, `colors.backgroundHex` (text below the threshold): the text color (the -webkit-text-fill-color it is painted in, `color` unless set) and the background color behind it, as hex, after any transparency is blended in. `colors.foregroundRgba` and `colors.backgroundRgba` give the same two colors in `rgba()` form.\n- `selectField` (a drop-down select in the browser's own background): `backgroundHex`, its computed background, and `fieldHex`, the Field color Chromium paints it in. The text is measured against both and the lower ratio is reported.\n- `typography.fontSizePx`, `typography.fontSizePt` (text below the threshold): the font size as drawn, in CSS pixels and in points: the computed size times CSS zoom, or for SVG text its viewBox and transform scale, and times what font-size-adjust scales the font by (its adjust value over the font's own aspect, read in a browser). This is the size the large-text threshold is judged on, as WCAG's \"size when the content is delivered\".\n- `typography.declaredFontSizePx`, `typography.sizeScaledBy` (text below the threshold, drawn at another size): the computed font-size, and what drew it otherwise (`zoom`, `svg`, `font-size-adjust`). Where that puts the text on the other side of the large-text line, the hint says so (`contrast_hint_drawnSize`).\n- `typography.fontWeight`, `typography.fontWeightLabel` (text below the threshold): the computed font weight as a number (400, 700) and as written.\n- `typography.isBold`, `typography.isLargeText` (text below the threshold): whether the text counts as bold, and as large text, the size that only needs 3:1.\n- `backgroundFillType` (text below the threshold, on a gradient every color of which falls short): `gradient`. `metrics.ratio` and `colors.backgroundHex` are then those of its color with the best contrast.\n- The ratio, threshold and typography fields above are a stable contract, unlike the rest of `data.details`.\n- `assumptionsApplied`, `assumedRootCanvasColor` (text below the threshold): `null` unless the page sets no opaque background and the text was measured on a canvas color the scan names (`contrast.rootCanvasFallback`), or, with the `auditorAssist` mode where the page's own canvas can't be known (in a frame, under forced colors), on the fallback (white by default). Then `assumptionsApplied` is `['ROOT_CANVAS_FALLBACK']` and `assumedRootCanvasColor` is that color.\n- `colorScheme` (text below the threshold, on the canvas of a page that supports light and dark): `'light'` or `'dark'`, the scheme in which it falls short, where it passes in the other, and the hint names it; the ratio and colors are that scheme's. Absent where it falls short in every scheme measured (then reported in the scheme the page is drawn in) and on a page with one scheme.\n- `colorSchemesChecked` (text below the threshold, and the pass): the schemes the text on the canvas was measured in, `['light']` or `['dark']`, where the page supports both and one could not be measured. A binding can scan again with the browser in the other scheme. Absent where every scheme the page supports was measured.\n- `generatedBy` (generated text below the threshold): `::before`, `::after` or `::marker`, the pseudo-element whose text is measured; the selector names its element, and the colors and font are the pseudo-element's.\n- `eligibleTextCount`, `computableTextCount` (the pass, and the result's own `data.details` when it is notApplicable because no text was computable, which lists no occurrence): how many text nodes the rule looked at, and how many of them had colors it could compute. Repeated under `metrics` on a pass.\n- `forcedColors` (every occurrence, and that notApplicable result's details, when the colors measured were forced): `true`, and the hint says to check the page again with forced colors off. A scan under forced colors measures the page's own colors, so this is there only where it could not keep the page in them.",
     "sourcePath": "src/checks/automatic/contrast-minimum.js",
     "relatedRuleIds": [],
     "examples": [
@@ -1768,11 +1774,11 @@
     "ruleId": "empty-table-header",
     "title": "Table header cells must not be empty",
     "description": "Checks that table header cells (<th>, or any element with role=\"columnheader\"/\"rowheader\") have visible text content. A header named only via aria-label/aria-labelledby is also flagged, since real screen-reader/browser support for that is inconsistent.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "perceivable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "serious",
     "deprecated": false,
     "deprecation": null,
@@ -1780,7 +1786,7 @@
     "applicability": "Applies to <th> elements that don't carry a conflicting explicit role, plus any element (native <th> or not) whose role resolves to columnheader or rowheader. The role attribute is a fallback list: its first known, non-abstract token, in any case, is the role, so role=\"foo columnheader\" counts, and a <th role=\"foo\"> (no known token) keeps its implicit header role. A <th> that explicitly restates role=\"columnheader\"/\"rowheader\" is still covered, but a <th role=\"presentation\"> (no longer meaningfully a header) is correctly excluded, and an ARIA-role-only header (e.g. a <div role=\"columnheader\"> in a role=\"grid\"/role=\"table\" widget) is caught too. A custom element whose ElementInternals give it the columnheader or rowheader role (this.attachInternals().role), with no role attribute naming another, counts as a native element with that role does.",
     "expectation": "The header cell has visible text content. A <th> named only via aria-label/aria-labelledby (no visible text) is ALSO flagged, not treated as equivalent: aria-label support on <th> is inconsistent in practice. NVDA+Firefox and iOS VoiceOver+Safari ignore it entirely (only visible text is announced), JAWS+Chrome/IE11 also only announce visible text in the header cell itself. Visible text is the one mechanism confirmed to work across every tested combination. See https://html5accessibility.com/stuff/2024/05/22/not-so-short-note-on-aria-label-usage-big-table-edition/.",
     "reports": "- `ariaName` (`TABLE_HEADER_NAME_NOT_VISIBLE_TEXT`): the name the header cell gets from `aria-label` or `aria-labelledby` instead of visible text.",
-    "sourcePath": "src/checks/manual/empty-table-header-manual.js",
+    "sourcePath": "src/checks/automatic/empty-table-header.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -2145,11 +2151,11 @@
     "ruleId": "heading-order",
     "title": "Heading levels must not skip a level",
     "description": "Checks that heading levels increase by at most one at a time in document order.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "moderate",
     "deprecated": false,
     "deprecation": null,
@@ -2157,7 +2163,7 @@
     "applicability": "Applies whenever the page contains two or more heading elements (native <h1>-<h6>, or explicit role=\"heading\" with aria-level). Headings in an area excluded with `excludeSelectors` are part of the outline, as readers meet it, and are never reported on. A valid aria-level (an integer from 1 to 9, read as browsers read it: the leading integer, so \"2.5\" is 2) gives a heading its level, as browsers expose it; any other value is ignored (ARIA 1.2, and Chromium for levels above 9). Without one, a native <hx> takes its tag level, also with role=\"heading\", and any other heading the ARIA default, level 2. A native <hx> marked role=\"none\" or \"presentation\" is still a heading when it can take focus or carries a global ARIA attribute, as WAI-ARIA's presentational roles conflict resolution has browsers ignore that role then. A custom element whose ElementInternals give it the heading role (this.attachInternals().role) counts as role=\"heading\" does, at the level its aria-level attribute or its internals' ariaLevel give.",
     "expectation": "In the order assistive technology reads the page, each heading's level is no more than one greater than the level of the previous heading exposed to assistive technology. Jumping deeper by more than one level (e.g. an <h1> followed directly by an <h3>, skipping <h2>) breaks the document outline assistive technology users rely on when navigating by heading. Going back to a shallower level at any point is always fine.",
     "reports": "- `fromLevel`: the level of the previous exposed heading (3 for an <h3>).\n- `toLevel`: this heading's level, more than one deeper than `fromLevel`.\n- `previousText`, `previousSelector`: the previous exposed heading, its text (shortened) and a selector for it.",
-    "sourcePath": "src/checks/manual/heading-order-manual.js",
+    "sourcePath": "src/checks/automatic/heading-order.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -2167,8 +2173,8 @@
         "explanation": "Each heading level increases by at most one at a time."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<h1>Title</h1>\n<h3>Subsection</h3>",
         "explanation": "The heading level jumps from 1 to 3, skipping level 2."
       }
@@ -2513,8 +2519,8 @@
     "deprecated": false,
     "deprecation": null,
     "margin": null,
-    "applicability": "Applies to <img> elements with non-empty alt text whose immediate parent element also has other visible text content (i.e. text nodes besides the image itself, commonly an <a> or <button> wrapping both an icon image and a text label). Finding nothing to ask about, it reports notApplicable, not pass: it applies only to what its check flags, and finding nothing there doesn't show that all is well.",
-    "expectation": "The image's alt text is not the same (case-insensitive, normalized) as the other visible text already in the same parent. When both are present, assistive technology announces the same words twice for a single control (e.g. an icon-plus-text link where the icon's alt duplicates the link text).",
+    "applicability": "Applies to <img> elements with non-empty alt text whose immediate parent element, or the link or button around them, also has other visible text content (commonly an <a> or <button> wrapping both an icon image and a text label). Finding nothing to ask about, it reports notApplicable, not pass: it applies only to what its check flags, and finding nothing there doesn't show that all is well.",
+    "expectation": "The image's alt text is not the same (case-insensitive, normalized) as the other visible text already in the same parent, or in the same link or button. When both are present, assistive technology announces the same words twice for a single control (e.g. an icon-plus-text link where the icon's alt duplicates the link text).",
     "reports": "- `alt`: the image's alt text, with spacing collapsed. It matches the text next to it.",
     "sourcePath": "src/checks/manual/image-redundant-alt-manual.js",
     "relatedRuleIds": [],
@@ -2550,7 +2556,7 @@
     "margin": null,
     "applicability": "Applies to visible <img>, <canvas> or <svg> elements excluded from the accessibility tree by any of: an aria-hidden ancestor-or-self, an explicit role=\"none\"/\"presentation\" not overridden by focusability, an <img alt=\"\"> (the native decorative marker, same focusability override; only a literally empty alt, so alt=\" \" is not one), an unlabeled <svg> whose implicit role is graphics-document, restated by role=\"graphics-document\" or not (no img/graphics-symbol role, aria-name, direct child <title>/<desc> with text wherever it is among the children, or focusability), or an unlabeled <canvas> with no explicit role at all. An element is skipped when an ancestor whose name stands for its content has an author-supplied name (aria-label, aria-labelledby, title, or an associated <label>): that name replaces what the image would have said (the common case: an icon-only button named with aria-label). Such an ancestor has a role named from its content (link, button, heading, cell, option, tab, treeitem, menuitem...) or with presentational children (img, slider, progressbar...). ACT e88epe skips the element under any ancestor named from author; this rule still asks under a named landmark, figure, group, region, dialog or composite widget (listbox, menu, grid...), whose name labels a container and says nothing of what an image in it shows: `<figure aria-label=\"Photo: DR\">` credits a photo. A link or button named by its text does not exempt an image beside the text either: a file-type, external-link or rating icon can say what the text does not, and ACT keeps it applicable. An element in an [inert] subtree, or behind an open modal dialog, is left out as other hidden content is, as img-alt-present leaves it out: it takes no interaction and no assistive technology gets it.",
     "expectation": "Human review is required to confirm the excluded element is purely decorative and conveys no information a user would otherwise miss.",
-    "reports": "- `element`: `img`, `svg` or `canvas`.\n- `sameImageCount`: how many of this result's findings show the same image, this one included: an <img> with the same current source (`currentSrc`, else `src`), or an inline <svg> with the same root attributes that change its rendering (viewBox, width, height, class, style, fill, stroke, color) and the same markup. 1 for a canvas, an image with no source or markup to compare, or a lazy-loaded <img> whose `data:` placeholder stands in for a `data-src` or `data-srcset`.\n- `sameImageFirst`: true on the first of them in document order, so a reader can review one copy and count the rest.\n- `reasonCode`: `IMAGE_ONLY_CONTROL_CONTENT` when the image is the only content of a link or button (no text and no other image in it): the control then has no name from it, whether or not it decorates, with `controlContent` naming the control's role (`link` or `button`). `EXCLUDED_ELEMENT_REVIEW` otherwise.\n- `excludedBy`: what hides it: `hidden-ancestor` (an ancestor's aria-hidden, with `hiddenBy` and `hiddenByElement`), `hidden` (its own), `role` (role none/presentation), `empty-alt`, `unnamed-svg` or `unnamed-canvas`; `alt` quotes a non-empty alt that is never read.",
+    "reports": "- `element`: `img`, `svg` or `canvas`.\n- `sameImageCount`: how many of this result's findings show the same image, this one included: an <img> with the same current source (`currentSrc`, else `src`), or an inline <svg> with the same root attributes that change its rendering (viewBox, width, height, class, style, fill, stroke, color) and the same markup. 1 for a canvas, an image with no source or markup to compare, or a lazy-loaded <img> whose `data:` placeholder stands in for a `data-src` or `data-srcset`.\n- `sameImageFirst`: true on the first of them in document order, so a reader can review one copy and count the rest.\n- `sameImageGroup`: on the findings of an image shown more than once, a number they share, from 1 in document order; absent for the others.\n- `reasonCode`: `IMAGE_ONLY_CONTROL_CONTENT` when the image is the only content of a link or button (no text and no other image in it): the control then has no name from it, whether or not it decorates, with `controlContent` naming the control's role (`link` or `button`). `EXCLUDED_ELEMENT_REVIEW` otherwise.\n- `excludedBy`: what hides it: `hidden-ancestor` (an ancestor's aria-hidden, with `hiddenBy` and `hiddenByElement`), `hidden` (its own), `role` (role none/presentation), `empty-alt`, `unnamed-svg` or `unnamed-canvas`; `alt` quotes a non-empty alt that is never read.",
     "sourcePath": "src/checks/manual/img-alt-decorative-manual.js",
     "relatedRuleIds": [
       "img-alt-present",
@@ -2813,19 +2819,19 @@
     "ruleId": "label-for-valid",
     "title": "A label’s for attribute should name a control it can label",
     "description": "Flags a label whose for attribute names no element, or an element that cannot be labelled, so the label labels nothing, for manual review.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "understandable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
     "margin": null,
     "applicability": "`<label>` elements the page shows with a non-empty `for` attribute.",
-    "expectation": "HTML: a label with `for` labels the element with that id in its tree, if that element is labelable, and nothing otherwise, whatever the label contains.\n\n- `for` names a labelable element (`button`, `input` other than hidden, `meter`, `output`, `progress`, `select`, `textarea`) or a custom element, which may be form-associated: pass.\n- `for` names no element: cantTell (`LABEL_FOR_TARGET_MISSING`).\n- `for` names an element that can't be labelled: cantTell (`LABEL_FOR_NOT_LABELABLE`).\n\nEither way the label labels nothing. Check which control it was meant for: that control may be named another way, which the name rules judge, or be left without the visible label meant for it.",
+    "expectation": "HTML: a label with `for` labels the element with that id in its tree, if that element is labelable, and nothing otherwise, whatever the label contains.\n\n- `for` names a labelable element (`button`, `input` other than hidden, `meter`, `output`, `progress`, `select`, `textarea`) or a custom element, which may be form-associated: pass.\n- `for` names no element: fail (`LABEL_FOR_TARGET_MISSING`).\n- `for` names an element that can't be labelled: fail (`LABEL_FOR_NOT_LABELABLE`).\n\nEither way the label labels nothing. Check which control it was meant for: that control may be named another way, which the name rules judge, or be left without the visible label meant for it.",
     "reports": "- `for`: the id the label names.\n- `targetElement`: for `LABEL_FOR_NOT_LABELABLE`, the tag of the element named.",
-    "sourcePath": "src/checks/manual/label-for-valid.js",
+    "sourcePath": "src/checks/automatic/label-for-valid.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -2835,8 +2841,8 @@
         "explanation": "`for` names the input, so the label labels it."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<label for=\"e-mail\">Email</label>\n<input id=\"email\" type=\"email\">",
         "explanation": "`for` names no element, so the label labels nothing. A person checks which control it was meant for."
       }
@@ -2857,8 +2863,8 @@
     "deprecated": false,
     "deprecation": null,
     "margin": null,
-    "applicability": "Applies to controls named by aria-label or aria-labelledby, are visually rendered, and have visible label text this engine can extract deterministically, from an associated <label>, from the control's own rendered text, or from the elements aria-labelledby points at. The candidates are <button>, <a href>, <summary>, non-hidden form controls, and elements whose role attribute resolves (its first known, non-abstract token, in any case) to the button, link, checkbox, radio, switch, searchbox, tab, menuitem, menuitemcheckbox, menuitemradio, option, treeitem or gridcell role, and a <td> with no role attribute in a grid or treegrid, a gridcell by HTML-AAM, minus anything hidden or disabled. A button-type <input> (submit, reset, button) with a value shows that value as its label; without one it shows the browser's own default, which can't be known, and is out of scope. The visible label is the visible inner text: text in inline elements joins as written (<b>Down</b>load reads \"Download\"), a block-level box or a <br> starts a new word, and text in a box nobody can see (clipped away, 1x1 px or fully transparent, as screen-reader-only text is) is left out, as are the options of a <select> and the text of a <textarea>, which are a field's value, not label text, and a ruby annotation (<rt>, <rp>), which the name from content leaves out too. A drop-down <select> that is itself an aria-labelledby target shows only its selected option, which is the text read from it. aria-hidden is not excluded: it changes nothing about what is rendered on screen, which is what this SC is about. An aria-label that is empty once trimmed, or an aria-labelledby whose ids point at nothing or only at elements with no text, names nothing: the accessible name then comes from the next source (the content, a <label>, title...), as for a control without them, so the control is out of scope. A custom element whose ElementInternals give it one of those roles (this.attachInternals().role), with no role attribute naming another, counts as a native element with that role does.",
-    "expectation": "The accessible name contains the visible label's words, adjacent and in order. In a browser, the label is also read as it shows: two boxes drawn side by side on one line with no space between them join their words (flex items \"sure\" and \"a11y\" read \"surea11y\"), and a name that holds either reading contains the label. The comparison is over words rather than characters: parenthesised text is dropped, case is folded, text is NFKC-normalised, and every character that is not a letter, digit or combining mark becomes a separator, so punctuation and spacing differences never decide the outcome. Invisible formatting characters (a soft hyphen, a zero-width space) and an apostrophe inside a word are removed instead, so \"Down&shy;load\" is \"Download\" and \"Don’t\" is \"Dont\". Text in a script written without spaces between words (Han, Hiragana, Katakana, Thai, Lao, Khmer, Myanmar) is compared by characters instead: each of its characters is a word, so \"検索\" is contained in \"商品を検索\", as a substring is. Accents are not folded: \"Déposer\" stays one word, and a name that drops an accent (\"Deposer\") does not contain it. Four shapes markup cannot settle are reported as cantTell instead of fail: a word hyphenated differently in the two places; a visible word the author may have abbreviated, marked by its trailing period; visible text rendered through a known icon font (the DOM text is real words, but nothing readable actually renders); and a whole visible label of exactly one character that doesn't even appear inside the accessible name, which per ACT 2ee8b8 may be \"non-text content\" (e.g. \"X\" meaning \"close\") rather than literal text. Text a font draws as one ligature glyph (helpers.ligatureIconText) shows no word and is no part of the visible label.",
+    "applicability": "Applies to controls named by aria-label or aria-labelledby, are visually rendered, and have visible label text this engine can extract deterministically, from an associated <label>, from the control's own rendered text, or from the elements aria-labelledby points at. The candidates are <button>, <a href>, <summary>, non-hidden form controls, and elements whose role attribute resolves (its first known, non-abstract token, in any case) to the button, link, checkbox, radio, switch, searchbox, tab, menuitem, menuitemcheckbox, menuitemradio, option, treeitem or gridcell role, and a <td> with no role attribute in a grid or treegrid, a gridcell by HTML-AAM, minus anything hidden or disabled. A button-type <input> (submit, reset, button) with a value shows that value as its label; without one it shows the browser's own default, which can't be known, and is out of scope. The visible label is the visible inner text: text in inline elements joins as written (<b>Down</b>load reads \"Download\"), a block-level box or a <br> starts a new word, and text in a box nobody can see (clipped away, 1x1 px or fully transparent, as screen-reader-only text is) is left out, as are the options of a <select> and the text of a <textarea>, which are a field's value, not label text, and a ruby annotation (<rt>, <rp>), which the name from content leaves out too, and the <title>, <desc> and <metadata> of an SVG, which are never drawn. The text inside a control whose role shows a value there and is not named by it (combobox, listbox, searchbox, slider, spinbutton, textbox) is that value, not a label: only a <label> or the elements aria-labelledby points at give such a control one. A drop-down <select> that is itself an aria-labelledby target shows only its selected option, which is the text read from it. aria-hidden is not excluded: it changes nothing about what is rendered on screen, which is what this SC is about. An aria-label that is empty once trimmed, or an aria-labelledby that is empty or whose ids point at nothing or only at elements with no text, names nothing: the accessible name then comes from the next source (the content, a <label>, title...), as for a control without them, so the control is out of scope. A custom element whose ElementInternals give it one of those roles (this.attachInternals().role), with no role attribute naming another, counts as a native element with that role does.",
+    "expectation": "The accessible name contains the visible label's words, adjacent and in order. An apostrophe inside a word may also split it, and the name's parenthesised text may also count, so \"Discourse\" is in \"Discourse's profile\" and \"Inbox 4\" in \"Inbox (4)\". In a browser, the label is also read as it shows: two boxes drawn side by side on one line with no space between them join their words (flex items \"sure\" and \"a11y\" read \"surea11y\"), and a name that holds either reading contains the label. The comparison is over words rather than characters: parenthesised text is dropped, case is folded, text is NFKC-normalised, and every character that is not a letter, digit or combining mark becomes a separator, so punctuation and spacing differences never decide the outcome. Invisible formatting characters (a soft hyphen, a zero-width space) and an apostrophe inside a word are removed instead, so \"Down&shy;load\" is \"Download\" and \"Don’t\" is \"Dont\". Text in a script written without spaces between words (Han, Hiragana, Katakana, Thai, Lao, Khmer, Myanmar) is compared by characters instead: each of its characters is a word, so \"検索\" is contained in \"商品を検索\", as a substring is. Accents are not folded: \"Déposer\" stays one word, and a name that drops an accent (\"Deposer\") does not contain it. Five shapes markup cannot settle are reported as cantTell instead of fail: a word hyphenated differently in the two places; a visible word the author may have abbreviated, marked by its trailing period; visible text rendered through a known icon font (the DOM text is real words, but nothing readable actually renders); a keyboard shortcut shown after the label (\"Search ⌘K\") or as all of it; and a whole visible label of exactly one character the accessible name doesn't hold, or of one letter it holds only inside a word, which per ACT 2ee8b8 may be \"non-text content\" (e.g. \"X\" meaning \"close\", \"B\" meaning \"Bold\") rather than literal text. Text a font draws as one ligature glyph (helpers.ligatureIconText) shows no word and is no part of the visible label.",
     "reports": "- `visibleLabel`, `accessibleName`: the visible label text and the accessible name, as found.\n- `normalized.visibleLabel`, `normalized.accessibleName`: the same two texts as compared: parenthesised text dropped, case folded, Unicode normalised.\n- `tokenized.visibleLabel`, `tokenized.accessibleName`: the words each text was split into, one word per item, and one character per item in a script written without spaces. The name must hold the label's words next to each other and in order.\n- Each text is cut at 2,000 characters, with \"…\" after it, as an occurrence's `html` is, and each word list at its first 200 words.\n- `labelSource`: where the visible label came from: `label` (an associated `<label>`), `self` (the control's own text), `value` (a button-type `<input>`'s value) or `aria-labelledby` (the elements it points at).\n- `nameMechanism`: what gives the accessible name: `aria-label` or `aria-labelledby`.",
     "sourcePath": "src/checks/automatic/label-in-name.js",
     "relatedRuleIds": [],
@@ -2912,11 +2918,11 @@
     "ruleId": "landmark-banner-is-top-level",
     "title": "Banner landmark must be top-level",
     "description": "Checks that the banner landmark (role=\"banner\" or a non-nested <header>) is not nested inside another landmark region.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -2924,7 +2930,7 @@
     "applicability": "Applies whenever the page contains at least one banner candidate: explicit role=\"banner\", OR a <header> with NO role attribute at all, regardless of nesting. A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "No banner candidate has an ancestor that is itself any landmark region. A banner nested inside another landmark is not a top-level, whole-page banner and confuses landmark-based navigation for assistive technology users.",
     "reports": "- `ancestorRole`, `ancestorElement`: the landmark it is nested in, its role and the element, as the message names it.",
-    "sourcePath": "src/checks/manual/landmark-banner-is-top-level-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-banner-is-top-level.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -2934,8 +2940,8 @@
         "explanation": "The banner is not nested inside any other landmark."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<div role=\"navigation\">\n  <div role=\"banner\">Nested banner</div>\n</div>",
         "explanation": "A banner landmark nested inside another landmark no longer functions as the page's single top-level header."
       }
@@ -2978,11 +2984,11 @@
     "ruleId": "landmark-contentinfo-is-top-level",
     "title": "Contentinfo landmark must be top-level",
     "description": "Checks that the contentinfo landmark (role=\"contentinfo\" or a non-nested <footer>) is not nested inside another landmark region.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -2990,7 +2996,7 @@
     "applicability": "Applies whenever the page contains at least one contentinfo candidate: explicit role=\"contentinfo\", OR a <footer> with NO role attribute at all, regardless of nesting. A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "No contentinfo candidate has an ancestor that is itself any landmark region. A contentinfo nested inside another landmark is not a top-level, whole-page footer region and confuses landmark-based navigation for assistive technology users.",
     "reports": "- `ancestorRole`, `ancestorElement`: the landmark it is nested in, its role and the element, as the message names it.",
-    "sourcePath": "src/checks/manual/landmark-contentinfo-is-top-level-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-contentinfo-is-top-level.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -3000,8 +3006,8 @@
         "explanation": "The contentinfo is not nested inside any other landmark."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<div role=\"navigation\">\n  <div role=\"contentinfo\">Nested contentinfo</div>\n</div>",
         "explanation": "A contentinfo landmark nested inside another landmark no longer functions as the page's single top-level footer."
       }
@@ -3011,11 +3017,11 @@
     "ruleId": "landmark-main-is-top-level",
     "title": "Main landmark must be top-level",
     "description": "Checks that the main landmark (role=\"main\" or <main>) is not nested inside another landmark region.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -3023,7 +3029,7 @@
     "applicability": "Applies whenever the page contains at least one main landmark (explicit role=\"main\", or an implicit <main> element). A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "No main landmark has an ancestor that is itself any landmark region. A main region nested inside another landmark is not a top-level, whole-page main content area and confuses landmark-based navigation for assistive technology users.",
     "reports": "- `ancestorRole`, `ancestorElement`: the landmark it is nested in, its role and the element, as the message names it.",
-    "sourcePath": "src/checks/manual/landmark-main-is-top-level-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-main-is-top-level.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -3033,8 +3039,8 @@
         "explanation": "The main landmark is not nested inside any other landmark."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<div role=\"navigation\">\n  <main>Nested main</main>\n</div>",
         "explanation": "The main landmark is nested inside a navigation landmark instead of being top-level."
       }
@@ -3044,11 +3050,11 @@
     "ruleId": "landmark-no-duplicate-banner",
     "title": "Page must not have more than one banner landmark",
     "description": "Checks that at most one banner landmark (role=\"banner\" or a non-nested <header>) exists on the page.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -3056,7 +3062,7 @@
     "applicability": "Applies whenever the page contains at least one banner landmark (explicit role=\"banner\", or an implicit, non-nested <header>, found the same way as in landmark-banner-is-top-level). A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "At most one banner landmark exists on the page. Per WAI-ARIA Authoring Practices, the banner landmark represents site-oriented content that identifies the page as a whole, so having more than one is ambiguous for assistive technology users navigating by landmark.",
     "reports": "- `count`: how many banner landmarks the page exposes to assistive technology, against a limit of 1.\n- `others`: the other landmarks of this role, as the message names them, with their text (`<div role=\"banner\" class=\"cookie\"> \"Cookies\"`).",
-    "sourcePath": "src/checks/manual/landmark-no-duplicate-banner-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-no-duplicate-banner.js",
     "relatedRuleIds": [
       "landmark-no-duplicate-contentinfo",
       "landmark-no-duplicate-main"
@@ -3069,8 +3075,8 @@
         "explanation": "Only one banner landmark exists."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<body>\n  <header>First</header>\n  <header>Second</header>\n</body>",
         "explanation": "Two top-level `<header>` elements both resolve to the banner role."
       }
@@ -3080,11 +3086,11 @@
     "ruleId": "landmark-no-duplicate-contentinfo",
     "title": "Page must not have more than one contentinfo landmark",
     "description": "Checks that at most one contentinfo landmark (role=\"contentinfo\" or a non-nested <footer>) exists on the page.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -3092,7 +3098,7 @@
     "applicability": "Applies whenever the page contains at least one contentinfo landmark (explicit role=\"contentinfo\", or an implicit, non-nested <footer>). A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "At most one contentinfo landmark exists on the page, mirroring landmark-no-duplicate-banner's rationale for contentinfo.",
     "reports": "- `count`: how many contentinfo landmarks the page exposes to assistive technology, against a limit of 1.\n- `others`: the other landmarks of this role, as the message names them, with their text (`<div role=\"contentinfo\" class=\"legal\"> \"Legal notice\"`).",
-    "sourcePath": "src/checks/manual/landmark-no-duplicate-contentinfo-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-no-duplicate-contentinfo.js",
     "relatedRuleIds": [
       "landmark-no-duplicate-banner",
       "landmark-no-duplicate-main"
@@ -3105,8 +3111,8 @@
         "explanation": "Only one contentinfo landmark exists."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<body>\n  <footer>First</footer>\n  <footer>Second</footer>\n</body>",
         "explanation": "Two top-level `<footer>` elements both resolve to the contentinfo role."
       }
@@ -3116,11 +3122,11 @@
     "ruleId": "landmark-no-duplicate-main",
     "title": "Page must not have more than one main landmark",
     "description": "Checks that at most one main landmark (role=\"main\" or <main>) exists on the page.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -3128,7 +3134,7 @@
     "applicability": "Applies whenever the page contains at least one main landmark (explicit role=\"main\", or an implicit <main>). A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "At most one main landmark exists on the page. Distinct, atomic decision from landmark-one-main (that rule flags zero mains too; this one only flags more than one).",
     "reports": "- `count`: how many main landmarks the page exposes to assistive technology, against a limit of 1.\n- `others`: the other landmarks of this role, as the message names them, with their text (`<div role=\"main\" class=\"preview\"> \"Preview\"`).",
-    "sourcePath": "src/checks/manual/landmark-no-duplicate-main-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-no-duplicate-main.js",
     "relatedRuleIds": [
       "landmark-no-duplicate-banner",
       "landmark-no-duplicate-contentinfo"
@@ -3141,8 +3147,8 @@
         "explanation": "Only one main landmark exists."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<body>\n  <main>First</main>\n  <main>Second</main>\n</body>",
         "explanation": "Two `<main>` elements are both exposed to assistive technology as main landmarks."
       }
@@ -3152,11 +3158,11 @@
     "ruleId": "landmark-one-main",
     "title": "Page should have a main landmark",
     "description": "Checks that the page has at least one main landmark (role=\"main\" or <main>).",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -3164,7 +3170,7 @@
     "applicability": "Applicable to any HTML document with a <body> element that is a page of its own (a document shown in a frame is not): \"does the page have a main landmark\" is a whole-page concern, matching bypass-blocks-present's pattern of evaluating the document directly. Not while a modal dialog is open: the rest of the page is inert then, so the scan sees the dialog, not the page. A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "At least one main landmark (role=\"main\" or <main>), exposed to assistive technology, exists on the page. A page with none gives AT users no landmark to jump straight to for the primary content.",
     "reports": "",
-    "sourcePath": "src/checks/manual/landmark-one-main-manual.js",
+    "sourcePath": "src/checks/automatic/landmark-one-main.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -3174,8 +3180,8 @@
         "explanation": "A `<main>` landmark exists."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<body>\n  <header>Site</header>\n  <p>Primary content, no landmark.</p>\n</body>",
         "explanation": "No `<main>` or `role=\"main\"` anywhere on the page."
       }
@@ -3195,7 +3201,7 @@
     "deprecation": null,
     "margin": null,
     "applicability": "Applies to elements whose role attribute resolves to region or form (its first known, non-abstract token, in any case: role=\"foo region\" counts, role=\"search region\" is a search landmark), and that are included in the accessibility tree. A custom element whose ElementInternals give it one of those roles (this.attachInternals().role), with no role attribute naming another, is in scope too: that is its default role, and no other rule checks it.",
-    "expectation": "The element has a non-empty accessible name from aria-labelledby, aria-label or title. WAI-ARIA requires one (\"Authors MUST give each element with role region a brief label\", and the same for form), and without one the element is not exposed as a landmark at all, so the role the author asked for is lost. Reported at CANTTELL rather than FAIL: the requirement is WAI-ARIA's, not a WCAG Success Criterion's. Nothing false reaches assistive technology, which gets a plain container, so whether losing the landmark harms anyone depends on the page.",
+    "expectation": "The element has a non-empty accessible name from aria-labelledby, aria-label or title. WAI-ARIA requires one (\"Authors MUST give each element with role region a brief label\", and the same for form), and without one the element is not exposed as a landmark at all, so the role the author asked for is lost. The requirement is WAI-ARIA's, not a WCAG Success Criterion's: it fails as a best practice only.",
     "reports": "- `role`: the role that needs a name, `region` or `form`.",
     "sourcePath": "src/checks/automatic/landmark-role-name-present.js",
     "relatedRuleIds": [],
@@ -3207,8 +3213,8 @@
         "explanation": "The region is named by its visible heading, so it is exposed as a landmark called \"Latest news\"."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<div role=\"region\"><h2>Latest news</h2>...</div>",
         "explanation": "`role=\"region\"` with no name: WAI-ARIA requires one, and without it the element is exposed as a plain container, not a landmark. Not a failure, since the requirement names no WCAG criterion; a person decides whether the lost landmark matters."
       },
@@ -3282,8 +3288,8 @@
       }
     },
     "applicability": "Applies to links (`<a href>` and elements whose role attribute resolves to link: its first known role token, in any case, is `link`) that draw text (text other than white space in the link's flat tree and, where the page has a layout, a box with some area) and whose immediate parent element also has text with a letter or a digit beside it, on the link's own line (a `<br>`, or a child laid out as a block, starts another): a direct-child text node, or text in an inline element that is not a link, is not drawn invisibly, and is not an item of a flex or grid parent (i.e. the link sits inline within a run of plain text, not as a standalone item, e.g. not the sole content of a <li> nav item, nor one of a row of links separated by \"|\" or \"·\"). A custom element whose ElementInternals give it the link role (this.attachInternals().role), with no role attribute naming another, counts as a native element with that role does.",
-    "expectation": "A link inside a text block must be visually distinguishable from the surrounding text by at least one non-color means:\n\n- text-decoration: underline, where the surrounding text is not underlined too (by its own style or an ancestor's), in a color other than transparent or the one behind the link, OR\n- a different font-weight or font-style than the surrounding text (a weight counts as different when one is 600 or more and the other under 600: most fonts draw 500 as they draw 400), OR\n- another visible mark on the link itself: a border, box-shadow or outline (a shadow in a transparent color, or with no offset, blur or spread, draws nothing), a background color different from the surrounding one, a background image, an image or svg inside it (with a layout, one of some area: a 0x0 <svg> is none), or a ::before/::after that draws something (content of its own other than white space, or an empty or blank box painting a background, border, outline or shadow, as an underline drawn that way does), OR\n- a mark on all of its content: bold, italic, underlined (in a color other than transparent or the one behind it), bordered, a background unlike the surrounding text's (a code chip, <mark>), or raised or lowered (a footnote's <sup>).\n\nA mark that is a cue only by its color counts only where that color reaches 3:1 against what is behind it, the contrast G183 asks of a color cue: a border or outline against the background behind the link, a solid background layer likewise, and a background color of the link's own (or of an element holding all its content) against the background around it. Below that (a border in the background's color, a background of rgba(0, 0, 0, .01)) the link is judged as without it. Where the background can't be computed, the mark counts as before. Shape cues are not weighed by color: an underline where the surrounding text has none (only one drawn in a transparent color or the one behind the link shows nothing), a weight across 600, a style, an image or icon, generated content, a box-shadow. A link with none of these is distinguished by color alone. When its color contrasts with the surrounding text by at least 3:1, technique G183 is met only if hover and focus also bring a non-color cue, which a static scan cannot see, so the link is reported as cantTell. Below 3:1, with contrast confidently computable, color is demonstrably the only cue and the link fails. The ratio between the link's color and the text's needs no background, so where only the background, or an effect applied alike to both, keeps it from being measured, two opaque text colors still decide it. Margin (`contrast-ratio`): of the links told apart by color alone that reach 3:1, the one closest to it, with its ratio unrounded. Those links are also asked about (the hover and focus cue), so the margin appears on a cantTell or fail result. Only a link within 10% of 3:1 (up to 3.3:1) counts as close. `measuredCount` counts the links whose only cue is color.",
-    "reports": "- `metrics.ratio` (a link set apart by color only): the contrast between the link's text color and the surrounding text's, as a ratio (3 for 3:1), against `metrics.threshold` (3).\n- `metrics.ratioBeforeOpacity` (a link set apart by color only, under `ANCESTOR_OPACITY`): that ratio before an ancestor's opacity fades the link and the text alike, in place of `metrics.ratio`. The fading brings the two colors closer, so the ratio drawn may be lower: below 3:1 the link fails all the same, at 3:1 or more it is asked about with no lean toward pass, and it gives no margin.\n- `colors.linkForegroundHex`, `colors.surroundingTextForegroundHex` (a link set apart by color only): the link's text color and the surrounding text's, as hex.\n- `colorScheme` (a link with a background color of its own, on the canvas of a page that supports light and dark): `'light'` or `'dark'`, the scheme in which that background doesn't set it apart from the canvas around it, where it does in the other; the ratio and colors are that scheme's. Absent where it falls short in every scheme measured.\n- `colorSchemesChecked` (the same link): the schemes it was compared in, where the page supports both and one could not be measured (its colors or the backgrounds around it may change with the scheme). A binding can scan again with the browser in the other scheme.",
+    "expectation": "A link inside a text block must be visually distinguishable from the surrounding text by at least one non-color means:\n\n- text-decoration: underline, where the surrounding text is not underlined too (by its own style or an ancestor's), in a color other than transparent or the one behind the link, OR\n- a different font-weight or font-style than the surrounding text (a weight counts as different when one is 600 or more and the other under 600: most fonts draw 500 as they draw 400), OR\n- another visible mark on the link itself: a border, box-shadow or outline (a shadow in a transparent color, or with no offset, blur or spread, draws nothing), a background color different from the surrounding one, a background image, an image or svg inside it (with a layout, one of some area: a 0x0 <svg> is none), or a ::before/::after that draws something (content of its own other than white space, or an empty or blank box painting a background, border, outline or shadow, as an underline drawn that way does), OR\n- a mark on all of its content: bold, italic, underlined (in a color other than transparent or the one behind it), bordered, a background unlike the surrounding text's (a code chip, <mark>), or raised or lowered (a footnote's <sup>).\n\nA mark that is a cue only by its color counts only where that color reaches 3:1 against what is behind it, the contrast G183 asks of a color cue: a solid background layer against the background behind the link, and a background color of the link's own (or of an element holding all its content) against the background around it. Below that (a background of rgba(0, 0, 0, .01)) the link is judged as without it. Where the background can't be computed, or something other than the link's ancestors is painted behind it, a mark in any color but transparent counts, an underline too. A link heavier than the text by less than that (500 against 400) and otherwise told apart by less than 3:1 is reported as cantTell: whether the difference can be seen depends on the font. Shape cues are not weighed by color: an underline where the surrounding text has none, a border or an outline (only one drawn in a transparent color or the one behind the link shows nothing), a weight across 600, a style, an image or icon, generated content, a box-shadow. How well such a line contrasts is a matter for WCAG 1.4.11. A line in the link's own background color is part of that highlight. A link with none of these is distinguished by color alone. When its color contrasts with the surrounding text by at least 3:1, technique G183 is met only if hover and focus also bring a non-color cue, which a static scan cannot see, so the link is reported as cantTell. Below 3:1, with contrast confidently computable, color is demonstrably the only cue and the link fails. The ratio between the link's color and the text's needs no background, so where only the background, or an effect applied alike to both, keeps it from being measured, two opaque text colors still decide it. Margin (`contrast-ratio`): of the links told apart by color alone that reach 3:1, the one closest to it, with its ratio unrounded. Those links are also asked about (the hover and focus cue), so the margin appears on a cantTell or fail result. Only a link within 10% of 3:1 (up to 3.3:1) counts as close. `measuredCount` counts the links whose only cue is color.",
+    "reports": "- `metrics.ratio` (a link set apart by color only): the contrast between the link's text color and the surrounding text's, as a ratio (3 for 3:1), against `metrics.threshold` (3).\n- `metrics.ratioBeforeOpacity` (a link set apart by color only, under `ANCESTOR_OPACITY`): that ratio before an ancestor's opacity fades the link and the text alike, in place of `metrics.ratio`. The fading brings the two colors closer, so the ratio drawn may be lower: below 3:1 the link fails all the same, at 3:1 or more it is asked about with no lean toward pass, and it gives no margin.\n- `colors.linkForegroundHex`, `colors.surroundingTextForegroundHex` (a link set apart by color only): the link's text color and the surrounding text's, as hex.\n- `fontWeights` (`LINK_WEIGHT_SLIGHTLY_HEAVIER`): the weights of the `link` and of the `surroundingText`.\n- `colorScheme` (a link with a background color of its own, on the canvas of a page that supports light and dark): `'light'` or `'dark'`, the scheme in which that background doesn't set it apart from the canvas around it, where it does in the other; the ratio and colors are that scheme's. Absent where it falls short in every scheme measured.\n- `colorSchemesChecked` (the same link): the schemes it was compared in, where the page supports both and one could not be measured (its colors or the backgrounds around it may change with the scheme). A binding can scan again with the browser in the other scheme.",
     "sourcePath": "src/checks/automatic/link-in-text-block.js",
     "relatedRuleIds": [],
     "examples": [
@@ -3304,6 +3310,41 @@
         "state": "unknown",
         "html": "<p style=\"color:#000000;\">Read <a href=\"#\" style=\"text-decoration:none; color:#d00000;\">this link</a> for more information.</p>",
         "explanation": "The link's color contrasts with the text by more than 3:1, but color is its only cue. Technique G183 also needs a non-color cue on hover and focus, which a person checks."
+      }
+    ]
+  },
+  {
+    "ruleId": "link-line-contrast",
+    "title": "The line that sets a link apart should have a contrast of at least 3:1",
+    "description": "Asks about links in text that only a faint underline or border sets apart from the text around them: a line under the 3:1 that what identifies a control must reach.",
+    "type": "manual",
+    "wcagSc": [
+      "1.4.11"
+    ],
+    "level": "AA",
+    "category": "perceivable",
+    "confidence": "medium",
+    "severity": "moderate",
+    "deprecated": false,
+    "deprecation": null,
+    "margin": null,
+    "applicability": "Links with visible text, on a line with other text, that an underline or a bottom border sets apart and nothing else does: the line is in a color other than the link's text, the link's text is under 3:1 from the text around it, and the link has the same weight and style as that text and no image, shadow, generated content or background of its own. Left out:\n\n- a line in the color of the link's text: the text-contrast rules judge that color, at a higher ratio;\n- a line nobody can see, transparent or in the color behind it: link-in-text-block fails that link, as told apart by color alone;\n- a link whose colors can't be measured (a background image, a gradient, a filter: the reasons the text-contrast rules give).",
+    "expectation": "Such a line is what identifies the link, so WCAG 1.4.11 asks 3:1 of it against the color beside it. Under 3:1 it is asked about (cantTell), leaning fail: whether something else on the page shows that the text is a link is for a person to judge. At 3:1 or more, pass.",
+    "reports": "- `line`: `underline` or `border`.\n- `ratio`: the line's contrast against the background, to two decimals.\n- `lineColor`, `background`: the colors measured, as hex.\n- `textRatio`: the contrast between the link's text and the text around it.\n- `threshold`: 3.",
+    "sourcePath": "src/checks/manual/link-line-contrast-manual.js",
+    "relatedRuleIds": [],
+    "examples": [
+      {
+        "outcome": "Passed",
+        "state": "pass",
+        "html": "<p style=\"color:#111\">Read <a href=\"/terms\" style=\"color:#111;text-decoration-color:#767676\">the terms</a> before you order.</p>",
+        "explanation": "The underline is the only mark of the link, and reaches 4.54:1 against the white page."
+      },
+      {
+        "outcome": "Flagged (cantTell)",
+        "state": "unknown",
+        "html": "<p style=\"color:#111\">Read <a href=\"/terms\" style=\"color:#111;text-decoration-color:#ccc\">the terms</a> before you order.</p>",
+        "explanation": "The underline is at 1.6:1, under the 3:1 WCAG 1.4.11 asks of what identifies a control. A person checks whether anything else shows that the text is a link; it leans fail."
       }
     ]
   },
@@ -3743,11 +3784,11 @@
     "ruleId": "meta-viewport-large",
     "title": "Viewport meta tag should allow zooming up to 500%",
     "description": "Checks that <meta name=\"viewport\"> does not set user-scalable=no or maximum-scale below 5 (500%).",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "perceivable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "serious",
     "deprecated": false,
     "deprecation": null,
@@ -3755,7 +3796,7 @@
     "applicability": "Applies to <meta name=\"viewport\"> elements that carry a non-empty content attribute, in a page of its own: browsers ignore one in a document shown in a frame.",
     "expectation": "The content attribute does not block zoom with user-scalable, and does not set maximum-scale below 5 (500%), read as browsers read it, the same way meta-viewport-zoom-enabled reads it. This is the AAA-level, stricter counterpart of meta-viewport-zoom-enabled (which enforces the AA 200% minimum as a hard, WCAG-normative fail); this rule is advisory best-practice guidance toward the higher AAA bar.",
     "reports": "- `reasons`: each setting in the content attribute that limits zoom, as written there in lowercase, such as `user-scalable=no` or `maximum-scale=2` (below 5).",
-    "sourcePath": "src/checks/manual/meta-viewport-large-manual.js",
+    "sourcePath": "src/checks/automatic/meta-viewport-large.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -3765,8 +3806,8 @@
         "explanation": "`maximum-scale=5` (500%) already meets the best-practice ceiling this rule checks toward."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\">",
         "explanation": "`user-scalable=no` blocks zooming past whatever scale the page loads at, short of the AAA 500% best-practice target."
       }
@@ -4155,11 +4196,11 @@
     "ruleId": "page-has-heading-one",
     "title": "Page should have a level-one heading",
     "description": "Checks that the page has at least one level-one heading (<h1> or role=\"heading\" with aria-level=\"1\").",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -4167,7 +4208,7 @@
     "applicability": "Applicable to any HTML document with a <body> element that is a page of its own (a document shown in a frame is not): \"does the page have an h1\" is a whole-page concern, matching bypass-blocks-present's pattern of evaluating the document directly. Not while a modal dialog is open: the rest of the page is inert then, so the scan sees the dialog, not the page. A custom element whose ElementInternals give it the heading role (this.attachInternals().role) and level 1 (its aria-level attribute or its internals' ariaLevel) counts as an <h1>. A level-one heading in an area excluded with `excludeSelectors` is still the page's. A native <hx> marked role=\"none\" or \"presentation\" is still a heading when it can take focus or carries a global ARIA attribute, as WAI-ARIA's presentational roles conflict resolution has browsers ignore that role then. A valid aria-level (an integer from 1 to 9, read as browsers read it: the leading integer; any other value is ignored, as ARIA 1.2 says and Chromium does above 9) gives a heading its level, as browsers expose it: <h2 aria-level=\"1\"> is a level-one heading and <h1 aria-level=\"2\"> is not, as heading-order reads them. Without one, a native <hx> keeps its tag level, also with role=\"heading\": <h1 role=\"heading\"> is a level-one heading.",
     "expectation": "At least one heading with level 1 exists (native <h1>, <h1 role=\"heading\">, or role=\"heading\" with aria-level=\"1\"). A page with no top-level heading has no clear entry point for assistive technology users navigating by heading.",
     "reports": "",
-    "sourcePath": "src/checks/manual/page-has-heading-one-manual.js",
+    "sourcePath": "src/checks/automatic/page-has-heading-one.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -4177,8 +4218,8 @@
         "explanation": "A level-one heading exists."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<body>\n  <h2>Section</h2>\n  <p>No top-level heading anywhere on the page.</p>\n</body>",
         "explanation": "No `<h1>` or `role=\"heading\" aria-level=\"1\"` exists."
       }
@@ -4495,11 +4536,11 @@
     "ruleId": "region",
     "title": "Page content should be inside a landmark region",
     "description": "Checks that content under <body> is contained within a landmark region.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "operable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -4507,7 +4548,7 @@
     "applicability": "Applies to a page of its own (not a document shown in a frame, which sits in the top document's landmarks) whose <body> has content: outside any landmark, text directly in <body>, an element with text of its own or an aria-label, an <img>, <video>, <audio>, <canvas>, <object> or <embed>, or an <input> other than type=\"hidden\"; or a landmark with anything in it. Live regions, dialogs, buttons, <svg>, <iframe>/<frame> and resolvable skip links are not content that needs a landmark, nor is a decorative <img> (alt=\"\", or role none or presentation) that no global ARIA attribute or focusability overrides, which browsers leave out of the accessibility tree. Not while a modal dialog is open: the rest of the page is inert then, so the scan sees the dialog, not the page. Content matched by excludeSelectors (global or for this rule) is left out, and a reported gap never takes it in. A custom element whose ElementInternals give it a landmark role (this.attachInternals().role), with no role attribute naming another, is a landmark as a native element with that role is.",
     "expectation": "Every top-level piece of page content lives inside a landmark region (main, navigation, banner, contentinfo, complementary, region, form, search), so assistive technology users navigating by landmark do not miss content that was never placed inside one.",
     "reports": "",
-    "sourcePath": "src/checks/manual/region-manual.js",
+    "sourcePath": "src/checks/automatic/region.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -4517,8 +4558,8 @@
         "explanation": "All page content is contained within a landmark region."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<body>\n  <p>Stray paragraph, not inside any landmark.</p>\n</body>",
         "explanation": "This paragraph sits directly under `<body>`, outside every landmark."
       }
@@ -4620,11 +4661,11 @@
     "ruleId": "scope-attr-valid",
     "title": "scope attribute must have a valid value",
     "description": "Checks that scope=\"...\" is one of row, col, rowgroup, or colgroup.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "perceivable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -4632,7 +4673,7 @@
     "applicability": "Applies to <th> elements with a non-empty scope attribute. HTML's table model reads scope on <th> only, and browsers ignore it elsewhere (on a <td>, or a custom element's own scope attribute).",
     "expectation": "The scope value is one of \"row\", \"col\", \"rowgroup\", or \"colgroup\" (case-insensitive, and not trimmed: HTML matches the keyword exactly, so scope=\" col \" is no column header). An invalid scope value is not recognized by assistive technology, silently losing the row/column header association it was meant to declare.",
     "reports": "- `value`: the `scope` value as written.",
-    "sourcePath": "src/checks/manual/scope-attr-valid-manual.js",
+    "sourcePath": "src/checks/automatic/scope-attr-valid.js",
     "relatedRuleIds": [],
     "examples": [
       {
@@ -4642,8 +4683,8 @@
         "explanation": "\"col\" is a valid `scope` value."
       },
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<table><tr><th scope=\"column\">Name</th></tr></table>",
         "explanation": "\"column\" is not a valid `scope` value (the correct token is \"col\")."
       }
@@ -4665,7 +4706,7 @@
     "deprecated": false,
     "deprecation": null,
     "margin": null,
-    "applicability": "Scoped on purpose to a fixed set of likely-to-scroll container tags (div, section, article, aside, main, nav, pre, table, blockquote, ul, ol, textarea) with computed `overflow-x`/`overflow-y` of `auto` or `scroll`, not every element on the page, to keep this deterministic and performant (same style of scope-down as `region`). Where the page is laid out (a browser) and the content measurably fits the box on both axes (it overflows by 2px or less horizontally and vertically), the box has nothing to scroll and is not applicable either (ACT 0ssw9k Inapplicable Examples 4 and 5). In jsdom, which measures no box, every such box stays applicable and is asked about. Finding nothing to ask about, it reports notApplicable, not pass: it applies only to what its check flags, and finding nothing there doesn't show that all is well.",
+    "applicability": "Any element in the page's body with computed `overflow-x`/`overflow-y` of `auto` or `scroll`, whatever its tag (ACT 0ssw9k), except a `<select>` and an `<iframe>`: the first scrolls its own options from the keyboard, the second scrolls another document. The page itself (`<html>` and `<body>`) is scrolled from the keyboard by the browser. Where the page is laid out (a browser) and the content measurably fits the box on both axes (it overflows by 2px or less horizontally and vertically), the box has nothing to scroll and is not applicable either (ACT 0ssw9k Inapplicable Examples 4 and 5). In jsdom, which measures no box, every such box stays applicable and is asked about. Finding nothing to ask about, it reports notApplicable, not pass: it applies only to what its check flags, and finding nothing there doesn't show that all is well.",
     "expectation": "A region whose CSS declares it may scroll (`auto`/`scroll`) should be reachable by keyboard: either it already contains a descendant in the sequential tab order (a link, button, form control, or element with a non-negative `tabindex` that a keyboard user could tab into and then use arrow keys to scroll from; one with `tabindex=\"-1\"`, a disabled or `type=\"hidden\"` control, or one the page hides does not count), or the region itself is reached by Tab: a non-negative `tabindex`, or natively, as a `<textarea>` or an editable region is. A disabled `<textarea>` is left out, as a disabled field need not be operable.",
     "reports": "",
     "sourcePath": "src/checks/manual/scrollable-region-focusable-manual.js",
@@ -5116,11 +5157,11 @@
     "ruleId": "table-duplicate-name",
     "title": "Table caption must not duplicate its summary attribute",
     "description": "Checks that a <table>'s <caption> text is not identical to its (deprecated) summary attribute.",
-    "type": "manual",
+    "type": "automatic",
     "wcagSc": [],
     "level": "",
     "category": "perceivable",
-    "confidence": "medium",
+    "confidence": "high",
     "severity": "minor",
     "deprecated": false,
     "deprecation": null,
@@ -5128,12 +5169,12 @@
     "applicability": "Applies to <table> elements that have both a <caption> with text content and a (deprecated but still encountered) summary attribute.",
     "expectation": "The caption text and the summary attribute text are not identical (case-insensitive, normalized). When both are present and say the same thing, assistive technology that surfaces both announces the same text twice for one table.",
     "reports": "",
-    "sourcePath": "src/checks/manual/table-duplicate-name-manual.js",
+    "sourcePath": "src/checks/automatic/table-duplicate-name.js",
     "relatedRuleIds": [],
     "examples": [
       {
-        "outcome": "Flagged (cantTell)",
-        "state": "unknown",
+        "outcome": "Failed",
+        "state": "fail",
         "html": "<table summary=\"Sales data\">\n  <caption>Sales data</caption>\n  <tr><td>1</td></tr>\n</table>",
         "explanation": "The `summary` attribute repeats the caption text word for word instead of adding anything new."
       },

@@ -15,7 +15,7 @@ export function EngineOptionsContent() {
 
 			<h2 id="selecting-which-rules-run">Seleccionar qué reglas se ejecutan</h2>
 			<p>
-				Nombra aquello contra lo que pruebas y el motor elige las reglas. Sin ninguna selección, se ejecutan las reglas predeterminadas: todas salvo las reglas opcionales de un estándar o de un pack, que solo se ejecutan una vez desbloqueadas (consulta <a href="#opt-in-rules">Reglas opcionales</a>).
+				Nombra aquello contra lo que pruebas y el motor elige las reglas. Sin ninguna selección, se ejecutan todas las reglas de WCAG. Las de buenas prácticas solo se ejecutan si se piden (core 1.21 y posteriores), y las reglas opcionales de un estándar o de un pack, solo una vez desbloqueadas (consulta <a href="#opt-in-rules">Reglas opcionales</a>).
 			</p>
 			<DataTable
 				label="Elegir qué se ejecuta"
@@ -25,7 +25,8 @@ export function EngineOptionsContent() {
 					{ key: "pass", label: "Pasa", wrap: true },
 				]}
 				rows={[
-					{ id: "all", run: "Las reglas predeterminadas: todas salvo las opcionales no desbloqueadas", pass: <>nada: <code>runOnly</code> <code>null</code></> },
+					{ id: "all", run: "Todas las reglas de WCAG, de todos los niveles, salvo las opcionales no desbloqueadas", pass: <>nada: <code>runOnly</code> <code>null</code></> },
+					{ id: "every", run: "Las mismas, y las reglas de buenas prácticas", pass: <><code>{"runOnly: { tags: ['a11ycore'] }"}</code>, la etiqueta que llevan todas las reglas de core</> },
 					{
 						id: "wcag",
 						run: "Un objetivo de conformidad de WCAG: las reglas de los criterios de una versión en un nivel y en los inferiores",
@@ -123,7 +124,10 @@ export function EngineOptionsContent() {
 				<code>bestPractices: true</code> selecciona las reglas de buenas prácticas: las reglas que no nombran ningún criterio de WCAG, como <code>region</code>, <code>landmark-one-main</code>, <code>heading-order</code>, <code>page-has-heading-one</code>, <code>skip-link</code>, <code>tabindex</code> e <code>image-redundant-alt</code>. Son las reglas etiquetadas como <code>best-practice</code>, así que equivale a añadir esa etiqueta.
 			</p>
 			<p>
-				Un hallazgo de una de ellas es una buena práctica, no un fallo de WCAG: ningún resultado agregado de WCAG lo cuenta. La mayoría informan <code>cantTell</code>. Una cuyo hallazgo es en sí una barrera informa <code>fail</code>, como hace <code>empty-heading</code> con un encabezado sin nombre.
+				Un hallazgo de una de ellas es una buena práctica, no un fallo de WCAG: ningún resultado agregado de WCAG lo cuenta. Un hecho que la propia página muestra es un <code>fail</code>: ninguna región <code>main</code>, un nivel de encabezado saltado, dos banners. Lo que tiene que juzgar una persona es <code>cantTell</code>: dos regiones de referencia con el mismo nombre, un <code>alt</code> que repite el texto de al lado.
+			</p>
+			<p>
+				Ningún análisis las ejecuta si su selección no las pide: con esta opción, con una etiqueta que lleve la regla o con su id. Un perfil ejecuta aquellas a las que se asocia su estándar.
 			</p>
 			<ul>
 				<li>
@@ -131,7 +135,7 @@ export function EngineOptionsContent() {
 				</li>
 				<li>Por sí solo, selecciona solo las reglas de buenas prácticas.</li>
 				<li>
-					<code>false</code>, u omitirlo, no añade nada. Por sí solo, <code>{"{ bestPractices: false }"}</code> es una selección vacía, así que se ejecutan las reglas predeterminadas, como con <code>{"{}"}</code>.
+					<code>false</code>, u omitirlo, no añade nada. Por sí solo, <code>{"{ bestPractices: false }"}</code> es una selección vacía, así que se ejecutan todas las reglas de WCAG, como con <code>{"{}"}</code>.
 				</li>
 				<li>
 					Cualquier otro valor lanza <code>INVALID_RUN_ONLY</code>: <code>runOnly.bestPractices must be true or false, not "yes".</code>
@@ -450,14 +454,14 @@ export function EngineOptionsContent() {
 
 			<h3 id="running-every-rule-optinrules">Ejecutar todas las reglas (<code>optInRules</code>)</h3>
 			<p>
-				Para ejecutar todas las reglas del motor, sea cual sea el estándar al que pertenecen, omite el perfil y desbloquea las reglas opcionales:
+				Para ejecutar todas las reglas del motor salvo las buenas prácticas, sea cual sea el estándar al que pertenecen, omite el perfil y desbloquea las reglas opcionales:
 			</p>
 			<CodeBlock lang="js" lines={["runDomRulesInPage(url, null, { optInRules: 'all' }, null);"]} />
 			<p>
 				<code>'all'</code> desbloquea las reglas opcionales de todos los estándares; una lista de etiquetas desbloquea solo esas. Levanta la barrera y nada más: el resto de la selección sigue decidiendo qué reglas se ejecutan.
 			</p>
 			<p>
-				Así, sin filtro y sin perfil, como arriba, la ejecución cubre todas las reglas y los resultados agregados de todos los estándares. Con <code>profile: 'wcag22-aa'</code> sigue ejecutando solo las reglas de WCAG, ya que las reglas opcionales no llevan etiquetas de WCAG. Las exclusiones se aplican como siempre. Una etiqueta que no es de reglas opcionales se ignora con un <code>console.warn</code>.
+				Así, sin filtro y sin perfil, como arriba, la ejecución cubre todas las reglas salvo las buenas prácticas, y los resultados agregados de todos los estándares. Con <code>profile: 'wcag22-aa'</code> sigue ejecutando solo las reglas de WCAG, ya que las reglas opcionales no llevan etiquetas de WCAG. Las exclusiones se aplican como siempre. Una etiqueta que no es de reglas opcionales se ignora con un <code>console.warn</code>.
 			</p>
 			<p>
 				Solo esta opción del motor desbloquea. <code>runOnly</code> no tiene clave <code>optInTags</code>, así que una indicada ahí es una clave desconocida. Por sí sola lanza <code>INVALID_RUN_ONLY</code>; junto a claves que <code>runOnly</code> lee, se ignora con un aviso. El mensaje remite a <code>engineOptions.optInRules</code>.
@@ -1594,7 +1598,7 @@ export function EngineOptionsContent() {
 				]}
 			/>
 			<p>
-				Añade <code>bestPractices: true</code> junto a <code>wcag</code> para ejecutar también las reglas de buenas prácticas, que una puerta de WCAG suele informar sin fallar por ellas. Algunas pueden dar <code>fail</code> (<code>empty-heading</code>), así que una puerta que falla ante cualquier <code>fail</code> también falla por ellas.
+				Añade <code>bestPractices: true</code> junto a <code>wcag</code> para ejecutar también las reglas de buenas prácticas. Muchas dan <code>fail</code>, así que una puerta que falla ante cualquier <code>fail</code> también falla por ellas. Para informar de ellas sin que cuenten, aplica la puerta a los resultados cuyo <code>meta.normativeMappings</code> no esté vacío.
 			</p>
 			<p>
 				<strong>Auditor humano haciendo una pasada de contraste en profundidad en un navegador real</strong>: sacrifica algo de protección contra falsos positivos a cambio de más hallazgos. En un navegador real, las reglas de contraste ya comprueban el diseño, no solo los estilos calculados, así que solo hace falta configurar el modo de contraste.

@@ -404,8 +404,8 @@
 <ul class="badges"><li class="badge auto-manual">Only a person can check it</li><li class="badge">Tools: <span>The browser&#39;s developer tools</span></li></ul>
 <ol class="steps"><li>Look at each control on the page: buttons, fields, check boxes, radio buttons, sliders, tabs and links styled as buttons.</li><li>For each, find what shows that it is there, such as a field&#39;s border or a button&#39;s outline, and measure its contrast against what is next to it with a contrast checker. It needs at least 3:1. A control shown by its text alone needs nothing more.</li><li>Do the same for what shows each state: the tick of a check box, the selected tab, the thumb of a slider, and the focus indicator, in the focused state.</li><li>Leave out controls the browser draws without the author changing their look, and inactive (disabled) controls.</li></ol>
 <dl class="verdict"><dt>Passes when</dt><dd>Every part that shows a control or its state has a contrast of at least 3:1 against what is next to it.</dd><dt>Fails when</dt><dd>A part that is needed to see a control or its state, such as a field&#39;s border, a check box&#39;s tick or the focus indicator, has a contrast below 3:1, which fails WCAG 1.4.11.</dd></dl>
-<p class="rules">Rules that test it: <code>css-focus-indicator-suppressed</code></p>
-<div class="covers"><p>This procedure also assesses:</p><ul><li>CSS does not remove the focus indicator without drawing a replacement</li></ul></div>
+<p class="rules">Rules that test it: <code>css-focus-indicator-suppressed</code>, <code>link-line-contrast</code></p>
+<div class="covers"><p>This procedure also assesses:</p><ul><li>CSS does not remove the focus indicator without drawing a replacement</li><li>A line that alone sets a link apart from the text around it, under 3:1 (evidence only)</li></ul></div>
 </section>
 <section class="facet" aria-labelledby="facet-1-4-11-graphics-contrast">
 <h5 id="facet-1-4-11-graphics-contrast">The parts of a graphic needed to understand it have a contrast of at least 3:1</h5>

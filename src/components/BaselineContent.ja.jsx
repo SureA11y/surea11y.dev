@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves121 = [
+	{
+		id: "measured-background",
+		rules: <code>contrast-enhanced</code>,
+		from: <code>CONTRAST_UNREACHABLE_ANY_BACKGROUND</code>,
+		to: <><code>BELOW_THRESHOLD</code>（単純なグラデーションなど、背景を測定できるようになったテキスト）</>,
+	},
+];
+
 const baselineMoves120 = [
 	{
 		id: "radiogroup",
@@ -230,8 +239,22 @@ export function BaselineContent() {
 
 			<h3 id="moves-by-release">リリースごとの移動</h3>
 			<p>
-				この表が対象にするのは1つのマイナーリリースです。移動は、それが入ったリリースから次のマイナーリリースまで記録され、次のマイナーリリースで削除されます。1.15、1.16、1.17、1.19で移動した検出結果はありません。1.20では1.19から次のコードが移動します。
+				この表が対象にするのは1つのマイナーリリースです。移動は、それが入ったリリースから次のマイナーリリースまで記録され、次のマイナーリリースで削除されます。1.15、1.16、1.17、1.19で移動した検出結果はありません。1.21では1.20から次のコードが移動します。
 			</p>
+			<DataTable
+				label="1.21で移動した理由コード"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "ルール", wrap: true, width: "30%" },
+					{ key: "from", label: "古いコード", wrap: true },
+					{ key: "to", label: "新しいコード", wrap: true },
+				]}
+				rows={baselineMoves121}
+			/>
+			<p>
+				これは分割で、背景を引き続き測定できない場合は古いコードが残ります。1.20で書いたベースラインは、これについて1.21.xでは引き続き一致しますが、1.22では一致しません。
+			</p>
+			<p>1.20では1.19から次のコードが移動し、1.21でそれらが削除されました。</p>
 			<DataTable
 				label="1.20で移動した理由コード"
 				rowKey="id"

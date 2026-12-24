@@ -1922,6 +1922,27 @@ export function OutputSchemaContent() {
 				reads core's.
 			</p>
 
+			<h3 id="questions-asked-once">Questions asked once</h3>
+			<p>
+				Many undecided findings can ask one question: forty links named "Read more" ask once whether they serve the same purpose. <code>questionGroups(result)</code> groups them (core 1.21 and later):
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { questionGroups } = require('@surea11y/core');",
+					"",
+					"for (const q of questionGroups(result)) {",
+					"  console.log(q.ruleId, q.reviewGroup, `${q.occurrences.length} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Each group is <code>{"{ ruleId, reasonCode, reviewGroup, occurrences, frame? }"}</code>. Every undecided finding is in exactly one group, and the result itself doesn't change. The HTML report counts its questions this way.
+			</p>
+			<p>
+				One answer usually fits a whole group, not always: an icon can decorate one place and carry meaning in another. Let a reader open a group and answer one element apart.
+			</p>
+
 			<h2 id="composite-result">A composite result (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Composites roll multiple atomic rules up to one WCAG Success Criterion (e.g.{" "}
@@ -2200,7 +2221,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.20.1",',
+					'    "version": "1.21.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

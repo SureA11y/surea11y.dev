@@ -364,8 +364,7 @@ export function WcagMappingContent() {
 				<code>src/core/dom-runner.js</code>.
 			</p>
 			<p>
-				Omit <code>tags</code> entirely (the default) and every rule at every level runs, with no
-				composite suppression.
+				Omit <code>tags</code> entirely (the default) and every WCAG rule at every level runs, with no composite suppression. The best-practice rules run only when asked for.
 			</p>
 
 			<h2 id="en-301-549">EN 301 549</h2>
@@ -578,9 +577,7 @@ export function WcagMappingContent() {
 				plus the best-practice rules if you add them.
 			</p>
 			<p>
-				A best-practice rule names no criterion. It can still report <code>fail</code> where what it
-				finds is itself a barrier, such as an empty heading (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>); no WCAG composite counts it.
+				A best-practice rule names no criterion. It still reports <code>fail</code> for a fact the page states, such as a skipped heading level or an empty heading; no WCAG composite counts it.
 			</p>
 			<p>
 				A custom rule, an override or a pack rule without an opt-in tag runs when the selection

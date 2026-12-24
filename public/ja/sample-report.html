@@ -63,7 +63,8 @@
   .card-how > summary::-webkit-details-marker { display: none; }
   .card-how > summary::before { content: '▶'; font-size: 9px; transition: transform 0.15s; }
   .card-how[open] > summary::before { transform: rotate(90deg); }
-  .card-how ol { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how ol, .card-how ul { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how code { overflow-wrap: anywhere; }
   .card-how p { margin: 2px 0; }
   .card-help { font-size: 12.5px; margin: 6px 0 0; }
 
@@ -122,7 +123,7 @@
 </header>
 
 <div class="meta-bar">
-  <div><b>154</b>実行したルール</div>
+  <div><b>125</b>実行したルール</div>
   <div><b>17</b>検出箇所の合計</div>
   
   <div><b>a11ycore</b>エンジン</div>
@@ -137,27 +138,27 @@
 <main>
   
   <div class="hero">
-    <p class="hero-headline">該当するチェック <strong>53</strong> 件のうち <strong>42</strong> 件が合格しました。不合格の <strong>5</strong> 件は、以下で対応が必要です。</p>
-    <div class="hero-bar"><div class="hero-bar-seg" style="width:3.2467532467532463%; background:#b0441f" title="不合格: 5 (3.2%)"></div><div class="hero-bar-seg" style="width:3.896103896103896%; background:#8a6400" title="要確認: 6 (3.9%)"></div><div class="hero-bar-seg" style="width:27.27272727272727%; background:#0b7d0b" title="合格: 42 (27.3%)"></div><div class="hero-bar-seg" style="width:65.5844155844156%; background:#5f6368" title="該当なし: 101 (65.6%)"></div></div>
+    <p class="hero-headline">該当するチェック <strong>39</strong> 件のうち <strong>28</strong> 件が合格しました。不合格の <strong>5</strong> 件は、以下で対応が必要です。</p>
+    <div class="hero-bar"><div class="hero-bar-seg" style="width:4%; background:#b0441f" title="不合格: 5 (4.0%)"></div><div class="hero-bar-seg" style="width:4.8%; background:#8a6400" title="要確認: 6 (4.8%)"></div><div class="hero-bar-seg" style="width:22.400000000000002%; background:#0b7d0b" title="合格: 28 (22.4%)"></div><div class="hero-bar-seg" style="width:68.8%; background:#5f6368" title="該当なし: 86 (68.8%)"></div></div>
     <div class="hero-legend"><div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
         <span class="hero-legend-label">不合格</span>
-        <span class="hero-legend-count">5 (3.2%)</span>
+        <span class="hero-legend-count">5 (4.0%)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
         <span class="hero-legend-label">要確認</span>
-        <span class="hero-legend-count">6 (3.9%)</span>
+        <span class="hero-legend-count">6 (4.8%)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#0b7d0b">✓</span>
         <span class="hero-legend-label">合格</span>
-        <span class="hero-legend-count">42 (27.3%)</span>
+        <span class="hero-legend-count">28 (22.4%)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#5f6368">–</span>
         <span class="hero-legend-label">該当なし</span>
-        <span class="hero-legend-count">101 (65.6%)</span>
+        <span class="hero-legend-count">86 (68.8%)</span>
       </div></div>
   </div>
 
@@ -172,6 +173,7 @@
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>#pay</code></div>
         <div class="card-snippet">この要素は role=&quot;button&quot; とクリック ハンドラーを持ち、キーボード フォーカスを受け取りますが、要素自体にも祖先にも document にも window にもキー リスナーがないため、Enter や Space では何も起きません。 — ネイティブの要素(&lt;button&gt;、&lt;a href&gt;、&lt;input type=&quot;checkbox&quot;&gt;)を使うか、keydown を処理して、button が応答するキーでクリックと同じことが起きるようにしてください。</div>
         <p class="card-note">重大度 致命的: キーボードだけを使う人は、この要素でこの動作を起動できません。</p>
+        
         
         
         
@@ -193,6 +195,7 @@
         
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 2 件です。</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">1.4.6 コントラスト (高度) の解説</a></p>
       </div>
     </div>
@@ -210,6 +213,7 @@
         
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 2 件です。</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">1.4.3 コントラスト (最低限) の解説</a></p>
       </div>
     </div>
@@ -223,6 +227,7 @@
         <div class="card-selector"><span class="card-selector-label">セレクター:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(1)</code></div>
         <div class="card-snippet">この &lt;img&gt; には alt 属性がありません。 — 画像の内容を伝える alt 属性を追加してください。画像が純粋に装飾目的であれば alt=&quot;&quot; にしてください。</div>
         <p class="card-note">重大度 重大: スクリーンリーダーの利用者には画像が示す内容のテキストが届かず、近くのテキストが同じことを伝えていない限り、その内容は失われます。</p>
+        
         
         
         
@@ -244,6 +249,7 @@
         
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 3 件です。</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">2.5.5 ターゲットのサイズ (高度) の解説</a></p>
       </div>
     </div></div>
@@ -259,6 +265,7 @@
         <p class="card-note">重大度 重大: スクリーンリーダー利用者は、近くのテキストが同じことを伝えていない限り、画像が伝える内容を得られません。</p>
         <p class="card-lean">不適合の可能性が高い: ファイル名、Web アドレス、汎用的な語では、画像が何を示しているかは伝わりません。 注意: その語の画像のように、その語が画像の示すすべてである場合もあります。</p>
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示された画像を見つけ、その代替テキストを読んでください (疑わしいと判断された理由があれば、レポートに示されています)。</li><li>画像とその文脈を見て、ページにとって重要な何を示しているかを検討してください。</li><li>テキストによる代替が、グラフや図によくあるように画像の名前を示すだけの場合、詳細は別の場所 (隣のキャプション、テキスト、表、またはすぐ横のリンク) にあるかもしれません。スクリーンリーダーの利用者が画像からそれを見つけられ、画像が示すすべてを伝えている場合にだけ、それを認めます。</li><li>alt が重要な内容を伝えているか、画像の名前を示し残りをその説明が伝えているかを判断してください。ファイル名、ウェブアドレス、「画像」のような一般的な語はどちらにもなりません。</li></ol><p>適合: alt テキストが、画像が示す利用者に必要な内容を伝えているか、画像の名前を示し、スクリーンリーダーの利用者が画像からたどれる説明が残りを伝えています。</p><p>不適合: alt テキストも画像からたどれる説明も画像の内容を伝えていない (alt がファイル名、アドレス、一般的な語であるなど) ため、WCAG 1.1.1 を満たしません (F30)。</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">1.1.1 非テキストコンテンツ の解説</a></p>
@@ -278,6 +285,7 @@
         <details class="card-how"><summary>確認方法</summary><ol><li>利用者と同じ方法でフィールドを無効な状態にしてください (フォームを空のまま送信するか、誤った値を入力します)。</li><li>フィールドが指すエラーメッセージ (aria-errormessage によるもの) を探し、画面上に表示されるか確認してください。</li><li>表示されない場合は、ラベル内、フィールドの隣、またはフォーム上部の概要に、何が誤っているかを伝えるテキストがないか探してください。</li><li>スクリーンリーダーでフィールドに移動し、エラーが読み上げられるか聞いてください。</li></ol><p>適合: aria-errormessage が示すメッセージでなくても、フィールドに結び付いたどこかでエラーがテキストで表示され、読み上げられます。</p><p>不適合: どのフィールドがなぜ誤っているかを伝えるテキストがないか、スクリーンリーダーの利用者に伝わらないため、WCAG 3.3.1 を満たしません。</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">3.3.1 エラーの特定 の解説</a></p>
       </div>
     </div></div>
@@ -294,6 +302,7 @@
         <p class="card-lean">適合の可能性が高い: WCAG 2.2 では、これを検出した達成基準が削除されています。 注意: 欠陥そのものは、それに依存する機能を引き続き損ない、この達成基準を維持する規格では不適合となります。</p>
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示された要素を調べ、共有されている id を控えてください。</li><li>その id を参照しているもの (label の for、aria-labelledby などの aria-* 属性、#the-id へのリンク) があるか確認してください。</li><li>参照しているものがあれば、その参照をたどり (ラベルやリンクをクリックするか、アクセシビリティ ペインで名前を読み)、意図された要素に届くことを確認してください。</li><li>監査が適用する WCAG のバージョンと規格を確認してください。WCAG 2.2、または 2023 年の正誤表を適用した 2.0/2.1 では、HTML について 4.1.1 は満たされます。</li></ol><p>適合: 重複によって壊れるものはなく (参照は意図された要素に届き)、監査は WCAG 2.2 または正誤表を適用した 2.0/2.1 を使っているため、4.1.1 は満たされます。</p><p>不適合: ラベル、ARIA の参照、またはリンクが誤った要素に届く (WCAG 1.3.1 または 4.1.2) か、EN 301 549 V3.2.1 のように 4.1.1 の文言を維持する規格に基づく監査であり、その場合 id の重複は 4.1.1 を満たしません (F77)。</p></details>
         <p class="card-note">上記のセレクターと概要は、代表的な 1 件のものです。このルールの検出箇所は合計 2 件です。</p>
+        <p class="card-note">これら 2 個の要素に対する確認事項は 1 件です。通常、1 つの答えがすべてに当てはまります。</p>
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG21/Understanding/parsing.html">4.1.1 <span lang="en">Parsing</span> の解説</a></p>
       </div>
@@ -310,6 +319,7 @@
         <p class="card-note">重大度 致命的: キーボード利用者は、ページの一部にまったく到達できないか操作できない、フォーカスを見失う、または読む順序に沿わないコントロールに出会うことがあります。</p>
         
         <details class="card-how"><summary>確認方法</summary><ol><li>ブラウザーのアドレスバーをクリックし、Tab キーを繰り返し押してページ上のすべてのリンクとコントロールを移動してください。</li><li>各停止位置で、フォーカスの位置が見えること、また順序がページの読み上げ順序に沿っていることを確認してください。</li><li>各コントロールをキーボード (Enter、Space、矢印キー) で操作し、メニューやダイアログを開閉してください。</li><li>キーボードで到達や操作ができないものがある場合は、カルーセルの「前へ」「次へ」ボタンや、ドラッグで並べ替えるリストの「上へ」「下へ」ボタンのように、同じことをキーボードだけで行える別の方法がページにあるか確認してください。マウスでできることをすべて行える場合にだけ、それを認めます。</li><li>フォーカスがコンポーネント内から出られなくならないこと、Escape や Tab キーで先へ進めることを確認してください。</li></ol><p>適合: すべてがキーボードで、直接または同じことができる別の方法で動作し、フォーカスは意味のある順序で移動し、常に見え、閉じ込められることはありません。</p><p>不適合: キーボードでどうしても到達や操作ができないものがある、フォーカスが閉じ込められる、順序が分かりにくい、またはフォーカスが見えないため、WCAG 2.1.1、2.1.2、2.4.3、または 2.4.7 を満たしません。</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">2.1.1 キーボード の解説</a></p>
@@ -329,6 +339,7 @@
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示されたページタイトルを読んでください。ブラウザーのタブにも表示されます。</li><li>ページの主見出しと内容を見て、ページが何についてのものかを控えてください。</li><li>タイトルがその主題や目的を伝えているかを判断してください。</li></ol><p>適合: タイトルは、ページが何についてのものか、または何のためのものかを伝えています。</p><p>不適合: タイトルはページが何についてのものかも何のためのものかも伝えておらず、WCAG 2.4.2 を満たしません。</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">2.4.2 ページタイトル の解説</a></p>
       </div>
     </div>
@@ -344,6 +355,7 @@
         <p class="card-note">重大度 軽微: リンクの一覧を文脈から離れて確認するスクリーンリーダー利用者には、このリンクの行き先がわかりません。</p>
         
         <details class="card-how"><summary>確認方法</summary><ol><li>レポートに示されたリンク「Read more」を見つけ、周囲の文、リスト項目、セルを除いて、そのテキストだけを読んでください。</li><li>ページのリンク一覧で読まれるときのように、そのテキストだけでリンク先やリンクの動作がわかるかを判断してください。</li><li>わからない場合は、このようなリンクを展開する設定など、リンクテキストを単独で説明的にする操作がページにあるかを探してください。</li></ol><p>適合: リンクテキストが単独でリンク先を示しているか、ページにそうさせる操作があります。</p><p>不適合: リンクの目的は周囲のテキストからしかわからず、ページにリンクテキストを説明的にする方法もないため、WCAG 2.4.9 (F84) を満たしません。</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">2.4.9 リンクの目的 (リンクだけ) の解説</a></p>
@@ -550,8 +562,8 @@
             <td class="sc-cell">WCAG 1.4.11</td>
             <td>非テキストのコントラスト</td>
             <td><span class="chip" style="background:#fdf3d9;color:#8a6400">要確認</span></td>
-            <td class="note">合格 0 / 不合格 0 / 要確認 0 / 該当なし 2</td>
-            <td class="note">css-focus-indicator-suppressed, symbol-graphic-contrast</td>
+            <td class="note">合格 0 / 不合格 0 / 要確認 0 / 該当なし 3</td>
+            <td class="note">css-focus-indicator-suppressed, link-line-contrast, symbol-graphic-contrast</td>
           </tr>
 <tr>
             <td class="sc-cell">WCAG 1.4.12</td>
@@ -1179,22 +1191,22 @@
       <h2>スコアカード</h2>
       <div class="scorecard"><div class="tile" style="border-color:#b0441f; background:#fdece5">
       <div class="tile-num" style="color:#b0441f">5</div>
-      <div class="tile-pct">3.2%</div>
+      <div class="tile-pct">4.0%</div>
       <div class="tile-label">不合格</div>
     </div>
 <div class="tile" style="border-color:#8a6400; background:#fdf3d9">
       <div class="tile-num" style="color:#8a6400">6</div>
-      <div class="tile-pct">3.9%</div>
+      <div class="tile-pct">4.8%</div>
       <div class="tile-label">要確認</div>
     </div>
 <div class="tile" style="border-color:#0b7d0b; background:#e9f7e9">
-      <div class="tile-num" style="color:#0b7d0b">42</div>
-      <div class="tile-pct">27.3%</div>
+      <div class="tile-num" style="color:#0b7d0b">28</div>
+      <div class="tile-pct">22.4%</div>
       <div class="tile-label">合格</div>
     </div>
 <div class="tile" style="border-color:#5f6368; background:#f1f2f3">
-      <div class="tile-num" style="color:#5f6368">101</div>
-      <div class="tile-pct">65.6%</div>
+      <div class="tile-num" style="color:#5f6368">86</div>
+      <div class="tile-pct">68.8%</div>
       <div class="tile-label">該当なし</div>
     </div></div>
 

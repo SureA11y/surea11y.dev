@@ -52,7 +52,7 @@ export function RuleOrganizationContent() {
 					La règle établit qu’une bonne pratique n’est pas respectée, ne revendique aucun critère de
 					succès, et ce qu’elle a trouvé ne gêne pas forcément qui que ce soit : le rôle ou
 					l’élément parvient tel quel aux technologies d’assistance. Exemples :{" "}
-					<code>aria-allowed-role</code>, <code>landmark-role-name-present</code>, marquées comme
+					<code>aria-allowed-role</code>, <code>landmark-unique</code>, marquées comme
 					bonne pratique.
 				</li>
 				<li>
@@ -126,16 +126,10 @@ export function RuleOrganizationContent() {
 
 			<h3 id="best-practice-rules">Règles de bonne pratique</h3>
 			<p>
-				Une règle marquée comme bonne pratique ne revendique aucun critère de succès. Elle rapporte
-				pourtant <code>fail</code> quand ce qu’elle établit est en soi un obstacle. Un titre vide
-				est annoncé comme un titre sans rien dedans (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>, comme le rapporte la règle
-				ACT du W3C correspondante).
+				Une règle marquée comme bonne pratique ne revendique aucun critère de succès, et ne s’exécute que si l’analyse la demande (core 1.21 et ultérieur). Elle rapporte <code>fail</code> pour un fait que la page elle-même établit : aucun landmark <code>main</code>, deux bannières, un niveau de titre sauté (<a href="/rules/heading-order/"><code>heading-order</code></a>).
 			</p>
 			<p>
-				Son <code>fail</code> dit que l’attente propre à la règle n’est pas remplie, pas celle d’un
-				critère : aucune agrégation WCAG n’en tient compte. Là où le constat ne gêne peut-être
-				personne, elle rapporte <code>cantTell</code> à la place, comme ci-dessus.
+				Son <code>fail</code> dit que l’attente propre à la règle n’est pas remplie, pas celle d’un critère : aucune agrégation WCAG n’en tient compte. Là où une personne doit juger, ou si le constat ne gêne peut-être personne, elle rapporte <code>cantTell</code> à la place, comme ci-dessus.
 			</p>
 
 			<h3 id="two-kinds-of-canttell">Deux sortes de cantTell</h3>

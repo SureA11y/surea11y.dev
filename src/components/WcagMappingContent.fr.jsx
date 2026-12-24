@@ -386,8 +386,7 @@ export function WcagMappingContent() {
 				<code>src/core/dom-runner.js</code>.
 			</p>
 			<p>
-				Omettez complètement <code>tags</code> (le comportement par défaut) et toutes les règles de
-				tous les niveaux s’exécutent, sans suppression de règles composites.
+				Omettez complètement <code>tags</code> (le comportement par défaut) et toutes les règles WCAG de tous les niveaux s’exécutent, sans suppression de règles composites. Les règles de bonnes pratiques ne s’exécutent que si on les demande.
 			</p>
 
 			<h2 id="en-301-549">EN 301 549</h2>
@@ -608,9 +607,7 @@ export function WcagMappingContent() {
 				ciblés, plus les règles de bonnes pratiques si vous les ajoutez.
 			</p>
 			<p>
-				Une règle de bonne pratique ne nomme aucun critère. Elle peut quand même renvoyer{" "}
-				<code>fail</code> là où ce qu’elle trouve est en soi un obstacle, comme un titre vide (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>) ; aucune règle composite WCAG
+				Une règle de bonne pratique ne nomme aucun critère. Elle renvoie quand même <code>fail</code> pour un fait que la page elle-même établit, comme un niveau de titre sauté ou un titre vide ; aucune règle composite WCAG
 				n’en tient compte.
 			</p>
 			<p>

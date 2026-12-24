@@ -51,7 +51,7 @@ export function RuleOrganizationContent() {
 					La regla decide que se incumple una buena práctica, no reclama ningún Criterio de Éxito, y
 					lo que encontró no tiene por qué perjudicar a nadie: el rol o el elemento sigue llegando
 					tal cual a la tecnología de asistencia. Ejemplos: <code>aria-allowed-role</code>,{" "}
-					<code>landmark-role-name-present</code>, etiquetadas como buena práctica.
+					<code>landmark-unique</code>, etiquetadas como buena práctica.
 				</li>
 				<li>
 					La regla solo puede confirmar que un mecanismo está <em>presente</em>. Si lo que está
@@ -123,16 +123,10 @@ export function RuleOrganizationContent() {
 
 			<h3 id="best-practice-rules">Reglas de buena práctica</h3>
 			<p>
-				Una regla etiquetada como buena práctica no reclama ningún Criterio de Éxito. Aun así
-				informa <code>fail</code> cuando lo que decide es en sí una barrera. Un encabezado vacío se
-				anuncia como un encabezado sin nada dentro (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>, como lo informa la regla ACT
-				del W3C correspondiente).
+				Una regla etiquetada como buena práctica no reclama ningún Criterio de Éxito, y solo se ejecuta si el análisis la pide (core 1.21 y posteriores). Informa <code>fail</code> ante un hecho que la propia página muestra: ninguna región <code>main</code>, dos banners, un nivel de encabezado saltado (<a href="/rules/heading-order/"><code>heading-order</code></a>).
 			</p>
 			<p>
-				Su <code>fail</code> dice que no se cumple la expectativa de la propia regla, no la de un
-				criterio: ningún resultado agregado de WCAG lo cuenta. Cuando el hallazgo puede no
-				perjudicar a nadie, informa <code>cantTell</code> en su lugar, como arriba.
+				Su <code>fail</code> dice que no se cumple la expectativa de la propia regla, no la de un criterio: ningún resultado agregado de WCAG lo cuenta. Cuando tiene que juzgarlo una persona, o el hallazgo puede no perjudicar a nadie, informa <code>cantTell</code> en su lugar, como arriba.
 			</p>
 
 			<h3 id="two-kinds-of-canttell">Dos clases de cantTell</h3>

@@ -49,7 +49,7 @@ export function RuleOrganizationContent() {
 				<li>
 					The rule decides that a best practice is broken, claims no Success Criterion, and what it
 					found need not harm anyone: the role or element still reaches assistive technology as it
-					is. Examples: <code>aria-allowed-role</code>, <code>landmark-role-name-present</code>,
+					is. Examples: <code>aria-allowed-role</code>, <code>landmark-unique</code>,
 					tagged best-practice.
 				</li>
 				<li>
@@ -118,15 +118,10 @@ export function RuleOrganizationContent() {
 
 			<h3 id="best-practice-rules">Best-practice rules</h3>
 			<p>
-				A rule tagged best-practice claims no Success Criterion. It still reports <code>fail</code>{" "}
-				when what it decides is itself a barrier. An empty heading is announced as a heading with
-				nothing in it (<a href="/rules/empty-heading/"><code>empty-heading</code></a>, as W3C's ACT
-				rule for it reports it).
+				A rule tagged best-practice claims no Success Criterion, and runs only when a scan asks for it (core 1.21 and later). It reports <code>fail</code> for a fact the page states: no <code>main</code> landmark, two banners, a skipped heading level (<a href="/rules/heading-order/"><code>heading-order</code></a>).
 			</p>
 			<p>
-				Its <code>fail</code> says the rule's own expectation is not met, not that a criterion is:
-				no WCAG rollup counts it. Where the finding may harm no one, it reports{" "}
-				<code>cantTell</code> instead, as above.
+				Its <code>fail</code> says the rule's own expectation is not met, not that a criterion is: no WCAG rollup counts it. Where a person must judge, or the finding may harm no one, it reports <code>cantTell</code> instead, as above.
 			</p>
 
 			<h3 id="two-kinds-of-canttell">Two kinds of cantTell</h3>

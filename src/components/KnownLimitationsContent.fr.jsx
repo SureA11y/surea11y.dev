@@ -730,6 +730,11 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>Dans un navigateur, la boîte du pseudo-élément est mesurée.</p>
 
+			<h3 id="jsdom-link-underline">Sous jsdom 29 et antérieur, la plupart des liens soulignés sont laissés de côté par link-line-contrast</h3>
+			<p>
+				jsdom 29 donne <code>text-decoration-line: none</code> pour un lien souligné par défaut ou par la propriété raccourcie <code>text-decoration</code>, et un soulignement pour un lien qu’une feuille de styles met à <code>none</code>. <a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> ne peut pas savoir si un tel lien a un trait, et ne le signale donc pas. Un navigateur et jsdom 31 calculent les deux.
+			</p>
+
 			<h3 id="jsdom-currency-sign">
 				Sous jsdom 29 et les versions antérieures, un symbole monétaire placé dans un élément flex ou grid, un flottant ou une boîte
 				positionnée est lu avec le texte voisin
@@ -1169,8 +1174,7 @@ export function KnownLimitationsContent() {
 
 			<h3>Dans un navigateur, le contraste est mesuré par rapport à ce qui est peint sous le texte</h3>
 			<p>
-				Il est mesuré tel que la page se présente à ce moment-là. Un texte sur une image, un dégradé,
-				ou un rendu qui n’en couvre qu’une partie fait l’objet d’une question (
+				Il est mesuré tel que la page se présente à ce moment-là. Un texte sur une image, sur un dégradé dont seules certaines couleurs lui donnent un contraste suffisant, ou sur un rendu qui n’en couvre qu’une partie fait l’objet d’une question (
 				<a href="/rules/contrast-computable/">
 					<code>contrast-computable</code>
 				</a>

@@ -1763,3 +1763,21 @@ Every language:
   README "Release date"). The footer's bottom row repeats it beside the core
   version the site documents (`footer.documents`, `footer.released`; from
   `engine.generated.json`), so every deploy changes every page's HTML.
+
+## Core 1.21.0 update (2026-12-24)
+
+Pinned `@surea11y/core` 1.21.0 and `@surea11y/playwright` 2.1.1. One new rule
+(`link-line-contrast`), eleven rule texts and two examples retranslated. Every
+language:
+
+- Best practices run only when asked for: Engine options, WCAG mapping, How
+  rules are organized, and the test-matchers page say so.
+- FAQ: `#results-changed-1-21` first, and "From 1.20" under
+  `#baseline-after-upgrade`. Baseline: the 1.21 move.
+- Output schema: `#questions-asked-once` (`questionGroups`). Known limitations:
+  `#jsdom-link-underline`, and gradients in the browser contrast entry.
+- Samples re-run with CLI 1.8.1 and test-matchers 2.1.1: the question that
+  leans fail is `heading-quality` now, since `heading-order` fails and is a
+  best practice.
+- `landmark-role-name-present`: core 1.21.0's failing example still says "Not a
+  failure"; the translations say it fails as a best practice.

@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves121 = [
+	{
+		id: "measured-background",
+		rules: <code>contrast-enhanced</code>,
+		from: <code>CONTRAST_UNREACHABLE_ANY_BACKGROUND</code>,
+		to: <><code>BELOW_THRESHOLD</code> (un texte dont l’arrière-plan peut maintenant être mesuré, comme un dégradé simple)</>,
+	},
+];
+
 const baselineMoves120 = [
 	{
 		id: "radiogroup",
@@ -340,8 +349,22 @@ export function BaselineContent() {
 			<p>
 				Le tableau couvre une version mineure : un déplacement y figure depuis la version qui l’a
 				apporté jusqu’à la version mineure suivante, qui le retire. La 1.15, la 1.16, la 1.17 et
-				la 1.19 n’ont déplacé aucun constat. La 1.20 déplace ceux-ci, depuis la 1.19 :
+				la 1.19 n’ont déplacé aucun constat. La 1.21 déplace celui-ci, depuis la 1.20 :
 			</p>
+			<DataTable
+				label="Codes de raison déplacés en 1.21"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Règle", wrap: true, width: "30%" },
+					{ key: "from", label: "Ancien code", wrap: true },
+					{ key: "to", label: "Nouveau code", wrap: true },
+				]}
+				rows={baselineMoves121}
+			/>
+			<p>
+				C’est une scission : l’ancien code reste là où l’arrière-plan ne peut toujours pas être mesuré. Une baseline écrite par la 1.20 continue de lui correspondre avec la 1.21.x, mais pas avec la 1.22.
+			</p>
+			<p>La 1.20 a déplacé ceux-ci, depuis la 1.19, et la 1.21 les a retirés :</p>
 			<DataTable
 				label="Codes de raison déplacés en 1.20"
 				rowKey="id"

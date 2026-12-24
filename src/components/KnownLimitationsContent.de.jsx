@@ -701,6 +701,11 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>Im Browser wird die Box des Pseudo-Elements gemessen.</p>
 
+			<h3 id="jsdom-link-underline">Unter jsdom 29 und älter lässt link-line-contrast die meisten unterstrichenen Links aus</h3>
+			<p>
+				jsdom 29 liefert <code>text-decoration-line: none</code> für einen Link, der standardmäßig oder über die Kurzschreibweise <code>text-decoration</code> unterstrichen ist, und eine Unterstreichung für einen, den ein Stylesheet auf <code>none</code> setzt. <a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> kann nicht erkennen, ob ein solcher Link eine Linie hat, und meldet ihn daher nicht. Ein Browser und jsdom 31 berechnen beides.
+			</p>
+
 			<h3 id="jsdom-currency-sign">Unter jsdom 29 und älter wird ein Währungszeichen in einem Flex- oder Grid-Element, einem Float oder einer positionierten Box mit dem Text daneben gelesen</h3>
 			<p>
 				Ein Browser berechnet das <code>display</code> eines Flex- oder Grid-Elements, eines Floats
@@ -1121,8 +1126,7 @@ export function KnownLimitationsContent() {
 
 			<h3>Im Browser wird Kontrast gegen das gemessen, was unter dem Text gezeichnet wird</h3>
 			<p>
-				Gemessen wird die Seite, wie sie in diesem Moment ist. Zu Text über einem Bild, einem Verlauf
-				oder einer Fläche, die ihn nur teilweise abdeckt, wird nachgefragt (
+				Gemessen wird die Seite, wie sie in diesem Moment ist. Zu Text über einem Bild, über einem Verlauf, von dem nur manche Farben ihm genug Kontrast geben, oder über einer Fläche, die ihn nur teilweise abdeckt, wird nachgefragt (
 				<a href="/rules/contrast-computable/">
 					<code>contrast-computable</code>
 				</a>

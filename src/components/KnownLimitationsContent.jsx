@@ -669,6 +669,11 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>In a browser, the pseudo-element's box is measured.</p>
 
+			<h3 id="jsdom-link-underline">Under jsdom 29 and earlier, most underlined links are left out of link-line-contrast</h3>
+			<p>
+				jsdom 29 gives <code>text-decoration-line: none</code> for a link underlined by default or by the <code>text-decoration</code> shorthand, and an underline for one a style sheet sets to <code>none</code>. <a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> can't tell whether such a link has a line, so it doesn't report it. A browser and jsdom 31 compute both.
+			</p>
+
 			<h3 id="jsdom-currency-sign">Under jsdom 29 and earlier, a currency sign in a flex or grid item, a float or a positioned box is read with the text beside it</h3>
 			<p>
 				A browser computes the <code>display</code> of a flex or grid item, a float and an absolutely
@@ -1062,8 +1067,7 @@ export function KnownLimitationsContent() {
 
 			<h3>In a browser, contrast is measured against what is painted under the text</h3>
 			<p>
-				It is measured as the page is at that moment. Text over an image, a gradient, or paint
-				covering only part of it is asked about (
+				It is measured as the page is at that moment. Text over an image, over a gradient only some of whose colors give it enough contrast, or over paint covering only part of it is asked about (
 				<a href="/rules/contrast-computable/">
 					<code>contrast-computable</code>
 				</a>

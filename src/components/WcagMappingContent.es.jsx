@@ -386,8 +386,7 @@ export function WcagMappingContent() {
 				<code>src/core/dom-runner.js</code>.
 			</p>
 			<p>
-				Omite <code>tags</code> por completo (el valor por defecto) y se ejecuta cada regla en cada
-				nivel, sin ninguna supresión de compuestos.
+				Omite <code>tags</code> por completo (el valor por defecto) y se ejecuta cada regla de WCAG en cada nivel, sin ninguna supresión de compuestos. Las reglas de buenas prácticas solo se ejecutan si se piden.
 			</p>
 
 			<h2 id="en-301-549">EN 301 549</h2>
@@ -606,9 +605,7 @@ export function WcagMappingContent() {
 				criterios del objetivo, más las reglas de buenas prácticas si las añades.
 			</p>
 			<p>
-				Una regla de buenas prácticas no nombra ningún criterio. Aun así puede informar{" "}
-				<code>fail</code> cuando lo que encuentra es en sí una barrera, como un encabezado vacío (
-				<a href="/rules/empty-heading/"><code>empty-heading</code></a>); ningún compuesto de WCAG lo
+				Una regla de buenas prácticas no nombra ningún criterio. Aun así informa <code>fail</code> ante un hecho que la propia página muestra, como un nivel de encabezado saltado o un encabezado vacío; ningún compuesto de WCAG lo
 				cuenta.
 			</p>
 			<p>

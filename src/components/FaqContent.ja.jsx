@@ -7,6 +7,40 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-21">「core 1.21にアップグレードしたら、結果が変わった」</h2>
+				<p>気づく可能性があるのは次の点です。変化の大きいものから順に挙げます。</p>
+				<dl>
+					<dt>ベストプラクティスは既定では実行されなくなりました</dt>
+					<dd>
+						ルールを選択しないスキャンでは、ベストプラクティスのルールが除かれます。引き続き実行するには、<code>wcag</code>やプロファイルと並べて<code>runOnly: {"{ bestPractices: true }"}</code>を追加してください。以前のようにすべてのルールを実行するには、<code>runOnly: {"{ tags: ['a11ycore'] }"}</code>を使います。
+					</dd>
+					<dt>ベストプラクティスの18のルールが、確認を求める代わりに不合格になります</dt>
+					<dd>
+						見出しレベルが飛んでいる（<a href="/rules/heading-order/"><code>heading-order</code></a>）、<code>main</code>ランドマークがない、バナーが2つあるなど、ページ自体が問題を示しているためです。どれもWCAGの達成基準に対応付けられていないため、WCAGの結果は変わりません。
+					</dd>
+					<dt>RGAAとRAWeb：RGAAのパックを更新してください</dt>
+					<dd>
+						core 1.21の前に、<code>@surea11y/pack-rgaa</code>を1.4.1以降に更新してください。それより前のバージョンでは、見出しレベルが飛ぶたびに基準9.1が不合格になります。規格は、その判断を人に委ねています。
+					</dd>
+					<dt>コントラストの結果が増えます</dt>
+					<dd>
+						単純なグラデーションの上のテキストを測定します。グラデーションのすべての色で結果が一致すれば合格または不合格になり、そうでなければ確認を求めます。コントラストのルールが挙げる要素は、50個までから500個までになりました。すべてのルールで50個に戻すには、<code>output.maxOccurrencesPerRule: 50</code>を設定してください。
+					</dd>
+					<dt>薄い下線についての新しい質問</dt>
+					<dd>
+						<a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a>は、3:1を下回る下線やボーダーだけでテキストと区別されているリンクについて確認を求めます。不合格になることはありません。
+					</dd>
+					<dt>一部の不合格が質問になりました</dt>
+					<dd>
+						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>、<a href="/rules/label-in-name/"><code>label-in-name</code></a>、<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>は、ページから問題があると証明できない場合に確認を求めます。
+					</dd>
+				</dl>
+				<p>
+					完全な一覧はcoreの<a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">変更履歴</a>にあります。保存したベースラインについては、<a href="#baseline-after-upgrade">ベースラインの項目</a>を参照してください。
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-20">「core 1.20にアップグレードしたら、結果が変わった」</h2>
 				<p>
 					1.20.0では、すべての検出結果を人への影響で段階づけ、59のルールのデフォルトの重大度が変わります。判定結果は、ARIAのルール1つを除いて変わりません。1.20.1では、jsdom 31での結果がブラウザーと一致します。気づく可能性があるのは次の点です。
@@ -679,6 +713,10 @@ export function FaqContent() {
 					<dt>1.19から</dt>
 					<dd>
 						1.20は<code>aria-prohibited-children</code>の2つのコードを分割します。radiogroupの子のうちradioでないものは<code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>になります。1.19で書いたベースラインは、1.20.xではそれらの検出結果と引き続き一致します。1.21はその移動を削除するので、その先に進む前に1.20のもとで書き換えるか再生成してください。
+					</dd>
+					<dt>1.20から</dt>
+					<dd>
+						1.21は<code>contrast-enhanced</code>のコードを1つ移動します。<a href="/conformance/baseline/#moves-by-release">リリースごとの移動</a>を参照してください。1.20で書いたベースラインは、1.21.xでは引き続きそれと一致します。コントラストの検出結果が50件を超えていたページでは、残りが新規として報告されます。
 					</dd>
 				</dl>
 				<p>

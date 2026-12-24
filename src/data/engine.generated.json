@@ -1,5 +1,5 @@
 {
-  "version": "1.20.1",
+  "version": "1.21.0",
   "license": "MPL-2.0",
   "composites": 43,
   "procedures": {
@@ -8,7 +8,7 @@
     "facets": {
       "full": 69,
       "partial": 49,
-      "manual": 67
+      "manual": 68
     },
     "example": {
       "id": "1.1.1",

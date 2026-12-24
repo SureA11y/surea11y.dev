@@ -63,7 +63,8 @@
   .card-how > summary::-webkit-details-marker { display: none; }
   .card-how > summary::before { content: '▶'; font-size: 9px; transition: transform 0.15s; }
   .card-how[open] > summary::before { transform: rotate(90deg); }
-  .card-how ol { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how ol, .card-how ul { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how code { overflow-wrap: anywhere; }
   .card-how p { margin: 2px 0; }
   .card-help { font-size: 12.5px; margin: 6px 0 0; }
 
@@ -122,7 +123,7 @@
 </header>
 
 <div class="meta-bar">
-  <div><b>154</b>rules run</div>
+  <div><b>125</b>rules run</div>
   <div><b>17</b>total occurrences</div>
   
   <div><b>a11ycore</b>engine</div>
@@ -137,27 +138,27 @@
 <main>
   
   <div class="hero">
-    <p class="hero-headline"><strong>42</strong> of <strong>53</strong> applicable checks passed. <strong>5</strong> failures need attention below.</p>
-    <div class="hero-bar"><div class="hero-bar-seg" style="width:3.2467532467532463%; background:#b0441f" title="Fail: 5 (3.2%)"></div><div class="hero-bar-seg" style="width:3.896103896103896%; background:#8a6400" title="Needs review: 6 (3.9%)"></div><div class="hero-bar-seg" style="width:27.27272727272727%; background:#0b7d0b" title="Pass: 42 (27.3%)"></div><div class="hero-bar-seg" style="width:65.5844155844156%; background:#5f6368" title="Not applicable: 101 (65.6%)"></div></div>
+    <p class="hero-headline"><strong>28</strong> of <strong>39</strong> applicable checks passed. <strong>5</strong> failures need attention below.</p>
+    <div class="hero-bar"><div class="hero-bar-seg" style="width:4%; background:#b0441f" title="Fail: 5 (4.0%)"></div><div class="hero-bar-seg" style="width:4.8%; background:#8a6400" title="Needs review: 6 (4.8%)"></div><div class="hero-bar-seg" style="width:22.400000000000002%; background:#0b7d0b" title="Pass: 28 (22.4%)"></div><div class="hero-bar-seg" style="width:68.8%; background:#5f6368" title="Not applicable: 86 (68.8%)"></div></div>
     <div class="hero-legend"><div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
         <span class="hero-legend-label">Fail</span>
-        <span class="hero-legend-count">5 (3.2%)</span>
+        <span class="hero-legend-count">5 (4.0%)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
         <span class="hero-legend-label">Needs review</span>
-        <span class="hero-legend-count">6 (3.9%)</span>
+        <span class="hero-legend-count">6 (4.8%)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#0b7d0b">✓</span>
         <span class="hero-legend-label">Pass</span>
-        <span class="hero-legend-count">42 (27.3%)</span>
+        <span class="hero-legend-count">28 (22.4%)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#5f6368">–</span>
         <span class="hero-legend-label">Not applicable</span>
-        <span class="hero-legend-count">101 (65.6%)</span>
+        <span class="hero-legend-count">86 (68.8%)</span>
       </div></div>
   </div>
 
@@ -172,6 +173,7 @@
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>#pay</code></div>
         <div class="card-snippet">This element has role=&quot;button&quot; and a click handler, and takes keyboard focus, but no key listener is on it, an ancestor, the document or the window, so Enter and Space do nothing. — Use the native element (&lt;button&gt;, &lt;a href&gt; or &lt;input type=&quot;checkbox&quot;&gt;), or handle keydown so that the keys a button answers to do what a click does.</div>
         <p class="card-note">Severity critical: A person using only a keyboard can&#39;t trigger this action on the element.</p>
+        
         
         
         
@@ -193,6 +195,7 @@
         
         <p class="card-note">Selector/summary above are from one representative occurrence; 2 total on this rule.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">Understanding 1.4.6 Contrast (Enhanced)</a></p>
       </div>
     </div>
@@ -210,6 +213,7 @@
         
         <p class="card-note">Selector/summary above are from one representative occurrence; 2 total on this rule.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding 1.4.3 Contrast (Minimum)</a></p>
       </div>
     </div>
@@ -223,6 +227,7 @@
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(1)</code></div>
         <div class="card-snippet">This &lt;img&gt; has no alt attribute. — Add an alt attribute that says what the image shows, or alt=&quot;&quot; if the image is purely decorative.</div>
         <p class="card-note">Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.</p>
+        
         
         
         
@@ -244,6 +249,7 @@
         
         <p class="card-note">Selector/summary above are from one representative occurrence; 3 total on this rule.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">Understanding 2.5.5 Target Size (Enhanced)</a></p>
       </div>
     </div></div>
@@ -259,6 +265,7 @@
         <p class="card-note">Severity serious: A screen reader user does not get what the image conveys, unless nearby text says the same.</p>
         <p class="card-lean">Likely fails: A file name, a web address or a generic word does not say what the image shows. Caution: The word may be all the image shows, such as an image of that word.</p>
         <details class="card-how"><summary>How to check</summary><ol><li>Find the image the report names and read its alt text (the report gives the reason it looked suspect, if any).</li><li>Look at the image and its context, and ask what it shows that matters to the page.</li><li>If the text alternative only names the image, as is common for charts and diagrams, the details may be given elsewhere: in a caption, text or a table next to it, or a link beside it. That counts only if a screen reader user can find it from the image and it gives everything the image shows.</li><li>Decide whether the alt says what matters, or names the image while that description gives the rest; a file name, web address or generic word such as &quot;image&quot; does neither.</li></ol><p>Passes: The alt text conveys what the image shows that a user needs, or it names the image and a description a screen reader user can reach from it gives the rest.</p><p>Fails: Neither the alt text nor a description reachable from the image conveys the image&#39;s content (for example the alt is a file name, address or generic word), which fails WCAG 1.1.1 (F30).</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">Understanding 1.1.1 Non-text Content</a></p>
@@ -278,6 +285,7 @@
         <details class="card-how"><summary>How to check</summary><ol><li>Make the field invalid the way a user would (submit the form empty, or type a wrong value).</li><li>Look for the error message the field points to (its aria-errormessage), and check whether it appears on screen.</li><li>If it doesn&#39;t, look for any text that tells you what is wrong: in the label, next to the field, or in a summary at the top of the form.</li><li>With a screen reader, move to the field and listen for the error.</li></ol><p>Passes: The error is shown in text, and announced, somewhere tied to the field, even if not in the message aria-errormessage names.</p><p>Fails: No text tells you which field is wrong and why, or a screen reader user isn&#39;t told, which fails WCAG 3.3.1.</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">Understanding 3.3.1 Error Identification</a></p>
       </div>
     </div></div>
@@ -294,6 +302,7 @@
         <p class="card-lean">Likely passes: WCAG 2.2 removed the criterion this was found against. Caution: The defect itself still breaks what relies on it, and a standard that keeps the criterion fails it.</p>
         <details class="card-how"><summary>How to check</summary><ol><li>Inspect the elements the report names and note the shared id.</li><li>Check whether anything refers to that id: a label&#39;s for, an aria-* attribute such as aria-labelledby, or a link to #the-id.</li><li>If something refers to it, follow the reference (click the label or link, or read the name in the Accessibility pane) and check that it reaches the intended element.</li><li>Check which WCAG version and standard the audit applies; under WCAG 2.2 or 2.0/2.1 with the 2023 errata, 4.1.1 is satisfied for HTML.</li></ol><p>Passes: Nothing breaks because of the duplicate (references reach the intended element) and the audit uses WCAG 2.2 or 2.0/2.1 with the errata, under which 4.1.1 is satisfied.</p><p>Fails: A label, ARIA reference or link reaches the wrong element (WCAG 1.3.1 or 4.1.2), or the audit follows a standard that keeps 4.1.1&#39;s text, such as EN 301 549 V3.2.1, where duplicate ids fail 4.1.1 (F77).</p></details>
         <p class="card-note">Selector/summary above are from one representative occurrence; 2 total on this rule.</p>
+        <p class="card-note">One question for these 2 elements: one answer usually fits them all.</p>
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG21/Understanding/parsing.html">Understanding 4.1.1 Parsing</a></p>
       </div>
@@ -310,6 +319,7 @@
         <p class="card-note">Severity critical: A keyboard user may be unable to reach or operate part of the page at all, lose track of focus, or meet controls out of reading order.</p>
         
         <details class="card-how"><summary>How to check</summary><ol><li>Click the browser&#39;s address bar, then press Tab repeatedly to move through every link and control on the page.</li><li>At each stop, check that you can see where focus is, and that the order follows the reading order of the page.</li><li>Operate each control with the keyboard (Enter, Space, arrow keys) and open and close menus and dialogs.</li><li>Where something cannot be reached or used with the keyboard, check whether the page offers another way to do the same with the keyboard alone, such as previous and next buttons for a carousel, or move up and move down buttons for a list you can drag. It only counts if it does everything the mouse can.</li><li>Check that focus never gets stuck inside a component and that Escape or Tab lets you move on.</li></ol><p>Passes: Everything works with the keyboard, directly or through another way that does the same job, focus moves in a sensible order and is always visible, and it never gets stuck.</p><p>Fails: Something cannot be reached or used with the keyboard in any way, focus traps the user, the order is confusing, or focus is invisible, which fails WCAG 2.1.1, 2.1.2, 2.4.3 or 2.4.7.</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Understanding 2.1.1 Keyboard</a></p>
@@ -329,6 +339,7 @@
         <details class="card-how"><summary>How to check</summary><ol><li>Read the page title the report gives; the browser shows it in the tab.</li><li>Look at the page&#39;s main heading and content and note what the page is about.</li><li>Decide whether the title says that topic or purpose.</li></ol><p>Passes: The title says what the page is about or what it is for.</p><p>Fails: The title does not say what the page is about or what it is for, which fails WCAG 2.4.2.</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">Understanding 2.4.2 Page Titled</a></p>
       </div>
     </div>
@@ -344,6 +355,7 @@
         <p class="card-note">Severity minor: Screen reader users who browse a list of links, out of context, can&#39;t tell where this one leads.</p>
         
         <details class="card-how"><summary>How to check</summary><ol><li>Find the link the report names, &quot;Read more&quot;, and read its text on its own, without the sentence, list item or cell around it.</li><li>Decide whether that text alone says where the link leads or what it does, as it would read in a list of the page&#39;s links.</li><li>If it doesn&#39;t, look for a control on the page that makes link text descriptive on its own, such as a setting that expands links like this one.</li></ol><p>Passes: The link text says where it leads on its own, or the page offers a control that makes it do so.</p><p>Fails: The link&#39;s purpose is clear only from the text around it, and the page offers no way to make the link text descriptive, which fails WCAG 2.4.9 (F84).</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">Understanding 2.4.9 Link Purpose (Link Only)</a></p>
@@ -550,8 +562,8 @@
             <td class="sc-cell">WCAG 1.4.11</td>
             <td>Non-text Contrast</td>
             <td><span class="chip" style="background:#fdf3d9;color:#8a6400">Needs review</span></td>
-            <td class="note">0 pass / 0 fail / 0 needs review / 2 n/a</td>
-            <td class="note">css-focus-indicator-suppressed, symbol-graphic-contrast</td>
+            <td class="note">0 pass / 0 fail / 0 needs review / 3 n/a</td>
+            <td class="note">css-focus-indicator-suppressed, link-line-contrast, symbol-graphic-contrast</td>
           </tr>
 <tr>
             <td class="sc-cell">WCAG 1.4.12</td>
@@ -1179,22 +1191,22 @@
       <h2>Scorecard</h2>
       <div class="scorecard"><div class="tile" style="border-color:#b0441f; background:#fdece5">
       <div class="tile-num" style="color:#b0441f">5</div>
-      <div class="tile-pct">3.2%</div>
+      <div class="tile-pct">4.0%</div>
       <div class="tile-label">Fail</div>
     </div>
 <div class="tile" style="border-color:#8a6400; background:#fdf3d9">
       <div class="tile-num" style="color:#8a6400">6</div>
-      <div class="tile-pct">3.9%</div>
+      <div class="tile-pct">4.8%</div>
       <div class="tile-label">Needs review</div>
     </div>
 <div class="tile" style="border-color:#0b7d0b; background:#e9f7e9">
-      <div class="tile-num" style="color:#0b7d0b">42</div>
-      <div class="tile-pct">27.3%</div>
+      <div class="tile-num" style="color:#0b7d0b">28</div>
+      <div class="tile-pct">22.4%</div>
       <div class="tile-label">Pass</div>
     </div>
 <div class="tile" style="border-color:#5f6368; background:#f1f2f3">
-      <div class="tile-num" style="color:#5f6368">101</div>
-      <div class="tile-pct">65.6%</div>
+      <div class="tile-num" style="color:#5f6368">86</div>
+      <div class="tile-pct">68.8%</div>
       <div class="tile-label">Not applicable</div>
     </div></div>
 

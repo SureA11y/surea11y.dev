@@ -15,7 +15,7 @@ export function EngineOptionsContent() {
 
 			<h2 id="selecting-which-rules-run">Auswählen, welche Regeln laufen</h2>
 			<p>
-				Nennen Sie, wogegen Sie prüfen, und die Engine wählt die Regeln. Ohne Auswahl laufen die Standardregeln: jede Regel außer den Opt-in-Regeln einer Norm oder eines Packs, die erst laufen, wenn sie freigeschaltet sind (siehe <a href="#opt-in-rules">Opt-in-Regeln</a>).
+				Nennen Sie, wogegen Sie prüfen, und die Engine wählt die Regeln. Ohne Auswahl läuft jede WCAG-Regel. Die Best-Practice-Regeln laufen nur auf Anforderung (ab core 1.21), die Opt-in-Regeln einer Norm oder eines Packs erst, wenn sie freigeschaltet sind (siehe <a href="#opt-in-rules">Opt-in-Regeln</a>).
 			</p>
 			<DataTable
 				label="Auswählen, was läuft"
@@ -25,7 +25,8 @@ export function EngineOptionsContent() {
 					{ key: "pass", label: "Übergeben Sie", wrap: true },
 				]}
 				rows={[
-					{ id: "all", run: "Die Standardregeln: jede Regel außer nicht freigeschalteten Opt-in-Regeln", pass: <>nichts: <code>runOnly</code> <code>null</code></> },
+					{ id: "all", run: "Jede WCAG-Regel, auf jeder Stufe, außer nicht freigeschalteten Opt-in-Regeln", pass: <>nichts: <code>runOnly</code> <code>null</code></> },
+					{ id: "every", run: "Dieselben und die Best-Practice-Regeln", pass: <><code>{"runOnly: { tags: ['a11ycore'] }"}</code>, das Tag, das jede Regel von core trägt</> },
 					{
 						id: "wcag",
 						run: "Ein WCAG-Konformitätsziel: die Regeln für die Kriterien einer Version auf einer Stufe und darunter",
@@ -123,7 +124,10 @@ export function EngineOptionsContent() {
 				<code>bestPractices: true</code> wählt die Best-Practice-Regeln aus: die Regeln, die kein WCAG-Kriterium nennen, etwa <code>region</code>, <code>landmark-one-main</code>, <code>heading-order</code>, <code>page-has-heading-one</code>, <code>skip-link</code>, <code>tabindex</code> und <code>image-redundant-alt</code>. Es sind die Regeln mit dem Tag <code>best-practice</code>, daher ist es dasselbe, wie dieses Tag hinzuzufügen.
 			</p>
 			<p>
-				Ein Befund einer dieser Regeln ist gute Praxis, kein WCAG-Verstoß: Keine WCAG-Zusammenfassung zählt ihn. Die meisten melden <code>cantTell</code>. Eine, deren Befund selbst eine Barriere ist, meldet <code>fail</code>, wie <code>empty-heading</code> bei einer Überschrift ohne Namen.
+				Ein Befund einer dieser Regeln ist gute Praxis, kein WCAG-Verstoß: Keine WCAG-Zusammenfassung zählt ihn. Was die Seite selbst belegt, ist ein <code>fail</code>: keine <code>main</code>-Landmark, eine übersprungene Überschriftenebene, zwei Banner. Was eine Person beurteilen muss, ist <code>cantTell</code>: zwei Landmarks mit demselben Namen, ein <code>alt</code>, das den Text daneben wiederholt.
+			</p>
+			<p>
+				Kein Scan führt eine davon aus, wenn seine Auswahl sie nicht anfordert: mit dieser Option, einem Tag der Regel oder ihrer id. Ein Profil führt die aus, denen seine Norm zugeordnet ist.
 			</p>
 			<ul>
 				<li>
@@ -131,7 +135,7 @@ export function EngineOptionsContent() {
 				</li>
 				<li>Allein angegeben wählt es nur die Best-Practice-Regeln aus.</li>
 				<li>
-					<code>false</code> oder das Weglassen fügt nichts hinzu. Allein ist <code>{"{ bestPractices: false }"}</code> eine leere Auswahl, daher laufen die Standardregeln, wie bei <code>{"{}"}</code>.
+					<code>false</code> oder das Weglassen fügt nichts hinzu. Allein ist <code>{"{ bestPractices: false }"}</code> eine leere Auswahl, daher läuft jede WCAG-Regel, wie bei <code>{"{}"}</code>.
 				</li>
 				<li>
 					Jeder andere Wert wirft <code>INVALID_RUN_ONLY</code>: <code>runOnly.bestPractices must be true or false, not "yes".</code>
@@ -450,14 +454,14 @@ export function EngineOptionsContent() {
 
 			<h3 id="running-every-rule-optinrules">Alle Regeln ausführen (<code>optInRules</code>)</h3>
 			<p>
-				Um jede Regel der Engine auszuführen, gleich zu welcher Norm sie gehört, lassen Sie das Profil weg und schalten die Opt-in-Regeln frei:
+				Um jede Regel der Engine außer den Best Practices auszuführen, gleich zu welcher Norm sie gehört, lassen Sie das Profil weg und schalten die Opt-in-Regeln frei:
 			</p>
 			<CodeBlock lang="js" lines={["runDomRulesInPage(url, null, { optInRules: 'all' }, null);"]} />
 			<p>
 				<code>'all'</code> schaltet die Opt-in-Regeln aller Normen frei; eine Liste von Tags nur diese. Die Option hebt die Sperre auf und sonst nichts: Die übrige Auswahl entscheidet weiterhin, welche Regeln laufen.
 			</p>
 			<p>
-				Ohne Filter und ohne Profil wie oben deckt der Lauf also jede Regel und die Zusammenfassungen aller Normen ab. Unter <code>profile: 'wcag22-aa'</code> laufen weiterhin nur die WCAG-Regeln, da Opt-in-Regeln kein WCAG-Tag tragen. Ausschlüsse gelten wie üblich. Ein Tag, das kein Opt-in-Tag ist, wird mit einem <code>console.warn</code> ignoriert.
+				Ohne Filter und ohne Profil wie oben deckt der Lauf also jede Regel außer den Best Practices und die Zusammenfassungen aller Normen ab. Unter <code>profile: 'wcag22-aa'</code> laufen weiterhin nur die WCAG-Regeln, da Opt-in-Regeln kein WCAG-Tag tragen. Ausschlüsse gelten wie üblich. Ein Tag, das kein Opt-in-Tag ist, wird mit einem <code>console.warn</code> ignoriert.
 			</p>
 			<p>
 				Nur diese Engine-Option schaltet frei. <code>runOnly</code> hat keinen Schlüssel <code>optInTags</code>, einer dort ist also ein unbekannter Schlüssel. Allein wirft er <code>INVALID_RUN_ONLY</code>; neben Schlüsseln, die <code>runOnly</code> liest, wird er mit einer Warnung ignoriert. Die Meldung verweist auf <code>engineOptions.optInRules</code>.
@@ -1591,7 +1595,7 @@ export function EngineOptionsContent() {
 					]}
 				/>
 			<p>
-				Ergänzen Sie <code>bestPractices: true</code> neben <code>wcag</code>, um auch die Best-Practice-Regeln auszuführen, die ein WCAG-Gate üblicherweise meldet, ohne daran zu scheitern. Einige davon können <code>fail</code> ergeben (<code>empty-heading</code>), sodass ein Gate, das bei jedem <code>fail</code> scheitert, auch an ihnen scheitert.
+				Ergänzen Sie <code>bestPractices: true</code> neben <code>wcag</code>, um auch die Best-Practice-Regeln auszuführen. Viele davon ergeben <code>fail</code>, sodass ein Gate, das bei jedem <code>fail</code> scheitert, auch an ihnen scheitert. Um sie nur zu melden, stützen Sie das Gate auf die Ergebnisse, deren <code>meta.normativeMappings</code> nicht leer ist.
 			</p>
 			<p>
 				<strong>Manuelles Audit: gründliche Kontrastprüfung im echten Browser</strong>: etwas Schutz vor falsch positiven Ergebnissen gegen mehr Befunde eintauschen. Im echten Browser prüfen die Kontrastregeln bereits das Layout, nicht nur die berechneten Styles, daher muss nur der Kontrastmodus gesetzt werden.

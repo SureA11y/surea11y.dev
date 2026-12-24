@@ -1287,6 +1287,27 @@ export function OutputSchemaContent() {
 				<strong>規格自身の言葉。</strong>パックの規格は、コアのルールのコードに対して独自の手順を与えることができます（<code>standard.review</code>）。その規格のプロファイルだけが問いにする検出結果は、コアの手順の代わりにそれを英語で読むので、WAI-ARIAのスキャンの問いはWCAG 4.1.2ではなくWAI-ARIAを名指しします。複数のプロファイルでのスキャンでWCAGのプロファイルも問いにする場合、その検出結果はコアの手順を読みます。
 			</p>
 
+			<h3 id="questions-asked-once">一度だけ尋ねる質問</h3>
+			<p>
+				未判定の検出結果の多くが、同じ1つの質問をしていることがあります。「<span lang="en">Read more</span>」という名前の40個のリンクは、同じ目的のものかどうかを一度だけ尋ねます。<code>questionGroups(result)</code>はそれらをまとめます（core 1.21以降）。
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { questionGroups } = require('@surea11y/core');",
+					"",
+					"for (const q of questionGroups(result)) {",
+					"  console.log(q.ruleId, q.reviewGroup, `${q.occurrences.length} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				各グループは<code>{"{ ruleId, reasonCode, reviewGroup, occurrences, frame? }"}</code>です。未判定の検出結果はそれぞれちょうど1つのグループに入り、結果そのものは変わりません。HTMLレポートはこの方法で質問を数えます。
+			</p>
+			<p>
+				1つの答えはたいていグループ全体に当てはまりますが、常にそうとは限りません。同じアイコンが、ある場所では装飾で、別の場所では意味を持つことがあります。レビューする人がグループを開き、要素ごとに答えられるようにしてください。
+			</p>
+
 			<h2 id="composite-result">複合ルールの結果（<code>rulesResults[i]</code>）</h2>
 			<p>
 				複合ルールは、複数のアトミックルールを1つのWCAG達成基準に集約します（例：<code>wcag-1.1.1-non-text-content</code>は21件のアトミックルールを集約します）。独自の集約を持つ規格のプロファイルでは、それらの集約もあり、規格の文言が<code>title</code>に、規格の名前が<code>meta.standard</code>に入ります。形はチェック結果と同じ外枠で、<code>data.details</code>が複合ルール固有の内容になります。
@@ -1492,7 +1513,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.20.1",',
+					'    "version": "1.21.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

@@ -7,6 +7,40 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-21">"Mis resultados cambiaron al actualizar a core 1.21"</h2>
+				<p>Lo que puedes notar, empezando por lo que más cambia:</p>
+				<dl>
+					<dt>Las buenas prácticas ya no se ejecutan por defecto</dt>
+					<dd>
+						Un análisis que no elige reglas las deja fuera. Añade <code>runOnly: {"{ bestPractices: true }"}</code> junto a <code>wcag</code> o a un perfil para conservarlas. Para ejecutar todas las reglas, como antes, usa <code>runOnly: {"{ tags: ['a11ycore'] }"}</code>.
+					</dd>
+					<dt>Dieciocho reglas de buenas prácticas fallan en lugar de preguntar</dt>
+					<dd>
+						La propia página muestra el problema: un nivel de encabezado saltado (<a href="/rules/heading-order/"><code>heading-order</code></a>), ninguna región <code>main</code>, dos banners. Ninguna se asocia a un criterio de WCAG, así que los resultados de WCAG no cambian.
+					</dd>
+					<dt>RGAA y RAWeb: actualiza el pack de RGAA</dt>
+					<dd>
+						Antes de pasar a core 1.21, actualiza <code>@surea11y/pack-rgaa</code> a la 1.4.1 o posterior. Las versiones anteriores hacen fallar el criterio 9.1 por cada nivel de encabezado saltado, algo que la norma deja a juicio de una persona.
+					</dd>
+					<dt>Más resultados de contraste</dt>
+					<dd>
+						El texto sobre un degradado sencillo se mide: pasa o falla cuando todos los colores del degradado coinciden, y en los demás casos se pregunta. Las reglas de contraste enumeran hasta 500 elementos en lugar de 50. Para volver a 50, en todas las reglas, usa <code>output.maxOccurrencesPerRule: 50</code>.
+					</dd>
+					<dt>Una pregunta nueva sobre subrayados tenues</dt>
+					<dd>
+						<a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> pregunta por un enlace que solo un subrayado o un borde por debajo de 3:1 distingue de su texto. Nunca falla.
+					</dd>
+					<dt>Algunos fallos ahora son preguntas</dt>
+					<dd>
+						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> y <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> preguntan donde la página no demuestra un problema.
+					</dd>
+				</dl>
+				<p>
+					La lista completa está en el <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">registro de cambios</a> de core. Para un baseline guardado, consulta <a href="#baseline-after-upgrade">la entrada sobre baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-20">"Mis resultados cambiaron al actualizar a core 1.20"</h2>
 				<p>
 					La 1.20.0 gradúa cada hallazgo según su impacto en una persona, y cambia la gravedad
@@ -1009,6 +1043,10 @@ export function FaqContent() {
 						radiogroup que no es un radio es <code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>. Un
 						baseline escrito por la 1.19 sigue coincidiendo con esos hallazgos con la 1.20.x. La 1.21
 						quita ese cambio, así que reescríbelo o regenéralo con la 1.20 antes de seguir.
+					</dd>
+					<dt>Desde la 1.20</dt>
+					<dd>
+						La 1.21 mueve un código, en <code>contrast-enhanced</code>: consulta <a href="/conformance/baseline/#moves-by-release">Cambios por versión</a>. Un baseline escrito por la 1.20 sigue coincidiendo con él en la 1.21.x. Las páginas que tenían más de 50 hallazgos de contraste informan los demás como nuevos.
 					</dd>
 				</dl>
 				<p>
