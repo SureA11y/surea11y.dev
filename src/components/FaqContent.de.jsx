@@ -7,6 +7,40 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-21">„Meine Ergebnisse haben sich nach dem Update auf core 1.21 geändert“</h2>
+				<p>Was Ihnen auffallen kann, das Wichtigste zuerst:</p>
+				<dl>
+					<dt>Best Practices laufen nicht mehr standardmäßig</dt>
+					<dd>
+						Ein Scan, der keine Regeln auswählt, lässt sie aus. Ergänzen Sie <code>runOnly: {"{ bestPractices: true }"}</code> neben <code>wcag</code> oder einem Profil, um sie zu behalten. Für alle Regeln wie bisher verwenden Sie <code>runOnly: {"{ tags: ['a11ycore'] }"}</code>.
+					</dd>
+					<dt>Achtzehn Best-Practice-Regeln ergeben fail, statt nachzufragen</dt>
+					<dd>
+						Die Seite selbst zeigt das Problem: eine übersprungene Überschriftenebene (<a href="/rules/heading-order/"><code>heading-order</code></a>), keine <code>main</code>-Landmark, zwei Banner. Keine ist einem WCAG-Kriterium zugeordnet, daher bleiben die WCAG-Ergebnisse gleich.
+					</dd>
+					<dt>RGAA und RAWeb: Aktualisieren Sie das RGAA-Pack</dt>
+					<dd>
+						Aktualisieren Sie <code>@surea11y/pack-rgaa</code> vor core 1.21 auf 1.4.1 oder neuer. Ältere Versionen lassen das Kriterium 9.1 bei jeder übersprungenen Überschriftenebene scheitern, was die Norm einer Person überlässt.
+					</dd>
+					<dt>Mehr Kontrastergebnisse</dt>
+					<dd>
+						Text auf einem einfachen Verlauf wird gemessen: Er besteht oder scheitert, wenn alle Farben des Verlaufs übereinstimmen, sonst wird nachgefragt. Die Kontrastregeln listen bis zu 500 Elemente statt 50. Für wieder 50, bei jeder Regel, setzen Sie <code>output.maxOccurrencesPerRule: 50</code>.
+					</dd>
+					<dt>Eine neue Frage zu blassen Unterstreichungen</dt>
+					<dd>
+						<a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> fragt nach einem Link, den nur eine Unterstreichung oder ein Rahmen unter 3:1 von seinem Text abhebt. Sie ergibt nie fail.
+					</dd>
+					<dt>Manche Fehler sind jetzt Fragen</dt>
+					<dd>
+						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> und <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> fragen nach, wo die Seite kein Problem belegt.
+					</dd>
+				</dl>
+				<p>
+					Die vollständige Liste steht im <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">Changelog</a> von core. Zu einer gespeicherten Baseline siehe <a href="#baseline-after-upgrade">den Eintrag zu Baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-20">„Meine Ergebnisse haben sich nach dem Update auf core 1.20 geändert“</h2>
 				<p>
 					1.20.0 stuft jeden Befund nach seinen Auswirkungen auf eine Person ein und ändert den
@@ -1013,6 +1047,10 @@ export function FaqContent() {
 						von 1.19 geschriebene Baseline passt unter 1.20.x weiter auf diese Befunde. 1.21 entfernt
 						die Verschiebung, schreiben Sie sie also unter 1.20 um oder erzeugen Sie sie neu, bevor
 						Sie weitergehen.
+					</dd>
+					<dt>Ab 1.20</dt>
+					<dd>
+						1.21 verschiebt einen Code, bei <code>contrast-enhanced</code>: siehe <a href="/conformance/baseline/#moves-by-release">Verschiebungen nach Release</a>. Eine von 1.20 geschriebene Baseline passt unter 1.21.x weiter darauf. Seiten mit mehr als 50 Kontrastbefunden melden die übrigen als neu.
 					</dd>
 				</dl>
 				<p>

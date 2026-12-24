@@ -908,6 +908,106 @@
       }
     },
     {
+      "code": "ARIA_ATTR_PROHIBITED_CONTROL_UNKNOWN",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie das im Bericht genannte Element auf der Seite und notieren Sie, was es zeigt, etwa ein Symbol oder eine Gruppe von Inhalten, und seine Beschriftung.",
+            "Klicken Sie darauf und notieren Sie, ob etwas geschieht.",
+            "Hören Sie es mit einem Screenreader an und notieren Sie, ob die Beschriftung oder ein gleichbedeutender Text in der Nähe ausgegeben wird."
+          ],
+          "passWhen": "Es tut nichts und zeigt nichts, wofür seine Beschriftung nötig wäre, oder die Beschriftung wird ausgegeben oder steht in einem Text in der Nähe.",
+          "failWhen": "Ein Klick bewirkt etwas, aber das Element hat keine Rolle (WCAG 4.1.2), oder es zeigt eine Information, die weder ein Text noch eine ausgegebene Beschriftung vermittelt (WCAG 1.1.1)."
+        },
+        "en": {
+          "steps": [
+            "Find the element the report names on the page and note what it shows, such as an icon or a group of content, and its label.",
+            "Click it and note whether anything happens.",
+            "Listen to it with a screen reader and note whether the label, or text nearby that says the same, is announced."
+          ],
+          "passWhen": "It does nothing and shows nothing its label is needed for, or its label is announced or repeated in nearby text.",
+          "failWhen": "It does something when clicked but has no role (WCAG 4.1.2), or it shows information that no text and no announced label gives (WCAG 1.1.1)."
+        },
+        "es": {
+          "steps": [
+            "Localizar en la página el elemento que indica el informe y anotar lo que muestra, como un icono o un grupo de contenido, y su etiqueta.",
+            "Hacer clic en él y anotar si ocurre algo.",
+            "Escucharlo con un lector de pantalla y anotar si se anuncia la etiqueta o un texto cercano que diga lo mismo."
+          ],
+          "passWhen": "No hace nada ni muestra nada para lo que haga falta su etiqueta, o la etiqueta se anuncia o se repite en un texto cercano.",
+          "failWhen": "Al hacer clic ocurre algo pero no tiene rol (WCAG 4.1.2), o muestra información que ningún texto ni etiqueta anunciada da (WCAG 1.1.1)."
+        },
+        "fr": {
+          "steps": [
+            "Trouvez dans la page l’élément indiqué par le rapport et notez ce qu’il montre, par exemple une icône ou un groupe de contenus, et son étiquette.",
+            "Cliquez dessus et notez s’il se passe quelque chose.",
+            "Écoutez-le avec un lecteur d’écran et notez si l’étiquette, ou un texte voisin équivalent, est annoncée."
+          ],
+          "passWhen": "L’élément ne fait rien et ne montre rien qui ait besoin de son étiquette, ou celle-ci est annoncée ou reprise dans un texte voisin.",
+          "failWhen": "Un clic produit un effet alors que l’élément n’a pas de rôle (WCAG 4.1.2), ou il montre une information qu’aucun texte ni étiquette annoncée ne donne (WCAG 1.1.1)."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示された要素をページ上で見つけ、アイコンや内容のまとまりなど表示されているものとラベルを控えてください。",
+            "要素をクリックし、何かが起こるか控えてください。",
+            "スクリーンリーダーで聞き、ラベル、または同じ内容の近くのテキストが読み上げられるか控えてください。"
+          ],
+          "passWhen": "何も起こらず、ラベルを必要とする表示もない、またはラベルが読み上げられるか近くのテキストに同じ内容があります。",
+          "failWhen": "クリックすると何かが起こるのにロールがない（WCAG 4.1.2）、または表示している情報がテキストでも読み上げられるラベルでも伝わりません（WCAG 1.1.1）。"
+        }
+      }
+    },
+    {
+      "code": "ARIA_ATTR_PROHIBITED_NO_HREF",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie das im Bericht genannte Element auf der Seite und notieren Sie, was es zeigt, etwa ein Symbol, und seine Beschriftung.",
+            "Klicken Sie darauf und notieren Sie, ob etwas geschieht.",
+            "Falls ja, drücken Sie die Tabulatortaste, um zu prüfen, ob es den Tastaturfokus erhält, und achten Sie mit einem Screenreader auf seine Rolle und seine Beschriftung."
+          ],
+          "passWhen": "Ein Klick bewirkt nichts, und das Element zeigt nichts, wofür seine Beschriftung nötig wäre; es geht nichts verloren, wenn sie ignoriert wird.",
+          "failWhen": "Ein Klick auf das Element bewirkt etwas; es ist also ein Bedienelement ohne Rolle (WCAG 4.1.2)."
+        },
+        "en": {
+          "steps": [
+            "Find the element the report names on the page and note what it shows, such as an icon, and its label.",
+            "Click it and note whether anything happens.",
+            "If something does, press Tab to check whether it takes keyboard focus, and listen with a screen reader for its role and label."
+          ],
+          "passWhen": "Clicking it does nothing and it shows nothing its label is needed for, so nothing is lost if the label is ignored.",
+          "failWhen": "Clicking the element does something, so it is a control with no role (WCAG 4.1.2)."
+        },
+        "es": {
+          "steps": [
+            "Localizar en la página el elemento que indica el informe y anotar lo que muestra, como un icono, y su etiqueta.",
+            "Hacer clic en él y anotar si ocurre algo.",
+            "Si ocurre algo, pulsar Tab para comprobar si recibe el foco del teclado y escuchar su rol y su etiqueta con un lector de pantalla."
+          ],
+          "passWhen": "Al hacer clic no ocurre nada y no muestra nada para lo que haga falta su etiqueta, así que no se pierde nada si se ignora.",
+          "failWhen": "Al hacer clic en el elemento ocurre algo, así que es un control sin rol (WCAG 4.1.2)."
+        },
+        "fr": {
+          "steps": [
+            "Trouvez dans la page l’élément indiqué par le rapport et notez ce qu’il affiche, par exemple une icône, et son étiquette.",
+            "Cliquez dessus et notez s’il se passe quelque chose.",
+            "Si c’est le cas, appuyez sur Tab pour vérifier s’il reçoit le focus du clavier, et écoutez son rôle et son étiquette avec un lecteur d’écran."
+          ],
+          "passWhen": "Un clic ne produit rien et l’élément n’affiche rien qui ait besoin de son étiquette : rien n’est perdu si elle est ignorée.",
+          "failWhen": "Un clic sur l’élément produit un effet : c’est un contrôle sans rôle (WCAG 4.1.2)."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示された要素をページ上で見つけ、アイコンなど表示されているものとラベルを控えてください。",
+            "要素をクリックし、何かが起こるか控えてください。",
+            "何かが起こる場合は、Tabキーを押してキーボードフォーカスが当たるか確認し、スクリーンリーダーでロールとラベルが読み上げられるか聞いて確認してください。"
+          ],
+          "passWhen": "クリックしても何も起こらず、ラベルを必要とする表示もないため、ラベルが無視されても失われるものはありません。",
+          "failWhen": "クリックすると何かが起こるため、ロールのないコントロールです（WCAG 4.1.2）。"
+        }
+      }
+    },
+    {
       "code": "ARIA_ATTR_PROHIBITED_ROLELESS",
       "text": {
         "de": {
@@ -954,6 +1054,106 @@
           ],
           "passWhen": "要素はコントロールではないため、ロール説明は利用者が操作するものを何も説明していません。それでも削除してください。WAI-ARIAはロールなしでの使用を禁止しています。",
           "failWhen": "要素はコントロールとして動作しますがロールがないため、どの種類のコントロールかが公開されていません（WCAG 4.1.2）。"
+        }
+      }
+    },
+    {
+      "code": "ARIA_ATTR_PROHIBITED_ROLELESS_CONTROL_UNKNOWN",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie das im Bericht genannte Element auf der Seite und notieren Sie, was es zeigt, etwa ein Symbol oder eine Gruppe von Inhalten, und seine Beschriftung.",
+            "Klicken Sie darauf und notieren Sie, ob etwas geschieht.",
+            "Hören Sie es mit einem Screenreader an und notieren Sie, ob die Beschriftung oder ein gleichbedeutender Text in der Nähe ausgegeben wird."
+          ],
+          "passWhen": "Es tut nichts und zeigt nichts, wofür seine Beschriftung nötig wäre, oder die Beschriftung wird ausgegeben oder steht in einem Text in der Nähe.",
+          "failWhen": "Ein Klick bewirkt etwas, aber das Element hat keine Rolle (WCAG 4.1.2), oder es zeigt eine Information, die weder ein Text noch eine ausgegebene Beschriftung vermittelt (WCAG 1.1.1)."
+        },
+        "en": {
+          "steps": [
+            "Find the element the report names on the page and note what it shows, such as an icon or a group of content, and its label.",
+            "Click it and note whether anything happens.",
+            "Listen to it with a screen reader and note whether the label, or text nearby that says the same, is announced."
+          ],
+          "passWhen": "It does nothing and shows nothing its label is needed for, or its label is announced or repeated in nearby text.",
+          "failWhen": "It does something when clicked but has no role (WCAG 4.1.2), or it shows information that no text and no announced label gives (WCAG 1.1.1)."
+        },
+        "es": {
+          "steps": [
+            "Localizar en la página el elemento que indica el informe y anotar lo que muestra, como un icono o un grupo de contenido, y su etiqueta.",
+            "Hacer clic en él y anotar si ocurre algo.",
+            "Escucharlo con un lector de pantalla y anotar si se anuncia la etiqueta o un texto cercano que diga lo mismo."
+          ],
+          "passWhen": "No hace nada ni muestra nada para lo que haga falta su etiqueta, o la etiqueta se anuncia o se repite en un texto cercano.",
+          "failWhen": "Al hacer clic ocurre algo pero no tiene rol (WCAG 4.1.2), o muestra información que ningún texto ni etiqueta anunciada da (WCAG 1.1.1)."
+        },
+        "fr": {
+          "steps": [
+            "Trouvez dans la page l’élément indiqué par le rapport et notez ce qu’il montre, par exemple une icône ou un groupe de contenus, et son étiquette.",
+            "Cliquez dessus et notez s’il se passe quelque chose.",
+            "Écoutez-le avec un lecteur d’écran et notez si l’étiquette, ou un texte voisin équivalent, est annoncée."
+          ],
+          "passWhen": "L’élément ne fait rien et ne montre rien qui ait besoin de son étiquette, ou celle-ci est annoncée ou reprise dans un texte voisin.",
+          "failWhen": "Un clic produit un effet alors que l’élément n’a pas de rôle (WCAG 4.1.2), ou il montre une information qu’aucun texte ni étiquette annoncée ne donne (WCAG 1.1.1)."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示された要素をページ上で見つけ、アイコンや内容のまとまりなど表示されているものとラベルを控えてください。",
+            "要素をクリックし、何かが起こるか控えてください。",
+            "スクリーンリーダーで聞き、ラベル、または同じ内容の近くのテキストが読み上げられるか控えてください。"
+          ],
+          "passWhen": "何も起こらず、ラベルを必要とする表示もない、またはラベルが読み上げられるか近くのテキストに同じ内容があります。",
+          "failWhen": "クリックすると何かが起こるのにロールがない（WCAG 4.1.2）、または表示している情報がテキストでも読み上げられるラベルでも伝わりません（WCAG 1.1.1）。"
+        }
+      }
+    },
+    {
+      "code": "ARIA_ATTR_PROHIBITED_IN_CONTROL",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie das Bedienelement, in dem das im Bericht genannte Element liegt, und notieren Sie, was es zeigt, sowie die Beschriftung des Elements.",
+            "Gehen Sie mit einem Screenreader zum Bedienelement und notieren Sie den ausgegebenen Namen.",
+            "Vergleichen Sie beides und notieren Sie, ob der Name auch ohne die Beschriftung sagt, wozu das Bedienelement dient."
+          ],
+          "passWhen": "Der ausgegebene Name enthält die Beschriftung oder ist auch ohne sie verständlich.",
+          "failWhen": "Der ausgegebene Name lässt die Beschriftung weg, und der Rest sagt nicht, wozu das Bedienelement dient."
+        },
+        "en": {
+          "steps": [
+            "Find the control the report’s element is in, and note what it shows and the element’s label.",
+            "Move to the control with a screen reader and note the name it announces.",
+            "Compare the two, and note whether the name still says what the control is for without the label."
+          ],
+          "passWhen": "The announced name includes the label, or is clear without it.",
+          "failWhen": "The announced name leaves out the label, and what remains doesn’t say what the control is for."
+        },
+        "es": {
+          "steps": [
+            "Localizar el control que contiene el elemento que indica el informe y anotar lo que muestra y la etiqueta del elemento.",
+            "Llegar al control con un lector de pantalla y anotar el nombre que anuncia.",
+            "Comparar ambos y anotar si el nombre sigue indicando para qué sirve el control sin la etiqueta."
+          ],
+          "passWhen": "El nombre anunciado incluye la etiqueta, o se entiende sin ella.",
+          "failWhen": "El nombre anunciado omite la etiqueta, y lo que queda no indica para qué sirve el control."
+        },
+        "fr": {
+          "steps": [
+            "Trouvez le composant qui contient l’élément indiqué par le rapport, et notez ce qu’il montre et l’étiquette de l’élément.",
+            "Atteignez le composant avec un lecteur d’écran et notez le nom annoncé.",
+            "Comparez les deux et notez si le nom indique encore à quoi sert le composant sans l’étiquette."
+          ],
+          "passWhen": "Le nom annoncé comprend l’étiquette, ou reste clair sans elle.",
+          "failWhen": "Le nom annoncé omet l’étiquette, et ce qui reste n’indique pas à quoi sert le composant."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示された要素を含むコントロールを見つけ、表示されている内容と要素のラベルを控えてください。",
+            "スクリーンリーダーでコントロールに移動し、読み上げられる名前を控えてください。",
+            "両者を比べ、ラベルがなくても名前からコントロールの用途がわかるか控えてください。"
+          ],
+          "passWhen": "読み上げられる名前にラベルが含まれている、またはラベルがなくても用途がわかります。",
+          "failWhen": "読み上げられる名前にラベルが含まれず、残りの部分ではコントロールの用途がわかりません。"
         }
       }
     },
@@ -1009,6 +1209,56 @@
           ],
           "passWhen": "見えるテキスト、または表見出しのようにスクリーンリーダーが一緒に読み上げるテキストが、ラベルの内容をすべて伝えているため、ラベルが無視されても何も失われません。",
           "failWhen": "ラベルが他のどこにもない情報（見出しのない「12」に付いた「価格（ユーロ）」など）を持っており、ロールのない要素では名前付けがサポートされないため失われます（WCAG 4.1.2、ACT kb1m8s）。"
+        }
+      }
+    },
+    {
+      "code": "role_internals",
+      "text": {
+        "de": {
+          "steps": [
+            "Untersuchen Sie das im Bericht genannte benutzerdefinierte Element, sobald die Seite fertig geladen ist, und notieren Sie seine Beschriftung.",
+            "Öffnen Sie den Bereich „Barrierefreiheit“ in den Entwicklertools des Browsers und prüfen Sie, welche Rolle das Element hat: generic bedeutet, dass es keine hat.",
+            "Navigieren Sie mit einem Screenreader zum Element und achten Sie auf seine Rolle und seine Beschriftung."
+          ],
+          "passWhen": "Der Browser gibt dem Element eine Rolle, die einen Namen haben kann, und seine Beschriftung ist sein Name.",
+          "failWhen": "Das Element hat nach dem Laden der Seite keine Rolle, daher wird seine Beschriftung möglicherweise nicht ausgegeben (WCAG 4.1.2, ACT kb1m8s)."
+        },
+        "en": {
+          "steps": [
+            "Inspect the custom element the report names, once the page has finished loading, and note its label.",
+            "Open the Accessibility pane in the browser's developer tools and check which role the element has: generic means it has none.",
+            "With a screen reader, move to the element and listen for its role and label."
+          ],
+          "passWhen": "The browser gives the element a role that can be named, and its label is its name.",
+          "failWhen": "The element has no role once the page has loaded, so its label may not be announced (WCAG 4.1.2, ACT kb1m8s)."
+        },
+        "es": {
+          "steps": [
+            "Inspeccionar el elemento personalizado que indica el informe, cuando la página haya terminado de cargarse, y anotar su etiqueta.",
+            "Abrir el panel Accesibilidad de las herramientas para desarrolladores del navegador y comprobar qué rol tiene el elemento: generic significa que no tiene ninguno.",
+            "Con un lector de pantalla, desplazarse hasta el elemento y escuchar su rol y su etiqueta."
+          ],
+          "passWhen": "El navegador da al elemento un rol que admite nombre, y su etiqueta es su nombre.",
+          "failWhen": "El elemento no tiene rol una vez cargada la página, así que puede que su etiqueta no se anuncie (WCAG 4.1.2, ACT kb1m8s)."
+        },
+        "fr": {
+          "steps": [
+            "Inspectez l’élément personnalisé indiqué par le rapport, une fois la page entièrement chargée, et notez son étiquette.",
+            "Ouvrez le panneau Accessibilité des outils de développement du navigateur et vérifiez quel rôle a l’élément : generic signifie qu’il n’en a pas.",
+            "Avec un lecteur d’écran, placez-vous sur l’élément et écoutez son rôle et son étiquette."
+          ],
+          "passWhen": "Le navigateur donne à l’élément un rôle qui accepte un nom, et son étiquette est son nom.",
+          "failWhen": "L’élément n’a pas de rôle une fois la page chargée : son étiquette risque de ne pas être annoncée (WCAG 4.1.2, ACT kb1m8s)."
+        },
+        "ja": {
+          "steps": [
+            "ページの読み込みが完了してから、レポートに示されたカスタム要素を調べ、そのラベルを控えてください。",
+            "ブラウザーの開発者ツールでアクセシビリティペインを開き、要素のロールを確認してください。genericはロールがないことを意味します。",
+            "スクリーンリーダーで要素に移動し、ロールとラベルが読み上げられるか聞いて確認してください。"
+          ],
+          "passWhen": "ブラウザーが要素に名前を付けられるロールを与えており、ラベルがその名前になっています。",
+          "failWhen": "ページの読み込み後も要素にロールがないため、ラベルが読み上げられない可能性があります（WCAG 4.1.2、ACT kb1m8s）。"
         }
       }
     }
@@ -3763,6 +4013,56 @@
     }
   ],
   "contrast-minimum": [
+    {
+      "code": "BACKGROUND_IMAGE_OR_GRADIENT",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie den im Bericht genannten Text und sehen Sie sich den Verlauf dahinter an.",
+            "Messen Sie mit dem Farbwähler in den Entwicklertools des Browsers oder mit einem Kontrastrechner und per Pipette aufgenommenen Farben die Textfarbe gegen die hellsten und dunkelsten Stellen des Hintergrunds direkt hinter den Buchstaben.",
+            "Vergleichen Sie das Verhältnis mit dem, das der Bericht als erforderlich angibt: 4,5:1 für die meisten Texte oder 3:1 für großen Text (mindestens 24px oder 18,66px und fett)."
+          ],
+          "passWhen": "Jede Stelle des Verlaufs hinter den Buchstaben erreicht mindestens das erforderliche Verhältnis.",
+          "failWhen": "Eine Stelle des Verlaufs hinter den Buchstaben ergibt ein Verhältnis unter dem erforderlichen; der Text besteht die Prüfung nicht."
+        },
+        "en": {
+          "steps": [
+            "Find the text the report names and look at the gradient behind it.",
+            "Use the color picker in the browser's developer tools, or a contrast calculator with colors picked by an eyedropper, to measure the text color against the lightest and darkest parts of the background directly behind the letters.",
+            "Compare the ratio with the one the report gives as needed: 4.5:1 for most text, or 3:1 for large text (at least 24px, or 18.66px and bold)."
+          ],
+          "passWhen": "Every part of the gradient behind the letters gives at least the ratio needed.",
+          "failWhen": "Some part of the gradient behind the letters gives a ratio below the one needed, so the text fails the check."
+        },
+        "es": {
+          "steps": [
+            "Localizar el texto que indica el informe y observar el degradado que hay detrás.",
+            "Con el selector de color de las herramientas para desarrolladores del navegador, o con una calculadora de contraste y colores tomados con un cuentagotas, medir el color del texto frente a las partes más clara y más oscura del fondo situado justo detrás de las letras.",
+            "Comparar la relación con la que el informe indica como necesaria: 4,5:1 para la mayoría del texto, o 3:1 para texto grande (al menos 24px, o 18,66px y en negrita)."
+          ],
+          "passWhen": "Todas las partes del degradado situadas detrás de las letras dan al menos la relación necesaria.",
+          "failWhen": "Alguna parte del degradado situada detrás de las letras da una relación inferior a la necesaria, por lo que el texto no supera la comprobación."
+        },
+        "fr": {
+          "steps": [
+            "Repérez le texte indiqué par le rapport et regardez le dégradé situé derrière.",
+            "Avec la pipette de couleur des outils de développement du navigateur, ou un calculateur de contraste alimenté par des couleurs prélevées à la pipette, mesurez la couleur du texte par rapport aux zones les plus claires et les plus sombres de l’arrière-plan situé juste derrière les lettres.",
+            "Comparez le ratio à celui que le rapport indique comme requis : 4,5:1 pour la plupart des textes, ou 3:1 pour le texte de grande taille (au moins 24px, ou 18,66px en gras)."
+          ],
+          "passWhen": "Chaque partie du dégradé derrière les lettres donne au moins le ratio requis.",
+          "failWhen": "Une partie du dégradé derrière les lettres donne un ratio inférieur au ratio requis : le texte ne satisfait pas à la vérification."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示されたテキストを見つけ、その背後にあるグラデーションを確認してください。",
+            "ブラウザーの開発者ツールのカラーピッカー、またはスポイトで色を取得したコントラスト計算ツールを使い、文字のすぐ背後にある背景の最も明るい部分と最も暗い部分に対して、テキストの色を測定してください。",
+            "比を、レポートが必要とする比（大半のテキストは4.5:1、大きなテキスト、つまり24px以上または18.66px以上の太字では3:1）と比べてください。"
+          ],
+          "passWhen": "文字の背後にあるグラデーションのどの部分でも、必要な比に達しています。",
+          "failWhen": "文字の背後にあるグラデーションの一部でコントラスト比が必要な比を下回るため、テキストはこのチェックを満たしません。"
+        }
+      }
+    },
     {
       "code": "CONTRAST_SWITCH_OFFERED",
       "text": {
@@ -8211,6 +8511,56 @@
       }
     },
     {
+      "code": "POSSIBLE_KEYBOARD_SHORTCUT",
+      "text": {
+        "de": {
+          "steps": [
+            "Sehen Sie sich das im Bericht genannte Bedienelement an und unterscheiden Sie seine Beschriftung vom angezeigten Tastenkürzel.",
+            "Öffnen Sie den Bereich „Barrierefreiheit“ und lesen Sie den zugänglichen Namen des Bedienelements.",
+            "Drücken Sie die Tasten und prüfen Sie, ob sie dasselbe tun wie das Bedienelement."
+          ],
+          "passWhen": "Die Tasten zeigen nur, wie das Bedienelement per Tastatur erreichbar ist, und der Name enthält den Rest der Beschriftung.",
+          "failWhen": "Die Tasten gehören dazu, wie das Bedienelement heißt; Nutzende würden sie mitsprechen, und der Name enthält sie nicht (WCAG 2.5.3)."
+        },
+        "en": {
+          "steps": [
+            "Look at the control the report names and tell its label from the keyboard shortcut it shows.",
+            "Open the Accessibility pane and read the control's accessible name.",
+            "Press the keys and check that they do what the control does."
+          ],
+          "passWhen": "The keys only say how to reach the control from the keyboard, and the name contains the rest of the label.",
+          "failWhen": "The keys are part of what the control is called, so a user would say them and the name does not contain them (WCAG 2.5.3)."
+        },
+        "es": {
+          "steps": [
+            "Observar el control que indica el informe y distinguir su etiqueta del atajo de teclado que muestra.",
+            "Abrir el panel Accesibilidad y leer el nombre accesible del control.",
+            "Pulsar las teclas y comprobar que hacen lo mismo que el control."
+          ],
+          "passWhen": "Las teclas solo indican cómo llegar al control con el teclado, y el nombre contiene el resto de la etiqueta.",
+          "failWhen": "Las teclas forman parte de cómo se llama el control, así que un usuario las diría y el nombre no las contiene (WCAG 2.5.3)."
+        },
+        "fr": {
+          "steps": [
+            "Regardez le contrôle indiqué par le rapport et distinguez son étiquette du raccourci clavier qu’il affiche.",
+            "Ouvrez le panneau Accessibilité et lisez le nom accessible du contrôle.",
+            "Appuyez sur les touches et vérifiez qu’elles font la même chose que le contrôle."
+          ],
+          "passWhen": "Les touches indiquent seulement comment atteindre le contrôle au clavier, et le nom contient le reste de l’étiquette.",
+          "failWhen": "Les touches font partie du nom affiché du contrôle : un utilisateur les prononcerait, et le nom accessible ne les contient pas (WCAG 2.5.3)."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示されたコントロールを見て、ラベルと表示されているキーボードショートカットを区別してください。",
+            "アクセシビリティペインを開き、コントロールのアクセシブルな名前を読んでください。",
+            "そのキーを押し、コントロールと同じ動作をするか確認してください。"
+          ],
+          "passWhen": "キーの表記はキーボードでの操作方法を示すだけで、名前にはラベルの残りの部分が含まれています。",
+          "failWhen": "キーの表記はコントロールの呼び名の一部で、利用者が口に出すものですが、名前に含まれていません（WCAG 2.5.3）。"
+        }
+      }
+    },
+    {
       "code": "POSSIBLE_SYMBOLIC_CHARACTER",
       "text": {
         "de": {
@@ -9333,6 +9683,56 @@
       }
     },
     {
+      "code": "LINK_WEIGHT_SLIGHTLY_HEAVIER",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie den im Bericht genannten Link in seinem Absatz; der Bericht nennt beide Schriftgewichte.",
+            "Sehen Sie sich die Seite bei 100 % Zoom an und notieren Sie, ob der Link fetter wirkt als der Text um ihn herum.",
+            "Wiederholen Sie dies in einem anderen Browser oder System, in dem die Seite eine andere Schrift verwenden kann."
+          ],
+          "passWhen": "Der Link wirkt überall, wo Sie nachgesehen haben, fetter als der Text um ihn herum.",
+          "failWhen": "Der Link wirkt nicht fetter, sodass allein die Farbe ihn abhebt; das verstößt gegen WCAG 1.4.1 (F73)."
+        },
+        "en": {
+          "steps": [
+            "Find the link the report names inside its paragraph; the report gives both font weights.",
+            "Look at the page at 100% zoom and note whether the link looks bolder than the text around it.",
+            "Repeat it in another browser or system where the page may use another font."
+          ],
+          "passWhen": "The link looks bolder than the text around it wherever you looked.",
+          "failWhen": "The link doesn’t look bolder, so color alone sets it apart, which fails WCAG 1.4.1 (F73)."
+        },
+        "es": {
+          "steps": [
+            "Localizar el enlace que indica el informe dentro de su párrafo; el informe da los dos grosores de fuente.",
+            "Mirar la página al 100 % de zoom y anotar si el enlace se ve más grueso que el texto que lo rodea.",
+            "Repetirlo en otro navegador o sistema donde la página pueda usar otra fuente."
+          ],
+          "passWhen": "El enlace se ve más grueso que el texto que lo rodea en todos los casos revisados.",
+          "failWhen": "El enlace no se ve más grueso, así que solo el color lo distingue, lo que incumple WCAG 1.4.1 (F73)."
+        },
+        "fr": {
+          "steps": [
+            "Repérez le lien indiqué par le rapport dans son paragraphe ; le rapport donne les deux graisses.",
+            "Regardez la page à un zoom de 100 % et notez si le lien paraît plus gras que le texte voisin.",
+            "Recommencez dans un autre navigateur ou système où la page peut utiliser une autre police."
+          ],
+          "passWhen": "Le lien paraît plus gras que le texte voisin dans tous les cas examinés.",
+          "failWhen": "Le lien ne paraît pas plus gras : seule la couleur le distingue, ce qui ne respecte pas le critère WCAG 1.4.1 (F73)."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示された段落内のリンクを見つけてください。レポートには両方のフォントの太さが示されています。",
+            "ページを100%の倍率で表示し、リンクが周囲のテキストより太く見えるか控えてください。",
+            "ページが別のフォントを使う可能性のある、ほかのブラウザやシステムでも同じように確認してください。"
+          ],
+          "passWhen": "確認したすべての環境で、リンクが周囲のテキストより太く見えます。",
+          "failWhen": "リンクは太く見えず、色だけで区別されているため、WCAG 1.4.1を満たしません（F73）。"
+        }
+      }
+    },
+    {
       "code": "MIX_BLEND_MODE",
       "text": {
         "de": {
@@ -9654,6 +10054,58 @@
           ],
           "passWhen": "リンクに下線、太字、枠線などの色以外の手がかりがあるか、リンクの色とテキストの色のコントラストが3:1以上あり、ホバーとフォーカスで色以外の手がかりが加わります。",
           "failWhen": "リンクに色以外の手がかりがなく、3:1未満の色の違いだけでテキストと区別されているか、ホバーとフォーカスで色以外の手がかりが加わらないため、WCAG 1.4.1を満たしません（F73）。"
+        }
+      }
+    }
+  ],
+  "link-line-contrast": [
+    {
+      "code": "LINK_LINE_BELOW_THRESHOLD",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie den im Bericht genannten Link in seinem Text und notieren Sie, woran er als Link zu erkennen ist.",
+            "Suchen Sie nach einem anderen Merkmal als der Linie, etwa einem Symbol oder einer Liste nur aus Links.",
+            "Messen Sie die Farbe der Linie gegen den Hintergrund daneben mit einem Kontrastprüfer."
+          ],
+          "passWhen": "Die Linie erreicht 3:1, oder etwas anderes zeigt, dass der Text ein Link ist.",
+          "failWhen": "Nur die Linie zeigt, dass der Text ein Link ist, und sie liegt unter 3:1 zum Hintergrund; das verstößt gegen WCAG 1.4.11."
+        },
+        "en": {
+          "steps": [
+            "Find the link the report names in its text, and note what shows that it is a link.",
+            "Look for a mark other than the line, such as an icon or a list made only of links.",
+            "Measure the line’s color against the background beside it with a contrast checker."
+          ],
+          "passWhen": "The line reaches 3:1, or something else shows that the text is a link.",
+          "failWhen": "Only the line shows that the text is a link, and it is under 3:1 against the background, which fails WCAG 1.4.11."
+        },
+        "es": {
+          "steps": [
+            "Localizar en su texto el enlace que indica el informe y anotar qué muestra que es un enlace.",
+            "Buscar otra marca además de la línea, como un icono o una lista formada solo por enlaces.",
+            "Medir el color de la línea frente al fondo contiguo con un comprobador de contraste."
+          ],
+          "passWhen": "La línea llega a 3:1, u otra cosa muestra que el texto es un enlace.",
+          "failWhen": "Solo la línea muestra que el texto es un enlace, y está por debajo de 3:1 con el fondo, lo que incumple WCAG 1.4.11."
+        },
+        "fr": {
+          "steps": [
+            "Trouvez dans son texte le lien indiqué par le rapport et notez ce qui montre que c’est un lien.",
+            "Cherchez une autre marque que le trait, comme une icône ou une liste composée uniquement de liens.",
+            "Mesurez la couleur du trait par rapport à l’arrière-plan voisin avec un vérificateur de contraste."
+          ],
+          "passWhen": "Le trait atteint 3:1, ou autre chose montre que le texte est un lien.",
+          "failWhen": "Seul le trait montre que le texte est un lien, et il est sous 3:1 avec l’arrière-plan, ce qui ne respecte pas WCAG 1.4.11."
+        },
+        "ja": {
+          "steps": [
+            "レポートに示されたリンクをテキストの中で見つけ、リンクだとわかる手がかりを控えてください。",
+            "アイコンやリンクだけの一覧など、線以外の手がかりを探してください。",
+            "コントラストチェッカーで、線の色とその隣の背景のコントラストを測ってください。"
+          ],
+          "passWhen": "線が3:1以上である、または別の手がかりでリンクだとわかります。",
+          "failWhen": "テキストがリンクだとわかる手がかりが線だけで、背景に対して3:1を下回り、WCAG 1.4.11に適合しません。"
         }
       }
     }

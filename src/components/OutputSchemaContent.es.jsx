@@ -2006,6 +2006,27 @@ export function OutputSchemaContent() {
 				los de core.
 			</p>
 
+			<h3 id="questions-asked-once">Preguntas que se hacen una sola vez</h3>
+			<p>
+				Muchos hallazgos sin decidir pueden hacer una misma pregunta: cuarenta enlaces llamados "<span lang="en">Read more</span>" preguntan una vez si sirven para lo mismo. <code>questionGroups(result)</code> los agrupa (core 1.21 y posteriores):
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { questionGroups } = require('@surea11y/core');",
+					"",
+					"for (const q of questionGroups(result)) {",
+					"  console.log(q.ruleId, q.reviewGroup, `${q.occurrences.length} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Cada grupo es <code>{"{ ruleId, reasonCode, reviewGroup, occurrences, frame? }"}</code>. Cada hallazgo sin decidir está en un solo grupo, y el resultado en sí no cambia. El informe HTML cuenta así sus preguntas.
+			</p>
+			<p>
+				Una respuesta suele valer para todo el grupo, pero no siempre: un icono puede decorar en un sitio y tener significado en otro. Permite que quien revisa abra un grupo y responda por separado sobre un elemento.
+			</p>
+
 			<h2 id="composite-result">Un resultado compuesto (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Los compuestos agregan varias reglas atómicas en un solo criterio de éxito de WCAG (por
@@ -2297,7 +2318,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.20.1",',
+					'    "version": "1.21.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

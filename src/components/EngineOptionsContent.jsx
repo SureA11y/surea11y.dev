@@ -15,7 +15,7 @@ export function EngineOptionsContent() {
 
 			<h2 id="selecting-which-rules-run">Selecting which rules run</h2>
 			<p>
-				Name what you are testing against, and the engine picks the rules. With no selection, the default rules run: every rule except the opt-in rules of a standard or a pack, which run only once unlocked (see <a href="#opt-in-rules">Opt-in rules</a>).
+				Name what you are testing against, and the engine picks the rules. With no selection, every WCAG rule runs. The best-practice rules run only when asked for (core 1.21 and later), and the opt-in rules of a standard or a pack only once unlocked (see <a href="#opt-in-rules">Opt-in rules</a>).
 			</p>
 			<DataTable
 				label="Choosing what runs"
@@ -25,7 +25,8 @@ export function EngineOptionsContent() {
 					{ key: "pass", label: "Pass", wrap: true },
 				]}
 				rows={[
-					{ id: "all", run: "The default rules: every rule except opt-in ones not unlocked", pass: <>nothing: <code>runOnly</code> <code>null</code></> },
+					{ id: "all", run: "Every WCAG rule, at every level, except opt-in ones not unlocked", pass: <>nothing: <code>runOnly</code> <code>null</code></> },
+					{ id: "every", run: "The same, and the best-practice rules", pass: <><code>{"runOnly: { tags: ['a11ycore'] }"}</code>, the tag every core rule has</> },
 					{
 						id: "wcag",
 						run: "A WCAG conformance target: the rules for the criteria of a version at a level and below",
@@ -123,7 +124,10 @@ export function EngineOptionsContent() {
 				<code>bestPractices: true</code> selects the best-practice rules: the rules that name no WCAG criterion, such as <code>region</code>, <code>landmark-one-main</code>, <code>heading-order</code>, <code>page-has-heading-one</code>, <code>skip-link</code>, <code>tabindex</code> and <code>image-redundant-alt</code>. They are the rules tagged <code>best-practice</code>, so it is the same as adding that tag.
 			</p>
 			<p>
-				A finding from one of them is good practice, not a WCAG failure: no WCAG rollup counts it. Most report <code>cantTell</code>. One whose finding is itself a barrier reports <code>fail</code>, as <code>empty-heading</code> does for a heading with no name.
+				A finding from one of them is good practice, not a WCAG failure: no WCAG rollup counts it. A fact the page states is a <code>fail</code>: no <code>main</code> landmark, a skipped heading level, two banners. What a person must judge is <code>cantTell</code>: two landmarks with the same name, an <code>alt</code> repeating the text beside it.
+			</p>
+			<p>
+				No scan runs one unless its selection asks for it: with this option, a tag the rule has, or its id. A profile runs those its standard is mapped to.
 			</p>
 			<ul>
 				<li>
@@ -131,7 +135,7 @@ export function EngineOptionsContent() {
 				</li>
 				<li>On its own it selects the best-practice rules only.</li>
 				<li>
-					<code>false</code>, or leaving it out, adds nothing. On its own, <code>{"{ bestPractices: false }"}</code> is an empty selection, so the default rules run, as with <code>{"{}"}</code>.
+					<code>false</code>, or leaving it out, adds nothing. On its own, <code>{"{ bestPractices: false }"}</code> is an empty selection, so every WCAG rule runs, as with <code>{"{}"}</code>.
 				</li>
 				<li>
 					Any other value throws <code>INVALID_RUN_ONLY</code>: <code>runOnly.bestPractices must be true or false, not "yes".</code>
@@ -449,14 +453,14 @@ export function EngineOptionsContent() {
 
 			<h3 id="running-every-rule-optinrules">Running every rule (<code>optInRules</code>)</h3>
 			<p>
-				To run every rule the engine has, whatever standard it belongs to, leave out the profile and unlock the opt-in rules:
+				To run every rule the engine has but the best practices, whatever standard it belongs to, leave out the profile and unlock the opt-in rules:
 			</p>
 			<CodeBlock lang="js" lines={["runDomRulesInPage(url, null, { optInRules: 'all' }, null);"]} />
 			<p>
 				<code>'all'</code> unlocks every standard's opt-in rules; a list of tags unlocks only those. It lifts the gate and nothing else: the rest of the selection still decides which rules run.
 			</p>
 			<p>
-				So with no filter and no profile, as above, the run covers every rule and every standard's rollups. Under <code>profile: 'wcag22-aa'</code> it still runs the WCAG rules only, since opt-in rules carry no WCAG tag. Excludes apply as usual. A tag that is not an opt-in tag is ignored with a <code>console.warn</code>.
+				So with no filter and no profile, as above, the run covers every rule but the best practices, and every standard's rollups. Under <code>profile: 'wcag22-aa'</code> it still runs the WCAG rules only, since opt-in rules carry no WCAG tag. Excludes apply as usual. A tag that is not an opt-in tag is ignored with a <code>console.warn</code>.
 			</p>
 			<p>
 				Only this engine option unlocks. <code>runOnly</code> has no <code>optInTags</code> key, so one given there is an unknown key. On its own it throws <code>INVALID_RUN_ONLY</code>; beside keys <code>runOnly</code> reads, it is ignored with a warning. The message points to <code>engineOptions.optInRules</code>.
@@ -1590,7 +1594,7 @@ export function EngineOptionsContent() {
 					]}
 				/>
 			<p>
-				Add <code>bestPractices: true</code> beside <code>wcag</code> to also run the best-practice rules, which a WCAG gate usually reports without failing on. Some of them can <code>fail</code> (<code>empty-heading</code>), so a gate that fails on any <code>fail</code> fails on those too.
+				Add <code>bestPractices: true</code> beside <code>wcag</code> to also run the best-practice rules. Many of them <code>fail</code>, so a gate that fails on any <code>fail</code> fails on those too. To report them without gating, gate on the results whose <code>meta.normativeMappings</code> is not empty.
 			</p>
 			<p>
 				<strong>Human auditor doing a deep contrast pass in a real browser</strong>: trade some false-positive protection for more findings. In a real browser the contrast rules already check the layout, not just computed styles, so only the contrast mode needs setting.

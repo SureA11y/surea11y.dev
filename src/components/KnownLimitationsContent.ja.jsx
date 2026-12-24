@@ -453,6 +453,11 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>ブラウザーでは、疑似要素のボックスを計測します。</p>
 
+			<h3 id="jsdom-link-underline">jsdom 29以前では、下線付きのリンクのほとんどがlink-line-contrastの対象から外れます</h3>
+			<p>
+				jsdom 29は、既定または<code>text-decoration</code>の一括指定で下線が付いたリンクに<code>text-decoration-line: none</code>を返し、スタイルシートで<code>none</code>に設定したリンクに下線を返します。そうしたリンクに線があるかどうかを<a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a>は判断できないため、報告しません。ブラウザーとjsdom 31は、どちらも正しく算出します。
+			</p>
+
 			<h3 id="jsdom-currency-sign">jsdom 29以前では、フレックスやグリッドの項目、フロート、位置指定されたボックスの中の通貨記号は、隣のテキストと一緒に読まれます</h3>
 			<p>
 				ブラウザーは、フレックスやグリッドの項目、フロート、絶対配置のボックスの<code>display</code>をブロックとして計算します。そのため、そこにある記号は隣の数字と同じ行にはなく、<a href="/rules/symbol-graphic-contrast/"><code>symbol-graphic-contrast</code></a>がグラフィックとして判定します。
@@ -696,7 +701,7 @@ export function KnownLimitationsContent() {
 
 			<h3>ブラウザーでは、テキストの下に描画されているものに対してコントラストを計測します</h3>
 			<p>
-				計測は、その時点のページに対して行います。画像、グラデーション、テキストの一部だけを覆う描画の上にあるテキストは、計測せずに確認を求めます（<a href="/rules/contrast-computable/"><code>contrast-computable</code></a>、理由コード<code>BACKGROUND_OVERLAP</code>）。
+				計測は、その時点のページに対して行います。画像、一部の色でしか十分なコントラストが得られないグラデーション、テキストの一部だけを覆う描画の上にあるテキストは、計測せずに確認を求めます（<a href="/rules/contrast-computable/"><code>contrast-computable</code></a>、理由コード<code>BACKGROUND_OVERLAP</code>）。
 			</p>
 			<p>
 				<code>overflow: hidden</code>のボックスが完全に表示範囲外に置いているテキスト（トラックの外にあるカルーセルのスライドなど）は、表示されるまで対象外です。それを確認するには、その状態でページをスキャンしてください。

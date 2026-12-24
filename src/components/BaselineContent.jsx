@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves121 = [
+	{
+		id: "measured-background",
+		rules: <code>contrast-enhanced</code>,
+		from: <code>CONTRAST_UNREACHABLE_ANY_BACKGROUND</code>,
+		to: <><code>BELOW_THRESHOLD</code> (text whose background can now be measured, such as a simple gradient)</>,
+	},
+];
+
 const baselineMoves120 = [
 	{
 		id: "radiogroup",
@@ -320,9 +329,22 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Moves by release</h3>
 			<p>
 				The table covers one minor release: a move is listed from the release it shipped in until
-				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.20
-				moves these, from 1.19:
+				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.21 moves this one, from 1.20:
 			</p>
+			<DataTable
+				label="Reason codes moved in 1.21"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Rule", wrap: true, width: "30%" },
+					{ key: "from", label: "Old code", wrap: true },
+					{ key: "to", label: "New code", wrap: true },
+				]}
+				rows={baselineMoves121}
+			/>
+			<p>
+				It is a split: the old code stays where the background still can't be measured. A baseline written by 1.20 keeps matching it under 1.21.x, not under 1.22.
+			</p>
+			<p>1.20 moved these, from 1.19, and 1.21 dropped them:</p>
 			<DataTable
 				label="Reason codes moved in 1.20"
 				rowKey="id"

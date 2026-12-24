@@ -7,6 +7,40 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-21">« Mes résultats ont changé après la mise à jour vers core 1.21 »</h2>
+				<p>Ce que vous pouvez remarquer, en commençant par ce qui change le plus :</p>
+				<dl>
+					<dt>Les bonnes pratiques ne s’exécutent plus par défaut</dt>
+					<dd>
+						Une analyse qui ne choisit aucune règle les laisse de côté. Ajoutez <code>runOnly: {"{ bestPractices: true }"}</code> à côté de <code>wcag</code> ou d’un profil pour les garder. Pour toutes les règles, comme avant, utilisez <code>runOnly: {"{ tags: ['a11ycore'] }"}</code>.
+					</dd>
+					<dt>Dix-huit règles de bonnes pratiques échouent au lieu de poser une question</dt>
+					<dd>
+						La page elle-même montre le problème : un niveau de titre sauté (<a href="/rules/heading-order/"><code>heading-order</code></a>), aucun landmark <code>main</code>, deux bannières. Aucune ne correspond à un critère WCAG : les résultats WCAG ne changent donc pas.
+					</dd>
+					<dt>RGAA et RAWeb : mettez à jour le pack RGAA</dt>
+					<dd>
+						Avant de passer à core 1.21, mettez à jour <code>@surea11y/pack-rgaa</code> vers la 1.4.1 ou ultérieure. Les versions antérieures font échouer le critère 9.1 pour chaque niveau de titre sauté, ce que le référentiel laisse à l’appréciation d’une personne.
+					</dd>
+					<dt>Davantage de résultats de contraste</dt>
+					<dd>
+						Le texte sur un dégradé simple est mesuré : il réussit ou échoue quand toutes les couleurs du dégradé concordent, et donne lieu à une question sinon. Les règles de contraste listent jusqu’à 500 éléments au lieu de 50. Pour revenir à 50, sur toutes les règles, utilisez <code>output.maxOccurrencesPerRule: 50</code>.
+					</dd>
+					<dt>Une nouvelle question sur les soulignements peu visibles</dt>
+					<dd>
+						<a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> pose la question pour un lien que seul un soulignement ou une bordure sous 3:1 distingue de son texte. Elle n’échoue jamais.
+					</dd>
+					<dt>Certains échecs sont devenus des questions</dt>
+					<dd>
+						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> et <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> posent une question là où la page ne prouve pas de problème.
+					</dd>
+				</dl>
+				<p>
+					La liste complète est dans le <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">journal des modifications</a> de core. Pour une baseline enregistrée, voir <a href="#baseline-after-upgrade">l’entrée sur les baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-20">« Mes résultats ont changé après la mise à jour vers core 1.20 »</h2>
 				<p>
 					La 1.20.0 attribue à chaque constat une gravité selon son impact sur une personne, et
@@ -1020,6 +1054,10 @@ export function FaqContent() {
 						Une baseline écrite par la 1.19 continue de correspondre à ces constats avec la 1.20.x.
 						La 1.21 retire ce déplacement : réécrivez-la ou régénérez-la donc avec la 1.20 avant
 						d’aller plus loin.
+					</dd>
+					<dt>Depuis la 1.20</dt>
+					<dd>
+						La 1.21 déplace un code, sur <code>contrast-enhanced</code> : voir <a href="/conformance/baseline/#moves-by-release">Déplacements par version</a>. Une baseline écrite par la 1.20 continue de lui correspondre avec la 1.21.x. Les pages qui avaient plus de 50 constats de contraste signalent les autres comme nouveaux.
 					</dd>
 				</dl>
 				<p>

@@ -113,8 +113,8 @@ export function GettingStartedContent() {
 				lines={[
 					"",
 					"surea11y scan: file:///path/to/index.html",
-					"  engine: @surea11y/core 1.20.1",
-					"  pass: 14   fail: 3   cantTell: 2   notApplicable: 135",
+					"  engine: @surea11y/core 1.21.0",
+					"  pass: 8   fail: 3   cantTell: 2   notApplicable: 112",
 					"",
 					"  occurrences by tier: fail: 3   cantTell: 2",
 					"  needs review: likely fail: 0   likely pass: 0   needs a person: 2",

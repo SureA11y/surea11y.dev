@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves121 = [
+	{
+		id: "measured-background",
+		rules: <code>contrast-enhanced</code>,
+		from: <code>CONTRAST_UNREACHABLE_ANY_BACKGROUND</code>,
+		to: <><code>BELOW_THRESHOLD</code> (Text, dessen Hintergrund sich jetzt messen lässt, etwa ein einfacher Verlauf)</>,
+	},
+];
+
 const baselineMoves120 = [
 	{
 		id: "radiogroup",
@@ -342,8 +351,22 @@ export function BaselineContent() {
 			<p>
 				Die Tabelle gilt für ein Minor-Release: Eine Verschiebung steht darin ab dem Release, mit
 				dem sie kam, bis zum nächsten Minor-Release, das sie entfernt. 1.15, 1.16, 1.17 und 1.19
-				haben keinen Befund verschoben. 1.20 verschiebt diese, gegenüber 1.19:
+				haben keinen Befund verschoben. 1.21 verschiebt diesen, gegenüber 1.20:
 			</p>
+			<DataTable
+				label="In 1.21 verschobene Reason-Codes"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Regel", wrap: true, width: "30%" },
+					{ key: "from", label: "Alter Code", wrap: true },
+					{ key: "to", label: "Neuer Code", wrap: true },
+				]}
+				rows={baselineMoves121}
+			/>
+			<p>
+				Es ist eine Teilung: Der alte Code bleibt, wo sich der Hintergrund weiterhin nicht messen lässt. Eine von 1.20 geschriebene Baseline passt unter 1.21.x weiter darauf, nicht aber unter 1.22.
+			</p>
+			<p>1.20 hat diese verschoben, gegenüber 1.19, und 1.21 hat sie entfernt:</p>
 			<DataTable
 				label="In 1.20 verschobene Reason-Codes"
 				rowKey="id"

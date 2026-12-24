@@ -448,18 +448,12 @@ export function TestMatchersUsageContent() {
 				excluye no es un hueco, y no la hace fallar.
 			</p>
 
-			<h3>Una llamada sin selección ejecuta las buenas prácticas</h3>
+			<h3>Las buenas prácticas solo se ejecutan si se piden</h3>
 			<p>
-				Una llamada sin selección también ejecuta las buenas prácticas. Una de ellas,{" "}
-				<code>empty-heading</code>, falla un encabezado sin nombre accesible (
-				<code>@surea11y/core</code> 1.12 y posteriores). Un componente que renderiza{" "}
-				<code>&lt;h2&gt;&lt;/h2&gt;</code>, a menudo una prop de título vacía en la prueba, falla una
-				llamada por defecto.
+				Con <code>@surea11y/core</code> 1.21 y posteriores, una llamada sin selección ejecuta solo las reglas de WCAG. Para añadir las buenas prácticas, pasa <code>bestPractices: true</code> junto a <code>wcag</code>, como arriba. Muchas fallan: un nivel de encabezado saltado, o un encabezado sin nombre accesible (<code>empty-heading</code>).
 			</p>
 			<p>
-				Un lector de pantalla anuncia ese encabezado sin nada dentro: da contenido real a la prueba
-				o corrige el componente. Una llamada con un objetivo de WCAG deja fuera las buenas
-				prácticas, así que no ejecuta esta regla.
+				Con core 1.20 y anteriores, una llamada sin selección también las ejecuta. Un componente que renderiza <code>&lt;h2&gt;&lt;/h2&gt;</code>, a menudo una prop de título vacía en la prueba, falla entonces una llamada por defecto.
 			</p>
 
 			<h3>WCAG falla solo donde WCAG falla</h3>
@@ -609,10 +603,9 @@ export function TestMatchersUsageContent() {
 				lang="js"
 				lines={[
 					"test('the settings page has no failures or likely failures', () => {",
-					"  const { container } = render(<Settings />); // an <h1>, then an <h3>",
-					"  expect(container).toHaveNoA11yViolations(); // passes: heading-order is a question",
+					"  const { container } = render(<Settings />); // has <h2>Heading</h2>",
+					"  expect(container).toHaveNoA11yViolations(); // passes: heading-quality asks a question",
 					"  expect(container).toHaveNoA11yViolations({ leanFail: true }); // fails: it leans fail",
-					"  expect(container).toHaveNoA11yViolations({ leanFail: true, wcagOnly: true }); // passes: heading-order is a best practice",
 					"});",
 				]}
 			/>
@@ -855,8 +848,7 @@ export function TestMatchersUsageContent() {
 			</ul>
 			<p>
 				Nombra la versión de <code>@surea11y/core</code> que produjo el resultado, para citarla en
-				un informe de error. Después enumera las preguntas, que no cuentan como fallos. Con un salto
-				de nivel de encabezado junto a la imagen:
+				un informe de error. Después enumera las preguntas, que no cuentan como fallos. Con un encabezado de relleno junto a la imagen:
 			</p>
 			<CodeBlock
 				lines={[
@@ -867,15 +859,16 @@ export function TestMatchersUsageContent() {
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
 					"   Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.",
 					"",
-					"Scanned with @surea11y/core 1.20.1.",
+					"Scanned with @surea11y/core 1.21.0.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
-					"1) heading-order (moderate, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
-					"   at body > main > h3",
-					"   Go down one level at a time, so an <h2> is followed by an <h3> rather than an <h4>, and the outline of the page stays easy to follow.",
-					"   Severity moderate: A screen reader user moving by headings may think a section is missing or misread how the sections nest, though the content can still be read.",
-					"   Why it likely fails: The heading skips a level after the one before it.",
+					"1) heading-quality (moderate, likely fails): This heading's accessible name (\"Heading\") is a placeholder rather than a description of the content it introduces.",
+					"   at body > main > h2",
+					"   Rewrite the heading so it names the topic or purpose of the content that follows it.",
+					"   Severity moderate: Screen reader users moving by headings can't tell what the section holds from its heading, and must read into it to find out.",
+					"   Why it likely fails: The heading is text a template leaves in place, which describes no content.",
+					"   Caution: A design-system or documentation page can show such a heading as a sample.",
 					"",
 					"Open questions, which only a person can answer: manual-review.",
 				]}
@@ -898,9 +891,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.20.1.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.21.0.",
 					"",
-					"Scanned with @surea11y/core 1.20.1.",
+					"Scanned with @surea11y/core 1.21.0.",
 				]}
 			/>
 

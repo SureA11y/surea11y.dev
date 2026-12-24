@@ -37,7 +37,7 @@ export function RuleOrganizationContent() {
 					実際の違反はあるものの、それだけでは対応するWCAG達成基準の不適合が確定しない場合。公開される名前・役割・値がそれでも保たれている、ARIAの作成者要件やHTMLのコンテンツモデルです。ARIAとHTMLの構造のルールは、これを不確実性<code>spec-only</code>で示します。
 				</li>
 				<li>
-					ルールはベストプラクティスが守られていないと判定するが、達成基準を主張しておらず、見つけたものが誰の妨げにもならない可能性がある場合。ロールや要素はそのままの形で支援技術に届いています。例：ベストプラクティスとタグ付けされた<code>aria-allowed-role</code>、<code>landmark-role-name-present</code>。
+					ルールはベストプラクティスが守られていないと判定するが、達成基準を主張しておらず、見つけたものが誰の妨げにもならない可能性がある場合。ロールや要素はそのままの形で支援技術に届いています。例：ベストプラクティスとタグ付けされた<code>aria-allowed-role</code>、<code>landmark-unique</code>。
 				</li>
 				<li>
 					ルールが確認できるのは仕組みが<em>存在する</em>ことだけの場合。存在するものが妥当かどうかは兄弟ルールの担当です。<code>aria-required-children</code>は<code>aria-prohibited-children</code>と対になっています。
@@ -90,10 +90,10 @@ export function RuleOrganizationContent() {
 
 			<h3 id="best-practice-rules">ベストプラクティスのルール</h3>
 			<p>
-				ベストプラクティスとタグ付けされたルールは達成基準を主張しません。それでも、判定したもの自体がバリアである場合は<code>fail</code>を報告します。空の見出しは、中身のない見出しとして読み上げられます（<a href="/rules/empty-heading/"><code>empty-heading</code></a>。W3CのACTルールも同じように報告します）。
+				ベストプラクティスとタグ付けされたルールは達成基準を主張せず、スキャンで指定したときにだけ実行されます（core 1.21以降）。ページ自体から明らかな事実には<code>fail</code>を報告します。<code>main</code>ランドマークがない、バナーが2つある、見出しレベルが飛んでいる（<a href="/rules/heading-order/"><code>heading-order</code></a>）場合などです。
 			</p>
 			<p>
-				その<code>fail</code>が示すのは、ルール自身の期待が満たされていないということであり、達成基準が満たされていないということではありません。WCAGの集約はこれを算入しません。見つけたものが誰の妨げにもならない可能性がある場合は、上で述べたとおり、代わりに<code>cantTell</code>を報告します。
+				その<code>fail</code>が示すのは、ルール自身の期待が満たされていないということであり、達成基準が満たされていないということではありません。WCAGの集約はこれを算入しません。人が判断する必要がある場合や、見つけたものが誰の妨げにもならない可能性がある場合は、上で述べたとおり、代わりに<code>cantTell</code>を報告します。
 			</p>
 
 			<h3 id="two-kinds-of-canttell">2種類のcantTell</h3>

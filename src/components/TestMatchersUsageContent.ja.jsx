@@ -378,12 +378,12 @@ export function TestMatchersUsageContent() {
 				メッセージはそれぞれを理由とともに示します。テスト自身が除外したカスタムルールは抜け漏れではないので、テストは失敗しません。
 			</p>
 
-			<h3>選択を指定しない呼び出しはベストプラクティスも実行する</h3>
+			<h3>ベストプラクティスは指定したときにだけ実行される</h3>
 			<p>
-				選択を指定しない呼び出しでは、ベストプラクティスのルールも実行されます。その1つである<code>empty-heading</code>は、アクセシブルな名前のない見出しを不合格にします（<code>@surea11y/core</code> 1.12以降）。そのため、<code>&lt;h2&gt;&lt;/h2&gt;</code>を描画するコンポーネント（テストでタイトルのpropが空になっていることがよくあります）は、オプションなしの呼び出しで失敗します。
+				<code>@surea11y/core</code> 1.21以降、選択を指定しない呼び出しではWCAGのルールだけが実行されます。ベストプラクティスを加えるには、上のように<code>wcag</code>と並べて<code>bestPractices: true</code>を渡してください。その多くは不合格になります。見出しレベルが飛んでいる場合や、見出しにアクセシブルな名前がない場合（<code>empty-heading</code>）などです。
 			</p>
 			<p>
-				スクリーンリーダーは中身のない見出しとして読み上げるので、テストに実際の内容を与えるか、コンポーネントを修正してください。WCAGの目標を指定した呼び出しはベストプラクティスを含まないので、このルールは実行されません。
+				core 1.20以前では、選択を指定しない呼び出しでもベストプラクティスが実行されます。その場合、<code>&lt;h2&gt;&lt;/h2&gt;</code>を描画するコンポーネント（テストでタイトルのpropが空になっていることがよくあります）は、オプションなしの呼び出しで失敗します。
 			</p>
 
 			<h3>WCAGの不合格はWCAG自体が不合格とする場合だけ</h3>
@@ -483,10 +483,9 @@ export function TestMatchersUsageContent() {
 				lang="js"
 				lines={[
 					"test('the settings page has no failures or likely failures', () => {",
-					"  const { container } = render(<Settings />); // an <h1>, then an <h3>",
-					"  expect(container).toHaveNoA11yViolations(); // passes: heading-order is a question",
+					"  const { container } = render(<Settings />); // has <h2>Heading</h2>",
+					"  expect(container).toHaveNoA11yViolations(); // passes: heading-quality asks a question",
 					"  expect(container).toHaveNoA11yViolations({ leanFail: true }); // fails: it leans fail",
-					"  expect(container).toHaveNoA11yViolations({ leanFail: true, wcagOnly: true }); // passes: heading-order is a best practice",
 					"});",
 				]}
 			/>
@@ -676,7 +675,7 @@ export function TestMatchersUsageContent() {
 				<li>あれば修正のヒント</li>
 			</ul>
 			<p>
-				バグ報告に引用できるよう、結果を生成した<code>@surea11y/core</code>のリリースを示します。そのあとに、失敗として数えない問いを一覧にします。画像の隣で見出しレベルが飛んでいる場合は次のとおりです。
+				バグ報告に引用できるよう、結果を生成した<code>@surea11y/core</code>のリリースを示します。そのあとに、失敗として数えない問いを一覧にします。画像の隣に仮の見出しがある場合は次のとおりです。
 			</p>
 			<CodeBlock
 				lines={[
@@ -687,15 +686,16 @@ export function TestMatchersUsageContent() {
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
 					"   Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.",
 					"",
-					"Scanned with @surea11y/core 1.20.1.",
+					"Scanned with @surea11y/core 1.21.0.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
-					"1) heading-order (moderate, likely fails): This level-3 heading \"Notifications\" follows the level-1 heading \"Settings\", skipping a level.",
-					"   at body > main > h3",
-					"   Go down one level at a time, so an <h2> is followed by an <h3> rather than an <h4>, and the outline of the page stays easy to follow.",
-					"   Severity moderate: A screen reader user moving by headings may think a section is missing or misread how the sections nest, though the content can still be read.",
-					"   Why it likely fails: The heading skips a level after the one before it.",
+					"1) heading-quality (moderate, likely fails): This heading's accessible name (\"Heading\") is a placeholder rather than a description of the content it introduces.",
+					"   at body > main > h2",
+					"   Rewrite the heading so it names the topic or purpose of the content that follows it.",
+					"   Severity moderate: Screen reader users moving by headings can't tell what the section holds from its heading, and must read into it to find out.",
+					"   Why it likely fails: The heading is text a template leaves in place, which describes no content.",
+					"   Caution: A design-system or documentation page can show such a heading as a sample.",
 					"",
 					"Open questions, which only a person can answer: manual-review.",
 				]}
@@ -713,9 +713,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.20.1.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.21.0.",
 					"",
-					"Scanned with @surea11y/core 1.20.1.",
+					"Scanned with @surea11y/core 1.21.0.",
 				]}
 			/>
 

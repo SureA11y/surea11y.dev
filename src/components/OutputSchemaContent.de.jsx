@@ -2032,6 +2032,27 @@ export function OutputSchemaContent() {
 				Scan mehrerer Profile auch ein WCAG-Profil fragt, liest der Befund die von core.
 			</p>
 
+			<h3 id="questions-asked-once">Fragen, die nur einmal gestellt werden</h3>
+			<p>
+				Viele offene Befunde können dieselbe Frage stellen: Vierzig Links mit dem Namen „<span lang="en">Read more</span>“ fragen einmal, ob sie demselben Zweck dienen. <code>questionGroups(result)</code> gruppiert sie (ab core 1.21):
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { questionGroups } = require('@surea11y/core');",
+					"",
+					"for (const q of questionGroups(result)) {",
+					"  console.log(q.ruleId, q.reviewGroup, `${q.occurrences.length} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Jede Gruppe ist <code>{"{ ruleId, reasonCode, reviewGroup, occurrences, frame? }"}</code>. Jeder offene Befund ist in genau einer Gruppe, und das Ergebnis selbst ändert sich nicht. Der HTML-Bericht zählt seine Fragen so.
+			</p>
+			<p>
+				Eine Antwort passt meist für die ganze Gruppe, aber nicht immer: Ein Icon kann an einer Stelle schmücken und an einer anderen etwas bedeuten. Lassen Sie die prüfende Person eine Gruppe öffnen und für ein Element einzeln antworten.
+			</p>
+
 			<h2 id="composite-result">Ein zusammengesetztes Ergebnis (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Zusammengesetzte Regeln fassen mehrere atomare Regeln zu einem WCAG-Erfolgskriterium zusammen
@@ -2325,7 +2346,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.20.1",',
+					'    "version": "1.21.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

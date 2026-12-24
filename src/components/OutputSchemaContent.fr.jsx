@@ -2039,6 +2039,27 @@ export function OutputSchemaContent() {
 				profils, le constat lit celles de core.
 			</p>
 
+			<h3 id="questions-asked-once">Des questions posées une seule fois</h3>
+			<p>
+				Beaucoup de constats non tranchés peuvent poser une même question : quarante liens nommés « <span lang="en">Read more</span> » demandent une seule fois s’ils ont la même fonction. <code>questionGroups(result)</code> les regroupe (core 1.21 et ultérieur) :
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { questionGroups } = require('@surea11y/core');",
+					"",
+					"for (const q of questionGroups(result)) {",
+					"  console.log(q.ruleId, q.reviewGroup, `${q.occurrences.length} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Chaque groupe est <code>{"{ ruleId, reasonCode, reviewGroup, occurrences, frame? }"}</code>. Chaque constat non tranché est dans un seul groupe, et le résultat lui-même ne change pas. Le rapport HTML compte ainsi ses questions.
+			</p>
+			<p>
+				Une réponse vaut en général pour tout le groupe, mais pas toujours : une icône peut être décorative à un endroit et porter du sens à un autre. Laissez la personne qui examine ouvrir un groupe et répondre à part pour un élément.
+			</p>
+
 			<h2 id="composite-result">Un résultat composite (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Les composites agrègent plusieurs règles atomiques en un seul critère de succès WCAG (par
@@ -2335,7 +2356,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.20.1",',
+					'    "version": "1.21.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

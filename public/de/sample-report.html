@@ -63,7 +63,8 @@
   .card-how > summary::-webkit-details-marker { display: none; }
   .card-how > summary::before { content: '▶'; font-size: 9px; transition: transform 0.15s; }
   .card-how[open] > summary::before { transform: rotate(90deg); }
-  .card-how ol { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how ol, .card-how ul { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how code { overflow-wrap: anywhere; }
   .card-how p { margin: 2px 0; }
   .card-help { font-size: 12.5px; margin: 6px 0 0; }
 
@@ -122,7 +123,7 @@
 </header>
 
 <div class="meta-bar">
-  <div><b>154</b>ausgeführte Regeln</div>
+  <div><b>125</b>ausgeführte Regeln</div>
   <div><b>17</b>Fundstellen insgesamt</div>
   
   <div><b>a11ycore</b>Engine</div>
@@ -137,27 +138,27 @@
 <main>
   
   <div class="hero">
-    <p class="hero-headline"><strong>42</strong> von <strong>53</strong> anwendbaren Prüfungen bestanden. <strong>5</strong> Fehler erfordern unten Ihre Aufmerksamkeit.</p>
-    <div class="hero-bar"><div class="hero-bar-seg" style="width:3.2467532467532463%; background:#b0441f" title="Nicht bestanden: 5 (3,2 %)"></div><div class="hero-bar-seg" style="width:3.896103896103896%; background:#8a6400" title="Prüfung nötig: 6 (3,9 %)"></div><div class="hero-bar-seg" style="width:27.27272727272727%; background:#0b7d0b" title="Bestanden: 42 (27,3 %)"></div><div class="hero-bar-seg" style="width:65.5844155844156%; background:#5f6368" title="Nicht anwendbar: 101 (65,6 %)"></div></div>
+    <p class="hero-headline"><strong>28</strong> von <strong>39</strong> anwendbaren Prüfungen bestanden. <strong>5</strong> Fehler erfordern unten Ihre Aufmerksamkeit.</p>
+    <div class="hero-bar"><div class="hero-bar-seg" style="width:4%; background:#b0441f" title="Nicht bestanden: 5 (4,0 %)"></div><div class="hero-bar-seg" style="width:4.8%; background:#8a6400" title="Prüfung nötig: 6 (4,8 %)"></div><div class="hero-bar-seg" style="width:22.400000000000002%; background:#0b7d0b" title="Bestanden: 28 (22,4 %)"></div><div class="hero-bar-seg" style="width:68.8%; background:#5f6368" title="Nicht anwendbar: 86 (68,8 %)"></div></div>
     <div class="hero-legend"><div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
         <span class="hero-legend-label">Nicht bestanden</span>
-        <span class="hero-legend-count">5 (3,2 %)</span>
+        <span class="hero-legend-count">5 (4,0 %)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
         <span class="hero-legend-label">Prüfung nötig</span>
-        <span class="hero-legend-count">6 (3,9 %)</span>
+        <span class="hero-legend-count">6 (4,8 %)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#0b7d0b">✓</span>
         <span class="hero-legend-label">Bestanden</span>
-        <span class="hero-legend-count">42 (27,3 %)</span>
+        <span class="hero-legend-count">28 (22,4 %)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#5f6368">–</span>
         <span class="hero-legend-label">Nicht anwendbar</span>
-        <span class="hero-legend-count">101 (65,6 %)</span>
+        <span class="hero-legend-count">86 (68,8 %)</span>
       </div></div>
   </div>
 
@@ -172,6 +173,7 @@
         <div class="card-selector"><span class="card-selector-label">Selektor:</span> <code>#pay</code></div>
         <div class="card-snippet">Dieses Element hat role=&quot;button&quot; und einen Klick-Handler und erhält den Tastaturfokus, aber weder an ihm noch an einem Vorfahren, am Dokument oder am Fenster gibt es einen Tasten-Listener; Eingabe und Leertaste bewirken … — Verwenden Sie das native Element (&lt;button&gt;, &lt;a href&gt; oder &lt;input type=&quot;checkbox&quot;&gt;), oder behandeln Sie keydown so, dass die Tasten, auf die ein button reagiert, dasselbe bewirken wie ein Klick.</div>
         <p class="card-note">Schweregrad kritisch: Wer nur die Tastatur nutzt, kann diese Aktion am Element nicht auslösen.</p>
+        
         
         
         
@@ -193,6 +195,7 @@
         
         <p class="card-note">Selektor und Zusammenfassung oben stammen von einer repräsentativen Fundstelle; insgesamt 2 bei dieser Regel.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">1.4.6 Kontrast (erhöht) verstehen</a></p>
       </div>
     </div>
@@ -210,6 +213,7 @@
         
         <p class="card-note">Selektor und Zusammenfassung oben stammen von einer repräsentativen Fundstelle; insgesamt 2 bei dieser Regel.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">1.4.3 Kontrast (Minimum) verstehen</a></p>
       </div>
     </div>
@@ -223,6 +227,7 @@
         <div class="card-selector"><span class="card-selector-label">Selektor:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(1)</code></div>
         <div class="card-snippet">Dieses &lt;img&gt; hat kein alt-Attribut. — Fügen Sie ein alt-Attribut hinzu, das sagt, was das Bild zeigt, oder alt=&quot;&quot;, wenn das Bild rein dekorativ ist.</div>
         <p class="card-note">Schweregrad schwerwiegend: Screenreader-Nutzende erhalten keinen Text zu dem, was das Bild zeigt; sein Inhalt geht ihnen verloren, sofern kein Text in der Nähe dasselbe sagt.</p>
+        
         
         
         
@@ -244,6 +249,7 @@
         
         <p class="card-note">Selektor und Zusammenfassung oben stammen von einer repräsentativen Fundstelle; insgesamt 3 bei dieser Regel.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">2.5.5 Zielgröße (erweitert) verstehen</a></p>
       </div>
     </div></div>
@@ -259,6 +265,7 @@
         <p class="card-note">Schweregrad schwerwiegend: Wer einen Screenreader nutzt, erhält nicht, was das Bild vermittelt, sofern kein Text in der Nähe dasselbe sagt.</p>
         <p class="card-lean">Wahrscheinlich nicht erfüllt: Ein Dateiname, eine Webadresse oder ein allgemeines Wort sagt nicht, was das Bild zeigt. Achtung: Das Wort kann alles sein, was das Bild zeigt, etwa ein Bild genau dieses Worts.</p>
         <details class="card-how"><summary>So prüfen Sie es</summary><ol><li>Suchen Sie das im Bericht genannte Bild und lesen Sie seinen Alternativtext (der Bericht nennt den Grund, warum er verdächtig wirkte, falls es einen gibt).</li><li>Betrachten Sie das Bild und seinen Kontext und fragen Sie sich, was es zeigt, das für die Seite wichtig ist.</li><li>Nennt die Textalternative das Bild nur, wie bei Diagrammen und Schaubildern üblich, können die Details anderswo stehen: in einer Bildunterschrift, einem Text oder einer Tabelle daneben oder hinter einem Link daneben. Das zählt nur, wenn Screenreader-Nutzer sie von dem Bild aus finden und sie alles wiedergeben, was dem Bild zeigt.</li><li>Entscheiden Sie, ob der alt-Text das Wichtige sagt oder das Bild benennt, während diese Beschreibung den Rest liefert; ein Dateiname, eine Webadresse oder ein allgemeines Wort wie „Bild“ tut keines von beidem.</li></ol><p>Erfüllt: Der alt-Text vermittelt, was das Bild zeigt und der Nutzer braucht, oder er benennt das Bild und eine Beschreibung, die Screenreader-Nutzer von ihm aus erreichen, liefert den Rest.</p><p>Nicht erfüllt: Weder der alt-Text noch eine vom Bild aus erreichbare Beschreibung vermittelt seinen Inhalt (etwa ist der alt-Text ein Dateiname, eine Adresse oder ein allgemeines Wort); das verstößt gegen WCAG 1.1.1 (F30).</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">1.1.1 Nicht-Text-Inhalt verstehen</a></p>
@@ -278,6 +285,7 @@
         <details class="card-how"><summary>So prüfen Sie es</summary><ol><li>Machen Sie das Feld so ungültig, wie es Nutzende tun würden (Formular leer absenden oder einen falschen Wert eingeben).</li><li>Suchen Sie die Fehlermeldung, auf die das Feld verweist (sein aria-errormessage), und prüfen Sie, ob sie auf dem Bildschirm erscheint.</li><li>Erscheint sie nicht, suchen Sie nach Text, der sagt, was falsch ist: in der Beschriftung, neben dem Feld oder in einer Zusammenfassung oben im Formular.</li><li>Navigieren Sie mit einem Screenreader zum Feld und achten Sie auf den Fehler.</li></ol><p>Erfüllt: Der Fehler wird als Text angezeigt und angesagt, an einer mit dem Feld verknüpften Stelle, auch wenn es nicht die Meldung ist, die aria-errormessage nennt.</p><p>Nicht erfüllt: Kein Text sagt, welches Feld falsch ist und warum, oder Screenreader-Nutzende erfahren es nicht; das verstößt gegen WCAG 3.3.1.</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">3.3.1 Fehlererkennung verstehen</a></p>
       </div>
     </div></div>
@@ -294,6 +302,7 @@
         <p class="card-lean">Wahrscheinlich erfüllt: WCAG 2.2 hat das Kriterium gestrichen, nach dem dies gefunden wurde. Achtung: Der Fehler selbst beeinträchtigt weiterhin, was davon abhängt, und eine Norm, die das Kriterium beibehält, wertet ihn als Verstoß.</p>
         <details class="card-how"><summary>So prüfen Sie es</summary><ol><li>Untersuchen Sie die im Bericht genannten Elemente und notieren Sie die gemeinsame id.</li><li>Prüfen Sie, ob etwas auf diese id verweist: das for eines Labels, ein aria-*-Attribut wie aria-labelledby oder ein Link auf #the-id.</li><li>Verweist etwas darauf, folgen Sie dem Verweis (klicken Sie auf das Label oder den Link oder lesen Sie den Namen im Bereich „Barrierefreiheit“) und prüfen Sie, ob er das beabsichtigte Element erreicht.</li><li>Prüfen Sie, welche WCAG-Version und welchen Standard die Prüfung anwendet; unter WCAG 2.2 oder 2.0/2.1 mit den Errata von 2023 ist 4.1.1 für HTML erfüllt.</li></ol><p>Erfüllt: Durch das Duplikat geht nichts kaputt (Verweise erreichen das beabsichtigte Element) und die Prüfung verwendet WCAG 2.2 oder 2.0/2.1 mit den Errata, unter denen 4.1.1 erfüllt ist.</p><p>Nicht erfüllt: Ein Label, ein ARIA-Verweis oder ein Link erreicht das falsche Element (WCAG 1.3.1 oder 4.1.2), oder die Prüfung folgt einem Standard, der den Text von 4.1.1 beibehält, etwa EN 301 549 V3.2.1, wonach doppelte ids gegen 4.1.1 verstoßen (F77).</p></details>
         <p class="card-note">Selektor und Zusammenfassung oben stammen von einer repräsentativen Fundstelle; insgesamt 2 bei dieser Regel.</p>
+        <p class="card-note">Eine Frage zu diesen 2 Elementen: Eine Antwort passt meist auf alle.</p>
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG21/Understanding/parsing.html">4.1.1 <span lang="en">Parsing</span> verstehen</a></p>
       </div>
@@ -310,6 +319,7 @@
         <p class="card-note">Schweregrad kritisch: Tastaturnutzende können einen Teil der Seite womöglich gar nicht erreichen oder bedienen, verlieren den Fokus aus den Augen oder treffen auf Bedienelemente außerhalb der Lesereihenfolge.</p>
         
         <details class="card-how"><summary>So prüfen Sie es</summary><ol><li>Klicken Sie in die Adressleiste des Browsers und drücken Sie dann wiederholt Tab, um sich durch jeden Link und jedes Bedienelement der Seite zu bewegen.</li><li>Prüfen Sie bei jedem Halt, ob Sie sehen können, wo der Fokus ist, und ob die Reihenfolge der Lesereihenfolge der Seite folgt.</li><li>Bedienen Sie jedes Bedienelement mit der Tastatur (Eingabetaste, Leertaste, Pfeiltasten) und öffnen und schließen Sie Menüs und Dialoge.</li><li>Wo sich etwas nicht mit der Tastatur erreichen oder bedienen lässt, prüfen Sie, ob die Seite einen anderen Weg bietet, dasselbe allein mit der Tastatur zu tun, etwa die Schaltflächen „Zurück“ und „Weiter“ eines Karussells oder „Nach oben“ und „Nach unten“ bei einer Liste, die man ziehen kann. Das zählt nur, wenn er alles kann, was die Maus kann.</li><li>Prüfen Sie, dass der Fokus nie in einer Komponente hängen bleibt und dass Sie mit Esc oder Tab weiterkommen.</li></ol><p>Erfüllt: Alles funktioniert mit der Tastatur, direkt oder auf einem anderen Weg, der dasselbe leistet, der Fokus bewegt sich in sinnvoller Reihenfolge, ist immer sichtbar und bleibt nie hängen.</p><p>Nicht erfüllt: Etwas lässt sich auf keine Weise mit der Tastatur erreichen oder bedienen, der Fokus hält den Nutzer fest, die Reihenfolge verwirrt oder der Fokus ist unsichtbar; das verstößt gegen WCAG 2.1.1, 2.1.2, 2.4.3 oder 2.4.7.</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">2.1.1 Tastatur verstehen</a></p>
@@ -329,6 +339,7 @@
         <details class="card-how"><summary>So prüfen Sie es</summary><ol><li>Lesen Sie den Seitentitel, den der Bericht angibt; der Browser zeigt ihn im Tab.</li><li>Sehen Sie sich die Hauptüberschrift und den Inhalt der Seite an und notieren Sie, worum es auf der Seite geht.</li><li>Entscheiden Sie, ob der Titel dieses Thema oder diesen Zweck nennt.</li></ol><p>Erfüllt: Der Titel sagt, worum es auf der Seite geht oder wofür sie da ist.</p><p>Nicht erfüllt: Der Titel sagt nicht, worum es auf der Seite geht oder wofür sie da ist; das verstößt gegen WCAG 2.4.2.</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">2.4.2 Seite mit Titel versehen verstehen</a></p>
       </div>
     </div>
@@ -344,6 +355,7 @@
         <p class="card-note">Schweregrad gering: Screenreader-Nutzende, die eine Liste der Links ohne ihren Kontext durchgehen, erkennen nicht, wohin dieser führt.</p>
         
         <details class="card-how"><summary>So prüfen Sie es</summary><ol><li>Suchen Sie den im Bericht genannten Link „Read more“ und lesen Sie seinen Text für sich, ohne den Satz, den Listeneintrag oder die Zelle um ihn herum.</li><li>Entscheiden Sie, ob dieser Text allein sagt, wohin der Link führt oder was er tut, so wie er in einer Liste der Links der Seite gelesen würde.</li><li>Wenn nicht, suchen Sie auf der Seite ein Bedienelement, das Linktexte für sich aussagekräftig macht, etwa eine Einstellung, die Links wie diesen erweitert.</li></ol><p>Erfüllt: Der Linktext sagt für sich, wohin er führt, oder die Seite bietet ein Bedienelement, das ihn das sagen lässt.</p><p>Nicht erfüllt: Der Zweck des Links ist nur aus dem umgebenden Text klar, und die Seite bietet keine Möglichkeit, den Linktext aussagekräftig zu machen; das verstößt gegen WCAG 2.4.9 (F84).</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">2.4.9 Linkzweck (reiner Link) verstehen</a></p>
@@ -550,8 +562,8 @@
             <td class="sc-cell">WCAG 1.4.11</td>
             <td>Nicht-Text-Kontrast</td>
             <td><span class="chip" style="background:#fdf3d9;color:#8a6400">Prüfung nötig</span></td>
-            <td class="note">0 bestanden / 0 nicht bestanden / 0 Prüfung nötig / 2 nicht anwendbar</td>
-            <td class="note">css-focus-indicator-suppressed, symbol-graphic-contrast</td>
+            <td class="note">0 bestanden / 0 nicht bestanden / 0 Prüfung nötig / 3 nicht anwendbar</td>
+            <td class="note">css-focus-indicator-suppressed, link-line-contrast, symbol-graphic-contrast</td>
           </tr>
 <tr>
             <td class="sc-cell">WCAG 1.4.12</td>
@@ -1179,22 +1191,22 @@
       <h2>Übersicht</h2>
       <div class="scorecard"><div class="tile" style="border-color:#b0441f; background:#fdece5">
       <div class="tile-num" style="color:#b0441f">5</div>
-      <div class="tile-pct">3,2 %</div>
+      <div class="tile-pct">4,0 %</div>
       <div class="tile-label">Nicht bestanden</div>
     </div>
 <div class="tile" style="border-color:#8a6400; background:#fdf3d9">
       <div class="tile-num" style="color:#8a6400">6</div>
-      <div class="tile-pct">3,9 %</div>
+      <div class="tile-pct">4,8 %</div>
       <div class="tile-label">Prüfung nötig</div>
     </div>
 <div class="tile" style="border-color:#0b7d0b; background:#e9f7e9">
-      <div class="tile-num" style="color:#0b7d0b">42</div>
-      <div class="tile-pct">27,3 %</div>
+      <div class="tile-num" style="color:#0b7d0b">28</div>
+      <div class="tile-pct">22,4 %</div>
       <div class="tile-label">Bestanden</div>
     </div>
 <div class="tile" style="border-color:#5f6368; background:#f1f2f3">
-      <div class="tile-num" style="color:#5f6368">101</div>
-      <div class="tile-pct">65,6 %</div>
+      <div class="tile-num" style="color:#5f6368">86</div>
+      <div class="tile-pct">68,8 %</div>
       <div class="tile-label">Nicht anwendbar</div>
     </div></div>
 

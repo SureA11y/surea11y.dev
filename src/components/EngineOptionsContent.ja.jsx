@@ -15,7 +15,7 @@ export function EngineOptionsContent() {
 
 			<h2 id="selecting-which-rules-run">実行するルールの選択</h2>
 			<p>
-				何に照らしてテストするかを指定すれば、エンジンがルールを選びます。何も選択しなければ、既定のルールが実行されます。既定のルールとは、規格やパックのオプトインルールを除くすべてのルールです。オプトインルールは有効にしたときにだけ実行されます（<a href="#opt-in-rules">オプトインルール</a>を参照）。
+				何に照らしてテストするかを指定すれば、エンジンがルールを選びます。何も選択しなければ、WCAGのすべてのルールが実行されます。ベストプラクティスのルールは指定したときにだけ（core 1.21以降）、規格やパックのオプトインルールは有効にしたときにだけ実行されます（<a href="#opt-in-rules">オプトインルール</a>を参照）。
 			</p>
 			<DataTable
 				label="実行するものの選び方"
@@ -25,7 +25,8 @@ export function EngineOptionsContent() {
 					{ key: "pass", label: "渡すもの", wrap: true },
 				]}
 				rows={[
-					{ id: "all", run: "既定のルール：有効にしていないオプトインルールを除くすべてのルール", pass: <>何も渡さない：<code>runOnly</code>は<code>null</code></> },
+					{ id: "all", run: "有効にしていないオプトインルールを除く、すべてのレベルのすべてのWCAGのルール", pass: <>何も渡さない：<code>runOnly</code>は<code>null</code></> },
+					{ id: "every", run: "同じルールと、ベストプラクティスのルール", pass: <><code>{"runOnly: { tags: ['a11ycore'] }"}</code>（coreのすべてのルールが持つタグ）</> },
 					{
 						id: "wcag",
 						run: "WCAGの適合性の目標：あるバージョンの、あるレベル以下の達成基準のルール",
@@ -125,7 +126,10 @@ export function EngineOptionsContent() {
 				<code>bestPractices: true</code>はベストプラクティスのルールを選択します。<code>region</code>、<code>landmark-one-main</code>、<code>heading-order</code>、<code>page-has-heading-one</code>、<code>skip-link</code>、<code>tabindex</code>、<code>image-redundant-alt</code>など、WCAGの達成基準を示さないルールです。これらは<code>best-practice</code>のタグを持つルールなので、そのタグを追加するのと同じです。
 			</p>
 			<p>
-				これらのルールの検出結果は望ましい実践についてのもので、WCAGの不合格ではありません。どのWCAGの集約もそれを算入しません。ほとんどは<code>cantTell</code>を報告します。検出結果そのものがバリアであるものは<code>fail</code>を報告します。名前のない見出しに対する<code>empty-heading</code>がそうです。
+				これらのルールの検出結果は望ましい実践についてのもので、WCAGの不合格ではありません。どのWCAGの集約もそれを算入しません。ページ自体から明らかな事実は<code>fail</code>です。<code>main</code>ランドマークがない、見出しレベルが飛んでいる、バナーが2つある場合などです。人が判断する必要があるものは<code>cantTell</code>です。同じ名前のランドマークが2つある場合や、<code>alt</code>が隣のテキストを繰り返している場合などです。
+			</p>
+			<p>
+				選択で指定しない限り、スキャンはこれらのルールを実行しません。指定するには、このオプション、ルールが持つタグ、またはルールのidを使います。プロファイルは、その規格が対応付けられているものを実行します。
 			</p>
 			<ul>
 				<li>
@@ -133,7 +137,7 @@ export function EngineOptionsContent() {
 				</li>
 				<li>単独で使うと、ベストプラクティスのルールだけを選択します。</li>
 				<li>
-					<code>false</code>または省略した場合は何も追加しません。単独の<code>{"{ bestPractices: false }"}</code>は空の選択なので、<code>{"{}"}</code>と同じく既定のルールが実行されます。
+					<code>false</code>または省略した場合は何も追加しません。単独の<code>{"{ bestPractices: false }"}</code>は空の選択なので、<code>{"{}"}</code>と同じくWCAGのすべてのルールが実行されます。
 				</li>
 				<li>
 					それ以外の値は<code>INVALID_RUN_ONLY</code>を投げます。<code>runOnly.bestPractices must be true or false, not "yes".</code>
@@ -448,14 +452,14 @@ export function EngineOptionsContent() {
 
 			<h3 id="running-every-rule-optinrules">すべてのルールを実行する（<code>optInRules</code>）</h3>
 			<p>
-				どの規格に属するかにかかわらずエンジンのすべてのルールを実行するには、プロファイルを省き、オプトインルールを解除します。
+				どの規格に属するかにかかわらず、ベストプラクティスを除くエンジンのすべてのルールを実行するには、プロファイルを省き、オプトインルールを解除します。
 			</p>
 			<CodeBlock lang="js" lines={["runDomRulesInPage(url, null, { optInRules: 'all' }, null);"]} />
 			<p>
 				<code>'all'</code>はすべての規格のオプトインルールを解除し、タグのリストを渡すとそのタグのルールだけを解除します。解除するのは制限だけで、どのルールを実行するかは引き続きほかの選択が決めます。
 			</p>
 			<p>
-				そのため、上のようにフィルターもプロファイルもなければ、すべてのルールとすべての規格の集約が実行されます。<code>profile: 'wcag22-aa'</code>の下では、オプトインルールはWCAGのタグを持たないため、実行されるのは引き続きWCAGのルールだけです。除外は通常どおり適用されます。オプトインのタグでないタグは<code>console.warn</code>を出して無視します。
+				そのため、上のようにフィルターもプロファイルもなければ、ベストプラクティスを除くすべてのルールと、すべての規格の集約が実行されます。<code>profile: 'wcag22-aa'</code>の下では、オプトインルールはWCAGのタグを持たないため、実行されるのは引き続きWCAGのルールだけです。除外は通常どおり適用されます。オプトインのタグでないタグは<code>console.warn</code>を出して無視します。
 			</p>
 			<p>
 				解除できるのはこのエンジンオプションだけです。<code>runOnly</code>には<code>optInTags</code>キーがないため、そこに渡すと未知のキーになります。単独なら<code>INVALID_RUN_ONLY</code>を投げ、<code>runOnly</code>が読むキーと並んでいれば警告を出して無視されます。メッセージは<code>engineOptions.optInRules</code>を案内します。
@@ -1605,7 +1609,7 @@ export function EngineOptionsContent() {
 					]}
 				/>
 			<p>
-				ベストプラクティスのルールも実行するには、<code>wcag</code>と並べて<code>bestPractices: true</code>を追加してください。WCAGのゲートでは通常、それらは失敗させずに報告します。ただし一部は<code>fail</code>になりうる（<code>empty-heading</code>）ため、<code>fail</code>が1つでもあれば失敗させるゲートは、それらでも失敗します。
+				ベストプラクティスのルールも実行するには、<code>wcag</code>と並べて<code>bestPractices: true</code>を追加してください。その多くは<code>fail</code>になるため、<code>fail</code>が1つでもあれば失敗させるゲートは、それらでも失敗します。失敗させずに報告するには、<code>meta.normativeMappings</code>が空でない結果だけをゲートの対象にしてください。
 			</p>
 			<p>
 				<strong>人間の監査担当者が実際のブラウザーでコントラストを詳しく確認する</strong>：誤検出への備えを一部手放して、より多くの検出結果を得ます。実際のブラウザーでは、コントラストのルールはすでに計算済みスタイルだけでなくレイアウトもチェックするので、設定が必要なのはコントラストのモードだけです。

@@ -63,7 +63,8 @@
   .card-how > summary::-webkit-details-marker { display: none; }
   .card-how > summary::before { content: '▶'; font-size: 9px; transition: transform 0.15s; }
   .card-how[open] > summary::before { transform: rotate(90deg); }
-  .card-how ol { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how ol, .card-how ul { margin: 4px 0 4px 18px; padding: 0; }
+  .card-how code { overflow-wrap: anywhere; }
   .card-how p { margin: 2px 0; }
   .card-help { font-size: 12.5px; margin: 6px 0 0; }
 
@@ -122,7 +123,7 @@
 </header>
 
 <div class="meta-bar">
-  <div><b>154</b>reglas ejecutadas</div>
+  <div><b>125</b>reglas ejecutadas</div>
   <div><b>17</b>apariciones en total</div>
   
   <div><b>a11ycore</b>motor</div>
@@ -137,27 +138,27 @@
 <main>
   
   <div class="hero">
-    <p class="hero-headline">Se superaron <strong>42</strong> de <strong>53</strong> comprobaciones aplicables. <strong>5</strong> fallos requieren atención más abajo.</p>
-    <div class="hero-bar"><div class="hero-bar-seg" style="width:3.2467532467532463%; background:#b0441f" title="No superada: 5 (3,2 %)"></div><div class="hero-bar-seg" style="width:3.896103896103896%; background:#8a6400" title="Requiere revisión: 6 (3,9 %)"></div><div class="hero-bar-seg" style="width:27.27272727272727%; background:#0b7d0b" title="Superada: 42 (27,3 %)"></div><div class="hero-bar-seg" style="width:65.5844155844156%; background:#5f6368" title="No aplicable: 101 (65,6 %)"></div></div>
+    <p class="hero-headline">Se superaron <strong>28</strong> de <strong>39</strong> comprobaciones aplicables. <strong>5</strong> fallos requieren atención más abajo.</p>
+    <div class="hero-bar"><div class="hero-bar-seg" style="width:4%; background:#b0441f" title="No superada: 5 (4,0 %)"></div><div class="hero-bar-seg" style="width:4.8%; background:#8a6400" title="Requiere revisión: 6 (4,8 %)"></div><div class="hero-bar-seg" style="width:22.400000000000002%; background:#0b7d0b" title="Superada: 28 (22,4 %)"></div><div class="hero-bar-seg" style="width:68.8%; background:#5f6368" title="No aplicable: 86 (68,8 %)"></div></div>
     <div class="hero-legend"><div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#b0441f">⚠</span>
         <span class="hero-legend-label">No superada</span>
-        <span class="hero-legend-count">5 (3,2 %)</span>
+        <span class="hero-legend-count">5 (4,0 %)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#8a6400">ℹ</span>
         <span class="hero-legend-label">Requiere revisión</span>
-        <span class="hero-legend-count">6 (3,9 %)</span>
+        <span class="hero-legend-count">6 (4,8 %)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#0b7d0b">✓</span>
         <span class="hero-legend-label">Superada</span>
-        <span class="hero-legend-count">42 (27,3 %)</span>
+        <span class="hero-legend-count">28 (22,4 %)</span>
       </div>
 <div class="hero-legend-item">
         <span class="hero-legend-swatch" style="background:#5f6368">–</span>
         <span class="hero-legend-label">No aplicable</span>
-        <span class="hero-legend-count">101 (65,6 %)</span>
+        <span class="hero-legend-count">86 (68,8 %)</span>
       </div></div>
   </div>
 
@@ -172,6 +173,7 @@
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>#pay</code></div>
         <div class="card-snippet">Este elemento tiene role=&quot;button&quot; y un controlador de clic, y recibe el foco del teclado, pero no hay ningún detector de teclas en él, en un antepasado, en el documento ni en la ventana, así que Intro y Espacio no hacen … — Usar el elemento nativo (&lt;button&gt;, &lt;a href&gt; o &lt;input type=&quot;checkbox&quot;&gt;), o gestionar keydown para que las teclas a las que responde un button hagan lo mismo que un clic.</div>
         <p class="card-note">Gravedad crítica: Quien usa solo el teclado no puede activar esta acción en el elemento.</p>
+        
         
         
         
@@ -193,6 +195,7 @@
         
         <p class="card-note">El selector y el resumen anteriores corresponden a una aparición representativa; 2 en total en esta regla.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">Comprender 1.4.6 Contraste (mejorado)</a></p>
       </div>
     </div>
@@ -210,6 +213,7 @@
         
         <p class="card-note">El selector y el resumen anteriores corresponden a una aparición representativa; 2 en total en esta regla.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Comprender 1.4.3 Contraste (mínimo)</a></p>
       </div>
     </div>
@@ -223,6 +227,7 @@
         <div class="card-selector"><span class="card-selector-label">Selector:</span> <code>html &gt; body &gt; main &gt; img:nth-of-type(1)</code></div>
         <div class="card-snippet">Este &lt;img&gt; no tiene atributo alt. — Agregar un atributo alt que diga lo que muestra la imagen, o alt=&quot;&quot; si la imagen es solo decorativa.</div>
         <p class="card-note">Gravedad grave: Quien usa un lector de pantalla no recibe ningún texto sobre lo que muestra la imagen, así que pierde su contenido salvo que un texto cercano diga lo mismo.</p>
+        
         
         
         
@@ -244,6 +249,7 @@
         
         <p class="card-note">El selector y el resumen anteriores corresponden a una aparición representativa; 3 en total en esta regla.</p>
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html">Comprender 2.5.5 Tamaño del objetivo (mejorado)</a></p>
       </div>
     </div></div>
@@ -259,6 +265,7 @@
         <p class="card-note">Gravedad grave: Quien usa un lector de pantalla no recibe lo que transmite la imagen, salvo que un texto cercano diga lo mismo.</p>
         <p class="card-lean">Probable fallo: Un nombre de archivo, una dirección web o una palabra genérica no dice lo que muestra la imagen. Atención: La palabra puede ser todo lo que muestra la imagen, como una imagen de esa palabra.</p>
         <details class="card-how"><summary>Cómo comprobarlo</summary><ol><li>Localizar la imagen que indica el informe y leer su texto alternativo (el informe da el motivo por el que pareció sospechoso, si lo hay).</li><li>Observar la imagen y su contexto, y preguntarse qué muestra que sea importante para la página.</li><li>Si la alternativa textual solo nombra la imagen, como es habitual en gráficos y diagramas, los detalles pueden estar en otro sitio: en un pie, un texto o una tabla junto a ella, o en un enlace al lado. Solo cuenta si un usuario de lector de pantalla puede encontrarlo desde la imagen y da todo lo que muestra la imagen.</li><li>Decidir si el alt dice lo importante, o nombra la imagen mientras esa descripción da el resto; un nombre de archivo, una dirección web o una palabra genérica como «imagen» no hace ninguna de las dos cosas.</li></ol><p>Cumple: El texto alt transmite lo que muestra la imagen y necesita el usuario, o nombra la imagen y una descripción a la que un usuario de lector de pantalla llega desde ella da el resto.</p><p>Falla: Ni el texto alt ni una descripción accesible desde la imagen transmiten su contenido (por ejemplo, el alt es un nombre de archivo, una dirección o una palabra genérica), lo que incumple WCAG 1.1.1 (F30).</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html">Comprender 1.1.1 Contenido no textual</a></p>
@@ -278,6 +285,7 @@
         <details class="card-how"><summary>Cómo comprobarlo</summary><ol><li>Hacer que el campo no sea válido como lo haría un usuario (enviar el formulario vacío o escribir un valor erróneo).</li><li>Buscar el mensaje de error al que apunta el campo (su aria-errormessage) y comprobar si aparece en pantalla.</li><li>Si no aparece, buscar cualquier texto que le diga qué está mal: en la etiqueta, junto al campo o en un resumen en la parte superior del formulario.</li><li>Con un lector de pantalla, desplazarse hasta el campo y escuchar el error.</li></ol><p>Cumple: El error se muestra en texto, y se anuncia, en algún lugar vinculado al campo, aunque no sea en el mensaje que indica aria-errormessage.</p><p>Falla: Ningún texto le dice qué campo está mal ni por qué, o a quien usa lector de pantalla no se le comunica, lo que incumple WCAG 3.3.1.</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html">Comprender 3.3.1 Identificación de errores</a></p>
       </div>
     </div></div>
@@ -294,6 +302,7 @@
         <p class="card-lean">Probablemente cumple: WCAG 2.2 eliminó el criterio con el que se detectó esto. Atención: El defecto en sí sigue rompiendo lo que depende de él, y una norma que mantiene el criterio lo da por incumplido.</p>
         <details class="card-how"><summary>Cómo comprobarlo</summary><ol><li>Inspeccionar los elementos que indica el informe y anotar el id compartido.</li><li>Comprobar si algo remite a ese id: el for de un label, un atributo aria-* como aria-labelledby, o un enlace a #the-id.</li><li>Si algo remite a él, seguir la referencia (hacer clic en el label o en el enlace, o leer el nombre en el panel Accesibilidad) y comprobar que llega al elemento previsto.</li><li>Comprobar qué versión de WCAG y qué norma aplica la auditoría; con WCAG 2.2, o con 2.0/2.1 y la fe de erratas de 2023, el 4.1.1 se cumple para HTML.</li></ol><p>Cumple: Nada falla por el duplicado (las referencias llegan al elemento previsto) y la auditoría usa WCAG 2.2, o 2.0/2.1 con la fe de erratas, con las que el 4.1.1 se cumple.</p><p>Falla: Un label, una referencia ARIA o un enlace llega al elemento equivocado (WCAG 1.3.1 o 4.1.2), o la auditoría sigue una norma que conserva el texto del 4.1.1, como EN 301 549 V3.2.1, en la que los id duplicados incumplen el 4.1.1 (F77).</p></details>
         <p class="card-note">El selector y el resumen anteriores corresponden a una aparición representativa; 2 en total en esta regla.</p>
+        <p class="card-note">Una sola pregunta para estos 2 elementos: una misma respuesta suele servir para todos.</p>
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG21/Understanding/parsing.html">Comprender 4.1.1 <span lang="en">Parsing</span></a></p>
       </div>
@@ -310,6 +319,7 @@
         <p class="card-note">Gravedad crítica: Quien usa el teclado puede no poder alcanzar ni manejar en absoluto una parte de la página, perder de vista el foco o encontrar controles fuera del orden de lectura.</p>
         
         <details class="card-how"><summary>Cómo comprobarlo</summary><ol><li>Hacer clic en la barra de direcciones del navegador y pulsar Tab repetidamente para recorrer todos los enlaces y controles de la página.</li><li>En cada parada, comprobar que ve dónde está el foco y que el orden sigue el orden de lectura de la página.</li><li>Accionar cada control con el teclado (Intro, Espacio, teclas de flecha) y abrir y cerrar los menús y los diálogos.</li><li>Donde algo no se pueda alcanzar o usar con el teclado, comprobar si la página ofrece otra forma de hacer lo mismo solo con el teclado, como los botones anterior y siguiente de un carrusel, o botones subir y bajar en una lista que se puede arrastrar. Solo cuenta si hace todo lo que puede hacer el ratón.</li><li>Comprobar que el foco nunca se queda atrapado dentro de un componente y que Esc o Tab le permiten continuar.</li></ol><p>Cumple: Todo funciona con el teclado, directamente o mediante otra forma que hace lo mismo, el foco se mueve en un orden lógico, siempre es visible y nunca se queda atrapado.</p><p>Falla: Algo no se puede alcanzar ni usar con el teclado de ninguna forma, el foco atrapa al usuario, el orden es confuso o el foco no se ve, lo que incumple WCAG 2.1.1, 2.1.2, 2.4.3 o 2.4.7.</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html">Comprender 2.1.1 Teclado</a></p>
@@ -329,6 +339,7 @@
         <details class="card-how"><summary>Cómo comprobarlo</summary><ol><li>Leer el título de la página que da el informe; el navegador lo muestra en la pestaña.</li><li>Mirar el encabezado principal y el contenido de la página y anotar de qué trata.</li><li>Decidir si el título dice ese tema o esa finalidad.</li></ol><p>Cumple: El título dice de qué trata la página o para qué sirve.</p><p>Falla: El título no dice de qué trata la página ni para qué sirve, lo que incumple WCAG 2.4.2.</p></details>
         
         
+        
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html">Comprender 2.4.2 Página titulada</a></p>
       </div>
     </div>
@@ -344,6 +355,7 @@
         <p class="card-note">Gravedad menor: Quienes usan un lector de pantalla y recorren una lista de enlaces, fuera de contexto, no saben adónde lleva este.</p>
         
         <details class="card-how"><summary>Cómo comprobarlo</summary><ol><li>Localizar el enlace que indica el informe, &quot;Read more&quot;, y leer su texto por sí solo, sin la frase, el elemento de lista o la celda que lo rodea.</li><li>Decidir si ese texto por sí solo dice adónde lleva el enlace o qué hace, tal como se leería en una lista de los enlaces de la página.</li><li>Si no lo dice, buscar en la página un control que haga descriptivo el texto de los enlaces por sí solo, como un ajuste que amplíe enlaces como este.</li></ol><p>Cumple: El texto del enlace dice por sí solo adónde lleva, o la página ofrece un control que hace que lo diga.</p><p>Falla: El propósito del enlace solo se entiende por el texto que lo rodea y la página no ofrece forma de hacer descriptivo el texto del enlace, lo que incumple WCAG 2.4.9 (F84).</p></details>
+        
         
         
         <p class="card-help"><a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only.html">Comprender 2.4.9 Propósito de los enlaces (solo enlaces)</a></p>
@@ -550,8 +562,8 @@
             <td class="sc-cell">WCAG 1.4.11</td>
             <td>Contraste no textual</td>
             <td><span class="chip" style="background:#fdf3d9;color:#8a6400">Requiere revisión</span></td>
-            <td class="note">0 superadas / 0 no superadas / 0 requieren revisión / 2 no aplicables</td>
-            <td class="note">css-focus-indicator-suppressed, symbol-graphic-contrast</td>
+            <td class="note">0 superadas / 0 no superadas / 0 requieren revisión / 3 no aplicables</td>
+            <td class="note">css-focus-indicator-suppressed, link-line-contrast, symbol-graphic-contrast</td>
           </tr>
 <tr>
             <td class="sc-cell">WCAG 1.4.12</td>
@@ -1179,22 +1191,22 @@
       <h2>Resumen de resultados</h2>
       <div class="scorecard"><div class="tile" style="border-color:#b0441f; background:#fdece5">
       <div class="tile-num" style="color:#b0441f">5</div>
-      <div class="tile-pct">3,2 %</div>
+      <div class="tile-pct">4,0 %</div>
       <div class="tile-label">No superada</div>
     </div>
 <div class="tile" style="border-color:#8a6400; background:#fdf3d9">
       <div class="tile-num" style="color:#8a6400">6</div>
-      <div class="tile-pct">3,9 %</div>
+      <div class="tile-pct">4,8 %</div>
       <div class="tile-label">Requiere revisión</div>
     </div>
 <div class="tile" style="border-color:#0b7d0b; background:#e9f7e9">
-      <div class="tile-num" style="color:#0b7d0b">42</div>
-      <div class="tile-pct">27,3 %</div>
+      <div class="tile-num" style="color:#0b7d0b">28</div>
+      <div class="tile-pct">22,4 %</div>
       <div class="tile-label">Superada</div>
     </div>
 <div class="tile" style="border-color:#5f6368; background:#f1f2f3">
-      <div class="tile-num" style="color:#5f6368">101</div>
-      <div class="tile-pct">65,6 %</div>
+      <div class="tile-num" style="color:#5f6368">86</div>
+      <div class="tile-pct">68,8 %</div>
       <div class="tile-label">No aplicable</div>
     </div></div>
 

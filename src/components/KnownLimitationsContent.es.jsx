@@ -705,6 +705,11 @@ export function KnownLimitationsContent() {
 			</p>
 			<p>En un navegador se mide la caja del pseudoelemento.</p>
 
+			<h3 id="jsdom-link-underline">Con jsdom 29 y anteriores, la mayoría de los enlaces subrayados quedan fuera de link-line-contrast</h3>
+			<p>
+				jsdom 29 da <code>text-decoration-line: none</code> para un enlace subrayado por defecto o con la propiedad abreviada <code>text-decoration</code>, y un subrayado para uno que una hoja de estilos pone en <code>none</code>. <a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> no puede saber si ese enlace tiene una línea, así que no lo informa. Un navegador y jsdom 31 calculan ambos.
+			</p>
+
 			<h3 id="jsdom-currency-sign">Con jsdom 29 y anteriores, un símbolo de moneda en un elemento flex o grid, un float o una caja posicionada se lee con el texto que tiene al lado</h3>
 			<p>
 				Un navegador calcula el <code>display</code> de un elemento flex o grid, de un float y de una
@@ -1122,8 +1127,7 @@ export function KnownLimitationsContent() {
 
 			<h3>En un navegador, el contraste se mide frente a lo que se pinta bajo el texto</h3>
 			<p>
-				Se mide tal como está la página en ese momento. Se pregunta por el texto sobre una imagen, un
-				degradado o una pintura que solo lo cubre en parte (
+				Se mide tal como está la página en ese momento. Se pregunta por el texto sobre una imagen, sobre un degradado en el que solo algunos colores le dan contraste suficiente, o sobre una pintura que solo lo cubre en parte (
 				<a href="/rules/contrast-computable/">
 					<code>contrast-computable</code>
 				</a>

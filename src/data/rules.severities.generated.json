@@ -3324,6 +3324,35 @@
       }
     }
   ],
+  "link-line-contrast": [
+    {
+      "severity": "moderate",
+      "key": "faintLine",
+      "reasonCodes": [],
+      "text": {
+        "de": {
+          "when": "Ein Link hebt sich nur durch eine Linie unter 3:1 vom umgebenden Text ab.",
+          "why": "Menschen mit Sehbehinderung bemerken womöglich nicht, dass der Text ein Link ist; beim Zeigen oder mit der Tabulatortaste finden sie ihn noch."
+        },
+        "en": {
+          "when": "A link is set apart from the text around it only by a line under 3:1.",
+          "why": "Users with low vision may not notice that the text is a link; they can still find it by pointing at it or tabbing to it."
+        },
+        "es": {
+          "when": "Un enlace solo se distingue del texto que lo rodea por una línea por debajo de 3:1.",
+          "why": "Las personas con baja visión pueden no darse cuenta de que el texto es un enlace; aún pueden encontrarlo al señalarlo o con el tabulador."
+        },
+        "fr": {
+          "when": "Un lien n’est distingué du texte voisin que par un trait sous 3:1.",
+          "why": "Les personnes malvoyantes peuvent ne pas remarquer que le texte est un lien ; elles peuvent encore le trouver en le survolant ou au clavier."
+        },
+        "ja": {
+          "when": "リンクが3:1未満の線だけで周囲のテキストと区別されています。",
+          "why": "ロービジョンのユーザーはテキストがリンクだと気づかないおそれがあります。ポインターを重ねるかTabキーで移動すれば見つけられます。"
+        }
+      }
+    }
+  ],
   "link-name-present": [
     {
       "severity": "critical",

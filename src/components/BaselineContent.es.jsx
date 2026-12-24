@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves121 = [
+	{
+		id: "measured-background",
+		rules: <code>contrast-enhanced</code>,
+		from: <code>CONTRAST_UNREACHABLE_ANY_BACKGROUND</code>,
+		to: <><code>BELOW_THRESHOLD</code> (texto cuyo fondo ahora se puede medir, como un degradado sencillo)</>,
+	},
+];
+
 const baselineMoves120 = [
 	{
 		id: "radiogroup",
@@ -333,8 +342,22 @@ export function BaselineContent() {
 			<p>
 				La tabla cubre una versión menor: un cambio figura desde la versión en que llegó hasta la
 				siguiente versión menor, que lo quita. Ni la 1.15, ni la 1.16, ni la 1.17, ni la 1.19
-				movieron ningún hallazgo. La 1.20 mueve estos, desde la 1.19:
+				movieron ningún hallazgo. La 1.21 mueve este, desde la 1.20:
 			</p>
+			<DataTable
+				label="Códigos de motivo movidos en la 1.21"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Regla", wrap: true, width: "30%" },
+					{ key: "from", label: "Código antiguo", wrap: true },
+					{ key: "to", label: "Código nuevo", wrap: true },
+				]}
+				rows={baselineMoves121}
+			/>
+			<p>
+				Es una división: el código antiguo se mantiene donde el fondo sigue sin poder medirse. Un baseline escrito por la 1.20 sigue coincidiendo con él en la 1.21.x, no en la 1.22.
+			</p>
+			<p>La 1.20 movió estos, desde la 1.19, y la 1.21 los quitó:</p>
 			<DataTable
 				label="Códigos de motivo movidos en la 1.20"
 				rowKey="id"

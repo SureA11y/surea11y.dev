@@ -276,7 +276,7 @@ export function WcagMappingContent() {
 				実行はこれを<code>engine.wcagLevel</code>として記録します。正確な優先順位が必要なら、<code>src/core/dom-runner.js</code>の<code>targetWcagLevelOf</code>／<code>isAllowedByTargetLevel</code>を参照してください。
 			</p>
 			<p>
-				<code>tags</code>を完全に省略すると（デフォルト）、すべてのレベルのすべてのルールが実行され、複合ルールの除外も行われません。
+				<code>tags</code>を完全に省略すると（デフォルト）、すべてのレベルのWCAGのすべてのルールが実行され、複合ルールの除外も行われません。ベストプラクティスのルールは、指定したときにだけ実行されます。
 			</p>
 
 			<h2 id="en-301-549">EN 301 549</h2>
@@ -418,7 +418,7 @@ export function WcagMappingContent() {
 				そのため、コアのルールのうち、WCAGを対象にしたスキャンが実行するのは、対象の達成基準のルールと、追加した場合のベストプラクティスのルールだけです。
 			</p>
 			<p>
-				ベストプラクティスのルールは達成基準を示しません。それでも、見つけたもの自体がバリアである場合は<code>fail</code>を報告することがあります。空の見出し（<a href="/rules/empty-heading/"><code>empty-heading</code></a>）がその例で、WCAGの複合ルールはそれを算入しません。
+				ベストプラクティスのルールは達成基準を示しません。それでも、見出しレベルが飛んでいる、見出しが空であるなど、ページ自体から明らかな事実には<code>fail</code>を報告します。WCAGの複合ルールはそれを算入しません。
 			</p>
 			<p>
 				オプトインのタグを持たないカスタムルール、上書き、パックのルールは、選択に含まれれば実行されます。そのときは、WCAGが求めていない独自のチェックについて<code>fail</code>を報告することがあります。

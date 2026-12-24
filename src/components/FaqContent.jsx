@@ -7,6 +7,40 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-21">"My results changed after upgrading to core 1.21"</h2>
+				<p>What you may notice, first what changes most:</p>
+				<dl>
+					<dt>Best practices no longer run by default</dt>
+					<dd>
+						A scan that chooses no rules leaves them out. Add <code>runOnly: {"{ bestPractices: true }"}</code> beside <code>wcag</code> or a profile to keep them. For every rule, as before, use <code>runOnly: {"{ tags: ['a11ycore'] }"}</code>.
+					</dd>
+					<dt>Eighteen best-practice rules fail instead of asking</dt>
+					<dd>
+						The page itself shows the problem: a skipped heading level (<a href="/rules/heading-order/"><code>heading-order</code></a>), no <code>main</code> landmark, two banners. None maps to a WCAG criterion, so WCAG results stay the same.
+					</dd>
+					<dt>RGAA and RAWeb: update the RGAA pack</dt>
+					<dd>
+						Before core 1.21, update <code>@surea11y/pack-rgaa</code> to 1.4.1 or later. Older versions fail criterion 9.1 for every skipped heading level, which the standard leaves to a person.
+					</dd>
+					<dt>More contrast results</dt>
+					<dd>
+						Text on a simple gradient is measured: it passes or fails when every color of the gradient agrees, and is asked about otherwise. The contrast rules list up to 500 elements instead of 50. For 50 again, on every rule, set <code>output.maxOccurrencesPerRule: 50</code>.
+					</dd>
+					<dt>A new question about faint underlines</dt>
+					<dd>
+						<a href="/rules/link-line-contrast/"><code>link-line-contrast</code></a> asks about a link that only an underline or border under 3:1 sets apart from its text. It never fails.
+					</dd>
+					<dt>Some failures are questions now</dt>
+					<dd>
+						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> and <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> ask where the page doesn't prove a problem.
+					</dd>
+				</dl>
+				<p>
+					The full list is in core's <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">changelog</a>. For a saved baseline, see <a href="#baseline-after-upgrade">the entry on baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-20">"My results changed after upgrading to core 1.20"</h2>
 				<p>
 					1.20.0 grades every finding by its impact on a person, and changes the default severity of
@@ -945,6 +979,10 @@ export function FaqContent() {
 						that is not a radio is <code>ARIA_PROHIBITED_CHILD_RADIOGROUP</code>. A baseline written
 						by 1.19 keeps matching those findings under 1.20.x. 1.21 drops the move, so rewrite or
 						regenerate it under 1.20 before going further.
+					</dd>
+					<dt>From 1.20</dt>
+					<dd>
+						1.21 moves one code, on <code>contrast-enhanced</code>: see <a href="/conformance/baseline/#moves-by-release">Moves by release</a>. A baseline written by 1.20 still matches it under 1.21.x. Pages that had more than 50 contrast findings report the extra ones as new.
 					</dd>
 				</dl>
 				<p>
