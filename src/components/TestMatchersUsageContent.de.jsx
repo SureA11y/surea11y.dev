@@ -872,7 +872,7 @@ export function TestMatchersUsageContent() {
 					"   Add an alt attribute that says what the image shows, or alt=\"\" if the image is purely decorative.",
 					"   Severity serious: A screen reader user gets no text for what the image shows, so its content is lost to them unless nearby text says the same.",
 					"",
-					"Scanned with @surea11y/core 1.21.0.",
+					"Scanned with @surea11y/core 1.21.1.",
 					"",
 					"2 findings need manual review (cantTell, not counted as failures):",
 					"",
@@ -906,9 +906,9 @@ export function TestMatchersUsageContent() {
 					"",
 					"No accessibility violations found in what was scanned.",
 					"",
-					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.21.0.",
+					"Pack \"@acme/a11y-policy\" did not run: it supports core ^2.0.0, and this is core 1.21.1.",
 					"",
-					"Scanned with @surea11y/core 1.21.0.",
+					"Scanned with @surea11y/core 1.21.1.",
 				]}
 			/>
 

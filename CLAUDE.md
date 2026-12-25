@@ -1781,3 +1781,16 @@ language:
   best practice.
 - `landmark-role-name-present`: core 1.21.0's failing example still says "Not a
   failure"; the translations say it fails as a best practice.
+
+## Core 1.21.1 update (2026-12-25)
+
+Pinned `@surea11y/core` 1.21.1 (bindings, CLI, test-matchers and packs
+unchanged), and moved every other dependency to its latest version. No new
+rule. Every language:
+
+- FAQ: two 1.21.1 entries in `#results-changed-1-21`.
+- Rule texts: the shadow clause in `contrast-computable`, and a third example
+  in `table-th-has-data-cells`. `landmark-role-name-present`'s failing example
+  now says what the translations already said.
+- Samples re-run with CLI 1.8.1 on core 1.21.1: same output, version line only;
+  `surea11y-pack new` writes `^1.21.1`.

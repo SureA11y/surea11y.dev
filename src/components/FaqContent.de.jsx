@@ -34,6 +34,14 @@ export function FaqContent() {
 					<dd>
 						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> und <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> fragen nach, wo die Seite kein Problem belegt.
 					</dd>
+					<dt>1.21.1 misst mehr Text</dt>
+					<dd>
+						Drei Arten von Text waren Fragen: Text neben einem Icon, Text in einer fixierten Seitenleiste, unter der nichts durchläuft, und Text, den sein Schatten bei 7:1 oder mehr belässt. Die ersten beiden können jetzt bestehen oder scheitern. Die dritte besteht.
+					</dd>
+					<dt>1.21.1 ändert drei Regeln</dt>
+					<dd>
+						<a href="/rules/table-th-has-data-cells/"><code>table-th-has-data-cells</code></a> ergibt fail, statt nachzufragen, wenn alle Zellen einer Kopfzelle andere nennen. <a href="/rules/aria-allowed-attr/"><code>aria-allowed-attr</code></a> prüft auch einfache Listenelemente. <a href="/rules/css-hidden-focus/"><code>css-hidden-focus</code></a> fragt nach einem Element, das außer Sicht bleibt, obwohl seine Fokusregel es ändert.
+					</dd>
 				</dl>
 				<p>
 					Die vollständige Liste steht im <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">Changelog</a> von core. Zu einer gespeicherten Baseline siehe <a href="#baseline-after-upgrade">den Eintrag zu Baselines</a>.

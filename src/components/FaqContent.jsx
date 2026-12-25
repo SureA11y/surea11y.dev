@@ -34,6 +34,14 @@ export function FaqContent() {
 					<dd>
 						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> and <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> ask where the page doesn't prove a problem.
 					</dd>
+					<dt>1.21.1 measures more text</dt>
+					<dd>
+						Three kinds of text were questions: text beside an icon, text in a sticky sidebar nothing passes under, and text whose shadow keeps it at 7:1 or more. The first two can now pass or fail. The third passes.
+					</dd>
+					<dt>1.21.1 changes three rules</dt>
+					<dd>
+						<a href="/rules/table-th-has-data-cells/"><code>table-th-has-data-cells</code></a> fails a header when all its cells name other headers, instead of asking. <a href="/rules/aria-allowed-attr/"><code>aria-allowed-attr</code></a> also checks plain list items. <a href="/rules/css-hidden-focus/"><code>css-hidden-focus</code></a> asks about an element that stays out of view though its focus rule changes it.
+					</dd>
 				</dl>
 				<p>
 					The full list is in core's <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">changelog</a>. For a saved baseline, see <a href="#baseline-after-upgrade">the entry on baselines</a>.

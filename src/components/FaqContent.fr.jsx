@@ -34,6 +34,14 @@ export function FaqContent() {
 					<dd>
 						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> et <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> posent une question là où la page ne prouve pas de problème.
 					</dd>
+					<dt>La 1.21.1 mesure davantage de texte</dt>
+					<dd>
+						Trois sortes de texte donnaient lieu à une question : à côté d’une icône, dans une barre latérale fixe sous laquelle rien ne passe, ou avec une ombre qui le laisse à 7:1 ou plus. Les deux premières peuvent désormais réussir ou échouer. La troisième réussit.
+					</dd>
+					<dt>La 1.21.1 modifie trois règles</dt>
+					<dd>
+						<a href="/rules/table-th-has-data-cells/"><code>table-th-has-data-cells</code></a> échoue, au lieu de poser une question, quand toutes les cellules d’un en-tête en nomment d’autres. <a href="/rules/aria-allowed-attr/"><code>aria-allowed-attr</code></a> vérifie aussi les éléments de liste simples. <a href="/rules/css-hidden-focus/"><code>css-hidden-focus</code></a> pose une question sur un élément qui reste hors de vue alors que sa règle de focus le modifie.
+					</dd>
 				</dl>
 				<p>
 					La liste complète est dans le <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">journal des modifications</a> de core. Pour une baseline enregistrée, voir <a href="#baseline-after-upgrade">l’entrée sur les baselines</a>.

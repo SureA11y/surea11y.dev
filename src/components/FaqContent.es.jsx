@@ -34,6 +34,14 @@ export function FaqContent() {
 					<dd>
 						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>, <a href="/rules/label-in-name/"><code>label-in-name</code></a> y <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> preguntan donde la página no demuestra un problema.
 					</dd>
+					<dt>La 1.21.1 mide más texto</dt>
+					<dd>
+						Tres tipos de texto eran preguntas: el que está junto a un icono, el de una barra lateral fija bajo la que no pasa nada y el que su sombra deja a 7:1 o más. Los dos primeros ahora pueden pasar o fallar. El tercero pasa.
+					</dd>
+					<dt>La 1.21.1 cambia tres reglas</dt>
+					<dd>
+						<a href="/rules/table-th-has-data-cells/"><code>table-th-has-data-cells</code></a> falla, en lugar de preguntar, cuando todas las celdas de un encabezado nombran otros. <a href="/rules/aria-allowed-attr/"><code>aria-allowed-attr</code></a> comprueba también los elementos de lista simples. <a href="/rules/css-hidden-focus/"><code>css-hidden-focus</code></a> pregunta por un elemento que sigue fuera de la vista aunque su regla de foco lo cambie.
+					</dd>
 				</dl>
 				<p>
 					La lista completa está en el <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">registro de cambios</a> de core. Para un baseline guardado, consulta <a href="#baseline-after-upgrade">la entrada sobre baselines</a>.

@@ -34,6 +34,14 @@ export function FaqContent() {
 					<dd>
 						<a href="/rules/aria-prohibited-attr/"><code>aria-prohibited-attr</code></a>、<a href="/rules/label-in-name/"><code>label-in-name</code></a>、<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>は、ページから問題があると証明できない場合に確認を求めます。
 					</dd>
+					<dt>1.21.1では、より多くのテキストを測定します</dt>
+					<dd>
+						これまで確認を求めていた3種類のテキストを測定します。アイコンの横にあるテキストと、下を何も通らない固定サイドバー内のテキストは、合格または不合格になります。影があっても7:1以上を保つテキストは合格になります。
+					</dd>
+					<dt>1.21.1では、3つのルールが変わります</dt>
+					<dd>
+						<a href="/rules/table-th-has-data-cells/"><code>table-th-has-data-cells</code></a>は、見出しのすべてのセルが別の見出しを示している場合、確認を求める代わりに不合格にします。<a href="/rules/aria-allowed-attr/"><code>aria-allowed-attr</code></a>は、単純なリスト項目も検査します。<a href="/rules/css-hidden-focus/"><code>css-hidden-focus</code></a>は、フォーカス時のルールで変化しても画面外に残る要素について確認を求めます。
+					</dd>
 				</dl>
 				<p>
 					完全な一覧はcoreの<a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">変更履歴</a>にあります。保存したベースラインについては、<a href="#baseline-after-upgrade">ベースラインの項目</a>を参照してください。
