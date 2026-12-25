@@ -23,7 +23,7 @@ const packages = [
 export const heroStats = [
 	{ value: rules.length, label: "reglas de accesibilidad" },
 	{ value: "60", label: "reglas ACT del W3C verificadas con los casos de prueba del W3C", href: "#checked-against-the-act-corpus" },
-	{ value: "957", label: "casos de referencia", href: "#checked-against-the-act-corpus" },
+	{ value: "957", label: "casos de prueba del W3C, sin falsos positivos", href: "#checked-against-the-act-corpus" },
 ];
 
 /* Caption of the hero's terminal. */
@@ -231,7 +231,7 @@ export function OverviewContent() {
 				resultado sobre esos ejemplos, no una garantía para cualquier página.
 			</p>
 			<p>
-				De los ejemplos que ACT marca como fallidos, 22 quedan sin señalar en jsdom y 18 en
+				De los ejemplos que ACT marca como fallidos, 22 quedan sin señalar en jsdom y 17 en
 				Chromium. En su mayoría son juicios de valor, como si un encabezado describe el contenido
 				que tiene debajo.{" "}
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a> (en
@@ -242,6 +242,9 @@ export function OverviewContent() {
 				cada caso, incluidos los aprobados y los no aplicables:{" "}
 				<a href="https://surea11y.github.io/act-report/act-report.jsonld">en jsdom</a> y{" "}
 				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld">en Chromium</a>.
+			</p>
+			<p>
+				Consulta <a href="/conformance/engine-testing/">Cómo se prueba el motor</a>.
 			</p>
 			</div>
 			</Band>

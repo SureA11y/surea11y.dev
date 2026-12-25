@@ -1794,3 +1794,15 @@ rule. Every language:
   now says what the translations already said.
 - Samples re-run with CLI 1.8.1 on core 1.21.1: same output, version line only;
   `surea11y-pack new` writes `^1.21.1`.
+
+## How the engine is tested (2026-12-25)
+
+New page `/conformance/engine-testing/` (`EngineTestingContent`), in every
+language, linked from the homepage's ACT section, whose third figure now reads
+"W3C test cases, no false positives".
+
+- Its figures are core 1.21.1's: 957 examples, 60 rules, 22 (jsdom) and 17
+  (Chromium) bad examples not flagged, and the scan times of core's
+  `docs/PERFORMANCE.md`. Check them at every core release, and the same
+  figures on the homepage and the EARL page.
+- It compares surea11y only with its own releases. Keep other tools out of it.

@@ -23,7 +23,7 @@ const packages = [
 export const heroStats = [
 	{ value: rules.length, label: "件のアクセシビリティルール" },
 	{ value: "60", label: "件のW3C ACTルールをW3Cのテストケースで検証", href: "#checked-against-the-act-corpus" },
-	{ value: "957", label: "件の参照ケース", href: "#checked-against-the-act-corpus" },
+	{ value: "957", label: "件のW3Cテストケースで誤検出なし", href: "#checked-against-the-act-corpus" },
 ];
 
 /* Caption of the hero's terminal. */
@@ -243,7 +243,7 @@ export function OverviewContent() {
 			</p>
 			<p>ACTがpassedまたはinapplicableとしている例をfailにしたものは、jsdomでもChromiumでも1件もありません。つまり、このコーパスでは誤検出がありません。これはこれらの例についての結果であり、あらゆるページについての保証ではありません。</p>
 			<p>
-				ACTがfailedとしている例のうち、jsdomでは22件、Chromiumでは18件を検出していません。その多くは、見出しがその下の内容を説明しているかどうかといった、判断を要するものです。1件ずつの理由はGitHub上の
+				ACTがfailedとしている例のうち、jsdomでは22件、Chromiumでは17件を検出していません。その多くは、見出しがその下の内容を説明しているかどうかといった、判断を要するものです。1件ずつの理由はGitHub上の
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>
 				（英語）にまとめています。
 			</p>
@@ -255,6 +255,9 @@ export function OverviewContent() {
 				と
 				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld">Chromiumでの結果</a>
 				です。
+			</p>
+			<p>
+				<a href="/conformance/engine-testing/">エンジンの検証方法</a>を参照してください。
 			</p>
 			</div>
 			</Band>

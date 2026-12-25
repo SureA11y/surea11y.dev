@@ -69,6 +69,14 @@ export function ConformanceContent() {
 			<p>
 				Siehe <a href="/conformance/automation-limits/">Was Automatisierung nicht erkennt</a>.
 			</p>
+
+			<h2>Wie die Engine getestet wird</h2>
+			<p>
+				Ein Werkzeug, das Ihre Seiten beurteilt, sollte zeigen, wie es selbst beurteilt wird. Diese Seite nennt die Ergebnisse an den Testfällen des W3C, wie sich die Scandauer zwischen Versionen ändert, was beides nicht beweist, und die Befehle zum Wiederholen.
+			</p>
+			<p>
+				Siehe <a href="/conformance/engine-testing/">Wie die Engine getestet wird</a>.
+			</p>
 		</>
 	);
 }

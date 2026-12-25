@@ -68,6 +68,14 @@ export function ConformanceContent() {
 			<p>
 				Consulta <a href="/conformance/automation-limits/">Lo que la automatización no detecta</a>.
 			</p>
+
+			<h2>Cómo se prueba el motor</h2>
+			<p>
+				Una herramienta que juzga tus páginas debería mostrar cómo se la juzga a ella. Esta página recoge los resultados con los casos de prueba del W3C, cómo cambia el tiempo de análisis entre versiones, qué no demuestra ninguno de los dos y los comandos para repetirlos.
+			</p>
+			<p>
+				Consulta <a href="/conformance/engine-testing/">Cómo se prueba el motor</a>.
+			</p>
 		</>
 	);
 }

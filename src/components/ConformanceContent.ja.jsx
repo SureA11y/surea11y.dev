@@ -53,6 +53,14 @@ export function ConformanceContent() {
 				<a href="/conformance/automation-limits/">自動化では見つけられないもの</a>
 				を参照してください。
 			</p>
+
+			<h2>エンジンの検証方法</h2>
+			<p>
+				ページを判定するツールは、自分自身がどう検証されているかも示すべきです。W3Cのテストケースでの結果、バージョンごとのスキャン時間の変化、そのどちらも証明しないこと、そして再現するためのコマンドをまとめています。
+			</p>
+			<p>
+				<a href="/conformance/engine-testing/">エンジンの検証方法</a>を参照してください。
+			</p>
 		</>
 	);
 }
