@@ -187,6 +187,13 @@ export const contentPages: ContentPage[] = [
 			"What automated accessibility testing decides and what it can't: meaning and behavior stay with people. How to combine scans with manual checks, and when to bring in an audit.",
 		content: "AutomationLimitsContent",
 	},
+	{
+		href: "/conformance/engine-testing/",
+		title: "How the engine is tested",
+		description:
+			"How surea11y is checked against W3C's 957 ACT test cases and timed release by release: the method, the results, what they don't prove, and how to repeat them.",
+		content: "EngineTestingContent",
+	},
 
 	{ href: "/help/", title: "Help", content: "HelpContent" },
 	{

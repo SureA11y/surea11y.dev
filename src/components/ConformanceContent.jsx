@@ -67,6 +67,14 @@ export function ConformanceContent() {
 			<p>
 				See <a href="/conformance/automation-limits/">What automation can't catch</a>.
 			</p>
+
+			<h2>How the engine is tested</h2>
+			<p>
+				A tool that judges your pages should show how it is judged itself. This page has the results on W3C's test cases, how scan time changes between releases, what neither proves, and the commands to repeat them.
+			</p>
+			<p>
+				See <a href="/conformance/engine-testing/">How the engine is tested</a>.
+			</p>
 		</>
 	);
 }

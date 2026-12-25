@@ -23,7 +23,7 @@ const packages = [
 export const heroStats = [
 	{ value: rules.length, label: "Barrierefreiheitsregeln" },
 	{ value: "60", label: "W3C-ACT-Regeln an den Testfällen des W3C geprüft", href: "#checked-against-the-act-corpus" },
-	{ value: "957", label: "Referenzfälle", href: "#checked-against-the-act-corpus" },
+	{ value: "957", label: "W3C-Testfälle, keine Fehlalarme", href: "#checked-against-the-act-corpus" },
 ];
 
 /* Caption of the hero's terminal. */
@@ -231,7 +231,7 @@ export function OverviewContent() {
 				Fehlalarme. Das ist ein Ergebnis für diese Beispiele, keine Garantie für jede Seite.
 			</p>
 			<p>
-				Von den Beispielen, die ACT als nicht erfüllt kennzeichnet, bleiben 22 in jsdom und 18 in
+				Von den Beispielen, die ACT als nicht erfüllt kennzeichnet, bleiben 22 in jsdom und 17 in
 				Chromium ohne Befund. Die meisten sind Ermessensfragen, etwa ob eine Überschrift den Inhalt
 				darunter beschreibt.{" "}
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a> (auf
@@ -242,6 +242,9 @@ export function OverviewContent() {
 				Falls fest, erfüllte und nicht anwendbare eingeschlossen:{" "}
 				<a href="https://surea11y.github.io/act-report/act-report.jsonld">in jsdom</a> und{" "}
 				<a href="https://surea11y.github.io/act-report/act-report-browser.jsonld">in Chromium</a>.
+			</p>
+			<p>
+				Siehe <a href="/conformance/engine-testing/">Wie die Engine getestet wird</a>.
 			</p>
 			</div>
 			</Band>

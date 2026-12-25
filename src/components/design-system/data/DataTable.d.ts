@@ -8,6 +8,8 @@ export interface DataTableColumn {
   align?: "left" | "right" | "center";
   /** Machine values — ids, versions, counts, dates — set in IBM Plex Mono. */
   mono?: boolean;
+  /** Marks the column's cells as the header of their row. */
+  rowHeader?: boolean;
   /** Muted text colour for secondary columns. */
   muted?: boolean;
   /** No longer needed: every cell wraps. Accepted and ignored, so existing column lists keep working. */

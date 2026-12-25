@@ -122,10 +122,14 @@ export function DataTable({
                   transition: "background var(--duration-instant) var(--ease-standard)",
                 }}
               >
-                {columns.map((c) => (
-                  <td
+                {columns.map((c) => {
+                  const Cell = c.rowHeader ? "th" : "td";
+                  return (
+                  <Cell
                     key={c.key}
+                    scope={c.rowHeader ? "row" : undefined}
                     style={{
+                      fontWeight: c.rowHeader ? 500 : undefined,
                       padding: pad,
                       textAlign: c.align || "left",
                       borderBottom: "1px solid var(--border)",
@@ -137,8 +141,9 @@ export function DataTable({
                     }}
                   >
                     {c.render ? c.render(r[c.key], r) : (r[c.key] == null ? "—" : r[c.key])}
-                  </td>
-                ))}
+                  </Cell>
+                  );
+                })}
               </tr>
             );
           })}
