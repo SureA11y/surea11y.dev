@@ -29,25 +29,25 @@
     "docs:sample-procedures:check": "node --experimental-strip-types scripts/generate-sample-procedures.mjs --check"
   },
   "dependencies": {
-    "@astrojs/react": "^7.0.1",
-    "@astrojs/sitemap": "^3.7.4",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/public-sans": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
-    "@types/react": "^19.3.0",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/public-sans": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "astro": "^7.3.8",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
-    "@surea11y/core": "1.21.0",
+    "@surea11y/core": "1.21.1",
     "@surea11y/playwright": "2.1.1",
     "pagefind": "^1.6.0",
-    "playwright": "1.64.0",
-    "wrangler": "^4.171.0"
+    "playwright": "1.66.1",
+    "wrangler": "^4.177.0"
   }
 }
