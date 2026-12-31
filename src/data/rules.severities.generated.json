@@ -3298,6 +3298,35 @@
     },
     {
       "severity": "serious",
+      "key": "sameColor",
+      "reasonCodes": [
+        "LINK_SAME_COLOR_AS_TEXT"
+      ],
+      "text": {
+        "de": {
+          "when": "Der Link hat dieselbe Farbe wie der umgebende Text, ohne ein anderes Merkmal.",
+          "why": "Niemand sieht, dass es ein Link ist, ohne auf ihn zu zeigen oder den Fokus auf ihn zu setzen."
+        },
+        "en": {
+          "when": "The link is drawn in the same color as the text around it, with no other mark.",
+          "why": "Nobody can see that it is a link unless they point at it or move focus to it."
+        },
+        "es": {
+          "when": "El enlace se muestra en el mismo color que el texto circundante, sin ninguna otra marca.",
+          "why": "Nadie ve que es un enlace salvo que lo señale o le lleve el foco."
+        },
+        "fr": {
+          "when": "Le lien est affiché dans la même couleur que le texte environnant, sans autre marque.",
+          "why": "Personne ne voit que c’est un lien sans le pointer ou y placer le focus."
+        },
+        "ja": {
+          "when": "リンクは周囲のテキストと同じ色で表示され、ほかの印もありません。",
+          "why": "ポインターを合わせるかフォーカスを移さなければ、リンクであることが誰にもわかりません。"
+        }
+      }
+    },
+    {
+      "severity": "serious",
       "key": "notMeasured",
       "reasonCodes": [],
       "text": {

@@ -113,6 +113,9 @@ export function HtmlReportContent() {
 						l’occurrence).
 					</p>
 					<p>
+						Les vérifications courantes d’images et de contraste partagent jusqu’à six cartes, une par tâche, à la place de celles de leurs règles (core 1.22 et ultérieur). Chacune liste ce qu’il faut regarder, jusqu’à 100 lignes : une image avec sa description, ou un texte avec ce qui se trouve derrière. Une ligne au-dessus des cartes indique le nombre de questions et d’éléments concernés. Voir <a href="/results-reports/output-schema/#checks-as-tasks">Des vérifications par tâches</a>.
+					</p>
+					<p>
 						Dans chaque groupe, la plus grave vient d’abord (de critique à mineure). À gravité
 						égale, celle qui a le plus d’occurrences vient d’abord. La liste est limitée aux 24
 						règles les plus prioritaires, avec une note de dépassement au-delà.

@@ -7,6 +7,36 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-22">「core 1.22にアップグレードしたら、結果が変わった」</h2>
+				<p>気づく可能性があるのは次の点です。変化の大きいものから順に挙げます。</p>
+				<dl>
+					<dt>周囲のテキストと同じ色のリンクは、質問になりました</dt>
+					<dd>
+						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>は、色も含めて区別するものが何もないリンクを不合格にしなくなりました。不合格に傾いた質問として確認を求めます。別の色で3:1を下回るリンクは、引き続き不合格です。
+					</dd>
+					<dt>表についての新しい質問</dt>
+					<dd>
+						<a href="/rules/td-has-header/"><code>td-has-header</code></a>は、唯一の見出しセルが空のデータについて確認を求めます。以前は合格でした。結合セルがあり見出しセルがない表についても確認を求めます。以前は対象外でした。
+					</dd>
+					<dt>画像の上にある下線付きのリンクは、不合格になりません</dt>
+					<dd>
+						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>では、暗いバナーの上の白い下線を、見えないものとみなすことがありました。ボーダーとoutlineにも同じ問題がありました。
+					</dd>
+					<dt>テキストエリアについての質問</dt>
+					<dd>
+						<a href="/rules/aria-allowed-role/"><code>aria-allowed-role</code></a>は、<code>textbox</code>以外のロールを持つ<code>&lt;textarea&gt;</code>について確認を求めます。ベストプラクティスのため、指定したときだけ実行されます。
+					</dd>
+					<dt>不合格の可能性が高いものでビルドを止めている場合</dt>
+					<dd>
+						<code>leanFail</code>を使うと、上のリンクは新規として数えられます。表についての質問の一部も、新規になることがあります。
+					</dd>
+				</dl>
+				<p>
+					完全な一覧はcoreの<a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">変更履歴</a>にあります。保存したベースラインについては、<a href="#baseline-after-upgrade">ベースラインの項目</a>を参照してください。
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-21">「core 1.21にアップグレードしたら、結果が変わった」</h2>
 				<p>気づく可能性があるのは次の点です。変化の大きいものから順に挙げます。</p>
 				<dl>
@@ -725,6 +755,10 @@ export function FaqContent() {
 					<dt>1.20から</dt>
 					<dd>
 						1.21は<code>contrast-enhanced</code>のコードを1つ移動します。<a href="/conformance/baseline/#moves-by-release">リリースごとの移動</a>を参照してください。1.20で書いたベースラインは、1.21.xでは引き続きそれと一致します。コントラストの検出結果が50件を超えていたページでは、残りが新規として報告されます。
+					</dd>
+					<dt>1.21から</dt>
+					<dd>
+						1.22は<code>link-in-text-block</code>のコードを1つ分割します。周囲のテキストと同じ色のリンクが対象です。<a href="/conformance/baseline/#moves-by-release">リリースごとの移動</a>を参照してください。このリンクは不合格ではなくなったので、そのエントリーは古くなり、削除できます。
 					</dd>
 				</dl>
 				<p>

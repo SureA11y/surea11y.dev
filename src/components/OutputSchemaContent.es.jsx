@@ -2027,6 +2027,33 @@ export function OutputSchemaContent() {
 				Una respuesta suele valer para todo el grupo, pero no siempre: un icono puede decorar en un sitio y tener significado en otro. Permite que quien revisa abra un grupo y responda por separado sobre un elemento.
 			</p>
 
+			<h3 id="checks-as-tasks">Comprobaciones por tareas</h3>
+			<p>
+				Una página con 28 imágenes puede preguntar 28 veces si el texto de una imagen es correcto. <code>reviewTasks(result)</code> convierte las preguntas en una lista corta (core 1.22 y posteriores). Las comprobaciones de imágenes y de contraste van en seis tareas como máximo, y todo lo demás en una entrada por regla y tendencia:
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { reviewTasks } = require('@surea11y/core');",
+					"",
+					"for (const { task, ruleId, questions, complete } of reviewTasks(result)) {",
+					"  const elements = questions.reduce((n, q) => n + q.occurrences.length, 0);",
+					"  console.log(task || ruleId, `${elements}${complete ? '' : ' or more'} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Cada entrada es <code>{"{ task, ruleId, reviewGroup, questions, complete }"}</code>, y <code>questions</code> contiene grupos como los que da <code>questionGroups</code>. El resultado en sí no cambia.
+			</p>
+			<ul>
+				<li><code>task</code> nombra el tipo de comprobación, como <code>images-described</code> o <code>text-over-image</code>. Es <code>null</code> en la entrada propia de una regla, que <code>ruleId</code> nombra.</li>
+				<li>Cada elemento sigue necesitando su propia respuesta, así que muestra cuántos contiene una entrada.</li>
+				<li><code>complete</code> es <code>false</code> cuando una regla enumeró solo parte de sus hallazgos.</li>
+			</ul>
+			<p>
+				Las seis tareas están en <a href="https://github.com/SureA11y/core/blob/main/docs/OUTPUT_SCHEMA.md#checks-as-tasks"><code>OUTPUT_SCHEMA.md</code></a> (en GitHub, en inglés).
+			</p>
+
 			<h2 id="composite-result">Un resultado compuesto (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Los compuestos agregan varias reglas atómicas en un solo criterio de éxito de WCAG (por
@@ -2318,7 +2345,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.21.1",',
+					'    "version": "1.22.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

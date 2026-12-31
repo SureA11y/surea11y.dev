@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves122 = [
+	{
+		id: "same-color-link",
+		rules: <code>link-in-text-block</code>,
+		from: <code>COLOR_ONLY_DIFFERENTIATION</code>,
+		to: <><code>LINK_SAME_COLOR_AS_TEXT</code> (un lien exactement de la couleur du texte qui l’entoure, désormais <code>cantTell</code>)</>,
+	},
+];
+
 const baselineMoves121 = [
 	{
 		id: "measured-background",
@@ -349,8 +358,22 @@ export function BaselineContent() {
 			<p>
 				Le tableau couvre une version mineure : un déplacement y figure depuis la version qui l’a
 				apporté jusqu’à la version mineure suivante, qui le retire. La 1.15, la 1.16, la 1.17 et
-				la 1.19 n’ont déplacé aucun constat. La 1.21 déplace celui-ci, depuis la 1.20 :
+				la 1.19 n’ont déplacé aucun constat. La 1.22 déplace celui-ci, depuis la 1.21 :
 			</p>
+			<DataTable
+				label="Codes de raison déplacés en 1.22"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Règle", wrap: true, width: "30%" },
+					{ key: "from", label: "Ancien code", wrap: true },
+					{ key: "to", label: "Nouveau code", wrap: true },
+				]}
+				rows={baselineMoves122}
+			/>
+			<p>
+				C’est une scission : l’ancien code reste pour un lien d’une autre couleur sous 3:1. Le constat n’est plus un échec : son entrée dans une baseline d’échecs devient donc obsolète. Une entrée marquée <code>lean: 'fail'</code> continue de lui correspondre.
+			</p>
+			<p>La 1.21 a déplacé celui-ci, depuis la 1.20, et la 1.22 l’a retiré :</p>
 			<DataTable
 				label="Codes de raison déplacés en 1.21"
 				rowKey="id"

@@ -7,6 +7,36 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-22">"Mis resultados cambiaron al actualizar a core 1.22"</h2>
+				<p>Lo que puedes notar, empezando por lo que más cambia:</p>
+				<dl>
+					<dt>Los enlaces del mismo color que su texto ahora son una pregunta</dt>
+					<dd>
+						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> ya no hace fallar un enlace que nada distingue, ni siquiera el color. Pregunta, con tendencia al fallo. Un enlace de otro color por debajo de 3:1 sigue fallando.
+					</dd>
+					<dt>Preguntas nuevas sobre tablas</dt>
+					<dd>
+						<a href="/rules/td-has-header/"><code>td-has-header</code></a> pregunta por los datos cuya única celda de cabecera está vacía, que antes pasaban. También pregunta por las tablas con celdas combinadas y sin cabeceras, que antes no miraba.
+					</dd>
+					<dt>Los enlaces subrayados sobre una imagen ya no fallan</dt>
+					<dd>
+						Un subrayado blanco en un banner oscuro podía contar como invisible en <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>. A los bordes y los outlines les pasaba lo mismo.
+					</dd>
+					<dt>Una pregunta sobre las áreas de texto</dt>
+					<dd>
+						<a href="/rules/aria-allowed-role/"><code>aria-allowed-role</code></a> pregunta por un <code>&lt;textarea&gt;</code> con un rol distinto de <code>textbox</code>. Es una buena práctica, así que solo se ejecuta si se pide.
+					</dd>
+					<dt>Si los fallos probables detienen tu build</dt>
+					<dd>
+						Con <code>leanFail</code>, los enlaces anteriores cuentan como nuevos, y algunas preguntas sobre tablas también pueden hacerlo.
+					</dd>
+				</dl>
+				<p>
+					La lista completa está en el <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">registro de cambios</a> de core. Para un baseline guardado, consulta <a href="#baseline-after-upgrade">la entrada sobre baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-21">"Mis resultados cambiaron al actualizar a core 1.21"</h2>
 				<p>Lo que puedes notar, empezando por lo que más cambia:</p>
 				<dl>
@@ -1055,6 +1085,10 @@ export function FaqContent() {
 					<dt>Desde la 1.20</dt>
 					<dd>
 						La 1.21 mueve un código, en <code>contrast-enhanced</code>: consulta <a href="/conformance/baseline/#moves-by-release">Cambios por versión</a>. Un baseline escrito por la 1.20 sigue coincidiendo con él en la 1.21.x. Las páginas que tenían más de 50 hallazgos de contraste informan los demás como nuevos.
+					</dd>
+					<dt>Desde la 1.21</dt>
+					<dd>
+						La 1.22 divide un código de <code>link-in-text-block</code>, para un enlace del color de su texto: consulta <a href="/conformance/baseline/#moves-by-release">Cambios por versión</a>. Ese enlace ya no es un fallo, así que su entrada queda obsoleta y se puede quitar.
 					</dd>
 				</dl>
 				<p>

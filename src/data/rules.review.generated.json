@@ -9683,6 +9683,51 @@
       }
     },
     {
+      "code": "LINK_SAME_COLOR_AS_TEXT",
+      "text": {
+        "de": {
+          "steps": [
+            "Den im Bericht genannten Link in seinem Absatz suchen und neben dem umgebenden Text betrachten, ohne mit dem Zeiger darauf zu gehen.",
+            "Notieren, ob etwas zeigt, dass es ein Link ist: ein Merkmal, ein Symbol daneben oder Wörter wie „siehe diese Seite“."
+          ],
+          "passWhen": "Etwas auf der Seite zeigt, dass dort ein Link ist: ein Merkmal, das der Bericht nicht erkannt hat, oder der Text selbst sagt es.",
+          "failWhen": "Lesende können nicht erkennen, dass im Text ein Link ist, was gegen WCAG 1.4.1 (F73) verstößt."
+        },
+        "en": {
+          "steps": [
+            "Find the link the report names inside its paragraph and look at it next to the text around it, without hovering over it.",
+            "Note whether anything shows that it is a link: a mark, an icon beside it, or words such as “see this page”."
+          ],
+          "passWhen": "Something on the page shows there is a link: a mark the report missed, or the text itself says so.",
+          "failWhen": "Readers can’t tell there is a link in the text, which fails WCAG 1.4.1 (F73)."
+        },
+        "es": {
+          "steps": [
+            "Localizar el enlace que indica el informe dentro de su párrafo y observarlo junto al texto que lo rodea, sin pasar el puntero por encima.",
+            "Anotar si algo indica que es un enlace: una marca, un icono al lado o palabras como «ver esta página»."
+          ],
+          "passWhen": "Algo en la página indica que hay un enlace: una marca que el informe no detectó, o el propio texto lo dice.",
+          "failWhen": "Quien lee no puede saber que hay un enlace en el texto, lo que incumple WCAG 1.4.1 (F73)."
+        },
+        "fr": {
+          "steps": [
+            "Repérer le lien indiqué par le rapport dans son paragraphe et le regarder à côté du texte qui l’entoure, sans le survoler.",
+            "Noter si quelque chose indique que c’est un lien : une marque, une icône à côté ou des mots comme « voir cette page »."
+          ],
+          "passWhen": "Quelque chose dans la page indique qu’il y a un lien : une marque que le rapport n’a pas relevée, ou le texte lui-même le dit.",
+          "failWhen": "On ne peut pas savoir qu’il y a un lien dans le texte, ce qui ne respecte pas WCAG 1.4.1 (F73)."
+        },
+        "ja": {
+          "steps": [
+            "レポートが示すリンクを段落の中で見つけ、ポインターを合わせずに周囲のテキストと見比べます。",
+            "リンクであることを示すもの（印、横のアイコン、「このページを参照」などの言葉）があるかを記録します。"
+          ],
+          "passWhen": "リンクがあることを示すものがページにあります。レポートが検出しなかった印があるか、文章そのものがそう述べています。",
+          "failWhen": "文中にリンクがあることが読み手にわからず、WCAG 1.4.1に不適合です（F73）。"
+        }
+      }
+    },
+    {
       "code": "LINK_WEIGHT_SLIGHTLY_HEAVIER",
       "text": {
         "de": {
@@ -15175,6 +15220,56 @@
     }
   ],
   "td-has-header": [
+    {
+      "code": "TD_HEADER_EMPTY",
+      "text": {
+        "de": {
+          "steps": [
+            "Suchen Sie auf dem Bildschirm die Tabelle und die leere Kopfzelle, die der Bericht nennt.",
+            "Lesen Sie die Zellen unter der leeren Kopfzelle (oder nach ihr in derselben Zeile) und entscheiden Sie, ob sie den Rest ihrer Zeile beschriften, wie Namen in einer Preisliste.",
+            "Wenn ja, untersuchen Sie sie und prüfen Sie, ob sie <th>-Elemente sind. Wenn nein, entscheiden Sie, ob jemand, der nur die Zelle hört, erkennen kann, was sie enthält."
+          ],
+          "passWhen": "Die Zellen beschriften nichts, und was sie enthalten, ist ohne Kopfzelle verständlich.",
+          "failWhen": "Die Zellen beschriften ihre Zeilen, sind aber nicht als Kopfzellen ausgezeichnet, oder sie sind Daten, deren Bedeutung die leere Kopfzelle nicht nennt, sodass Screenreader-Nutzende nicht erfahren, was die Werte bedeuten; das verstößt gegen WCAG 1.3.1."
+        },
+        "en": {
+          "steps": [
+            "Find the table on screen, and the empty header cell the report names.",
+            "Read the cells under the empty header (or after it, in its row) and decide whether they label the rest of their row, as names in a price list do.",
+            "If they do, inspect them and check whether they are <th> elements. If they do not, decide whether someone who hears only the cell can tell what it holds."
+          ],
+          "passWhen": "The cells label nothing, and what they hold is clear without a header.",
+          "failWhen": "The cells label their rows but are not marked as headers, or are data whose meaning the empty header leaves out, so screen reader users are not told what the values mean, which fails WCAG 1.3.1."
+        },
+        "es": {
+          "steps": [
+            "Localizar en pantalla la tabla y la celda de encabezado vacía que indica el informe.",
+            "Leer las celdas situadas bajo el encabezado vacío (o tras él, en su fila) y decidir si etiquetan el resto de su fila, como los nombres en una lista de precios.",
+            "Si es así, inspeccionarlas y comprobar si son elementos <th>. Si no, decidir si quien solo oye la celda puede saber qué contiene."
+          ],
+          "passWhen": "Las celdas no etiquetan nada, y lo que contienen se entiende sin encabezado.",
+          "failWhen": "Las celdas etiquetan sus filas pero no están marcadas como encabezados, o son datos cuyo significado no indica el encabezado vacío, así que a quienes usan lector de pantalla no se les dice qué significan los valores, lo que incumple WCAG 1.3.1."
+        },
+        "fr": {
+          "steps": [
+            "Repérez à l’écran le tableau et la cellule d’en-tête vide indiquée par le rapport.",
+            "Lisez les cellules situées sous l’en-tête vide (ou après lui, sur sa ligne) et déterminez si elles servent de libellé au reste de leur ligne, comme les noms dans une liste de prix.",
+            "Si oui, inspectez-les et vérifiez si ce sont des éléments <th>. Sinon, déterminez si une personne qui n’entend que la cellule peut savoir ce qu’elle contient."
+          ],
+          "passWhen": "Les cellules ne servent de libellé à rien, et ce qu’elles contiennent se comprend sans en-tête.",
+          "failWhen": "Les cellules servent de libellé à leur ligne sans être marquées comme en-têtes, ou sont des données dont l’en-tête vide ne dit pas le sens : les personnes qui utilisent un lecteur d’écran ne savent donc pas ce que signifient les valeurs, ce qui ne respecte pas WCAG 1.3.1."
+        },
+        "ja": {
+          "steps": [
+            "画面上で、レポートに示された表と空の見出しセルを見つけてください。",
+            "空の見出しの下（または同じ行の後ろ）にあるセルを読み、価格表の名前のように、行の残りの部分のラベルになっているかどうかを判断してください。",
+            "ラベルになっている場合は、セルを調べて<th>要素かどうかを確認してください。なっていない場合は、セルだけを聞いた人にその内容がわかるかどうかを判断してください。"
+          ],
+          "passWhen": "セルは何のラベルでもなく、見出しがなくても内容がわかります。",
+          "failWhen": "セルが行のラベルであるのに見出しとしてマークされていないか、データの意味が空の見出しでは示されていないため、スクリーンリーダーの利用者に値の意味が伝わらず、WCAG 1.3.1を満たしません。"
+        }
+      }
+    },
     {
       "code": "TD_TABLE_NO_HEADERS",
       "text": {

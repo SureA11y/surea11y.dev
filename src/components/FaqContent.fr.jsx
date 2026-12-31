@@ -7,6 +7,36 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-22">« Mes résultats ont changé après la mise à jour vers core 1.22 »</h2>
+				<p>Ce que vous pouvez remarquer, en commençant par ce qui change le plus :</p>
+				<dl>
+					<dt>Les liens de la même couleur que leur texte donnent lieu à une question</dt>
+					<dd>
+						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> ne met plus en échec un lien que rien ne distingue, pas même sa couleur. Elle pose une question, qui penche vers l’échec. Un lien d’une autre couleur sous 3:1 échoue toujours.
+					</dd>
+					<dt>De nouvelles questions sur les tableaux</dt>
+					<dd>
+						<a href="/rules/td-has-header/"><code>td-has-header</code></a> pose une question sur les données dont la seule cellule d’en-tête est vide, qui réussissaient auparavant. Elle en pose une aussi sur les tableaux avec des cellules fusionnées et sans en-têtes, qu’elle ignorait.
+					</dd>
+					<dt>Les liens soulignés sur une image n’échouent plus</dt>
+					<dd>
+						Un soulignement blanc sur une bannière sombre pouvait compter comme invisible dans <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>. Les bordures et les outlines avaient le même problème.
+					</dd>
+					<dt>Une question sur les zones de texte</dt>
+					<dd>
+						<a href="/rules/aria-allowed-role/"><code>aria-allowed-role</code></a> pose une question sur un <code>&lt;textarea&gt;</code> dont le rôle n’est pas <code>textbox</code>. C’est une bonne pratique : elle ne s’exécute que sur demande.
+					</dd>
+					<dt>Si les échecs probables bloquent votre build</dt>
+					<dd>
+						Avec <code>leanFail</code>, les liens ci-dessus comptent comme nouveaux, et certaines questions sur les tableaux aussi, parfois.
+					</dd>
+				</dl>
+				<p>
+					La liste complète est dans le <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">journal des modifications</a> de core. Pour une baseline enregistrée, voir <a href="#baseline-after-upgrade">l’entrée sur les baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-21">« Mes résultats ont changé après la mise à jour vers core 1.21 »</h2>
 				<p>Ce que vous pouvez remarquer, en commençant par ce qui change le plus :</p>
 				<dl>
@@ -1066,6 +1096,10 @@ export function FaqContent() {
 					<dt>Depuis la 1.20</dt>
 					<dd>
 						La 1.21 déplace un code, sur <code>contrast-enhanced</code> : voir <a href="/conformance/baseline/#moves-by-release">Déplacements par version</a>. Une baseline écrite par la 1.20 continue de lui correspondre avec la 1.21.x. Les pages qui avaient plus de 50 constats de contraste signalent les autres comme nouveaux.
+					</dd>
+					<dt>Depuis la 1.21</dt>
+					<dd>
+						La 1.22 scinde un code de <code>link-in-text-block</code>, pour un lien de la couleur de son texte : voir <a href="/conformance/baseline/#moves-by-release">Déplacements par version</a>. Ce lien n’est plus un échec : son entrée devient donc obsolète et peut être retirée.
 					</dd>
 				</dl>
 				<p>

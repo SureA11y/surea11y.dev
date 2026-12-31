@@ -7,6 +7,36 @@ export function FaqContent() {
 	return (
 		<>
 			<article>
+				<h2 id="results-changed-1-22">"My results changed after upgrading to core 1.22"</h2>
+				<p>What you may notice, first what changes most:</p>
+				<dl>
+					<dt>Links in the same color as their text are a question now</dt>
+					<dd>
+						<a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a> no longer fails a link with nothing to set it apart, not even its color. It asks, leaning towards a failure. A link in another color under 3:1 still fails.
+					</dd>
+					<dt>New questions about tables</dt>
+					<dd>
+						<a href="/rules/td-has-header/"><code>td-has-header</code></a> asks about data whose only header cell is empty, which used to pass. It also asks about tables with merged cells and no header cells, which it used to skip.
+					</dd>
+					<dt>Underlined links over an image no longer fail</dt>
+					<dd>
+						A white underline on a dark banner could count as invisible in <a href="/rules/link-in-text-block/"><code>link-in-text-block</code></a>. Borders and outlines had the same problem.
+					</dd>
+					<dt>A question about text areas</dt>
+					<dd>
+						<a href="/rules/aria-allowed-role/"><code>aria-allowed-role</code></a> asks about a <code>&lt;textarea&gt;</code> with a role other than <code>textbox</code>. It is a best practice, so it runs only when asked for.
+					</dd>
+					<dt>If likely failures fail your build</dt>
+					<dd>
+						With <code>leanFail</code>, the links above count as new, and some of the table questions may too.
+					</dd>
+				</dl>
+				<p>
+					The full list is in core's <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">changelog</a>. For a saved baseline, see <a href="#baseline-after-upgrade">the entry on baselines</a>.
+				</p>
+			</article>
+
+			<article>
 				<h2 id="results-changed-1-21">"My results changed after upgrading to core 1.21"</h2>
 				<p>What you may notice, first what changes most:</p>
 				<dl>
@@ -991,6 +1021,10 @@ export function FaqContent() {
 					<dt>From 1.20</dt>
 					<dd>
 						1.21 moves one code, on <code>contrast-enhanced</code>: see <a href="/conformance/baseline/#moves-by-release">Moves by release</a>. A baseline written by 1.20 still matches it under 1.21.x. Pages that had more than 50 contrast findings report the extra ones as new.
+					</dd>
+					<dt>From 1.21</dt>
+					<dd>
+						1.22 splits one code of <code>link-in-text-block</code>, for a link in the color of its text: see <a href="/conformance/baseline/#moves-by-release">Moves by release</a>. That link is no longer a failure, so its entry goes stale and can be removed.
 					</dd>
 				</dl>
 				<p>

@@ -115,6 +115,9 @@ export function HtmlReportContent() {
 						Vorkommens).
 					</p>
 					<p>
+						Übliche Bild- und Kontrastprüfungen teilen sich bis zu sechs Karten, eine je Aufgabe, anstelle der Karten ihrer Regeln (ab core 1.22). Jede listet auf, was anzusehen ist, bis zu 100 Zeilen: ein Bild mit seiner Beschreibung oder einen Text mit dem, was dahinter liegt. Eine Zeile über den Karten nennt die Zahl der Fragen und der betroffenen Elemente. Siehe <a href="/results-reports/output-schema/#checks-as-tasks">Prüfungen als Aufgaben</a>.
+					</p>
+					<p>
 						Innerhalb jeder Gruppe steht der höchste Schweregrad zuerst (von kritisch bis gering).
 						Bei gleichem Schweregrad steht die Regel mit mehr Vorkommen zuerst. Die Liste ist auf
 						die 24 Regeln mit der höchsten Priorität begrenzt, darüber hinaus mit einem Hinweis auf
