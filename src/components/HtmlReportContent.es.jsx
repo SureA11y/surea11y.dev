@@ -113,6 +113,9 @@ export function HtmlReportContent() {
 						la ocurrencia).
 					</p>
 					<p>
+						Las comprobaciones habituales de imágenes y contraste comparten hasta seis tarjetas, una por tarea, en lugar de las de sus reglas (core 1.22 y posteriores). Cada una enumera lo que hay que mirar, hasta 100 líneas: una imagen con su descripción, o un texto con lo que tiene detrás. Una línea sobre las tarjetas dice cuántas preguntas hay y a cuántos elementos afectan. Consulta <a href="/results-reports/output-schema/#checks-as-tasks">Comprobaciones por tareas</a>.
+					</p>
+					<p>
 						Dentro de cada grupo, primero la más grave (de crítica a menor). Con la misma gravedad,
 						primero la que tiene más ocurrencias. La lista se limita a las 24 reglas de mayor
 						prioridad, con una nota de desbordamiento a partir de ahí.

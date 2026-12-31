@@ -1308,6 +1308,33 @@ export function OutputSchemaContent() {
 				1つの答えはたいていグループ全体に当てはまりますが、常にそうとは限りません。同じアイコンが、ある場所では装飾で、別の場所では意味を持つことがあります。レビューする人がグループを開き、要素ごとに答えられるようにしてください。
 			</p>
 
+			<h3 id="checks-as-tasks">タスクとしての確認</h3>
+			<p>
+				画像が28個あるページは、画像のテキストが正しいかどうかを28回尋ねることがあります。<code>reviewTasks(result)</code>は、質問を短い一覧にまとめます（core 1.22以降）。画像とコントラストの確認は最大6つのタスクに、それ以外はルールと傾きごとに1つの項目にまとまります。
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { reviewTasks } = require('@surea11y/core');",
+					"",
+					"for (const { task, ruleId, questions, complete } of reviewTasks(result)) {",
+					"  const elements = questions.reduce((n, q) => n + q.occurrences.length, 0);",
+					"  console.log(task || ruleId, `${elements}${complete ? '' : ' or more'} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				各項目は<code>{"{ task, ruleId, reviewGroup, questions, complete }"}</code>で、<code>questions</code>には<code>questionGroups</code>と同じ形のグループが入ります。結果そのものは変わりません。
+			</p>
+			<ul>
+				<li><code>task</code>は、<code>images-described</code>や<code>text-over-image</code>など、確認の種類を示します。ルール自体の項目では<code>null</code>で、ルールは<code>ruleId</code>が示します。</li>
+				<li>答えは引き続き要素ごとに必要なので、項目に含まれる要素の数を表示してください。</li>
+				<li>ルールが検出結果の一部しか挙げていない場合、<code>complete</code>は<code>false</code>です。</li>
+			</ul>
+			<p>
+				6つのタスクの一覧は<a href="https://github.com/SureA11y/core/blob/main/docs/OUTPUT_SCHEMA.md#checks-as-tasks"><code>OUTPUT_SCHEMA.md</code></a>（GitHub上、英語）にあります。
+			</p>
+
 			<h2 id="composite-result">複合ルールの結果（<code>rulesResults[i]</code>）</h2>
 			<p>
 				複合ルールは、複数のアトミックルールを1つのWCAG達成基準に集約します（例：<code>wcag-1.1.1-non-text-content</code>は21件のアトミックルールを集約します）。独自の集約を持つ規格のプロファイルでは、それらの集約もあり、規格の文言が<code>title</code>に、規格の名前が<code>meta.standard</code>に入ります。形はチェック結果と同じ外枠で、<code>data.details</code>が複合ルール固有の内容になります。
@@ -1513,7 +1540,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.21.1",',
+					'    "version": "1.22.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

@@ -1806,3 +1806,16 @@ language, linked from the homepage's ACT section, whose third figure now reads
   `docs/PERFORMANCE.md`. Check them at every core release, and the same
   figures on the homepage and the EARL page.
 - It compares surea11y only with its own releases. Keep other tools out of it.
+
+## Core 1.22.0 update (2026-12-31)
+
+Pinned `@surea11y/core` 1.22.0. No new rule. Every language:
+
+- FAQ: `#results-changed-1-22` first, and "From 1.21" under
+  `#baseline-after-upgrade`. Baseline: the 1.22 move.
+- Output schema: `#checks-as-tasks` (`reviewTasks`). HTML report: the task
+  cards and the line that counts the questions.
+- Rule texts: eight, five of them for `data.reason: 'modalDialogOpen'`.
+- How the engine is tested: 1.22.0's scan times. The W3C counts are the same.
+- Samples re-run on core 1.22.0: same output, version line only. The sample
+  report has the new line above its cards.

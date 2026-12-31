@@ -102,6 +102,9 @@ export function HtmlReportContent() {
 						<a href="/results-reports/output-schema/#how-to-check"><code>howToCheck</code></a>).
 					</p>
 					<p>
+						Routine image and contrast checks share up to six cards, one per task, in place of their rules' cards (core 1.22 and later). Each lists what to look at, up to 100 lines: an image with its description, or a text with what is behind it. A line above the cards says how many questions there are and how many elements they cover. See <a href="/results-reports/output-schema/#checks-as-tasks">Checks as tasks</a>.
+					</p>
+					<p>
 						Within each group, the most severe come first (critical to minor). At the same
 						severity, the one with more occurrences comes first. The list is capped at the 24
 						highest-priority rules, with an overflow note past that.

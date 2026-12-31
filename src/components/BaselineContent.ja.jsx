@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves122 = [
+	{
+		id: "same-color-link",
+		rules: <code>link-in-text-block</code>,
+		from: <code>COLOR_ONLY_DIFFERENTIATION</code>,
+		to: <><code>LINK_SAME_COLOR_AS_TEXT</code>（周囲のテキストとまったく同じ色のリンク。現在は<code>cantTell</code>）</>,
+	},
+];
+
 const baselineMoves121 = [
 	{
 		id: "measured-background",
@@ -239,8 +248,22 @@ export function BaselineContent() {
 
 			<h3 id="moves-by-release">リリースごとの移動</h3>
 			<p>
-				この表が対象にするのは1つのマイナーリリースです。移動は、それが入ったリリースから次のマイナーリリースまで記録され、次のマイナーリリースで削除されます。1.15、1.16、1.17、1.19で移動した検出結果はありません。1.21では1.20から次のコードが移動します。
+				この表が対象にするのは1つのマイナーリリースです。移動は、それが入ったリリースから次のマイナーリリースまで記録され、次のマイナーリリースで削除されます。1.15、1.16、1.17、1.19で移動した検出結果はありません。1.22では1.21から次のコードが移動します。
 			</p>
+			<DataTable
+				label="1.22で移動した理由コード"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "ルール", wrap: true, width: "30%" },
+					{ key: "from", label: "古いコード", wrap: true },
+					{ key: "to", label: "新しいコード", wrap: true },
+				]}
+				rows={baselineMoves122}
+			/>
+			<p>
+				これは分割で、別の色で3:1を下回るリンクには古いコードが残ります。この検出結果は不合格ではなくなったので、不合格のベースラインにあるエントリーは古くなります。<code>lean: 'fail'</code>の付いたエントリーは、引き続き一致します。
+			</p>
+			<p>1.21では1.20から次のコードが移動し、1.22でそれが削除されました。</p>
 			<DataTable
 				label="1.21で移動した理由コード"
 				rowKey="id"

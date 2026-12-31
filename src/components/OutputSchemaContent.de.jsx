@@ -2053,6 +2053,33 @@ export function OutputSchemaContent() {
 				Eine Antwort passt meist für die ganze Gruppe, aber nicht immer: Ein Icon kann an einer Stelle schmücken und an einer anderen etwas bedeuten. Lassen Sie die prüfende Person eine Gruppe öffnen und für ein Element einzeln antworten.
 			</p>
 
+			<h3 id="checks-as-tasks">Prüfungen als Aufgaben</h3>
+			<p>
+				Eine Seite mit 28 Bildern kann 28-mal fragen, ob der Text eines Bildes stimmt. <code>reviewTasks(result)</code> macht aus den Fragen eine kurze Liste (ab core 1.22). Bild- und Kontrastprüfungen stehen in höchstens sechs Aufgaben, alles andere in einem Eintrag je Regel und Tendenz:
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { reviewTasks } = require('@surea11y/core');",
+					"",
+					"for (const { task, ruleId, questions, complete } of reviewTasks(result)) {",
+					"  const elements = questions.reduce((n, q) => n + q.occurrences.length, 0);",
+					"  console.log(task || ruleId, `${elements}${complete ? '' : ' or more'} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Jeder Eintrag ist <code>{"{ task, ruleId, reviewGroup, questions, complete }"}</code>, und <code>questions</code> enthält Gruppen, wie <code>questionGroups</code> sie liefert. Das Ergebnis selbst ändert sich nicht.
+			</p>
+			<ul>
+				<li><code>task</code> nennt die Art der Prüfung, etwa <code>images-described</code> oder <code>text-over-image</code>. Beim eigenen Eintrag einer Regel ist es <code>null</code>, und <code>ruleId</code> nennt die Regel.</li>
+				<li>Jedes Element braucht weiterhin eine eigene Antwort. Zeigen Sie daher, wie viele ein Eintrag enthält.</li>
+				<li><code>complete</code> ist <code>false</code>, wenn eine Regel nur einen Teil ihrer Befunde aufgelistet hat.</li>
+			</ul>
+			<p>
+				Alle sechs Aufgaben stehen in <a href="https://github.com/SureA11y/core/blob/main/docs/OUTPUT_SCHEMA.md#checks-as-tasks"><code>OUTPUT_SCHEMA.md</code></a> (auf GitHub, auf Englisch).
+			</p>
+
 			<h2 id="composite-result">Ein zusammengesetztes Ergebnis (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Zusammengesetzte Regeln fassen mehrere atomare Regeln zu einem WCAG-Erfolgskriterium zusammen
@@ -2346,7 +2373,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.21.1",',
+					'    "version": "1.22.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

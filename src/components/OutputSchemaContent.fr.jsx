@@ -2060,6 +2060,33 @@ export function OutputSchemaContent() {
 				Une réponse vaut en général pour tout le groupe, mais pas toujours : une icône peut être décorative à un endroit et porter du sens à un autre. Laissez la personne qui examine ouvrir un groupe et répondre à part pour un élément.
 			</p>
 
+			<h3 id="checks-as-tasks">Des vérifications par tâches</h3>
+			<p>
+				Une page avec 28 images peut demander 28 fois si le texte d’une image convient. <code>reviewTasks(result)</code> fait des questions une liste courte (core 1.22 et ultérieur). Les vérifications d’images et de contraste tiennent en six tâches au plus, et tout le reste en une entrée par règle et par tendance :
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { reviewTasks } = require('@surea11y/core');",
+					"",
+					"for (const { task, ruleId, questions, complete } of reviewTasks(result)) {",
+					"  const elements = questions.reduce((n, q) => n + q.occurrences.length, 0);",
+					"  console.log(task || ruleId, `${elements}${complete ? '' : ' or more'} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Chaque entrée est <code>{"{ task, ruleId, reviewGroup, questions, complete }"}</code>, et <code>questions</code> contient des groupes tels que les donne <code>questionGroups</code>. Le résultat lui-même ne change pas.
+			</p>
+			<ul>
+				<li><code>task</code> nomme le type de vérification, comme <code>images-described</code> ou <code>text-over-image</code>. Il vaut <code>null</code> pour l’entrée propre à une règle, que nomme <code>ruleId</code>.</li>
+				<li>Chaque élément demande toujours sa propre réponse : montrez donc combien une entrée en contient.</li>
+				<li><code>complete</code> vaut <code>false</code> quand une règle n’a listé qu’une partie de ses constats.</li>
+			</ul>
+			<p>
+				Les six tâches sont dans <a href="https://github.com/SureA11y/core/blob/main/docs/OUTPUT_SCHEMA.md#checks-as-tasks"><code>OUTPUT_SCHEMA.md</code></a> (sur GitHub, en anglais).
+			</p>
+
 			<h2 id="composite-result">Un résultat composite (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Les composites agrègent plusieurs règles atomiques en un seul critère de succès WCAG (par
@@ -2356,7 +2383,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.21.1",',
+					'    "version": "1.22.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',

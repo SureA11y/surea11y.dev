@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves122 = [
+	{
+		id: "same-color-link",
+		rules: <code>link-in-text-block</code>,
+		from: <code>COLOR_ONLY_DIFFERENTIATION</code>,
+		to: <><code>LINK_SAME_COLOR_AS_TEXT</code> (a link in the very color of the text around it, now <code>cantTell</code>)</>,
+	},
+];
+
 const baselineMoves121 = [
 	{
 		id: "measured-background",
@@ -329,8 +338,22 @@ export function BaselineContent() {
 			<h3 id="moves-by-release">Moves by release</h3>
 			<p>
 				The table covers one minor release: a move is listed from the release it shipped in until
-				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.21 moves this one, from 1.20:
+				the next minor release, which drops it. 1.15, 1.16, 1.17 and 1.19 moved no finding. 1.22 moves this one, from 1.21:
 			</p>
+			<DataTable
+				label="Reason codes moved in 1.22"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Rule", wrap: true, width: "30%" },
+					{ key: "from", label: "Old code", wrap: true },
+					{ key: "to", label: "New code", wrap: true },
+				]}
+				rows={baselineMoves122}
+			/>
+			<p>
+				It is a split: the old code stays for a link in another color under 3:1. The finding is no longer a failure, so its entry in a baseline of failures goes stale. An entry marked <code>lean: 'fail'</code> keeps matching it.
+			</p>
+			<p>1.21 moved this one, from 1.20, and 1.22 dropped it:</p>
 			<DataTable
 				label="Reason codes moved in 1.21"
 				rowKey="id"

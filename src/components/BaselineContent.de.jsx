@@ -29,6 +29,15 @@ const baselineMoves = [
 	{ id: "p-as-heading", rules: ["p-as-heading"], from: ["BOLD_LARGE_PARAGRAPH", "BOLD_LARGE_DIV"], to: ["HEADING_LIKE_NUMBER", "HEADING_LIKE_LINK"] },
 ].map((row) => ({ ...row, rules: codes(row.rules), from: codes(row.from), to: codes(row.to) }));
 
+const baselineMoves122 = [
+	{
+		id: "same-color-link",
+		rules: <code>link-in-text-block</code>,
+		from: <code>COLOR_ONLY_DIFFERENTIATION</code>,
+		to: <><code>LINK_SAME_COLOR_AS_TEXT</code> (ein Link in genau der Farbe des umgebenden Texts, jetzt <code>cantTell</code>)</>,
+	},
+];
+
 const baselineMoves121 = [
 	{
 		id: "measured-background",
@@ -351,8 +360,22 @@ export function BaselineContent() {
 			<p>
 				Die Tabelle gilt für ein Minor-Release: Eine Verschiebung steht darin ab dem Release, mit
 				dem sie kam, bis zum nächsten Minor-Release, das sie entfernt. 1.15, 1.16, 1.17 und 1.19
-				haben keinen Befund verschoben. 1.21 verschiebt diesen, gegenüber 1.20:
+				haben keinen Befund verschoben. 1.22 verschiebt diesen, gegenüber 1.21:
 			</p>
+			<DataTable
+				label="In 1.22 verschobene Reason-Codes"
+				rowKey="id"
+				columns={[
+					{ key: "rules", label: "Regel", wrap: true, width: "30%" },
+					{ key: "from", label: "Alter Code", wrap: true },
+					{ key: "to", label: "Neuer Code", wrap: true },
+				]}
+				rows={baselineMoves122}
+			/>
+			<p>
+				Es ist eine Teilung: Der alte Code bleibt für einen Link in einer anderen Farbe unter 3:1. Der Befund ist kein Fehler mehr, sein Eintrag in einer Baseline mit Fehlern ist also veraltet. Ein Eintrag mit <code>lean: 'fail'</code> passt weiter auf ihn.
+			</p>
+			<p>1.21 hat diesen verschoben, gegenüber 1.20, und 1.22 hat ihn entfernt:</p>
 			<DataTable
 				label="In 1.21 verschobene Reason-Codes"
 				rowKey="id"

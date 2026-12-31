@@ -23,7 +23,7 @@ export function EngineTestingContent() {
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"957件の例に対するcore 1.21.1の結果"}
+				caption={"957件の例に対するcore 1.22.0の結果"}
 				columns={[
 					{ key: "what", label: "誤りの種類", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -48,11 +48,11 @@ export function EngineTestingContent() {
 
 			<h2 id="speed">速度</h2>
 			<p>
-				各バージョンは、Chromiumで1つ前のバージョンと比べて測定します。同じページで交互に実行し、一時的な遅れが両方に等しく影響するようにしています。core 1.21.1は10件の大きなページで測定しました。
+				各バージョンは、Chromiumで1つ前のバージョンと比べて測定します。同じページで交互に実行し、一時的な遅れが両方に等しく影響するようにしています。core 1.22.0は10件の大きなページで測定しました。
 			</p>
 			<ul>
-				<li>1.21.0より3～16%短い時間で、同じ結果を返しました。</li>
-				<li>すべてのルールを使うページでは、1.8.0の1.56倍の時間がかかりました。当時よりルールが確かめることが増え、その分時間がかかります。</li>
+				<li>1.21.1より2～5%短い時間で完了しました。</li>
+				<li>すべてのルールを使うページでは、1.8.0の1.51倍の時間がかかりました。当時よりルールが確かめることが増え、その分時間がかかります。</li>
 			</ul>
 			<p>
 				比べているのはsurea11yのバージョンだけです。方法と1.8.0以降の履歴は、GitHub上の<a href={`${core}/docs/PERFORMANCE.md`}><code>PERFORMANCE.md</code></a>（英語）にあります。

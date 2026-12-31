@@ -1943,6 +1943,33 @@ export function OutputSchemaContent() {
 				One answer usually fits a whole group, not always: an icon can decorate one place and carry meaning in another. Let a reader open a group and answer one element apart.
 			</p>
 
+			<h3 id="checks-as-tasks">Checks as tasks</h3>
+			<p>
+				A page with 28 images can ask 28 times whether an image's text is right. <code>reviewTasks(result)</code> turns the questions into a short list (core 1.22 and later). Image and contrast checks go in at most six tasks, and everything else in one entry per rule and lean:
+			</p>
+			<CodeBlock
+				lang="js"
+				lines={[
+					"const { reviewTasks } = require('@surea11y/core');",
+					"",
+					"for (const { task, ruleId, questions, complete } of reviewTasks(result)) {",
+					"  const elements = questions.reduce((n, q) => n + q.occurrences.length, 0);",
+					"  console.log(task || ruleId, `${elements}${complete ? '' : ' or more'} element(s)`);",
+					"}",
+				]}
+			/>
+			<p>
+				Each entry is <code>{"{ task, ruleId, reviewGroup, questions, complete }"}</code>, and <code>questions</code> holds groups as <code>questionGroups</code> gives them. The result itself doesn't change.
+			</p>
+			<ul>
+				<li><code>task</code> names the kind of check, such as <code>images-described</code> or <code>text-over-image</code>. It is <code>null</code> for a rule's own entry, which <code>ruleId</code> names.</li>
+				<li>Each element still needs its own answer, so show how many an entry holds.</li>
+				<li><code>complete</code> is <code>false</code> when a rule listed only some of its findings.</li>
+			</ul>
+			<p>
+				All six tasks are in <a href="https://github.com/SureA11y/core/blob/main/docs/OUTPUT_SCHEMA.md#checks-as-tasks"><code>OUTPUT_SCHEMA.md</code></a> on GitHub.
+			</p>
+
 			<h2 id="composite-result">A composite result (<code>rulesResults[i]</code>)</h2>
 			<p>
 				Composites roll multiple atomic rules up to one WCAG Success Criterion (e.g.{" "}
@@ -2221,7 +2248,7 @@ export function OutputSchemaContent() {
 					"{",
 					'  "engine": {',
 					'    "tag": "a11ycore",',
-					'    "version": "1.21.1",',
+					'    "version": "1.22.0",',
 					'    "schemaVersion": "1.0.0",',
 					'    "locale": { "requested": "en", "resolved": "en", "reason": "ok" },',
 					'    "wcagVersion": "2.2",',
