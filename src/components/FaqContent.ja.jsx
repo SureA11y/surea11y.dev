@@ -30,6 +30,10 @@ export function FaqContent() {
 					<dd>
 						<code>leanFail</code>を使うと、上のリンクは新規として数えられます。表についての質問の一部も、新規になることがあります。
 					</dd>
+					<dt>1.22.1は、複数の背景レイヤーの上のテキストを測定します</dt>
+					<dd>
+						最新のブラウザー（Chromium 159以降とSafariのエンジン）では、複数の背景レイヤーの上にあるテキストが質問になっていました。<a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a>が再び測定するため、合格または不合格になることがあります。背景で下線を描いたリンクがよくある例です。
+					</dd>
 				</dl>
 				<p>
 					完全な一覧はcoreの<a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">変更履歴</a>にあります。保存したベースラインについては、<a href="#baseline-after-upgrade">ベースラインの項目</a>を参照してください。

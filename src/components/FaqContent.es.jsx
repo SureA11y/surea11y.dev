@@ -30,6 +30,10 @@ export function FaqContent() {
 					<dd>
 						Con <code>leanFail</code>, los enlaces anteriores cuentan como nuevos, y algunas preguntas sobre tablas también pueden hacerlo.
 					</dd>
+					<dt>1.22.1 mide el texto sobre varias capas de fondo</dt>
+					<dd>
+						En los navegadores más recientes (Chromium 159 y posteriores, y el motor de Safari), el texto sobre varias capas de fondo era una pregunta. <a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a> vuelve a medirlo, así que ahora puede pasar o fallar. Un caso frecuente son los enlaces subrayados con un fondo.
+					</dd>
 				</dl>
 				<p>
 					La lista completa está en el <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">registro de cambios</a> de core. Para un baseline guardado, consulta <a href="#baseline-after-upgrade">la entrada sobre baselines</a>.

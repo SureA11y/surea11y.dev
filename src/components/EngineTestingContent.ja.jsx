@@ -23,7 +23,7 @@ export function EngineTestingContent() {
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"957件の例に対するcore 1.22.0の結果"}
+				caption={"957件の例に対するcore 1.22.1の結果"}
 				columns={[
 					{ key: "what", label: "誤りの種類", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -53,6 +53,7 @@ export function EngineTestingContent() {
 			<ul>
 				<li>1.21.1より2～5%短い時間で完了しました。</li>
 				<li>すべてのルールを使うページでは、1.8.0の1.51倍の時間がかかりました。当時よりルールが確かめることが増え、その分時間がかかります。</li>
+				<li>core 1.22.1の所要時間は1.22.0と同じです。</li>
 			</ul>
 			<p>
 				比べているのはsurea11yのバージョンだけです。方法と1.8.0以降の履歴は、GitHub上の<a href={`${core}/docs/PERFORMANCE.md`}><code>PERFORMANCE.md</code></a>（英語）にあります。

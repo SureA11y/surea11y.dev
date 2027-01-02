@@ -30,6 +30,10 @@ export function FaqContent() {
 					<dd>
 						Mit <code>leanFail</code> zählen die Links oben als neu, manche der Tabellenfragen möglicherweise auch.
 					</dd>
+					<dt>1.22.1 misst Text über mehreren Hintergrundebenen</dt>
+					<dd>
+						In den neuesten Browsern (Chromium ab 159 und die Engine von Safari) war Text über mehreren Hintergrundebenen eine Frage. <a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a> misst ihn wieder, er kann jetzt also bestehen oder scheitern. Häufig betrifft das Links, die mit einem Hintergrund unterstrichen sind.
+					</dd>
 				</dl>
 				<p>
 					Die vollständige Liste steht im <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">Changelog</a> von core. Zu einer gespeicherten Baseline siehe <a href="#baseline-after-upgrade">den Eintrag zu Baselines</a>.

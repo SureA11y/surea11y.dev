@@ -23,7 +23,7 @@ export function EngineTestingContent() {
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"Results of core 1.22.0 on the 957 examples"}
+				caption={"Results of core 1.22.1 on the 957 examples"}
 				columns={[
 					{ key: "what", label: "What went wrong", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -53,6 +53,7 @@ export function EngineTestingContent() {
 			<ul>
 				<li>It took 2 to 5% less time than 1.21.1.</li>
 				<li>It took 1.51 times as long as 1.8.0 on the page that uses every rule. Rules check more than they did then, and that takes time.</li>
+				<li>Core 1.22.1 takes as long as 1.22.0.</li>
 			</ul>
 			<p>
 				Only surea11y's own releases are compared. <a href={`${core}/docs/PERFORMANCE.md`}><code>PERFORMANCE.md</code></a> on GitHub has the method and the history since 1.8.0.

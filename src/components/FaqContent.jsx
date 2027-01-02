@@ -30,6 +30,10 @@ export function FaqContent() {
 					<dd>
 						With <code>leanFail</code>, the links above count as new, and some of the table questions may too.
 					</dd>
+					<dt>1.22.1 measures text over layered backgrounds</dt>
+					<dd>
+						In the newest browsers (Chromium 159 and later, and Safari's engine), text over several background layers was a question. <a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a> measures it again, so it can now pass or fail. Links underlined with a background are a common case.
+					</dd>
 				</dl>
 				<p>
 					The full list is in core's <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">changelog</a>. For a saved baseline, see <a href="#baseline-after-upgrade">the entry on baselines</a>.
