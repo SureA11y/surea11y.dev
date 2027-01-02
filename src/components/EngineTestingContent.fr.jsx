@@ -23,7 +23,7 @@ export function EngineTestingContent() {
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"Résultats de core 1.22.0 sur les 957 exemples"}
+				caption={"Résultats de core 1.22.1 sur les 957 exemples"}
 				columns={[
 					{ key: "what", label: "Ce qui n’a pas marché", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -53,6 +53,7 @@ export function EngineTestingContent() {
 			<ul>
 				<li>Il a pris 2 à 5 % de temps en moins que 1.21.1.</li>
 				<li>Il a pris 1,51 fois le temps de 1.8.0 sur la page qui utilise toutes les règles. Les règles vérifient plus de choses qu’à l’époque, et cela prend du temps.</li>
+				<li>Core 1.22.1 prend le même temps que 1.22.0.</li>
 			</ul>
 			<p>
 				Seules les versions de surea11y sont comparées. <a href={`${core}/docs/PERFORMANCE.md`}><code>PERFORMANCE.md</code></a> (sur GitHub, en anglais) donne la méthode et l’historique depuis 1.8.0.

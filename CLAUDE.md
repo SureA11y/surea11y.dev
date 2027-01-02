@@ -1819,3 +1819,13 @@ Pinned `@surea11y/core` 1.22.0. No new rule. Every language:
 - How the engine is tested: 1.22.0's scan times. The W3C counts are the same.
 - Samples re-run on core 1.22.0: same output, version line only. The sample
   report has the new line above its cards.
+
+## Core 1.22.1 update (2027-01-02)
+
+Pinned `@surea11y/core` 1.22.1, and `astro` and `@astrojs/react` at their
+latest versions. No new rule and no changed rule text. Every language:
+
+- FAQ: one 1.22.1 entry in `#results-changed-1-22`.
+- How the engine is tested: the W3C table names 1.22.1, with the same counts,
+  and the speed list says it takes as long as 1.22.0.
+- Samples: version line only.

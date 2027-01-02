@@ -30,6 +30,10 @@ export function FaqContent() {
 					<dd>
 						Avec <code>leanFail</code>, les liens ci-dessus comptent comme nouveaux, et certaines questions sur les tableaux aussi, parfois.
 					</dd>
+					<dt>1.22.1 mesure le texte sur plusieurs couches d’arrière-plan</dt>
+					<dd>
+						Dans les navigateurs les plus récents (Chromium 159 et suivants, et le moteur de Safari), le texte sur plusieurs couches d’arrière-plan donnait lieu à une question. <a href="/rules/contrast-minimum/"><code>contrast-minimum</code></a> le mesure de nouveau : il peut donc réussir ou échouer. Les liens soulignés par un arrière-plan en sont un cas fréquent.
+					</dd>
 				</dl>
 				<p>
 					La liste complète est dans le <a href="https://github.com/SureA11y/core/blob/main/CHANGELOG.md">journal des modifications</a> de core. Pour une baseline enregistrée, voir <a href="#baseline-after-upgrade">l’entrée sur les baselines</a>.
