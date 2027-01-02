@@ -16,14 +16,14 @@ export function EngineTestingContent() {
 
 			<h2 id="w3c-test-cases">Die Testfälle des W3C</h2>
 			<p>
-				Das W3C veröffentlicht die <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">ACT Rules</span></a>: wie man ein bestimmtes Barrierefreiheitsproblem prüft, mit Beispielseiten und der richtigen Antwort zu jeder. Für 60 davon hat surea11y eine entsprechende Regel, und das W3C liefert 957 Beispiele.
+				Das W3C veröffentlicht die <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">ACT Rules</span></a>: wie man ein bestimmtes Barrierefreiheitsproblem prüft, mit Beispielseiten und der richtigen Antwort zu jeder. Für 60 davon hat surea11y eine entsprechende Regel, und das W3C liefert 959 Beispiele.
 			</p>
 			<p>
 				Jede entsprechende Regel läuft auf allen ihren Beispielen, zweimal: in jsdom, wie die Kommandozeile und die Test-Matcher sie nutzen, und in Chromium, wie die Browser-Pakete sie nutzen.
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"Ergebnisse von core 1.22.1 auf den 957 Beispielen"}
+				caption={"Ergebnisse von core 1.22.1 auf den 959 Beispielen"}
 				columns={[
 					{ key: "what", label: "Was schiefging", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -52,7 +52,7 @@ export function EngineTestingContent() {
 			</p>
 			<ul>
 				<li>Es brauchte 2 bis 5 % weniger Zeit als 1.21.1.</li>
-				<li>Es brauchte 1,51-mal so lange wie 1.8.0 auf der Seite, die alle Regeln nutzt. Die Regeln prüfen mehr als damals, und das kostet Zeit.</li>
+				<li>Es brauchte 1,7-mal so lange wie 1.8.0 auf der Seite, die alle Regeln nutzt. Die Regeln prüfen mehr als damals, und das kostet Zeit.</li>
 				<li>Core 1.22.1 braucht so lange wie 1.22.0.</li>
 			</ul>
 			<p>

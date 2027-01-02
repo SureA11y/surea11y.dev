@@ -188,7 +188,7 @@
 	"page:/conformance/automation-limits/:title": "Was Automatisierung nicht erkennt",
 	"page:/conformance/automation-limits/:description": "Was automatisierte Barrierefreiheitstests entscheiden und was nicht: Bedeutung und Verhalten bleiben bei Menschen. Wie Sie Scans mit manuellen Prüfungen verbinden und wann Sie ein Audit hinzuziehen.",
 	"page:/conformance/engine-testing/:title": "Wie die Engine getestet wird",
-	"page:/conformance/engine-testing/:description": "Wie surea11y an den 957 ACT-Testfällen des W3C geprüft und Version für Version gemessen wird: die Methode, die Ergebnisse, was sie nicht beweisen und wie Sie sie wiederholen.",
+	"page:/conformance/engine-testing/:description": "Wie surea11y an den 959 ACT-Testfällen des W3C geprüft und Version für Version gemessen wird: die Methode, die Ergebnisse, was sie nicht beweisen und wie Sie sie wiederholen.",
 	"page:/help/:title": "Hilfe",
 	"page:/help/faq/:title": "FAQ",
 	"page:/help/faq/:description": "Antworten auf häufige Fragen und Fehlermeldungen: Ergebnisse, die sich nach einem Upgrade geändert haben, Regelauswahlen, die nichts ausführen, und unbekannte Optionen.",

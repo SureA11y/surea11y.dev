@@ -191,7 +191,7 @@ export const contentPages: ContentPage[] = [
 		href: "/conformance/engine-testing/",
 		title: "How the engine is tested",
 		description:
-			"How surea11y is checked against W3C's 957 ACT test cases and timed release by release: the method, the results, what they don't prove, and how to repeat them.",
+			"How surea11y is checked against W3C's 959 ACT test cases and timed release by release: the method, the results, what they don't prove, and how to repeat them.",
 		content: "EngineTestingContent",
 	},
 

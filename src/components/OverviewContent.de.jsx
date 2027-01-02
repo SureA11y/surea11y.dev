@@ -23,7 +23,7 @@ const packages = [
 export const heroStats = [
 	{ value: rules.length, label: "Barrierefreiheitsregeln" },
 	{ value: "60", label: "W3C-ACT-Regeln an den Testfällen des W3C geprüft", href: "#checked-against-the-act-corpus" },
-	{ value: "957", label: "W3C-Testfälle, keine Fehlalarme", href: "#checked-against-the-act-corpus" },
+	{ value: "959", label: "W3C-Testfälle, keine Fehlalarme", href: "#checked-against-the-act-corpus" },
 ];
 
 /* Caption of the hero's terminal. */
@@ -222,7 +222,7 @@ export function OverviewContent() {
 			<p>
 				Die Engine enthält {rules.length} Regeln. Die mit einem Gegenstück in den{" "}
 				<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">W3C ACT Rules</span></a>{" "}
-				laufen gegen die Testfälle, die das W3C für sie veröffentlicht: 957 Beispiele zu 60
+				laufen gegen die Testfälle, die das W3C für sie veröffentlicht: 959 Beispiele zu 60
 				ACT-Regeln.
 			</p>
 			<p>

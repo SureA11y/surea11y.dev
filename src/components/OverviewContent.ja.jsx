@@ -23,7 +23,7 @@ const packages = [
 export const heroStats = [
 	{ value: rules.length, label: "件のアクセシビリティルール" },
 	{ value: "60", label: "件のW3C ACTルールをW3Cのテストケースで検証", href: "#checked-against-the-act-corpus" },
-	{ value: "957", label: "件のW3Cテストケースで誤検出なし", href: "#checked-against-the-act-corpus" },
+	{ value: "959", label: "件のW3Cテストケースで誤検出なし", href: "#checked-against-the-act-corpus" },
 ];
 
 /* Caption of the hero's terminal. */
@@ -239,7 +239,7 @@ export function OverviewContent() {
 			<p>
 				エンジンには{rules.length}件のルールがあります。
 				<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">W3C ACT Rules</span></a>
-				に対応するものは、W3Cが公開しているテストケース（60件のACTルールにわたる957件の例）に対して実行しています。
+				に対応するものは、W3Cが公開しているテストケース（60件のACTルールにわたる959件の例）に対して実行しています。
 			</p>
 			<p>ACTがpassedまたはinapplicableとしている例をfailにしたものは、jsdomでもChromiumでも1件もありません。つまり、このコーパスでは誤検出がありません。これはこれらの例についての結果であり、あらゆるページについての保証ではありません。</p>
 			<p>

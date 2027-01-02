@@ -247,7 +247,7 @@ export function EarlReportContent() {
 			</p>
 			<p>
 				Beim letzten vollständigen Lauf erzeugte die Engine <strong>null falsch positive
-				Ergebnisse</strong> über die 957 Beispiele hinweg, die das W3C für ihre 60 zugeordneten
+				Ergebnisse</strong> über die 959 Beispiele hinweg, die das W3C für ihre 60 zugeordneten
 				Regeln veröffentlicht. Siehe{" "}
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>. Führen
 				Sie <code>scripts/act-testcase-check.js</code> für die aktuelle Zahl erneut aus, statt
