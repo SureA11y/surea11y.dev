@@ -242,7 +242,7 @@ export function EarlReportContent() {
 			</p>
 			<p>
 				Lors de la dernière exécution complète, le moteur a produit <strong>zéro faux
-				positif</strong> sur les 957 exemples que le W3C publie pour ses 60 règles
+				positif</strong> sur les 959 exemples que le W3C publie pour ses 60 règles
 				correspondantes. Voir{" "}
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>.
 				Relancez <code>scripts/act-testcase-check.js</code> pour obtenir le chiffre à jour plutôt

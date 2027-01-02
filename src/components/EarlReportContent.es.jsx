@@ -248,7 +248,7 @@ export function EarlReportContent() {
 			</p>
 			<p>
 				Según la última ejecución completa, el motor produce <strong>cero falsos positivos</strong>{" "}
-				entre los 957 ejemplos que el W3C publica para sus 60 reglas asociadas. Consulta{" "}
+				entre los 959 ejemplos que el W3C publica para sus 60 reglas asociadas. Consulta{" "}
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}>
 					<code>ACT_RULE_MAPPING.md</code>
 				</a>

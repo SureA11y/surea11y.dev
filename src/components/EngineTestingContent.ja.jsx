@@ -16,14 +16,14 @@ export function EngineTestingContent() {
 
 			<h2 id="w3c-test-cases">W3Cのテストケース</h2>
 			<p>
-				W3Cは<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">ACT Rules</span></a>を公開しています。アクセシビリティの問題を1つずつ確かめる方法に、例のページとそれぞれの正解を付けたものです。surea11yにはそのうち60件に対応するルールがあり、W3Cの例は957件あります。
+				W3Cは<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">ACT Rules</span></a>を公開しています。アクセシビリティの問題を1つずつ確かめる方法に、例のページとそれぞれの正解を付けたものです。surea11yにはそのうち60件に対応するルールがあり、W3Cの例は959件あります。
 			</p>
 			<p>
 				対応するルールは、そのすべての例に対して2回実行します。1回はコマンドラインやテストマッチャーと同じjsdomで、もう1回はブラウザー用パッケージと同じChromiumです。
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"957件の例に対するcore 1.22.1の結果"}
+				caption={"959件の例に対するcore 1.22.1の結果"}
 				columns={[
 					{ key: "what", label: "誤りの種類", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -52,7 +52,7 @@ export function EngineTestingContent() {
 			</p>
 			<ul>
 				<li>1.21.1より2～5%短い時間で完了しました。</li>
-				<li>すべてのルールを使うページでは、1.8.0の1.51倍の時間がかかりました。当時よりルールが確かめることが増え、その分時間がかかります。</li>
+				<li>すべてのルールを使うページでは、1.8.0の1.7倍の時間がかかりました。当時よりルールが確かめることが増え、その分時間がかかります。</li>
 				<li>core 1.22.1の所要時間は1.22.0と同じです。</li>
 			</ul>
 			<p>

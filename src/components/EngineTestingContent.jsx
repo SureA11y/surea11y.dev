@@ -16,14 +16,14 @@ export function EngineTestingContent() {
 
 			<h2 id="w3c-test-cases">W3C's test cases</h2>
 			<p>
-				W3C publishes <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/">ACT Rules</a>: how to test for one accessibility problem, with example pages and the right answer for each. For 60 of them surea11y has a matching rule, and W3C gives 957 examples.
+				W3C publishes <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/">ACT Rules</a>: how to test for one accessibility problem, with example pages and the right answer for each. For 60 of them surea11y has a matching rule, and W3C gives 959 examples.
 			</p>
 			<p>
 				Each matching rule runs on all of its examples, twice: in jsdom, as the command line and test matchers use it, and in Chromium, as the browser packages do.
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"Results of core 1.22.1 on the 957 examples"}
+				caption={"Results of core 1.22.1 on the 959 examples"}
 				columns={[
 					{ key: "what", label: "What went wrong", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -52,7 +52,7 @@ export function EngineTestingContent() {
 			</p>
 			<ul>
 				<li>It took 2 to 5% less time than 1.21.1.</li>
-				<li>It took 1.51 times as long as 1.8.0 on the page that uses every rule. Rules check more than they did then, and that takes time.</li>
+				<li>It took 1.7 times as long as 1.8.0 on the page that uses every rule. Rules check more than they did then, and that takes time.</li>
 				<li>Core 1.22.1 takes as long as 1.22.0.</li>
 			</ul>
 			<p>

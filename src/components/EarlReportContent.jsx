@@ -231,7 +231,7 @@ export function EarlReportContent() {
 			</p>
 			<p>
 				As of the last full run, the engine produces <strong>zero false positives</strong> across
-				the 957 examples W3C publishes for its 60 matched rules. See{" "}
+				the 959 examples W3C publishes for its 60 matched rules. See{" "}
 				<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>. Re-run{" "}
 				<code>scripts/act-testcase-check.js</code> for the live figure rather than trusting this
 				one indefinitely.

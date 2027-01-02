@@ -188,7 +188,7 @@
 	"page:/conformance/automation-limits/:title": "自動化では見つけられないもの",
 	"page:/conformance/automation-limits/:description": "自動のアクセシビリティテストが判定できることとできないこと。意味と動作は人に残ります。スキャンと手作業のチェックを組み合わせる方法と、監査を依頼すべきとき。",
 	"page:/conformance/engine-testing/:title": "エンジンの検証方法",
-	"page:/conformance/engine-testing/:description": "surea11yをW3Cの957件のACTテストケースで検証し、バージョンごとに速度を測定する方法。手順、結果、それが証明しないこと、そして自分で再現する方法を説明します。",
+	"page:/conformance/engine-testing/:description": "surea11yをW3Cの959件のACTテストケースで検証し、バージョンごとに速度を測定する方法。手順、結果、それが証明しないこと、そして自分で再現する方法を説明します。",
 	"page:/help/:title": "ヘルプ",
 	"page:/help/faq/:title": "よくある質問",
 	"page:/help/faq/:description": "よくある質問とエラーメッセージへの回答：アップグレード後に変わった結果、何も実行しないルール選択、不明なオプションなど。",

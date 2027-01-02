@@ -16,14 +16,14 @@ export function EngineTestingContent() {
 
 			<h2 id="w3c-test-cases">Les cas de test du W3C</h2>
 			<p>
-				Le W3C publie les <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">ACT Rules</span></a> : comment tester un problème d’accessibilité précis, avec des pages d’exemple et la bonne réponse pour chacune. surea11y a une règle équivalente pour 60 d’entre elles, et le W3C fournit 957 exemples.
+				Le W3C publie les <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">ACT Rules</span></a> : comment tester un problème d’accessibilité précis, avec des pages d’exemple et la bonne réponse pour chacune. surea11y a une règle équivalente pour 60 d’entre elles, et le W3C fournit 959 exemples.
 			</p>
 			<p>
 				Chaque règle équivalente est exécutée sur tous ses exemples, deux fois : dans jsdom, comme l’utilisent la ligne de commande et les matchers de test, et dans Chromium, comme l’utilisent les paquets pour navigateur.
 			</p>
 			<DataTable
 				minWidth="24rem"
-				caption={"Résultats de core 1.22.1 sur les 957 exemples"}
+				caption={"Résultats de core 1.22.1 sur les 959 exemples"}
 				columns={[
 					{ key: "what", label: "Ce qui n’a pas marché", rowHeader: true },
 					{ key: "jsdom", label: "jsdom" },
@@ -52,7 +52,7 @@ export function EngineTestingContent() {
 			</p>
 			<ul>
 				<li>Il a pris 2 à 5 % de temps en moins que 1.21.1.</li>
-				<li>Il a pris 1,51 fois le temps de 1.8.0 sur la page qui utilise toutes les règles. Les règles vérifient plus de choses qu’à l’époque, et cela prend du temps.</li>
+				<li>Il a pris 1,7 fois le temps de 1.8.0 sur la page qui utilise toutes les règles. Les règles vérifient plus de choses qu’à l’époque, et cela prend du temps.</li>
 				<li>Core 1.22.1 prend le même temps que 1.22.0.</li>
 			</ul>
 			<p>

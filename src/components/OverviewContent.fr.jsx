@@ -23,7 +23,7 @@ const packages = [
 export const heroStats = [
 	{ value: rules.length, label: "règles d’accessibilité" },
 	{ value: "60", label: "règles ACT du W3C vérifiées sur les cas de test du W3C", href: "#checked-against-the-act-corpus" },
-	{ value: "957", label: "cas de test du W3C, sans faux positif", href: "#checked-against-the-act-corpus" },
+	{ value: "959", label: "cas de test du W3C, sans faux positif", href: "#checked-against-the-act-corpus" },
 ];
 
 /* Caption of the hero's terminal. */
@@ -223,7 +223,7 @@ export function OverviewContent() {
 			<p>
 				Le moteur fournit {rules.length} règles. Celles qui ont un équivalent dans les{" "}
 				<a href="https://www.w3.org/WAI/standards-guidelines/act/rules/"><span lang="en">W3C ACT Rules</span></a>{" "}
-				sont exécutées sur les cas de test que le W3C publie pour elles : 957 exemples répartis sur
+				sont exécutées sur les cas de test que le W3C publie pour elles : 959 exemples répartis sur
 				60 règles ACT.
 			</p>
 			<p>

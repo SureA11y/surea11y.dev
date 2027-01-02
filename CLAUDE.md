@@ -1829,3 +1829,6 @@ latest versions. No new rule and no changed rule text. Every language:
 - How the engine is tested: the W3C table names 1.22.1, with the same counts,
   and the speed list says it takes as long as 1.22.0.
 - Samples: version line only.
+- Later the same day: W3C's corpus went from 957 to 959 cases (same 22 and 17
+  unflagged), and the time against 1.8.0 from 1.51 to 1.7, measured directly
+  (core's `docs/PERFORMANCE.md`, run 23).

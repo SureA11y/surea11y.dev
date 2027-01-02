@@ -179,7 +179,7 @@ export function EarlReportContent() {
 				部分的に一貫した実装に<em>許されない</em>のは誤検出です。つまり、ルール上passになるべき例や適用対象外の例をfailにすることです。注視すべきはこの点です。これはこのレポーターではなく、ルールの性質です。
 			</p>
 			<p>
-				直近のフル実行の時点で、エンジンは対応する60件のルールについてW3Cが公開している957件の例で<strong>誤検出ゼロ</strong>です。詳しくは<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>を参照してください。この数字をいつまでも鵜呑みにせず、最新の値は<code>scripts/act-testcase-check.js</code>を再実行して確認してください。
+				直近のフル実行の時点で、エンジンは対応する60件のルールについてW3Cが公開している959件の例で<strong>誤検出ゼロ</strong>です。詳しくは<a href={`${core}/docs/ACT_RULE_MAPPING.md`}><code>ACT_RULE_MAPPING.md</code></a>を参照してください。この数字をいつまでも鵜呑みにせず、最新の値は<code>scripts/act-testcase-check.js</code>を再実行して確認してください。
 			</p>
 
 			<h2>複数の結果を1つのレポートに</h2>
